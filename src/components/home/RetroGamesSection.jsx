@@ -62,6 +62,12 @@ export default function RetroGamesSection() {
                 <div className="w-8 h-8 rounded-lg bg-rose-500/20 flex items-center justify-center">
                   <Sparkles className="w-4 h-4 text-rose-400" />
                 </div>
+                <span>WebApps, Desktop Apps, Mobile Apps</span>
+              </div>
+              <div className="flex items-center gap-3 text-gray-300">
+                <div className="w-8 h-8 rounded-lg bg-red-500/20 flex items-center justify-center">
+                  <Code className="w-4 h-4 text-red-400" />
+                </div>
                 <span>Learn prompt engineering for developers</span>
               </div>
             </div>
