@@ -43,10 +43,12 @@ export default function HeroSection() {
                   </p>
             
             <div className="flex flex-wrap gap-4 pt-4">
-                <Button className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white px-8 py-6 text-lg font-semibold rounded-lg shadow-lg shadow-red-500/25 transition-all hover:shadow-red-500/40">
-                  Start Building Free
-                  <ChevronRight className="ml-2 w-5 h-5" />
-                </Button>
+                <a href="#pricing">
+                  <Button className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white px-8 py-6 text-lg font-semibold rounded-lg shadow-lg shadow-red-500/25 transition-all hover:shadow-red-500/40">
+                    Start Building (Its Free)
+                    <ChevronRight className="ml-2 w-5 h-5" />
+                  </Button>
+                </a>
                 <Button 
                   variant="outline" 
                   className="border-gray-600 bg-white text-black hover:bg-gray-100 px-8 py-6 text-lg rounded-lg"
