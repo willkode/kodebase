@@ -45,15 +45,15 @@ export default function LatestBlogPosts() {
         {/* Header */}
         <div className="flex items-center justify-between mb-10">
           <div>
-            <div className="inline-flex items-center gap-2 text-cyan-400 text-sm font-medium mb-3">
-              <span className="w-8 h-[2px] bg-cyan-400"></span>
+            <div className="inline-flex items-center gap-2 text-red-400 text-sm font-medium mb-3">
+              <span className="w-8 h-[2px] bg-red-400"></span>
               ARTICLES & GUIDES
             </div>
             <h2 className="text-3xl lg:text-4xl font-bold text-white">
               Latest from the Blog
             </h2>
           </div>
-          <button className="hidden md:flex items-center gap-2 text-cyan-400 hover:text-cyan-300 transition-colors font-medium">
+          <button className="hidden md:flex items-center gap-2 text-red-400 hover:text-red-300 transition-colors font-medium">
             View All Articles
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -63,7 +63,7 @@ export default function LatestBlogPosts() {
         <div className="grid lg:grid-cols-2 gap-6">
           {/* Featured Post */}
           {featuredPost && (
-            <div className="group relative rounded-2xl overflow-hidden bg-[#1a2332] border border-gray-800/50 hover:border-cyan-500/50 transition-all cursor-pointer row-span-2">
+            <div className="group relative rounded-2xl overflow-hidden bg-[#1a2332] border border-gray-800/50 hover:border-red-500/50 transition-all cursor-pointer row-span-2">
               <div className="relative h-full">
                 <img 
                   src={featuredPost.image}
@@ -74,17 +74,17 @@ export default function LatestBlogPosts() {
                 
                 {/* Featured badge */}
                 <div className="absolute top-6 left-6">
-                  <div className="bg-gradient-to-r from-cyan-500 to-purple-500 text-white font-bold px-4 py-2 rounded-lg text-sm flex items-center gap-2">
+                  <div className="bg-gradient-to-r from-red-500 to-rose-500 text-white font-bold px-4 py-2 rounded-lg text-sm flex items-center gap-2">
                     <BookOpen className="w-4 h-4" />
                     Featured Guide
                   </div>
                 </div>
                 
                 <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <span className="inline-block bg-cyan-500/20 text-cyan-400 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+                  <span className="inline-block bg-red-500/20 text-red-400 text-xs font-semibold px-3 py-1 rounded-full mb-4">
                     {featuredPost.category}
                   </span>
-                  <h3 className="text-2xl lg:text-3xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors">
+                  <h3 className="text-2xl lg:text-3xl font-bold text-white mb-3 group-hover:text-red-400 transition-colors">
                     {featuredPost.title}
                   </h3>
                   <p className="text-gray-400 mb-4 line-clamp-2">{featuredPost.excerpt}</p>
@@ -97,7 +97,7 @@ export default function LatestBlogPosts() {
                       <Calendar className="w-4 h-4" />
                       {featuredPost.date}
                     </span>
-                    <span className="text-cyan-400">{featuredPost.readTime}</span>
+                    <span className="text-red-400">{featuredPost.readTime}</span>
                   </div>
                 </div>
               </div>
@@ -109,7 +109,7 @@ export default function LatestBlogPosts() {
             {otherPosts.map((post) => (
               <div 
                 key={post.id}
-                className="group flex gap-4 rounded-xl overflow-hidden bg-[#1a2332] border border-gray-800/50 hover:border-cyan-500/50 transition-all cursor-pointer p-4"
+                className="group flex gap-4 rounded-xl overflow-hidden bg-[#1a2332] border border-gray-800/50 hover:border-red-500/50 transition-all cursor-pointer p-4"
               >
                 <div className="relative w-32 h-32 flex-shrink-0 rounded-lg overflow-hidden">
                   <img 
@@ -119,10 +119,10 @@ export default function LatestBlogPosts() {
                   />
                 </div>
                 <div className="flex-1 flex flex-col justify-center">
-                  <span className="inline-block w-fit bg-purple-500/20 text-purple-400 text-xs font-semibold px-2 py-0.5 rounded mb-2">
+                  <span className="inline-block w-fit bg-red-500/20 text-red-400 text-xs font-semibold px-2 py-0.5 rounded mb-2">
                     {post.category}
                   </span>
-                  <h3 className="font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors line-clamp-2">
+                  <h3 className="font-bold text-white mb-2 group-hover:text-red-400 transition-colors line-clamp-2">
                     {post.title}
                   </h3>
                   <div className="flex items-center gap-3 text-xs text-gray-500">
@@ -132,7 +132,7 @@ export default function LatestBlogPosts() {
                   </div>
                 </div>
                 <div className="flex items-center">
-                  <ArrowUpRight className="w-5 h-5 text-gray-600 group-hover:text-cyan-400 transition-colors" />
+                  <ArrowUpRight className="w-5 h-5 text-gray-600 group-hover:text-red-400 transition-colors" />
                 </div>
               </div>
             ))}

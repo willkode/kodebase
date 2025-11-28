@@ -32,13 +32,11 @@ export default function Layout({ children }) {
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <Link to={createPageUrl('Home')} className="flex items-center gap-2">
-              <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-cyan-500 rounded-lg flex items-center justify-center">
-                <span className="text-xl font-black">K</span>
-              </div>
-              <span className="text-xl font-bold hidden sm:block">
-                <span className="text-white">Kode</span>
-                <span className="text-purple-400">Base</span>
-              </span>
+              <img 
+                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/7feb47fe7_kode-base-logo-white.png"
+                alt="KodeBase"
+                className="h-10 w-auto"
+              />
             </Link>
 
             {/* Desktop Nav */}
@@ -50,7 +48,7 @@ export default function Layout({ children }) {
                   className="text-gray-300 hover:text-white transition-colors text-sm font-medium relative group"
                 >
                   {link.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-purple-500 transition-all group-hover:w-full"></span>
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-red-500 transition-all group-hover:w-full"></span>
                 </Link>
               ))}
             </div>
@@ -82,7 +80,7 @@ export default function Layout({ children }) {
 
               {/* Social Icons - Desktop */}
               <div className="hidden md:flex items-center gap-2">
-                <a href="#" className="p-2 text-gray-400 hover:text-[#9146FF] transition-colors">
+                <a href="#" className="p-2 text-gray-400 hover:text-red-500 transition-colors">
                   <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/>
                   </svg>
@@ -107,7 +105,7 @@ export default function Layout({ children }) {
 
               {/* User menu */}
               <div className="hidden md:flex items-center gap-2">
-                <Button className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                <Button className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
                   Sign In
                 </Button>
               </div>
@@ -138,7 +136,7 @@ export default function Layout({ children }) {
                 </Link>
               ))}
               <div className="pt-4 border-t border-gray-800">
-                <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-lg font-medium">
+                <Button className="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-lg font-medium">
                   Sign In
                 </Button>
               </div>
@@ -159,19 +157,17 @@ export default function Layout({ children }) {
             {/* Brand */}
             <div className="lg:col-span-2">
               <Link to={createPageUrl('Home')} className="flex items-center gap-2 mb-4">
-                <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-cyan-500 rounded-lg flex items-center justify-center">
-                  <span className="text-xl font-black">K</span>
-                </div>
-                <span className="text-xl font-bold">
-                  <span className="text-white">Kode</span>
-                  <span className="text-purple-400">Base</span>
-                </span>
+                <img 
+                  src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/7feb47fe7_kode-base-logo-white.png"
+                  alt="KodeBase"
+                  className="h-10 w-auto"
+                />
               </Link>
               <p className="text-gray-500 mb-6 max-w-sm">
                 Where vibe coders come to learn how to build amazing apps with AI. Hosted by Will Kode, a 30-year developer.
               </p>
               <div className="flex items-center gap-3">
-                <a href="#" className="w-10 h-10 bg-[#1a2332] rounded-lg flex items-center justify-center text-gray-400 hover:text-[#9146FF] hover:bg-[#9146FF]/10 transition-all">
+                <a href="#" className="w-10 h-10 bg-[#1a2332] rounded-lg flex items-center justify-center text-gray-400 hover:text-red-500 hover:bg-red-500/10 transition-all">
                   <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/>
                   </svg>

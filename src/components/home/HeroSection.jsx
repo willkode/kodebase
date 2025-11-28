@@ -16,23 +16,23 @@ export default function HeroSection() {
       </div>
       
       {/* Glowing orbs */}
-      <div className="absolute top-20 left-10 w-72 h-72 bg-purple-600/30 rounded-full blur-[120px]"></div>
-      <div className="absolute bottom-20 right-20 w-96 h-96 bg-cyan-500/20 rounded-full blur-[150px]"></div>
-      <div className="absolute top-40 right-40 w-64 h-64 bg-pink-500/20 rounded-full blur-[100px]"></div>
+      <div className="absolute top-20 left-10 w-72 h-72 bg-red-600/30 rounded-full blur-[120px]"></div>
+      <div className="absolute bottom-20 right-20 w-96 h-96 bg-rose-500/20 rounded-full blur-[150px]"></div>
+      <div className="absolute top-40 right-40 w-64 h-64 bg-red-500/20 rounded-full blur-[100px]"></div>
 
       <div className="relative z-10 container mx-auto px-6 py-16 flex items-center min-h-[600px]">
         <div className="grid lg:grid-cols-2 gap-12 items-center w-full">
           {/* Left content */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 bg-purple-600/20 border border-purple-500/30 rounded-full px-4 py-2">
+            <div className="inline-flex items-center gap-2 bg-red-600/20 border border-red-500/30 rounded-full px-4 py-2">
               <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
-              <span className="text-sm text-purple-300">Live Now</span>
+              <span className="text-sm text-red-300">Live Now</span>
             </div>
             
             <h1 className="text-6xl lg:text-8xl font-black leading-none">
               <span className="text-white">Kode</span>
               <br />
-              <span className="bg-gradient-to-r from-purple-400 via-pink-500 to-cyan-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-red-400 via-red-500 to-rose-400 bg-clip-text text-transparent">
                 Base
               </span>
             </h1>
@@ -43,7 +43,7 @@ export default function HeroSection() {
             </p>
             
             <div className="flex flex-wrap gap-4 pt-4">
-              <Button className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white px-8 py-6 text-lg font-semibold rounded-lg shadow-lg shadow-purple-500/25 transition-all hover:shadow-purple-500/40">
+              <Button className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white px-8 py-6 text-lg font-semibold rounded-lg shadow-lg shadow-red-500/25 transition-all hover:shadow-red-500/40">
                 Start Learning
                 <ChevronRight className="ml-2 w-5 h-5" />
               </Button>
@@ -73,7 +73,7 @@ export default function HeroSection() {
           <div className="relative flex justify-center lg:justify-end z-30">
             <div className="relative">
               {/* Glow behind character */}
-              <div className="absolute inset-0 bg-gradient-to-t from-purple-600/40 via-transparent to-transparent blur-3xl"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-red-600/40 via-transparent to-transparent blur-3xl"></div>
               
               {/* Will Kode image */}
               <div className="relative w-[350px] h-[450px] flex items-end justify-center">

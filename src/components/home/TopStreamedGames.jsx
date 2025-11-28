@@ -56,15 +56,15 @@ export default function TopStreamedGames() {
         {/* Header */}
         <div className="flex items-center justify-between mb-10">
           <div>
-            <div className="inline-flex items-center gap-2 text-purple-400 text-sm font-medium mb-3">
-              <span className="w-8 h-[2px] bg-purple-400"></span>
+            <div className="inline-flex items-center gap-2 text-red-400 text-sm font-medium mb-3">
+              <span className="w-8 h-[2px] bg-red-400"></span>
               LATEST CONTENT
             </div>
             <h2 className="text-3xl lg:text-4xl font-bold text-white">
               Recent Videos
             </h2>
           </div>
-          <button className="hidden md:flex items-center gap-2 text-purple-400 hover:text-purple-300 transition-colors font-medium">
+          <button className="hidden md:flex items-center gap-2 text-red-400 hover:text-red-300 transition-colors font-medium">
             View All Videos
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -75,7 +75,7 @@ export default function TopStreamedGames() {
           {videos.map((video) => (
             <div 
               key={video.id}
-              className="group relative rounded-xl overflow-hidden bg-[#1a2332] border border-gray-800/50 hover:border-purple-500/50 transition-all hover:scale-105 hover:shadow-xl hover:shadow-purple-500/10 cursor-pointer"
+              className="group relative rounded-xl overflow-hidden bg-[#1a2332] border border-gray-800/50 hover:border-red-500/50 transition-all hover:scale-105 hover:shadow-xl hover:shadow-red-500/10 cursor-pointer"
             >
               <div className="aspect-[3/4] relative">
                 <img 
@@ -89,7 +89,7 @@ export default function TopStreamedGames() {
                 
                 {/* Play button overlay */}
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                  <div className="w-14 h-14 bg-purple-600/90 rounded-full flex items-center justify-center">
+                  <div className="w-14 h-14 bg-red-600/90 rounded-full flex items-center justify-center">
                     <Play className="w-6 h-6 text-white fill-white ml-1" />
                   </div>
                 </div>
@@ -101,14 +101,14 @@ export default function TopStreamedGames() {
                 </div>
                 
                 {/* Category badge */}
-                <div className="absolute top-3 left-3 bg-purple-600/90 text-white text-xs font-bold px-2 py-1 rounded">
+                <div className="absolute top-3 left-3 bg-red-600/90 text-white text-xs font-bold px-2 py-1 rounded">
                   {video.category}
                 </div>
               </div>
               
               {/* Content */}
               <div className="p-4">
-                <h3 className="font-bold text-white mb-2 group-hover:text-purple-400 transition-colors line-clamp-2">
+                <h3 className="font-bold text-white mb-2 group-hover:text-red-400 transition-colors line-clamp-2">
                   {video.title}
                 </h3>
                 <div className="flex items-center gap-2 text-xs text-gray-500">
@@ -120,7 +120,7 @@ export default function TopStreamedGames() {
         </div>
 
         {/* Mobile view all */}
-        <button className="md:hidden w-full mt-6 flex items-center justify-center gap-2 text-purple-400 hover:text-purple-300 transition-colors font-medium py-3 border border-purple-500/30 rounded-lg">
+        <button className="md:hidden w-full mt-6 flex items-center justify-center gap-2 text-red-400 hover:text-red-300 transition-colors font-medium py-3 border border-red-500/30 rounded-lg">
           View All Videos
           <ChevronRight className="w-5 h-5" />
         </button>

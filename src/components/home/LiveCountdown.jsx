@@ -57,14 +57,14 @@ export default function LiveCountdown() {
           {/* Left side */}
           <div className="flex items-center gap-4">
             <div className="relative">
-              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-red-500 to-rose-500 flex items-center justify-center">
                 <Play className="w-6 h-6 text-white fill-white ml-1" />
               </div>
               <span className="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-[#1a2332] animate-pulse"></span>
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-purple-400 text-sm font-medium">💻 Upcoming Stream</span>
+                <span className="text-red-400 text-sm font-medium">💻 Upcoming Stream</span>
               </div>
               <h3 className="text-xl lg:text-2xl font-bold text-white">Vibe Coding: Build a SaaS App</h3>
               <p className="text-gray-400 text-sm">Live coding session with AI tools</p>
@@ -83,7 +83,7 @@ export default function LiveCountdown() {
           </div>
 
           {/* Notify button */}
-          <button className="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-semibold transition-all hover:shadow-lg hover:shadow-purple-500/25 whitespace-nowrap">
+          <button className="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg font-semibold transition-all hover:shadow-lg hover:shadow-red-500/25 whitespace-nowrap">
             🔔 Set Reminder
           </button>
         </div>

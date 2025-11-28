@@ -42,8 +42,8 @@ export default function FeaturedStreams() {
       <div className="container mx-auto px-6">
         {/* Header */}
         <div className="mb-10">
-          <div className="inline-flex items-center gap-2 text-pink-400 text-sm font-medium mb-3">
-            <span className="w-8 h-[2px] bg-pink-400"></span>
+          <div className="inline-flex items-center gap-2 text-red-400 text-sm font-medium mb-3">
+            <span className="w-8 h-[2px] bg-red-400"></span>
             LIVE & REPLAYS
           </div>
           <h2 className="text-3xl lg:text-4xl font-bold text-white">
@@ -56,7 +56,7 @@ export default function FeaturedStreams() {
           {streams.map((stream) => (
             <div 
               key={stream.id}
-              className="group relative rounded-2xl overflow-hidden bg-[#1a2332] border border-gray-800/50 hover:border-pink-500/50 transition-all cursor-pointer"
+              className="group relative rounded-2xl overflow-hidden bg-[#1a2332] border border-gray-800/50 hover:border-red-500/50 transition-all cursor-pointer"
             >
               {/* Thumbnail */}
               <div className="relative aspect-video">
@@ -71,7 +71,7 @@ export default function FeaturedStreams() {
                 
                 {/* Play button */}
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                  <button className="w-16 h-16 bg-pink-500/90 hover:bg-pink-500 rounded-full flex items-center justify-center shadow-xl shadow-pink-500/30">
+                  <button className="w-16 h-16 bg-red-500/90 hover:bg-red-500 rounded-full flex items-center justify-center shadow-xl shadow-red-500/30">
                     <Play className="w-6 h-6 text-white fill-white ml-1" />
                   </button>
                 </div>
@@ -106,16 +106,16 @@ export default function FeaturedStreams() {
                   <img 
                     src={stream.avatar}
                     alt={stream.streamer}
-                    className="w-10 h-10 rounded-full border-2 border-pink-500/50 object-cover bg-gray-800"
+                    className="w-10 h-10 rounded-full border-2 border-red-500/50 object-cover bg-gray-800"
                   />
                   <div className="flex-1 min-w-0">
-                    <h3 className="font-bold text-white truncate group-hover:text-pink-400 transition-colors">
+                    <h3 className="font-bold text-white truncate group-hover:text-red-400 transition-colors">
                       {stream.title}
                     </h3>
                     <p className="text-sm text-gray-400">{stream.streamer}</p>
                     <p className="text-xs text-gray-500 mt-1">{stream.topic}</p>
                   </div>
-                  <button className="text-gray-500 hover:text-pink-400 transition-colors">
+                  <button className="text-gray-500 hover:text-red-400 transition-colors">
                     <Bookmark className="w-5 h-5" />
                   </button>
                 </div>

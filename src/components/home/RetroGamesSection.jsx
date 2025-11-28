@@ -9,7 +9,7 @@ export default function RetroGamesSection() {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Video Player */}
           <div className="relative group">
-            <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-purple-900/30 to-pink-900/30 border border-purple-500/20">
+            <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-red-900/30 to-rose-900/30 border border-red-500/20">
               <img 
                 src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&h=400&fit=crop"
                 alt="Vibe Coding"
@@ -17,31 +17,31 @@ export default function RetroGamesSection() {
               />
               {/* Play overlay */}
               <div className="absolute inset-0 flex items-center justify-center">
-                <button className="w-20 h-20 bg-purple-600/90 hover:bg-purple-600 rounded-full flex items-center justify-center transition-all group-hover:scale-110 shadow-2xl shadow-purple-500/50">
+                <button className="w-20 h-20 bg-red-600/90 hover:bg-red-600 rounded-full flex items-center justify-center transition-all group-hover:scale-110 shadow-2xl shadow-red-500/50">
                   <Play className="w-8 h-8 text-white fill-white ml-1" />
                 </button>
               </div>
               {/* Progress bar */}
               <div className="absolute bottom-0 left-0 right-0 h-1 bg-gray-800">
-                <div className="h-full w-1/3 bg-gradient-to-r from-purple-500 to-pink-500"></div>
+                <div className="h-full w-1/3 bg-gradient-to-r from-red-500 to-rose-500"></div>
               </div>
             </div>
             
             {/* Decorative corner elements */}
-            <div className="absolute -top-3 -left-3 w-6 h-6 border-t-2 border-l-2 border-cyan-400"></div>
-            <div className="absolute -bottom-3 -right-3 w-6 h-6 border-b-2 border-r-2 border-pink-400"></div>
+            <div className="absolute -top-3 -left-3 w-6 h-6 border-t-2 border-l-2 border-red-400"></div>
+            <div className="absolute -bottom-3 -right-3 w-6 h-6 border-b-2 border-r-2 border-rose-400"></div>
           </div>
           
           {/* Content */}
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 text-cyan-400 text-sm font-medium">
-              <span className="w-8 h-[2px] bg-cyan-400"></span>
+            <div className="inline-flex items-center gap-2 text-red-400 text-sm font-medium">
+              <span className="w-8 h-[2px] bg-red-400"></span>
               ABOUT KODEBASE
             </div>
             
             <h2 className="text-4xl lg:text-5xl font-bold text-white leading-tight">
               Master the Art of
-              <span className="block bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
+              <span className="block bg-gradient-to-r from-red-400 to-rose-400 bg-clip-text text-transparent">
                 Vibe Coding
               </span>
             </h2>
@@ -53,21 +53,21 @@ export default function RetroGamesSection() {
             
             <div className="space-y-3">
               <div className="flex items-center gap-3 text-gray-300">
-                <div className="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center">
-                  <Code className="w-4 h-4 text-purple-400" />
+                <div className="w-8 h-8 rounded-lg bg-red-500/20 flex items-center justify-center">
+                  <Code className="w-4 h-4 text-red-400" />
                 </div>
                 <span>Build full-stack apps with AI assistance</span>
               </div>
               <div className="flex items-center gap-3 text-gray-300">
-                <div className="w-8 h-8 rounded-lg bg-cyan-500/20 flex items-center justify-center">
-                  <Sparkles className="w-4 h-4 text-cyan-400" />
+                <div className="w-8 h-8 rounded-lg bg-rose-500/20 flex items-center justify-center">
+                  <Sparkles className="w-4 h-4 text-rose-400" />
                 </div>
                 <span>Learn prompt engineering for developers</span>
               </div>
             </div>
             
             <div className="flex flex-wrap gap-4 pt-4">
-              <Button className="bg-gradient-to-r from-cyan-500 to-cyan-600 hover:from-cyan-600 hover:to-cyan-700 text-white px-6 py-5 rounded-lg font-semibold">
+              <Button className="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white px-6 py-5 rounded-lg font-semibold">
                 Start Learning
                 <ChevronRight className="ml-2 w-5 h-5" />
               </Button>
@@ -79,15 +79,15 @@ export default function RetroGamesSection() {
             {/* Stats row */}
             <div className="grid grid-cols-3 gap-6 pt-8 border-t border-gray-800 mt-8">
               <div>
-                <div className="text-3xl font-bold text-cyan-400">100+</div>
+                <div className="text-3xl font-bold text-red-400">100+</div>
                 <div className="text-sm text-gray-500">Video Tutorials</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-purple-400">50+</div>
+                <div className="text-3xl font-bold text-rose-400">50+</div>
                 <div className="text-sm text-gray-500">Project Guides</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-pink-400">24/7</div>
+                <div className="text-3xl font-bold text-red-300">24/7</div>
                 <div className="text-sm text-gray-500">Community</div>
               </div>
             </div>
