@@ -20,18 +20,23 @@ export default function LiveCountdown() {
     const timer = setInterval(() => {
       setTimeLeft(prev => {
         let { days, hours, minutes, seconds } = prev;
+        const newFlash = { days: false, hours: false, minutes: false, seconds: true };
+        
         seconds--;
         if (seconds < 0) {
           seconds = 59;
           minutes--;
+          newFlash.minutes = true;
         }
         if (minutes < 0) {
           minutes = 59;
           hours--;
+          newFlash.hours = true;
         }
         if (hours < 0) {
           hours = 23;
           days--;
+          newFlash.days = true;
         }
         if (days < 0) {
           days = 0;
@@ -39,6 +44,10 @@ export default function LiveCountdown() {
           minutes = 0;
           seconds = 0;
         }
+        
+        setFlash(newFlash);
+        setTimeout(() => setFlash({ days: false, hours: false, minutes: false, seconds: false }), 300);
+        
         return { days, hours, minutes, seconds };
       });
     }, 1000);
