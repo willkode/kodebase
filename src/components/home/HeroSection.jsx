@@ -7,7 +7,7 @@ export default function HeroSection() {
   const [showJoinModal, setShowJoinModal] = useState(false);
 
   return (
-    <section className="relative min-h-[600px] overflow-hidden">
+    <section className="relative min-h-[80vh] overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0">
         <img 
@@ -23,7 +23,7 @@ export default function HeroSection() {
       <div className="absolute bottom-20 right-20 w-96 h-96 bg-rose-500/20 rounded-full blur-[150px]"></div>
       <div className="absolute top-40 right-40 w-64 h-64 bg-red-500/20 rounded-full blur-[100px]"></div>
 
-      <div className="relative z-10 container mx-auto px-6 py-16 flex items-center min-h-[600px]">
+      <div className="relative z-10 container mx-auto px-6 py-16 flex items-center min-h-[80vh]">
         <div className="grid lg:grid-cols-2 gap-12 items-center w-full">
           {/* Left content */}
           <div className="space-y-6">
