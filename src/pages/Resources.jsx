@@ -1,104 +1,186 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Button } from "@/components/ui/button";
-import { BookOpen, Zap, ArrowRight, FileText, Video, MessageSquare, Download } from "lucide-react";
+import { Search, Clock, User, ArrowRight, BookOpen } from "lucide-react";
 
-const resources = [
-  { icon: <FileText className="w-8 h-8" />, title: 'Documentation', description: 'Comprehensive guides for all tools', count: '50+ Docs' },
-  { icon: <Video className="w-8 h-8" />, title: 'Video Tutorials', description: 'Step-by-step video walkthroughs', count: '30+ Videos' },
-  { icon: <MessageSquare className="w-8 h-8" />, title: 'Community Forum', description: 'Get help from the community', count: '2K+ Members' },
-  { icon: <Download className="w-8 h-8" />, title: 'Templates', description: 'Ready-to-use project templates', count: '100+ Templates' },
-];
+const categories = ['All', 'Tutorials', 'Guides', 'Case Studies', 'Tips & Tricks'];
 
-const guides = [
-  { title: 'Getting Started with KodeBase', category: 'Basics', time: '5 min read' },
-  { title: 'Mastering the Prompt Engine', category: 'Prompts', time: '10 min read' },
-  { title: 'Building Your First MVP', category: 'Projects', time: '15 min read' },
-  { title: 'AI-Powered UI Design', category: 'Design', time: '8 min read' },
+const posts = [
+  {
+    id: 1,
+    title: "The Complete Guide to Vibe Coding with AI",
+    excerpt: "Learn how to leverage AI tools to build applications faster than ever before. This comprehensive guide covers everything from setup to deployment.",
+    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=500&fit=crop",
+    category: "Guides",
+    author: "Will Kode",
+    date: "Nov 25, 2024",
+    readTime: "12 min read",
+    featured: true
+  },
+  {
+    id: 2,
+    title: "10 Prompt Engineering Tips for Developers",
+    excerpt: "Master the art of writing effective prompts to get better results from AI coding assistants.",
+    image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&h=400&fit=crop",
+    category: "Tips & Tricks",
+    author: "Will Kode",
+    date: "Nov 22, 2024",
+    readTime: "8 min read"
+  },
+  {
+    id: 3,
+    title: "Building Your First SaaS: A Step-by-Step Tutorial",
+    excerpt: "From idea to launch, learn how to build and deploy your first SaaS application using AI-assisted development.",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop",
+    category: "Tutorials",
+    author: "Will Kode",
+    date: "Nov 18, 2024",
+    readTime: "15 min read"
+  },
+  {
+    id: 4,
+    title: "How I Built 130+ Apps: Lessons Learned",
+    excerpt: "Insights and strategies from three decades of software development and what it takes to ship consistently.",
+    image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop",
+    category: "Case Studies",
+    author: "Will Kode",
+    date: "Nov 15, 2024",
+    readTime: "10 min read"
+  },
+  {
+    id: 5,
+    title: "Marketing Strategies for Indie Developers",
+    excerpt: "Proven marketing techniques to grow your user base without a massive budget.",
+    image: "https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?w=600&h=400&fit=crop",
+    category: "Guides",
+    author: "Will Kode",
+    date: "Nov 10, 2024",
+    readTime: "9 min read"
+  },
+  {
+    id: 6,
+    title: "Essential AI Tools for Modern Development",
+    excerpt: "A curated list of the best AI tools that every developer should have in their toolkit.",
+    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=400&fit=crop",
+    category: "Tips & Tricks",
+    author: "Will Kode",
+    date: "Nov 5, 2024",
+    readTime: "6 min read"
+  }
 ];
 
 export default function Resources() {
+  const [activeCategory, setActiveCategory] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const filteredPosts = posts.filter(post => {
+    const matchesCategory = activeCategory === 'All' || post.category === activeCategory;
+    const matchesSearch = post.title.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
+
+  const featuredPost = posts.find(p => p.featured);
+
   return (
     <div className="bg-[#0a0e17] min-h-screen">
-      {/* Hero */}
-      <section className="relative pt-20 pb-24 overflow-hidden">
+      <section className="relative pt-12 pb-16 overflow-hidden">
         <div className="absolute top-20 left-10 w-72 h-72 bg-red-600/20 rounded-full blur-[120px]"></div>
         <div className="absolute bottom-20 right-20 w-96 h-96 bg-rose-500/15 rounded-full blur-[150px]"></div>
 
         <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 bg-red-600/20 border border-red-500/30 rounded-full px-4 py-2 text-sm text-red-300 mb-6">
-              <BookOpen className="w-4 h-4" />
-              Resource Center
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center gap-2 bg-red-600/20 border border-red-500/30 rounded-full px-4 py-2 mb-6">
+              <BookOpen className="w-4 h-4 text-red-400" />
+              <span className="text-sm text-red-300">Resource Library</span>
             </div>
-
-            <div className="text-6xl mb-6">📖</div>
-            <h1 className="text-5xl md:text-6xl font-black text-white mb-6">
-              <span className="bg-gradient-to-r from-red-400 to-rose-400 bg-clip-text text-transparent">Resources</span>
-            </h1>
-            <p className="text-gray-400 text-xl mb-10 max-w-2xl mx-auto">
-              Documentation, guides, tutorials, and everything you need to master KodeBase.
+            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Blog & Resources</h1>
+            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+              Guides, tutorials, and insights to help you build better apps faster
             </p>
+          </div>
 
-            <div className="flex flex-wrap justify-center gap-4">
-              <Button className="bg-red-600 hover:bg-red-700 text-white px-8 py-6 text-lg font-semibold">
-                <Zap className="w-5 h-5 mr-2" />
-                Browse Resources
-              </Button>
-              <Button variant="outline" className="border-gray-600 text-gray-300 hover:bg-gray-800/50 px-8 py-6 text-lg">
-                Watch Tutorials
-              </Button>
+          {/* Featured Post */}
+          {featuredPost && (
+            <div className="grid lg:grid-cols-2 gap-8 mb-12 bg-[#1a2332] rounded-2xl overflow-hidden border border-gray-800">
+              <img 
+                src={featuredPost.image} 
+                alt={featuredPost.title}
+                className="w-full h-full object-cover"
+              />
+              <div className="p-8 flex flex-col justify-center">
+                <span className="inline-block bg-red-600 text-white text-xs px-3 py-1 rounded-full mb-4 w-fit">Featured</span>
+                <span className="text-red-400 text-sm font-medium mb-2">{featuredPost.category}</span>
+                <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">{featuredPost.title}</h2>
+                <p className="text-gray-400 mb-6">{featuredPost.excerpt}</p>
+                <div className="flex items-center gap-4 text-gray-500 text-sm mb-6">
+                  <span className="flex items-center gap-1"><User className="w-4 h-4" /> {featuredPost.author}</span>
+                  <span>{featuredPost.date}</span>
+                  <span className="flex items-center gap-1"><Clock className="w-4 h-4" /> {featuredPost.readTime}</span>
+                </div>
+                <Button className="bg-red-600 hover:bg-red-700 text-white w-fit">
+                  Read Article <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Search & Filter */}
+          <div className="flex flex-col md:flex-row gap-4 mb-8">
+            <div className="relative flex-1">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
+              <input
+                type="text"
+                placeholder="Search articles..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full bg-[#1a2332] border border-gray-700 rounded-lg pl-12 pr-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-500"
+              />
+            </div>
+            <div className="flex gap-2 overflow-x-auto pb-2">
+              {categories.map(category => (
+                <button
+                  key={category}
+                  onClick={() => setActiveCategory(category)}
+                  className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
+                    activeCategory === category
+                      ? 'bg-red-600 text-white'
+                      : 'bg-[#1a2332] text-gray-400 hover:text-white'
+                  }`}
+                >
+                  {category}
+                </button>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Resource Types */}
-      <section className="py-20 bg-[#0f1923]">
-        <div className="container mx-auto px-6">
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
-            {resources.map((resource, index) => (
-              <div key={index} className="bg-[#1a2332] border border-gray-800 rounded-xl p-6 hover:border-red-500/50 transition-all text-center">
-                <div className="w-16 h-16 bg-red-500/20 rounded-xl flex items-center justify-center text-red-400 mx-auto mb-4">
-                  {resource.icon}
+          {/* Posts Grid */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredPosts.filter(p => !p.featured).map(post => (
+              <article key={post.id} className="bg-[#1a2332] rounded-xl overflow-hidden border border-gray-800 hover:border-red-500/50 transition-colors group cursor-pointer">
+                <div className="relative overflow-hidden">
+                  <img 
+                    src={post.image} 
+                    alt={post.title}
+                    className="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute top-3 left-3">
+                    <span className="bg-[#0a0e17]/80 text-red-400 text-xs px-3 py-1 rounded-full">
+                      {post.category}
+                    </span>
+                  </div>
                 </div>
-                <h3 className="text-lg font-semibold text-white mb-2">{resource.title}</h3>
-                <p className="text-gray-500 text-sm mb-3">{resource.description}</p>
-                <span className="text-red-400 text-sm font-medium">{resource.count}</span>
-              </div>
+                <div className="p-5">
+                  <h3 className="font-semibold text-white group-hover:text-red-400 transition-colors line-clamp-2 mb-2">
+                    {post.title}
+                  </h3>
+                  <p className="text-gray-500 text-sm line-clamp-2 mb-4">{post.excerpt}</p>
+                  <div className="flex items-center justify-between text-gray-500 text-xs">
+                    <span>{post.date}</span>
+                    <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {post.readTime}</span>
+                  </div>
+                </div>
+              </article>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Featured Guides */}
-      <section className="py-20">
-        <div className="container mx-auto px-6">
-          <h2 className="text-3xl font-bold text-white mb-8 text-center">Featured Guides</h2>
-          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            {guides.map((guide, index) => (
-              <div key={index} className="bg-[#1a2332] border border-gray-800 rounded-xl p-6 hover:border-red-500/50 transition-all cursor-pointer group">
-                <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-red-400 transition-colors">
-                  {guide.title}
-                </h3>
-                <div className="flex items-center gap-3 text-sm">
-                  <span className="bg-red-500/20 text-red-400 px-2 py-1 rounded">{guide.category}</span>
-                  <span className="text-gray-500">{guide.time}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-20 bg-gradient-to-br from-red-900/20 to-rose-900/20">
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="text-4xl font-bold text-white mb-4">Need More Help?</h2>
-          <p className="text-gray-400 text-lg mb-8">Join our community for priority support</p>
-          <Button className="bg-red-600 hover:bg-red-700 text-white px-8 py-6 text-lg font-semibold">
-            Start Pro - $5/mo
-            <ArrowRight className="w-5 h-5 ml-2" />
-          </Button>
         </div>
       </section>
     </div>

@@ -10,6 +10,9 @@ import Spaces from './pages/Spaces';
 import Tasks from './pages/Tasks';
 import Resources from './pages/Resources';
 import About from './pages/About';
+import Videos from './pages/Videos';
+import Community from './pages/Community';
+import HireMe from './pages/HireMe';
 import __Layout from './Layout.jsx';
 
 
@@ -26,6 +29,9 @@ export const PAGES = {
     "Tasks": Tasks,
     "Resources": Resources,
     "About": About,
+    "Videos": Videos,
+    "Community": Community,
+    "HireMe": HireMe,
 }
 
 export const pagesConfig = {
