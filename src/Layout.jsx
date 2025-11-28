@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from './utils';
-import { Search, Menu, X, ChevronDown, Bell, User, Settings, LogOut } from 'lucide-react';
+import { Search, Menu, X, ChevronDown, User, Settings, LogOut } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 
 const navLinks = [
