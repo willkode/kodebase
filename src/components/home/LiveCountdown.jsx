@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Play } from "lucide-react";
 
 export default function LiveCountdown() {
@@ -8,6 +8,13 @@ export default function LiveCountdown() {
     minutes: 59,
     seconds: 25
   });
+  const [flash, setFlash] = useState({
+    days: false,
+    hours: false,
+    minutes: false,
+    seconds: false
+  });
+  const prevTimeRef = useRef(timeLeft);
 
   useEffect(() => {
     const timer = setInterval(() => {
