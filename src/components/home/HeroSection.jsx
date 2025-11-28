@@ -85,7 +85,7 @@ export default function HeroSection() {
               <div className="absolute inset-0 bg-gradient-to-t from-red-600/40 via-transparent to-transparent blur-3xl"></div>
               
               {/* Will Kode image */}
-              <div className="relative w-[700px] h-[800px] flex items-end justify-center translate-y-32">
+              <div className="relative w-[700px] h-[800px] flex items-end justify-center">
                                 <img 
                                   src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/c101d8357_will-kode-profile-image.png" 
                                   alt="Will Kode"
