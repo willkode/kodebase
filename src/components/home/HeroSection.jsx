@@ -10,11 +10,11 @@ export default function HeroSection() {
     <section className="relative min-h-[80vh] overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0">
-        <img 
+        <img
           src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/21f6d107d_Gemini_Generated_Image_jnr9nrjnr9nrjnr9.png"
           alt="Gaming Setup"
-          className="w-full h-full object-cover"
-        />
+          className="w-full h-full object-cover" />
+
         <div className="absolute inset-0 bg-gradient-to-r from-[#0a0e17]/95 via-[#0a0e17]/80 to-transparent"></div>
       </div>
       
@@ -38,9 +38,9 @@ export default function HeroSection() {
                     </span>
                   </h1>
 
-                  <p className="text-gray-300 text-xl max-w-lg leading-relaxed">
-                    Learn to <span className="text-white font-semibold">build full-stack apps with AI</span>, master prompt engineering, and get access to <span className="text-white font-semibold">pro tools, templates, and a community</span> of builders. Hosted by Will Kode, President & CEO of <a href="https://kodeagency.us/" target="_blank" rel="noopener noreferrer" className="text-red-400 hover:text-red-300 underline">Kode Agency</a>.
-                  </p>
+                  <p className="text-gray-300 text-xl max-w-lg leading-relaxed">Learn to build full-stack apps with AI, master prompt engineering, and get access to pro tools, templates, and a community of builders.
+
+            </p>
             
             <div className="flex flex-wrap gap-4 pt-4">
                 <a href="#pricing">
@@ -49,11 +49,11 @@ export default function HeroSection() {
                     <ChevronRight className="ml-2 w-5 h-5" />
                   </Button>
                 </a>
-                <Button 
-                                        variant="outline" 
-                                        className="border-0 bg-transparent text-red-500 hover:bg-red-500/10 px-8 py-6 text-lg rounded-lg"
-                                        onClick={() => setShowJoinModal(true)}
-                                      >
+                <Button
+                variant="outline"
+                className="border-0 bg-transparent text-red-500 hover:bg-red-500/10 px-8 py-6 text-lg rounded-lg"
+                onClick={() => setShowJoinModal(true)}>
+
                                         <Play className="w-5 h-5 mr-2" />
                                         Watch Intro
                                       </Button>
@@ -86,11 +86,11 @@ export default function HeroSection() {
               
               {/* Will Kode image */}
               <div className="relative w-[700px] h-[800px] flex items-center justify-center">
-                                <img 
-                                  src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/c101d8357_will-kode-profile-image.png" 
-                                  alt="Will Kode"
-                                  className="relative z-30 w-full h-full object-cover scale-110"
-                                />
+                                <img
+                  src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/c101d8357_will-kode-profile-image.png"
+                  alt="Will Kode"
+                  className="relative z-30 w-full h-full object-cover scale-110" />
+
               </div>
             </div>
           </div>
@@ -101,10 +101,10 @@ export default function HeroSection() {
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#0f1923] to-transparent"></div>
 
       {/* Join Community Modal */}
-      <JoinCommunityModal 
-        isOpen={showJoinModal} 
-        onClose={() => setShowJoinModal(false)} 
-      />
-      </section>
-      );
-      }
+      <JoinCommunityModal
+        isOpen={showJoinModal}
+        onClose={() => setShowJoinModal(false)} />
+
+      </section>);
+
+}
