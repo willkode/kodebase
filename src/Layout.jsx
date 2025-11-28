@@ -10,7 +10,7 @@ const navLinks = [
   { name: 'Resources', page: 'Resources' },
   { name: 'Tools', page: 'Tools' },
   { name: 'Community', page: 'Home' },
-  { name: 'About', page: 'Home' },
+  { name: 'About', page: 'About' },
   { name: 'Hire Me', page: 'Home', highlight: true },
 ];
 

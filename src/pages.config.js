@@ -9,6 +9,7 @@ import PromptLabs from './pages/PromptLabs';
 import Spaces from './pages/Spaces';
 import Tasks from './pages/Tasks';
 import Resources from './pages/Resources';
+import About from './pages/About';
 import __Layout from './Layout.jsx';
 
 
@@ -24,6 +25,7 @@ export const PAGES = {
     "Spaces": Spaces,
     "Tasks": Tasks,
     "Resources": Resources,
+    "About": About,
 }
 
 export const pagesConfig = {
