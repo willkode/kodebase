@@ -28,7 +28,7 @@ export default function HeroSection() {
           {/* Left content */}
           <div className="space-y-6">
             <div className="inline-flex items-center gap-2 bg-red-600/20 border border-red-500/30 rounded-full px-4 py-2">
-                  <span className="text-sm text-red-300">🔥 Join 10,000+ Vibe Coders</span>
+                  <span className="text-sm text-red-300">Hosted by: Will Kode</span>
                 </div>
 
                 <h1 className="text-5xl lg:text-7xl font-black leading-tight">
