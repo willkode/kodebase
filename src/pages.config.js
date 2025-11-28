@@ -1,9 +1,29 @@
 import Home from './pages/Home';
+import Tools from './pages/Tools';
+import PromptEngine from './pages/PromptEngine';
+import PromptAnalyzer from './pages/PromptAnalyzer';
+import MVPMapper from './pages/MVPMapper';
+import UIGenerator from './pages/UIGenerator';
+import APILibrary from './pages/APILibrary';
+import PromptLabs from './pages/PromptLabs';
+import Spaces from './pages/Spaces';
+import Tasks from './pages/Tasks';
+import Resources from './pages/Resources';
 import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
     "Home": Home,
+    "Tools": Tools,
+    "PromptEngine": PromptEngine,
+    "PromptAnalyzer": PromptAnalyzer,
+    "MVPMapper": MVPMapper,
+    "UIGenerator": UIGenerator,
+    "APILibrary": APILibrary,
+    "PromptLabs": PromptLabs,
+    "Spaces": Spaces,
+    "Tasks": Tasks,
+    "Resources": Resources,
 }
 
 export const pagesConfig = {
