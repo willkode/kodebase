@@ -1,8 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { ChevronRight } from "lucide-react";
+import JoinCommunityModal from './JoinCommunityModal';
 
 export default function HeroSection() {
+  const [showJoinModal, setShowJoinModal] = useState(false);
+
   return (
     <section className="relative min-h-[600px] overflow-hidden">
       {/* Background Image */}
@@ -46,7 +49,11 @@ export default function HeroSection() {
                 Start Learning
                 <ChevronRight className="ml-2 w-5 h-5" />
               </Button>
-              <Button variant="outline" className="border-gray-600 bg-white text-black hover:bg-gray-100 px-8 py-6 text-lg rounded-lg">
+              <Button 
+                variant="outline" 
+                className="border-gray-600 bg-white text-black hover:bg-gray-100 px-8 py-6 text-lg rounded-lg"
+                onClick={() => setShowJoinModal(true)}
+              >
                 Join Community
               </Button>
             </div>
@@ -89,6 +96,12 @@ export default function HeroSection() {
       
       {/* Bottom gradient fade */}
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#0f1923] to-transparent"></div>
-    </section>
-  );
-}
+
+      {/* Join Community Modal */}
+      <JoinCommunityModal 
+        isOpen={showJoinModal} 
+        onClose={() => setShowJoinModal(false)} 
+      />
+      </section>
+      );
+      }
