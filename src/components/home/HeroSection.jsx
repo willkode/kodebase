@@ -30,77 +30,58 @@ export default function HeroSection() {
             </div>
             
             <h1 className="text-6xl lg:text-8xl font-black leading-none">
-              <span className="text-white">Neko</span>
+              <span className="text-white">Kode</span>
               <br />
               <span className="bg-gradient-to-r from-purple-400 via-pink-500 to-cyan-400 bg-clip-text text-transparent">
-                MaGiX
+                Base
               </span>
             </h1>
             
             <p className="text-gray-400 text-lg max-w-md leading-relaxed">
-              Join me on my channel for epic adventures, 
-              epic moments, and epic community vibes.
+              Where vibe coders come to learn how to vibe code 
+              and build apps. Hosted by Will Kode, a 30-year developer.
             </p>
             
             <div className="flex flex-wrap gap-4 pt-4">
               <Button className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white px-8 py-6 text-lg font-semibold rounded-lg shadow-lg shadow-purple-500/25 transition-all hover:shadow-purple-500/40">
-                Watch Stream
+                Start Learning
                 <ChevronRight className="ml-2 w-5 h-5" />
               </Button>
               <Button variant="outline" className="border-gray-600 text-gray-300 hover:bg-gray-800/50 px-8 py-6 text-lg rounded-lg">
-                Subscribe
+                Join Community
               </Button>
             </div>
             
             {/* Stats */}
             <div className="flex gap-8 pt-6">
               <div>
-                <div className="text-2xl font-bold text-white">2.4M</div>
-                <div className="text-sm text-gray-500">Followers</div>
+                <div className="text-2xl font-bold text-white">30+</div>
+                <div className="text-sm text-gray-500">Years Experience</div>
               </div>
               <div>
-                <div className="text-2xl font-bold text-white">890K</div>
-                <div className="text-sm text-gray-500">Subscribers</div>
+                <div className="text-2xl font-bold text-white">500+</div>
+                <div className="text-sm text-gray-500">Apps Built</div>
               </div>
               <div>
-                <div className="text-2xl font-bold text-white">15K</div>
-                <div className="text-sm text-gray-500">Avg Viewers</div>
+                <div className="text-2xl font-bold text-white">10K+</div>
+                <div className="text-sm text-gray-500">Students</div>
               </div>
             </div>
           </div>
           
-          {/* Right content - Character */}
-          <div className="relative flex justify-center lg:justify-end">
+          {/* Right content - Will Kode */}
+          <div className="relative flex justify-center lg:justify-end z-30">
             <div className="relative">
               {/* Glow behind character */}
               <div className="absolute inset-0 bg-gradient-to-t from-purple-600/40 via-transparent to-transparent blur-3xl"></div>
               
-              {/* Character image placeholder with stylized design */}
-              <div className="relative w-[400px] h-[500px] flex items-end justify-center">
-                <div className="absolute bottom-0 w-full h-3/4 bg-gradient-to-t from-cyan-500/20 to-transparent rounded-t-full"></div>
+              {/* Will Kode image */}
+              <div className="relative w-[350px] h-[450px] flex items-end justify-center">
                 <img 
-                  src="https://images.unsplash.com/photo-1611457194403-d3f8c9ce5c8a?w=400&h=500&fit=crop" 
-                  alt="Neko MaGiX"
-                  className="relative z-10 w-full h-full object-cover rounded-2xl opacity-0"
+                  src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/3ecc6b06a_wk.png" 
+                  alt="Will Kode"
+                  className="relative z-30 w-full h-full object-contain"
                 />
-                {/* Stylized character representation */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="relative">
-                    <div className="w-64 h-80 bg-gradient-to-b from-purple-900/50 to-pink-900/50 rounded-3xl border border-purple-500/30 backdrop-blur-sm flex items-center justify-center overflow-hidden">
-                      <div className="text-center">
-                        <div className="w-32 h-32 mx-auto mb-4 rounded-full bg-gradient-to-br from-pink-400 to-purple-600 flex items-center justify-center">
-                          <span className="text-5xl">🎮</span>
-                        </div>
-                        <div className="text-purple-300 font-semibold">Streamer Avatar</div>
-                      </div>
-                      {/* Decorative elements */}
-                      <div className="absolute top-4 right-4 w-3 h-3 bg-pink-500 rounded-full animate-pulse"></div>
-                      <div className="absolute bottom-4 left-4 w-2 h-2 bg-cyan-400 rounded-full animate-pulse delay-300"></div>
-                    </div>
-                    {/* Pink accent bar */}
-                    <div className="absolute -right-4 top-1/4 w-2 h-32 bg-gradient-to-b from-pink-500 to-pink-600 rounded-full"></div>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
