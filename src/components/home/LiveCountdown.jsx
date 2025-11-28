@@ -55,10 +55,10 @@ export default function LiveCountdown() {
     return () => clearInterval(timer);
   }, []);
 
-  const TimeBox = ({ value, label }) => (
+  const TimeBox = ({ value, label, isFlashing }) => (
     <div className="text-center">
       <div className="bg-[#1a2332] border border-gray-700/50 rounded-lg px-4 py-3 min-w-[70px]">
-        <span className="text-2xl lg:text-3xl font-bold text-white font-mono">
+        <span className={`text-2xl lg:text-3xl font-bold font-mono transition-colors duration-150 ${isFlashing ? 'text-red-500' : 'text-white'}`}>
           {String(value).padStart(2, '0')}
         </span>
       </div>
