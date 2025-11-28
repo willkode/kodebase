@@ -28,50 +28,51 @@ export default function HeroSection() {
           {/* Left content */}
           <div className="space-y-6">
             <div className="inline-flex items-center gap-2 bg-red-600/20 border border-red-500/30 rounded-full px-4 py-2">
-              <span className="text-sm text-red-300">Hosted by: Will Kode</span>
-            </div>
-            
-            <h1 className="text-6xl lg:text-8xl font-black leading-none">
-              <span className="text-white">Kode</span>
-              <span className="bg-gradient-to-r from-red-400 via-red-500 to-rose-400 bg-clip-text text-transparent">
-                Base
-              </span>
-            </h1>
-            
-            <p className="text-gray-400 text-lg max-w-md leading-relaxed">
-              Where vibe coders come to learn how to vibe code and
-              build apps. Hosted by Will Kode, a 30-year developer.
-            </p>
+                  <span className="text-sm text-red-300">🔥 Join 10,000+ Vibe Coders</span>
+                </div>
+
+                <h1 className="text-5xl lg:text-7xl font-black leading-tight">
+                  <span className="text-white">Build Apps.</span>
+                  <span className="block bg-gradient-to-r from-red-400 via-red-500 to-rose-400 bg-clip-text text-transparent">
+                    Skip The Grind.
+                  </span>
+                </h1>
+
+                <p className="text-gray-300 text-xl max-w-lg leading-relaxed">
+                  Stop wasting months learning to code the hard way. <span className="text-white font-semibold">Master AI-powered development</span> and launch your first app in days, not years.
+                </p>
             
             <div className="flex flex-wrap gap-4 pt-4">
-              <Button className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white px-8 py-6 text-lg font-semibold rounded-lg shadow-lg shadow-red-500/25 transition-all hover:shadow-red-500/40">
-                Start Learning
-                <ChevronRight className="ml-2 w-5 h-5" />
-              </Button>
-              <Button 
-                variant="outline" 
-                className="border-gray-600 bg-white text-black hover:bg-gray-100 px-8 py-6 text-lg rounded-lg"
-                onClick={() => setShowJoinModal(true)}
-              >
-                Join Community
-              </Button>
-            </div>
-            
-            {/* Stats */}
-            <div className="flex gap-8 pt-6">
-              <div>
-                <div className="text-2xl font-bold text-white">30+</div>
-                <div className="text-sm text-gray-500">Years Experience</div>
+                <Button className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white px-8 py-6 text-lg font-semibold rounded-lg shadow-lg shadow-red-500/25 transition-all hover:shadow-red-500/40">
+                  Start Building Free
+                  <ChevronRight className="ml-2 w-5 h-5" />
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-gray-600 bg-white text-black hover:bg-gray-100 px-8 py-6 text-lg rounded-lg"
+                  onClick={() => setShowJoinModal(true)}
+                >
+                  Watch Demo
+                </Button>
               </div>
-              <div>
-                <div className="text-2xl font-bold text-white">500+</div>
-                <div className="text-sm text-gray-500">Apps Built</div>
+
+              <p className="text-gray-500 text-sm pt-2">✓ No coding experience required • ✓ Free forever tier • ✓ Build your first app today</p>
+
+              {/* Stats */}
+              <div className="flex gap-8 pt-6">
+                <div>
+                  <div className="text-2xl font-bold text-white">30+</div>
+                  <div className="text-sm text-gray-500">Years Experience</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold text-white">500+</div>
+                  <div className="text-sm text-gray-500">Apps Shipped</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold text-white">10K+</div>
+                  <div className="text-sm text-gray-500">Builders Trained</div>
+                </div>
               </div>
-              <div>
-                <div className="text-2xl font-bold text-white">10K+</div>
-                <div className="text-sm text-gray-500">Students</div>
-              </div>
-            </div>
           </div>
           
           {/* Right content - Will Kode */}
