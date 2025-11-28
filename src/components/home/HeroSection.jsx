@@ -56,7 +56,7 @@ export default function HeroSection() {
                 </Button>
               </div>
 
-              <p className="text-lime-400 text-sm pt-2">✓ Pro Tools & Templates • ✓ Step-by-Step Tutorials • ✓ Community Access</p>
+              <p className="text-orange-400 text-sm pt-2">✓ Pro Tools & Templates • ✓ Step-by-Step Tutorials • ✓ Community Access</p>
 
               {/* Stats */}
               <div className="flex gap-8 pt-6">
