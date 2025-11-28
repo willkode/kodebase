@@ -6,12 +6,12 @@ import { Button } from "@/components/ui/button";
 
 const navLinks = [
   { name: 'Home', page: 'Home' },
-  { name: 'Videos', page: 'Home' },
+  { name: 'Videos', page: 'Videos' },
   { name: 'Resources', page: 'Resources' },
   { name: 'Tools', page: 'Tools' },
-  { name: 'Community', page: 'Home' },
+  { name: 'Community', page: 'Community' },
   { name: 'About', page: 'About' },
-  { name: 'Hire Me', page: 'Home', highlight: true },
+  { name: 'Hire Me', page: 'HireMe', highlight: true },
 ];
 
 const socialLinks = [
