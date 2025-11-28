@@ -39,7 +39,7 @@ export default function HeroSection() {
                   </h1>
 
                   <p className="text-gray-300 text-xl max-w-lg leading-relaxed">
-                    Get <span className="text-white font-semibold">direct access to my tools, resources, and strategies</span> that I've built over 3 decades of development and 16 years of marketing.
+                    Learn to <span className="text-white font-semibold">build full-stack apps with AI</span>, master prompt engineering, and get access to <span className="text-white font-semibold">pro tools, templates, and a community</span> of builders.
                   </p>
             
             <div className="flex flex-wrap gap-4 pt-4">
