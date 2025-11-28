@@ -105,13 +105,13 @@ export default function LatestBlogPosts() {
           )}
 
           {/* Other Posts */}
-          <div className="space-y-6">
+          <div className="flex flex-col gap-6 h-full">
             {otherPosts.map((post) => (
               <div 
                 key={post.id}
-                className="group flex gap-4 rounded-xl overflow-hidden bg-[#1a2332] border border-gray-800/50 hover:border-red-500/50 transition-all cursor-pointer p-4"
+                className="group flex gap-4 rounded-xl overflow-hidden bg-[#1a2332] border border-gray-800/50 hover:border-red-500/50 transition-all cursor-pointer p-4 flex-1"
               >
-                <div className="relative w-32 h-32 flex-shrink-0 rounded-lg overflow-hidden">
+                <div className="relative w-32 h-full flex-shrink-0 rounded-lg overflow-hidden">
                   <img 
                     src={post.image}
                     alt={post.title}
