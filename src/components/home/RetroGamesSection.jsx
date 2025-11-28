@@ -52,25 +52,31 @@ export default function RetroGamesSection() {
             </p>
             
             <div className="space-y-3">
-              <div className="flex items-center gap-3 text-gray-300">
-                <div className="w-8 h-8 rounded-lg bg-red-500/20 flex items-center justify-center">
-                  <Code className="w-4 h-4 text-red-400" />
+                <div className="flex items-center gap-3 text-gray-300">
+                  <div className="w-8 h-8 rounded-lg bg-red-500/20 flex items-center justify-center">
+                    <Code className="w-4 h-4 text-red-400" />
+                  </div>
+                  <span>Build full-stack apps with AI assistance</span>
                 </div>
-                <span>Build full-stack apps with AI assistance</span>
-              </div>
-              <div className="flex items-center gap-3 text-gray-300">
-                <div className="w-8 h-8 rounded-lg bg-rose-500/20 flex items-center justify-center">
-                  <Sparkles className="w-4 h-4 text-rose-400" />
+                <div className="flex items-center gap-3 text-gray-300">
+                  <div className="w-8 h-8 rounded-lg bg-rose-500/20 flex items-center justify-center">
+                    <Sparkles className="w-4 h-4 text-rose-400" />
+                  </div>
+                  <span>WebApps, Desktop Apps, Mobile Apps</span>
                 </div>
-                <span>WebApps, Desktop Apps, Mobile Apps</span>
-              </div>
-              <div className="flex items-center gap-3 text-gray-300">
-                <div className="w-8 h-8 rounded-lg bg-red-500/20 flex items-center justify-center">
-                  <Code className="w-4 h-4 text-red-400" />
+                <div className="flex items-center gap-3 text-gray-300">
+                  <div className="w-8 h-8 rounded-lg bg-red-500/20 flex items-center justify-center">
+                    <Code className="w-4 h-4 text-red-400" />
+                  </div>
+                  <span>Learn prompt engineering for developers</span>
                 </div>
-                <span>Learn prompt engineering for developers</span>
+                <div className="flex items-center gap-3 text-gray-300">
+                  <div className="w-8 h-8 rounded-lg bg-rose-500/20 flex items-center justify-center">
+                    <Sparkles className="w-4 h-4 text-rose-400" />
+                  </div>
+                  <span>Learn marketing strategies to grow your app user base</span>
+                </div>
               </div>
-            </div>
             
             <div className="flex flex-wrap gap-4 pt-4">
               <Button className="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white px-6 py-5 rounded-lg font-semibold">
