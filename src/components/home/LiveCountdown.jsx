@@ -89,13 +89,13 @@ export default function LiveCountdown() {
 
           {/* Countdown */}
           <div className="flex items-center gap-3">
-            <TimeBox value={timeLeft.days} label="Days" />
+            <TimeBox value={timeLeft.days} label="Days" isFlashing={flash.days} />
             <span className="text-2xl text-gray-600 font-bold mt-[-20px]">:</span>
-            <TimeBox value={timeLeft.hours} label="Hours" />
+            <TimeBox value={timeLeft.hours} label="Hours" isFlashing={flash.hours} />
             <span className="text-2xl text-gray-600 font-bold mt-[-20px]">:</span>
-            <TimeBox value={timeLeft.minutes} label="Mins" />
+            <TimeBox value={timeLeft.minutes} label="Mins" isFlashing={flash.minutes} />
             <span className="text-2xl text-gray-600 font-bold mt-[-20px]">:</span>
-            <TimeBox value={timeLeft.seconds} label="Secs" />
+            <TimeBox value={timeLeft.seconds} label="Secs" isFlashing={flash.seconds} />
           </div>
 
           {/* Notify button */}
