@@ -79,7 +79,7 @@ export default function HeroSection() {
           </div>
           
           {/* Right content - Will Kode */}
-          <div className="relative flex justify-center lg:justify-end z-30">
+          <div className="relative flex justify-center z-30">
             <div className="relative">
               {/* Glow behind character */}
               <div className="absolute inset-0 bg-gradient-to-t from-red-600/40 via-transparent to-transparent blur-3xl"></div>
