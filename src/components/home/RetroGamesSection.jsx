@@ -39,9 +39,9 @@ export default function RetroGamesSection() {
               ABOUT KODEBASE
             </div>
             
-            <h2 className="text-4xl lg:text-5xl font-bold text-white leading-tight pb-2">
+            <h2 className="text-4xl lg:text-5xl font-bold text-white leading-normal">
               Master the Art of
-              <span className="block bg-gradient-to-r from-red-400 to-rose-400 bg-clip-text text-transparent pb-1">
+              <span className="block text-red-400">
                 Vibe Coding
               </span>
             </h2>
