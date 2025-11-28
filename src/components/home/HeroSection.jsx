@@ -51,7 +51,7 @@ export default function HeroSection() {
                 </a>
                 <Button 
                                         variant="outline" 
-                                        className="border-red-500 bg-transparent text-red-500 hover:bg-red-500/10 px-8 py-6 text-lg rounded-lg"
+                                        className="border-0 bg-transparent text-red-500 hover:bg-red-500/10 px-8 py-6 text-lg rounded-lg"
                                         onClick={() => setShowJoinModal(true)}
                                       >
                                         <Play className="w-5 h-5 mr-2" />
