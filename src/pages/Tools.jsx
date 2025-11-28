@@ -15,28 +15,28 @@ const toolCategories = [
   {
     name: 'AI Prompt Engineering',
     tools: [
-      { name: 'Prompt Generator', description: 'Advanced multi-stage prompt generation with context analysis', icon: '🚀', page: 'PromptEngine' },
-      { name: 'Prompt Analyzer', description: 'Deep quality analysis with optimization suggestions', icon: '📊', page: 'PromptAnalyzer' },
-      { name: 'Prompt Library', description: '150+ production-ready prompts for APIs & workflows', icon: '📚', page: 'APILibrary' },
-      { name: 'Addon Prompts', description: 'Specialized prompts for advanced features', icon: '🔌', page: 'Tools' },
-      { name: 'SaaS Ideas', description: 'AI-generated SaaS concepts with full implementation plans', icon: '💡', page: 'Tools' },
-      { name: 'Workflows', description: 'Automated multi-step AI workflows', icon: '⚡', page: 'Tools' },
+      { name: 'Prompt Generator', description: 'Advanced multi-stage prompt generation with context analysis', icon: '🚀', url: 'https://pro.kodebase.us/PromptEngineLP' },
+      { name: 'Prompt Analyzer', description: 'Deep quality analysis with optimization suggestions', icon: '📊', url: 'https://pro.kodebase.us/PromptAnalyzerLP' },
+      { name: 'Prompt Library', description: '150+ production-ready prompts for APIs & workflows', icon: '📚', url: 'https://pro.kodebase.us/APILibraryLP' },
+      { name: 'Addon Prompts', description: 'Specialized prompts for advanced features', icon: '🔌', url: 'https://pro.kodebase.us/PromptEngineLP' },
+      { name: 'SaaS Ideas', description: 'AI-generated SaaS concepts with full implementation plans', icon: '💡', url: 'https://pro.kodebase.us/MVPMapperLP' },
+      { name: 'Workflows', description: 'Automated multi-step AI workflows', icon: '⚡', url: 'https://pro.kodebase.us/PromptEngineLP' },
     ]
   },
   {
     name: 'UI/UX Design',
     tools: [
-      { name: 'UI Generator', description: 'Generate beautiful UI templates instantly', icon: '🎨', page: 'UIGenerator' },
-      { name: 'MVP Mapper', description: 'Transform ideas into structured projects', icon: '🗺️', page: 'MVPMapper' },
-      { name: 'PromptLabs', description: 'Interactive prompt engineering playground', icon: '🧪', page: 'PromptLabs' },
+      { name: 'UI Generator', description: 'Generate beautiful UI templates instantly', icon: '🎨', url: 'https://pro.kodebase.us/UIGeneratorLP' },
+      { name: 'MVP Mapper', description: 'Transform ideas into structured projects', icon: '🗺️', url: 'https://pro.kodebase.us/MVPMapperLP' },
+      { name: 'PromptLabs', description: 'Interactive prompt engineering playground', icon: '🧪', url: 'https://pro.kodebase.us/PromptEngineLP' },
     ]
   },
   {
     name: 'Developer Tools',
     tools: [
-      { name: 'Tasks', description: 'Manage your projects and tasks', icon: '📋', page: 'Tasks' },
-      { name: 'Spaces', description: 'Lightweight VPS environment', icon: '☁️', page: 'Spaces' },
-      { name: 'Resources', description: 'Documentation and guides', icon: '📖', page: 'Resources' },
+      { name: 'Tasks', description: 'Manage your projects and tasks', icon: '📋', url: 'https://pro.kodebase.us/MVPMapperLP' },
+      { name: 'Spaces', description: 'Lightweight VPS environment', icon: '☁️', url: 'https://pro.kodebase.us/SpacesLP' },
+      { name: 'Resources', description: 'Documentation and guides', icon: '📖', url: 'https://pro.kodebase.us/APILibraryLP' },
     ]
   }
 ];
@@ -162,9 +162,11 @@ export default function Tools() {
               <h3 className="text-xl font-semibold text-red-400 mb-6">{category.name}</h3>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {category.tools.map((tool, toolIndex) => (
-                  <Link 
+                  <a 
                     key={toolIndex}
-                    to={createPageUrl(tool.page)}
+                    href={tool.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="bg-[#1a2332] border border-gray-800 rounded-xl p-6 hover:border-red-500/50 transition-all group"
                   >
                     <div className="text-3xl mb-3">{tool.icon}</div>
@@ -173,7 +175,7 @@ export default function Tools() {
                       <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
                     </h4>
                     <p className="text-gray-500 text-sm">{tool.description}</p>
-                  </Link>
+                  </a>
                 ))}
               </div>
             </div>
