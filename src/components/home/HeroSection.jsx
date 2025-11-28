@@ -47,7 +47,7 @@ export default function HeroSection() {
                 Start Learning
                 <ChevronRight className="ml-2 w-5 h-5" />
               </Button>
-              <Button variant="outline" className="border-gray-600 text-gray-300 hover:bg-gray-800/50 px-8 py-6 text-lg rounded-lg">
+              <Button variant="outline" className="border-gray-600 bg-white text-black hover:bg-gray-100 px-8 py-6 text-lg rounded-lg">
                 Join Community
               </Button>
             </div>
