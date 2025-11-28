@@ -28,8 +28,7 @@ export default function HeroSection() {
           {/* Left content */}
           <div className="space-y-6">
             <div className="inline-flex items-center gap-2 bg-red-600/20 border border-red-500/30 rounded-full px-4 py-2">
-              <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
-              <span className="text-sm text-red-300">Live Now</span>
+              <span className="text-sm text-red-300">Hosted by: Will Kode</span>
             </div>
             
             <h1 className="text-6xl lg:text-8xl font-black leading-none">
@@ -40,8 +39,8 @@ export default function HeroSection() {
             </h1>
             
             <p className="text-gray-400 text-lg max-w-md leading-relaxed">
-              Where vibe coders come to learn how to vibe code 
-              and build apps. Hosted by Will Kode, a 30-year developer.
+              Where vibe coders come to learn how to vibe code and
+              build apps. Hosted by Will Kode, a 30-year developer.
             </p>
             
             <div className="flex flex-wrap gap-4 pt-4">
