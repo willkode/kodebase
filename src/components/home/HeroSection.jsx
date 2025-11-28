@@ -39,7 +39,7 @@ export default function HeroSection() {
                   </h1>
 
                   <p className="text-gray-300 text-xl max-w-lg leading-relaxed">
-                    Learn to <span className="text-white font-semibold">build full-stack apps with AI</span>, master prompt engineering, and get access to <span className="text-white font-semibold">pro tools, templates, and a community</span> of builders.
+                    Learn to <span className="text-white font-semibold">build full-stack apps with AI</span>, master prompt engineering, and get access to <span className="text-white font-semibold">pro tools, templates, and a community</span> of builders. Hosted by Will Kode, President & CEO of <a href="https://kodeagency.us/" target="_blank" rel="noopener noreferrer" className="text-red-400 hover:text-red-300 underline">Kode Agency</a>.
                   </p>
             
             <div className="flex flex-wrap gap-4 pt-4">
