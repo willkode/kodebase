@@ -6,11 +6,11 @@ import { Button } from "@/components/ui/button";
 
 const navLinks = [
   { name: 'Home', page: 'Home' },
-  { name: 'Streams', page: 'Home' },
-  { name: 'Games', page: 'Home' },
+  { name: 'Videos', page: 'Home' },
+  { name: 'Guides', page: 'Home' },
   { name: 'Community', page: 'Home' },
-  { name: 'Events', page: 'Home' },
-  { name: 'Blog', page: 'Home' },
+  { name: 'Live', page: 'Home' },
+  { name: 'About', page: 'Home' },
 ];
 
 const socialLinks = [
@@ -32,12 +32,12 @@ export default function Layout({ children }) {
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <Link to={createPageUrl('Home')} className="flex items-center gap-2">
-              <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
-                <span className="text-xl font-black">N</span>
+              <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-cyan-500 rounded-lg flex items-center justify-center">
+                <span className="text-xl font-black">K</span>
               </div>
               <span className="text-xl font-bold hidden sm:block">
-                <span className="text-white">neko</span>
-                <span className="text-purple-400">hub</span>
+                <span className="text-white">Kode</span>
+                <span className="text-purple-400">Base</span>
               </span>
             </Link>
 
@@ -159,16 +159,16 @@ export default function Layout({ children }) {
             {/* Brand */}
             <div className="lg:col-span-2">
               <Link to={createPageUrl('Home')} className="flex items-center gap-2 mb-4">
-                <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
-                  <span className="text-xl font-black">N</span>
+                <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-cyan-500 rounded-lg flex items-center justify-center">
+                  <span className="text-xl font-black">K</span>
                 </div>
                 <span className="text-xl font-bold">
-                  <span className="text-white">neko</span>
-                  <span className="text-purple-400">hub</span>
+                  <span className="text-white">Kode</span>
+                  <span className="text-purple-400">Base</span>
                 </span>
               </Link>
               <p className="text-gray-500 mb-6 max-w-sm">
-                Your ultimate destination for gaming streams, retro adventures, and an amazing community of gamers.
+                Where vibe coders come to learn how to build amazing apps with AI. Hosted by Will Kode, a 30-year developer.
               </p>
               <div className="flex items-center gap-3">
                 <a href="#" className="w-10 h-10 bg-[#1a2332] rounded-lg flex items-center justify-center text-gray-400 hover:text-[#9146FF] hover:bg-[#9146FF]/10 transition-all">
@@ -199,8 +199,8 @@ export default function Layout({ children }) {
               <h4 className="font-bold text-white mb-4">Quick Links</h4>
               <ul className="space-y-2">
                 <li><a href="#" className="text-gray-500 hover:text-white transition-colors text-sm">Home</a></li>
-                <li><a href="#" className="text-gray-500 hover:text-white transition-colors text-sm">Streams</a></li>
-                <li><a href="#" className="text-gray-500 hover:text-white transition-colors text-sm">Games</a></li>
+                <li><a href="#" className="text-gray-500 hover:text-white transition-colors text-sm">Videos</a></li>
+                <li><a href="#" className="text-gray-500 hover:text-white transition-colors text-sm">Guides</a></li>
                 <li><a href="#" className="text-gray-500 hover:text-white transition-colors text-sm">Community</a></li>
               </ul>
             </div>
@@ -234,7 +234,7 @@ export default function Layout({ children }) {
           {/* Bottom */}
           <div className="pt-8 border-t border-gray-800/50 flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-gray-600 text-sm">
-              © 2024 NekoHub. All rights reserved.
+              © 2024 KodeBase. All rights reserved.
             </p>
             <div className="flex items-center gap-6 text-sm text-gray-600">
               <a href="#" className="hover:text-white transition-colors">Privacy</a>

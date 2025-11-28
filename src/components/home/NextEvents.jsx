@@ -1,46 +1,46 @@
 import React from 'react';
-import { ChevronRight, MapPin, Clock, Users, ExternalLink } from "lucide-react";
+import { ChevronRight, MapPin, Clock, Users, ExternalLink, Video } from "lucide-react";
 
 const events = [
   {
     id: 1,
-    title: "DreamHack Atlanta 2024",
+    title: "Live Build: E-commerce Dashboard",
     date: "Dec 20",
-    time: "10:00 AM EST",
-    location: "Atlanta, GA",
-    attendees: "5.2K",
-    image: "https://images.unsplash.com/photo-1511882150382-421056c89033?w=100&h=100&fit=crop",
-    type: "Convention"
+    time: "7:00 PM EST",
+    location: "YouTube Live",
+    attendees: "2.1K interested",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
+    type: "Live Stream"
   },
   {
     id: 2,
-    title: "Weekly Gaming Meetup",
+    title: "Weekly Q&A: Ask Will Anything",
     date: "Dec 22",
-    time: "7:00 PM EST",
-    location: "Online",
-    attendees: "1.8K",
-    image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=100&h=100&fit=crop",
-    type: "Meetup"
+    time: "8:00 PM EST",
+    location: "Discord",
+    attendees: "890 members",
+    image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=100&h=100&fit=crop",
+    type: "Q&A"
   },
   {
     id: 3,
-    title: "Retro Games Tournament",
-    date: "Dec 25",
-    time: "2:00 PM EST",
-    location: "Los Angeles, CA",
-    attendees: "3.1K",
-    image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=100&h=100&fit=crop",
-    type: "Tournament"
+    title: "Vibe Coding Workshop: APIs",
+    date: "Dec 28",
+    time: "3:00 PM EST",
+    location: "Zoom",
+    attendees: "500 spots",
+    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=100&h=100&fit=crop",
+    type: "Workshop"
   },
   {
     id: 4,
-    title: "Charity Stream Marathon",
-    date: "Dec 31",
+    title: "New Year Coding Marathon",
+    date: "Jan 1",
     time: "12:00 PM EST",
-    location: "Online",
-    attendees: "10K+",
-    image: "https://images.unsplash.com/photo-1493711662062-fa541f7f3d24?w=100&h=100&fit=crop",
-    type: "Stream"
+    location: "YouTube Live",
+    attendees: "5K+ expected",
+    image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=100&h=100&fit=crop",
+    type: "Marathon"
   }
 ];
 
@@ -56,7 +56,7 @@ export default function NextEvents() {
               UPCOMING
             </div>
             <h2 className="text-3xl lg:text-4xl font-bold text-white">
-              Next Events
+              Upcoming Streams & Events
             </h2>
           </div>
           <button className="hidden md:flex items-center gap-2 text-amber-400 hover:text-amber-300 transition-colors font-medium">
@@ -67,7 +67,7 @@ export default function NextEvents() {
 
         {/* Events List */}
         <div className="space-y-4">
-          {events.map((event, index) => (
+          {events.map((event) => (
             <div 
               key={event.id}
               className="group flex flex-col md:flex-row md:items-center gap-4 md:gap-6 p-5 rounded-xl bg-[#1a2332] border border-gray-800/50 hover:border-amber-500/30 transition-all cursor-pointer"
@@ -85,7 +85,8 @@ export default function NextEvents() {
               {/* Content */}
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-semibold text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded">
+                  <span className="text-xs font-semibold text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded flex items-center gap-1">
+                    <Video className="w-3 h-3" />
                     {event.type}
                   </span>
                 </div>

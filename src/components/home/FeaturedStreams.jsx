@@ -1,38 +1,38 @@
 import React from 'react';
-import { Play, Eye, Heart } from "lucide-react";
+import { Play, Eye, Bookmark } from "lucide-react";
 
 const streams = [
   {
     id: 1,
-    title: "Epic Boss Battle Marathon",
-    streamer: "ShadowNinja",
-    avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
-    thumbnail: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&h=340&fit=crop",
-    viewers: "45.2K",
-    game: "Dark Souls III",
+    title: "Building a CRM from Scratch",
+    streamer: "Will Kode",
+    avatar: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/3ecc6b06a_wk.png",
+    thumbnail: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=600&h=340&fit=crop",
+    viewers: "2.1K",
+    topic: "Full Stack Development",
     isLive: true
   },
   {
     id: 2,
-    title: "All Stream Videos",
-    streamer: "NekoMaGiX",
-    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
-    thumbnail: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=600&h=340&fit=crop",
-    viewers: "32.1K",
-    game: "League of Legends",
-    isLive: true,
+    title: "Past Streams & Replays",
+    streamer: "KodeBase",
+    avatar: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/3ecc6b06a_wk.png",
+    thumbnail: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=340&fit=crop",
+    viewers: "45K+",
+    topic: "Archive",
+    isLive: false,
     featured: true
   },
   {
     id: 3,
-    title: "@NekoMaGiX",
-    streamer: "NekoMaGiX",
-    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
-    thumbnail: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&h=340&fit=crop",
-    viewers: "28.9K",
-    game: "Retro Games",
+    title: "@WillKode on YouTube",
+    streamer: "Will Kode",
+    avatar: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/3ecc6b06a_wk.png",
+    thumbnail: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=600&h=340&fit=crop",
+    viewers: "15K",
+    topic: "Subscribe",
     isLive: false,
-    hasTwitch: true
+    hasYouTube: true
   }
 ];
 
@@ -44,7 +44,7 @@ export default function FeaturedStreams() {
         <div className="mb-10">
           <div className="inline-flex items-center gap-2 text-pink-400 text-sm font-medium mb-3">
             <span className="w-8 h-[2px] bg-pink-400"></span>
-            WATCH NOW
+            LIVE & REPLAYS
           </div>
           <h2 className="text-3xl lg:text-4xl font-bold text-white">
             Featured Streams
@@ -90,11 +90,11 @@ export default function FeaturedStreams() {
                   {stream.viewers}
                 </div>
 
-                {/* Twitch badge */}
-                {stream.hasTwitch && (
-                  <div className="absolute bottom-4 right-4 bg-[#9146FF] text-white p-2 rounded-lg">
+                {/* YouTube badge */}
+                {stream.hasYouTube && (
+                  <div className="absolute bottom-4 right-4 bg-[#FF0000] text-white p-2 rounded-lg">
                     <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/>
+                      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
                     </svg>
                   </div>
                 )}
@@ -106,17 +106,17 @@ export default function FeaturedStreams() {
                   <img 
                     src={stream.avatar}
                     alt={stream.streamer}
-                    className="w-10 h-10 rounded-full border-2 border-pink-500/50"
+                    className="w-10 h-10 rounded-full border-2 border-pink-500/50 object-cover bg-gray-800"
                   />
                   <div className="flex-1 min-w-0">
                     <h3 className="font-bold text-white truncate group-hover:text-pink-400 transition-colors">
                       {stream.title}
                     </h3>
                     <p className="text-sm text-gray-400">{stream.streamer}</p>
-                    <p className="text-xs text-gray-500 mt-1">{stream.game}</p>
+                    <p className="text-xs text-gray-500 mt-1">{stream.topic}</p>
                   </div>
                   <button className="text-gray-500 hover:text-pink-400 transition-colors">
-                    <Heart className="w-5 h-5" />
+                    <Bookmark className="w-5 h-5" />
                   </button>
                 </div>
               </div>

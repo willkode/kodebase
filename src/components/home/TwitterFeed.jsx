@@ -4,38 +4,38 @@ import { Heart, MessageCircle, Repeat2, Share } from "lucide-react";
 const tweets = [
   {
     id: 1,
-    author: "NekoMaGiX",
-    handle: "@NekoMaGiX",
-    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
-    content: "Just finished an amazing 12-hour stream! Thank you all for the incredible support 💜 Can't wait for tomorrow's boss rush challenge!",
+    author: "Will Kode",
+    handle: "@WillKode",
+    avatar: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/3ecc6b06a_wk.png",
+    content: "Just shipped a complete SaaS app in 3 hours using vibe coding! 🚀 The future of development is here. Drop a 🔥 if you want me to do a tutorial on this!",
     time: "2h",
-    likes: "2.4K",
-    retweets: "456",
-    replies: "128",
+    likes: "1.2K",
+    retweets: "234",
+    replies: "89",
     verified: true
   },
   {
     id: 2,
-    author: "GameDevStudio",
-    handle: "@GameDevStudio",
+    author: "KodeBase Community",
+    handle: "@KodeBaseCom",
     avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop",
-    content: "Huge shoutout to @NekoMaGiX for the amazing coverage of our new game! The community feedback has been incredible 🎮",
+    content: "New workshop announced! 'Build Your First AI-Powered App' with @WillKode this Saturday. Limited spots available! 💻✨ #VibeCoding #LearnToCode",
     time: "4h",
-    likes: "892",
-    retweets: "234",
-    replies: "67",
+    likes: "456",
+    retweets: "123",
+    replies: "34",
     verified: true
   },
   {
     id: 3,
-    author: "RetroGamer88",
-    handle: "@RetroGamer88",
-    avatar: "https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=100&h=100&fit=crop",
-    content: "Who else is hyped for the charity stream marathon on NYE? Let's break some records! 🚀 #GamingForGood",
+    author: "VibeCoder_Sarah",
+    handle: "@VibeCoder_S",
+    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+    content: "Thanks to @WillKode's tutorials, I just landed my first freelance client! 6 months ago I couldn't code at all. Vibe coding changed everything 🙏",
     time: "6h",
-    likes: "1.1K",
-    retweets: "312",
-    replies: "89",
+    likes: "892",
+    retweets: "156",
+    replies: "67",
     verified: false
   }
 ];
@@ -50,10 +50,10 @@ export default function TwitterFeed() {
             <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
             </svg>
-            TWITTER FEED
+            COMMUNITY BUZZ
           </div>
           <h2 className="text-3xl lg:text-4xl font-bold text-white">
-            Latest Updates
+            What People Are Saying
           </h2>
         </div>
 
@@ -69,7 +69,7 @@ export default function TwitterFeed() {
                 <img 
                   src={tweet.avatar}
                   alt={tweet.author}
-                  className="w-12 h-12 rounded-full border-2 border-gray-700"
+                  className="w-12 h-12 rounded-full border-2 border-gray-700 object-cover bg-gray-800"
                 />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-1">
@@ -124,7 +124,7 @@ export default function TwitterFeed() {
             <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
             </svg>
-            Follow @NekoMaGiX
+            Follow @WillKode
           </button>
         </div>
       </div>

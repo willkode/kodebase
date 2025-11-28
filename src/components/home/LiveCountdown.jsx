@@ -64,10 +64,10 @@ export default function LiveCountdown() {
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-purple-400 text-sm font-medium">🎮 Upcoming Stream</span>
+                <span className="text-purple-400 text-sm font-medium">💻 Upcoming Stream</span>
               </div>
-              <h3 className="text-xl lg:text-2xl font-bold text-white">Let's Play: Witch Hunters</h3>
-              <p className="text-gray-400 text-sm">Join us for an epic adventure</p>
+              <h3 className="text-xl lg:text-2xl font-bold text-white">Vibe Coding: Build a SaaS App</h3>
+              <p className="text-gray-400 text-sm">Live coding session with AI tools</p>
             </div>
           </div>
 
@@ -84,7 +84,7 @@ export default function LiveCountdown() {
 
           {/* Notify button */}
           <button className="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-semibold transition-all hover:shadow-lg hover:shadow-purple-500/25 whitespace-nowrap">
-            🔔 Notify Me
+            🔔 Set Reminder
           </button>
         </div>
       </div>

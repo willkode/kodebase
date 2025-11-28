@@ -1,5 +1,5 @@
 import React from 'react';
-import { Play, ChevronRight } from "lucide-react";
+import { Play, ChevronRight, Code, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function RetroGamesSection() {
@@ -11,8 +11,8 @@ export default function RetroGamesSection() {
           <div className="relative group">
             <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-purple-900/30 to-pink-900/30 border border-purple-500/20">
               <img 
-                src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&h=400&fit=crop"
-                alt="Retro Gaming"
+                src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&h=400&fit=crop"
+                alt="Vibe Coding"
                 className="w-full aspect-video object-cover opacity-80"
               />
               {/* Play overlay */}
@@ -36,49 +36,58 @@ export default function RetroGamesSection() {
           <div className="space-y-6">
             <div className="inline-flex items-center gap-2 text-cyan-400 text-sm font-medium">
               <span className="w-8 h-[2px] bg-cyan-400"></span>
-              ABOUT US
+              ABOUT KODEBASE
             </div>
             
             <h2 className="text-4xl lg:text-5xl font-bold text-white leading-tight">
-              Reliving the Magic of
+              Master the Art of
               <span className="block bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-                Retro & Arcade Games
+                Vibe Coding
               </span>
             </h2>
             
             <p className="text-gray-400 text-lg leading-relaxed">
-              Step into a world where pixels tell stories and every game is an adventure. 
-              We're dedicated to preserving and celebrating the golden age of gaming, 
-              bringing together a community of passionate retro gaming enthusiasts.
+              Learn to build amazing apps by vibing with AI. No more grinding through 
+              documentation—let your creativity flow while AI handles the heavy lifting.
             </p>
             
-            <p className="text-gray-500 leading-relaxed">
-              From classic arcade cabinets to beloved console gems, we explore the games 
-              that shaped the industry and continue to inspire new generations of gamers.
-            </p>
+            <div className="space-y-3">
+              <div className="flex items-center gap-3 text-gray-300">
+                <div className="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                  <Code className="w-4 h-4 text-purple-400" />
+                </div>
+                <span>Build full-stack apps with AI assistance</span>
+              </div>
+              <div className="flex items-center gap-3 text-gray-300">
+                <div className="w-8 h-8 rounded-lg bg-cyan-500/20 flex items-center justify-center">
+                  <Sparkles className="w-4 h-4 text-cyan-400" />
+                </div>
+                <span>Learn prompt engineering for developers</span>
+              </div>
+            </div>
             
             <div className="flex flex-wrap gap-4 pt-4">
               <Button className="bg-gradient-to-r from-cyan-500 to-cyan-600 hover:from-cyan-600 hover:to-cyan-700 text-white px-6 py-5 rounded-lg font-semibold">
-                Learn More
+                Start Learning
                 <ChevronRight className="ml-2 w-5 h-5" />
               </Button>
               <Button variant="ghost" className="text-gray-400 hover:text-white hover:bg-gray-800/50 px-6 py-5 rounded-lg">
-                Watch Videos
+                Watch Intro
               </Button>
             </div>
             
             {/* Stats row */}
             <div className="grid grid-cols-3 gap-6 pt-8 border-t border-gray-800 mt-8">
               <div>
-                <div className="text-3xl font-bold text-cyan-400">500+</div>
-                <div className="text-sm text-gray-500">Games Reviewed</div>
+                <div className="text-3xl font-bold text-cyan-400">100+</div>
+                <div className="text-sm text-gray-500">Video Tutorials</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-purple-400">1.2K</div>
-                <div className="text-sm text-gray-500">Stream Hours</div>
+                <div className="text-3xl font-bold text-purple-400">50+</div>
+                <div className="text-sm text-gray-500">Project Guides</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-pink-400">50K</div>
+                <div className="text-3xl font-bold text-pink-400">24/7</div>
                 <div className="text-sm text-gray-500">Community</div>
               </div>
             </div>
