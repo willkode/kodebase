@@ -64,7 +64,7 @@ export default function LiveCountdown() {
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-red-400 text-sm font-medium">💻 Upcoming Stream</span>
+                <span className="text-red-400 text-sm font-medium">Upcoming Stream</span>
               </div>
               <h3 className="text-xl lg:text-2xl font-bold text-white">Vibe Coding: Build a SaaS App</h3>
               <p className="text-gray-400 text-sm">Live coding session with AI tools</p>
