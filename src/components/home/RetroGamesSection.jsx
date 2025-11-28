@@ -47,8 +47,7 @@ export default function RetroGamesSection() {
             </h2>
             
             <p className="text-gray-400 text-lg leading-relaxed">
-              Learn to build amazing apps by vibing with AI. No more grinding through 
-              documentation—let your creativity flow while AI handles the heavy lifting.
+              Learn to build full-stack apps with AI, master prompt engineering, and get access to pro tools, templates, and a community of builders.
             </p>
             
             <div className="space-y-3">
