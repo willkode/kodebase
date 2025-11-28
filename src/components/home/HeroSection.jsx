@@ -59,20 +59,20 @@ export default function HeroSection() {
               <p className="text-orange-400 text-sm pt-2">✓ Pro Tools & Templates • ✓ Step-by-Step Tutorials • ✓ Community Access</p>
 
               {/* Stats */}
-              <div className="flex gap-8 pt-6">
-                <div>
-                  <div className="text-2xl font-bold text-white">30+</div>
-                  <div className="text-sm text-gray-500">Years Experience</div>
+                <div className="flex gap-8 pt-6">
+                  <div>
+                    <div className="text-2xl font-bold text-white">30+</div>
+                    <div className="text-sm text-gray-500">Years Experience</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-white">130+</div>
+                    <div className="text-sm text-gray-500">Apps Shipped</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-white">2K+</div>
+                    <div className="text-sm text-gray-500">Members</div>
+                  </div>
                 </div>
-                <div>
-                  <div className="text-2xl font-bold text-white">500+</div>
-                  <div className="text-sm text-gray-500">Apps Shipped</div>
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-white">10K+</div>
-                  <div className="text-sm text-gray-500">Builders Trained</div>
-                </div>
-              </div>
           </div>
           
           {/* Right content - Will Kode */}
