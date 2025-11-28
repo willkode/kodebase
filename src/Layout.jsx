@@ -107,9 +107,11 @@ export default function Layout({ children }) {
 
               {/* Sign In Button */}
               <div className="hidden md:flex items-center">
-                <Button className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
-                  Sign In
-                </Button>
+                <a href="https://pro.kodebase.us/login">
+                  <Button className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                    Sign In
+                  </Button>
+                </a>
               </div>
 
               {/* Mobile menu button */}
@@ -138,9 +140,11 @@ export default function Layout({ children }) {
                 </Link>
               ))}
               <div className="pt-4 border-t border-gray-800">
-                <Button className="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-lg font-medium">
-                  Sign In
-                </Button>
+                <a href="https://pro.kodebase.us/login" className="block">
+                  <Button className="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-lg font-medium">
+                    Sign In
+                  </Button>
+                </a>
               </div>
             </div>
           </div>
