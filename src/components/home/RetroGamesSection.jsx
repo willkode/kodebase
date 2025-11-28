@@ -1,0 +1,90 @@
+import React from 'react';
+import { Play, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+export default function RetroGamesSection() {
+  return (
+    <section className="bg-[#0f1923] py-16 lg:py-24">
+      <div className="container mx-auto px-6">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* Video Player */}
+          <div className="relative group">
+            <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-purple-900/30 to-pink-900/30 border border-purple-500/20">
+              <img 
+                src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&h=400&fit=crop"
+                alt="Retro Gaming"
+                className="w-full aspect-video object-cover opacity-80"
+              />
+              {/* Play overlay */}
+              <div className="absolute inset-0 flex items-center justify-center">
+                <button className="w-20 h-20 bg-purple-600/90 hover:bg-purple-600 rounded-full flex items-center justify-center transition-all group-hover:scale-110 shadow-2xl shadow-purple-500/50">
+                  <Play className="w-8 h-8 text-white fill-white ml-1" />
+                </button>
+              </div>
+              {/* Progress bar */}
+              <div className="absolute bottom-0 left-0 right-0 h-1 bg-gray-800">
+                <div className="h-full w-1/3 bg-gradient-to-r from-purple-500 to-pink-500"></div>
+              </div>
+            </div>
+            
+            {/* Decorative corner elements */}
+            <div className="absolute -top-3 -left-3 w-6 h-6 border-t-2 border-l-2 border-cyan-400"></div>
+            <div className="absolute -bottom-3 -right-3 w-6 h-6 border-b-2 border-r-2 border-pink-400"></div>
+          </div>
+          
+          {/* Content */}
+          <div className="space-y-6">
+            <div className="inline-flex items-center gap-2 text-cyan-400 text-sm font-medium">
+              <span className="w-8 h-[2px] bg-cyan-400"></span>
+              ABOUT US
+            </div>
+            
+            <h2 className="text-4xl lg:text-5xl font-bold text-white leading-tight">
+              Reliving the Magic of
+              <span className="block bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
+                Retro & Arcade Games
+              </span>
+            </h2>
+            
+            <p className="text-gray-400 text-lg leading-relaxed">
+              Step into a world where pixels tell stories and every game is an adventure. 
+              We're dedicated to preserving and celebrating the golden age of gaming, 
+              bringing together a community of passionate retro gaming enthusiasts.
+            </p>
+            
+            <p className="text-gray-500 leading-relaxed">
+              From classic arcade cabinets to beloved console gems, we explore the games 
+              that shaped the industry and continue to inspire new generations of gamers.
+            </p>
+            
+            <div className="flex flex-wrap gap-4 pt-4">
+              <Button className="bg-gradient-to-r from-cyan-500 to-cyan-600 hover:from-cyan-600 hover:to-cyan-700 text-white px-6 py-5 rounded-lg font-semibold">
+                Learn More
+                <ChevronRight className="ml-2 w-5 h-5" />
+              </Button>
+              <Button variant="ghost" className="text-gray-400 hover:text-white hover:bg-gray-800/50 px-6 py-5 rounded-lg">
+                Watch Videos
+              </Button>
+            </div>
+            
+            {/* Stats row */}
+            <div className="grid grid-cols-3 gap-6 pt-8 border-t border-gray-800 mt-8">
+              <div>
+                <div className="text-3xl font-bold text-cyan-400">500+</div>
+                <div className="text-sm text-gray-500">Games Reviewed</div>
+              </div>
+              <div>
+                <div className="text-3xl font-bold text-purple-400">1.2K</div>
+                <div className="text-sm text-gray-500">Stream Hours</div>
+              </div>
+              <div>
+                <div className="text-3xl font-bold text-pink-400">50K</div>
+                <div className="text-sm text-gray-500">Community</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
