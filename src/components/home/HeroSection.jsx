@@ -31,7 +31,6 @@ export default function HeroSection() {
             
             <h1 className="text-6xl lg:text-8xl font-black leading-none">
               <span className="text-white">Kode</span>
-              <br />
               <span className="bg-gradient-to-r from-red-400 via-red-500 to-rose-400 bg-clip-text text-transparent">
                 Base
               </span>
