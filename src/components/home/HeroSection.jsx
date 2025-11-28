@@ -32,15 +32,15 @@ export default function HeroSection() {
                 </div>
 
                 <h1 className="text-5xl lg:text-7xl font-black leading-tight">
-                  <span className="text-white">Build Apps.</span>
-                  <span className="block bg-gradient-to-r from-red-400 via-red-500 to-rose-400 bg-clip-text text-transparent">
-                    Skip The Grind.
-                  </span>
-                </h1>
+                    <span className="text-white">Learn From a</span>
+                    <span className="block bg-gradient-to-r from-red-400 via-red-500 to-rose-400 bg-clip-text text-transparent">
+                      30-Year Expert.
+                    </span>
+                  </h1>
 
-                <p className="text-gray-300 text-xl max-w-lg leading-relaxed">
-                  Stop wasting months learning to code the hard way. <span className="text-white font-semibold">Master AI-powered development</span> and launch your first app in days, not years.
-                </p>
+                  <p className="text-gray-300 text-xl max-w-lg leading-relaxed">
+                    Get <span className="text-white font-semibold">direct access to my tools, resources, and strategies</span> that I've built over 3 decades of development and 16 years of marketing.
+                  </p>
             
             <div className="flex flex-wrap gap-4 pt-4">
                 <Button className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white px-8 py-6 text-lg font-semibold rounded-lg shadow-lg shadow-red-500/25 transition-all hover:shadow-red-500/40">
@@ -56,7 +56,7 @@ export default function HeroSection() {
                 </Button>
               </div>
 
-              <p className="text-gray-500 text-sm pt-2">✓ No coding experience required • ✓ Free forever tier • ✓ Build your first app today</p>
+              <p className="text-gray-500 text-sm pt-2">✓ Pro Tools & Templates • ✓ Step-by-Step Tutorials • ✓ Community Access</p>
 
               {/* Stats */}
               <div className="flex gap-8 pt-6">
