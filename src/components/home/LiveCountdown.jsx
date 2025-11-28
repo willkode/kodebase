@@ -60,7 +60,7 @@ export default function LiveCountdown() {
               <div className="w-16 h-16 rounded-full bg-gradient-to-br from-red-500 to-rose-500 flex items-center justify-center">
                 <Play className="w-6 h-6 text-white fill-white ml-1" />
               </div>
-              <span className="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-[#1a2332] animate-pulse"></span>
+              
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1">
