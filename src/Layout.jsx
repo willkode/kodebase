@@ -7,10 +7,11 @@ import { Button } from "@/components/ui/button";
 const navLinks = [
   { name: 'Home', page: 'Home' },
   { name: 'Videos', page: 'Home' },
-  { name: 'Guides', page: 'Home' },
+  { name: 'Resources', page: 'Resources' },
+  { name: 'Tools', page: 'Tools' },
   { name: 'Community', page: 'Home' },
-  { name: 'Live', page: 'Home' },
   { name: 'About', page: 'Home' },
+  { name: 'Hire Me', page: 'Home', highlight: true },
 ];
 
 const socialLinks = [
@@ -45,10 +46,10 @@ export default function Layout({ children }) {
                 <Link
                   key={link.name}
                   to={createPageUrl(link.page)}
-                  className="text-gray-300 hover:text-white transition-colors text-sm font-medium relative group"
+                  className={`${link.highlight ? 'text-red-500 hover:text-red-400' : 'text-gray-300 hover:text-white'} transition-colors text-sm font-medium relative group`}
                 >
                   {link.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-red-500 transition-all group-hover:w-full"></span>
+                  <span className={`absolute -bottom-1 left-0 w-0 h-0.5 ${link.highlight ? 'bg-red-400' : 'bg-red-500'} transition-all group-hover:w-full`}></span>
                 </Link>
               ))}
             </div>
