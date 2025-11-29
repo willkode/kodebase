@@ -41,7 +41,8 @@ export default function AdminVideos() {
 
   const { data: videos = [], isLoading } = useQuery({
     queryKey: ['videos'],
-    queryFn: () => base44.entities.Video.list('-created_date'),
+    queryFn: () => base44.entities.Video.list('-created_date', 50),
+    staleTime: 60 * 1000, // Cache for 1 minute
   });
 
   const createMutation = useMutation({

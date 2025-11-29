@@ -16,6 +16,7 @@ export default function FeaturedStreams() {
   const { data: videos = [] } = useQuery({
     queryKey: ['videos-home'],
     queryFn: () => base44.entities.Video.filter({ status: 'published' }, '-created_date', 6),
+    staleTime: 5 * 60 * 1000, // Cache for 5 minutes
     initialData: [],
   });
 

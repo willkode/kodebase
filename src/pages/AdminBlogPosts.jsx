@@ -44,7 +44,8 @@ export default function AdminBlogPosts() {
 
   const { data: posts = [], isLoading } = useQuery({
     queryKey: ['blogPosts'],
-    queryFn: () => base44.entities.BlogPost.list('-created_date'),
+    queryFn: () => base44.entities.BlogPost.list('-created_date', 50),
+    staleTime: 60 * 1000, // Cache for 1 minute
   });
 
   const createMutation = useMutation({
