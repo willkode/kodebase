@@ -64,12 +64,13 @@ const posts = [
   },
   {
     id: 1,
-    title: "The Complete Guide to Vibe Coding in 2024",
-    image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=300&h=400&fit=crop",
-    readTime: "15 min",
-    views: "5.2K",
-    category: "Guide",
-    color: "from-blue-500 to-cyan-500"
+    title: "The Vibe Coding Mindset — Build Fast, Don't Overthink",
+    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=300&h=400&fit=crop",
+    readTime: "20 min",
+    views: "6.1K",
+    category: "Mindset",
+    color: "from-purple-500 to-pink-500",
+    slug: "BlogPost2"
   },
   {
     id: 2,

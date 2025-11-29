@@ -21,13 +21,14 @@ const posts = [
   },
   {
     id: 1,
-    title: "The Complete Guide to Vibe Coding with AI",
-    excerpt: "Learn how to leverage AI tools to build applications faster than ever before. This comprehensive guide covers everything from setup to deployment.",
-    image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&h=500&fit=crop",
+    title: "The Vibe Coding Mindset — Build Fast, Don't Overthink",
+    excerpt: "The mental operating system behind every great builder. Learn why speed matters and how to kill overthinking.",
+    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=500&fit=crop",
     category: "Guides",
     author: "Will Kode",
-    date: "Nov 25, 2024",
-    readTime: "12 min read"
+    date: "Nov 30, 2024",
+    readTime: "20 min read",
+    slug: "BlogPost2"
   },
   {
     id: 2,
