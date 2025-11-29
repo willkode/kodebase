@@ -133,7 +133,7 @@ const posts = [
 ];
 
 export default function TopStreamedGames() {
-  const [activeTab, setActiveTab] = useState('videos');
+  const [activeTab, setActiveTab] = useState('recent');
 
   return (
     <section className="bg-[#0a0e17] py-16 lg:py-24">
