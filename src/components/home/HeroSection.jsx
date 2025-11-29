@@ -31,8 +31,10 @@ export default function HeroSection() {
                   <span className="text-sm text-red-300">Hosted by: Will Kode</span>
                 </div>
 
-                <h1 className="text-4xl lg:text-5xl font-black leading-tight text-white">
-                    Learn Vibe Coding by Watching a Pro Build Real Apps—Live
+                <h1 className="text-4xl lg:text-5xl font-black leading-tight">
+                    <span className="text-white">Learn Vibe Coding by Watching </span>
+                    <span className="text-red-500">a Pro Build Real Apps</span>
+                    <span className="text-white">—Live</span>
                   </h1>
 
                   <p className="text-gray-300 text-lg max-w-lg leading-relaxed">
