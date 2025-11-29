@@ -15,7 +15,7 @@ const getYouTubeId = (url) => {
 export default function LatestVideos() {
   const { data: videos = [] } = useQuery({
     queryKey: ['videos-latest'],
-    queryFn: () => base44.entities.Video.filter({ status: 'published' }, '-created_date', 3),
+    queryFn: () => base44.entities.Video.filter({ status: 'published' }, '-created_date', 5),
     initialData: [],
   });
 
@@ -24,7 +24,7 @@ export default function LatestVideos() {
   }
 
   const featuredVideo = videos[0];
-  const sideVideos = videos.slice(1, 3);
+  const sideVideos = videos.slice(1, 5);
   
   const featuredYoutubeId = getYouTubeId(featuredVideo?.youtube_url);
   const featuredThumbnail = featuredVideo?.cover_image || (featuredYoutubeId ? `https://img.youtube.com/vi/${featuredYoutubeId}/maxresdefault.jpg` : null);
