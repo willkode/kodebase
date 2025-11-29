@@ -18,8 +18,8 @@ export default function Home() {
       <LatestVideos />
       <TopStreamedGames />
 
-      <ProMembership />
       <NextEvents />
+      <ProMembership />
       <TwitterFeed />
     </div>
   );
