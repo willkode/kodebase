@@ -13,26 +13,6 @@ const events = [
     type: "Live Stream"
   },
   {
-    id: 2,
-    title: "Weekly Q&A: Ask Will Anything",
-    date: "Dec 22",
-    time: "8:00 PM EST",
-    location: "Discord",
-    attendees: "890 members",
-    image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=100&h=100&fit=crop",
-    type: "Q&A"
-  },
-  {
-    id: 3,
-    title: "Vibe Coding Workshop: APIs",
-    date: "Dec 28",
-    time: "3:00 PM EST",
-    location: "Zoom",
-    attendees: "500 spots",
-    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=100&h=100&fit=crop",
-    type: "Workshop"
-  },
-  {
     id: 4,
     title: "New Year Coding Marathon",
     date: "Jan 1",
