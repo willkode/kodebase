@@ -13,6 +13,7 @@ import About from './pages/About';
 import Videos from './pages/Videos';
 import Community from './pages/Community';
 import HireMe from './pages/HireMe';
+import BlogPost from './pages/BlogPost';
 import __Layout from './Layout.jsx';
 
 
@@ -32,6 +33,7 @@ export const PAGES = {
     "Videos": Videos,
     "Community": Community,
     "HireMe": HireMe,
+    "BlogPost": BlogPost,
 }
 
 export const pagesConfig = {
