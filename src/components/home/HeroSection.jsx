@@ -32,23 +32,19 @@ export default function HeroSection() {
                 </div>
 
                 <h1 className="text-4xl lg:text-5xl font-black leading-tight">
-                    <span className="text-white">Your Shortcut to </span>
-                    <span className="text-red-500">Becoming a Better </span>
-                    <span className="text-white">Developer.</span>
+                    <span className="text-white">Master the Art of </span>
+                    <span className="text-red-500">Vibe Coding</span>
                   </h1>
 
                   <p className="text-gray-300 text-lg max-w-lg leading-relaxed">
-                    Follow me as I build full production apps from scratch using Base44 and modern tech stacks. You'll learn the why behind every step, not just the code.
-                  </p>
-                  
-                  <p className="text-white text-lg font-semibold">
-                    If you want to become dangerous fast — this is the place.
+                    Learn to build full-stack apps with AI, master prompt engineering, and get access to pro tools, templates, and a community of builders.
                   </p>
 
-                  <div className="space-y-1 text-orange-400 text-sm">
-                    <p>✔ Full-stack builds in real time</p>
-                    <p>✔ Deep-dive marketing lessons most devs never learn</p>
-                    <p>✔ Systems & templates you can copy into your own apps</p>
+                  <div className="space-y-2 text-gray-300 text-base">
+                    <p className="flex items-center gap-2"><span className="text-red-500">✔</span> Build full-stack apps with AI assistance</p>
+                    <p className="flex items-center gap-2"><span className="text-red-500">✔</span> WebApps, Desktop Apps, Mobile Apps</p>
+                    <p className="flex items-center gap-2"><span className="text-red-500">✔</span> Learn prompt engineering for developers</p>
+                    <p className="flex items-center gap-2"><span className="text-red-500">✔</span> Learn marketing strategies to grow your app user base</p>
                   </div>
             
             <div className="flex flex-wrap gap-4 pt-4">
