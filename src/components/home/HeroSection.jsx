@@ -31,8 +31,9 @@ export default function HeroSection() {
                   <span className="text-sm text-red-300">Hosted by: Will Kode</span>
                 </div>
 
-                <h1 className="text-4xl lg:text-5xl font-black leading-tight text-white">
-                    Your Shortcut to Becoming a Better Developer.
+                <h1 className="text-4xl lg:text-5xl font-black leading-tight">
+                    <span className="text-white">Your Shortcut to </span>
+                    <span className="text-red-500">Becoming a Better Developer.</span>
                   </h1>
 
                   <p className="text-gray-300 text-lg max-w-lg leading-relaxed">
