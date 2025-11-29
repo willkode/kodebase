@@ -141,7 +141,7 @@ export default function Resources() {
                   <span>{featuredPost.date}</span>
                   <span className="flex items-center gap-1"><Clock className="w-4 h-4" /> {featuredPost.readTime}</span>
                 </div>
-                <Link to={createPageUrl(featuredPost.slug || 'Resources')}>
+                <Link to={createPageUrl(featuredPost.slug || 'Resources')} onClick={() => window.scrollTo(0, 0)}>
                   <Button className="bg-red-600 hover:bg-red-700 text-white w-fit">
                     Read Article <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
@@ -182,7 +182,7 @@ export default function Resources() {
           {/* Posts Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredPosts.filter(p => !p.featured).map(post => (
-              <Link key={post.id} to={createPageUrl(post.slug || 'Resources')} className="bg-[#1a2332] rounded-xl overflow-hidden border border-gray-800 hover:border-red-500/50 transition-colors group cursor-pointer block">
+              <Link key={post.id} to={createPageUrl(post.slug || 'Resources')} onClick={() => window.scrollTo(0, 0)} className="bg-[#1a2332] rounded-xl overflow-hidden border border-gray-800 hover:border-red-500/50 transition-colors group cursor-pointer block">
                 <div className="relative overflow-hidden">
                   <img 
                     src={post.image} 
