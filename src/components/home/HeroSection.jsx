@@ -87,7 +87,7 @@ export default function HeroSection() {
               {/* Will Kode image */}
               <div className="relative w-[700px] h-[800px] flex items-center justify-center">
                                 <img
-                  src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/c101d8357_will-kode-profile-image.png"
+                  src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/8d813722e_willkode.png"
                   alt="Will Kode"
                   className="relative z-30 w-full h-full object-cover scale-110" />
 
