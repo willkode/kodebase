@@ -31,6 +31,17 @@ const posts = [
     slug: "the-vibe-coding-mindset-build-fast-dont-overthink"
   },
   {
+    id: 7,
+    title: "Picking Your Platform — Why Base44 Is the Best Choice for Beginners",
+    excerpt: "Compare Base44, Lovable, Replit, and custom stacks. Learn which platform helps you build your MVP fastest with the least friction.",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=500&fit=crop",
+    category: "Guides",
+    author: "Will Kode",
+    date: "Dec 1, 2024",
+    readTime: "25 min read",
+    slug: "the-complete-guide-to-choosing-your-mvp-tech-stack"
+  },
+  {
     id: 2,
     title: "10 Prompt Engineering Tips for Developers",
     excerpt: "Master the art of writing effective prompts to get better results from AI coding assistants.",
