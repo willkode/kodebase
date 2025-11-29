@@ -33,7 +33,8 @@ export default function HeroSection() {
 
                 <h1 className="text-4xl lg:text-5xl font-black leading-tight">
                     <span className="text-white">Your Shortcut to </span>
-                    <span className="text-red-500">Becoming a Better Developer.</span>
+                    <span className="text-red-500">Becoming a Better </span>
+                    <span className="text-white">Developer.</span>
                   </h1>
 
                   <p className="text-gray-300 text-lg max-w-lg leading-relaxed">
