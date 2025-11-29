@@ -92,15 +92,10 @@ export default function StreamReminderModal({ isOpen, onClose }) {
               </ul>
             </div>
 
-            {/* Quote */}
-            <blockquote className="border-l-2 border-red-500 pl-4 mb-6 italic text-gray-300">
-              "Vibe coding is how modern developers build fast, build smart, and stay in flow instead of getting stuck."
-            </blockquote>
-
             {/* Subscribe form */}
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="text-sm text-gray-400 mb-2 block">Get notified when we go live:</label>
+                <label className="text-lg font-bold text-white mb-2 block">Get notified when we go live:</label>
                 <Input
                   type="email"
                   placeholder="Enter your email"
