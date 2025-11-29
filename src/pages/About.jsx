@@ -118,7 +118,7 @@ export default function About() {
             <div className="relative">
               <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-red-900/30 to-rose-900/30 border border-red-500/20">
                 <img 
-                  src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/6d3044a95_Gemini_Generated_Image_2bff3r2bff3r2bff1.png"
+                  src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/1939ee83c_Gemini_Generated_Image_7at8du7at8du7at8.png"
                   alt="Will Kode"
                   className="w-full aspect-square object-cover object-top"
                 />
