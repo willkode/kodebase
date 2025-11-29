@@ -67,6 +67,7 @@ export default function LatestVideos() {
                 <img 
                   src={featuredThumbnail}
                   alt={featuredVideo.title}
+                  loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1a2332] via-transparent to-transparent"></div>
@@ -126,6 +127,7 @@ export default function LatestVideos() {
                     <img 
                       src={thumbnail}
                       alt={video.title}
+                      loading="lazy"
                       className="w-full h-full object-cover aspect-video group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">

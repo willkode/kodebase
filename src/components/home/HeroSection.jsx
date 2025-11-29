@@ -13,6 +13,7 @@ export default function HeroSection() {
         <img
           src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/21f6d107d_Gemini_Generated_Image_jnr9nrjnr9nrjnr9.png"
           alt="Gaming Setup"
+          loading="eager"
           className="w-full h-full object-cover" />
 
         <div className="absolute inset-0 bg-gradient-to-r from-[#0a0e17]/95 via-[#0a0e17]/80 to-transparent"></div>
@@ -95,6 +96,7 @@ export default function HeroSection() {
                                 <img
                   src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/8d813722e_willkode.png"
                   alt="Will Kode"
+                  loading="eager"
                   className="relative z-30 w-full h-full object-cover scale-110" />
 
               </div>

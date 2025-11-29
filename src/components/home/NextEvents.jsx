@@ -77,6 +77,7 @@ export default function NextEvents() {
                 <img 
                   src={event.image}
                   alt={event.title}
+                  loading="lazy"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-br from-red-500/30 to-transparent"></div>
