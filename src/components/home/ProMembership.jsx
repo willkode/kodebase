@@ -62,6 +62,7 @@ const plans = [
     bestValue: true,
     features: [
       { text: 'Everything in Pro', included: true },
+      { text: '200 prompt credits per month', included: true },
       { text: 'Lifetime access to all features', included: true },
       { text: 'All future updates included', included: true },
       { text: 'Exclusive Lifetime member badge', included: true },
