@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../../utils';
-import { ChevronRight, Play, Clock, BookOpen, Sparkles, Eye } from "lucide-react";
+import { ChevronRight, BookOpen, Eye } from "lucide-react";
 
 const formatDate = (dateStr) => {
   const date = new Date(dateStr);
@@ -13,9 +13,6 @@ const formatViews = (views) => {
   if (views >= 1000) return (views / 1000).toFixed(1) + 'K';
   return views.toString();
 };
-
-// Videos will come from database - currently empty
-const videos = [];
 
 // Only real blog posts that exist
 const posts = [
@@ -82,13 +79,11 @@ const posts = [
 ];
 
 export default function TopStreamedGames() {
-  const [activeTab, setActiveTab] = useState('recent');
   const [viewCounts, setViewCounts] = useState({});
 
   // Simulate real-time view counter
   useEffect(() => {
     const initialCounts = {};
-    videos.forEach(v => { initialCounts[`video-${v.id}`] = v.views; });
     posts.forEach(p => { initialCounts[`post-${p.id}`] = p.views; });
     setViewCounts(initialCounts);
 
@@ -96,7 +91,6 @@ export default function TopStreamedGames() {
       setViewCounts(prev => {
         const updated = { ...prev };
         const keys = Object.keys(updated);
-        // Randomly increment 1-2 items
         const randomKey = keys[Math.floor(Math.random() * keys.length)];
         if (randomKey) {
           updated[randomKey] = updated[randomKey] + Math.floor(Math.random() * 3) + 1;
@@ -119,308 +113,74 @@ export default function TopStreamedGames() {
               LATEST CONTENT
             </div>
             <h2 className="text-3xl lg:text-4xl font-bold text-white">
-              {activeTab === 'recent' ? 'All Recent Content' : activeTab === 'videos' ? 'Recent Videos' : 'Recent Blog Posts'}
+              Recent Blog Posts
             </h2>
           </div>
-          <div className="flex items-center gap-4">
-            {/* Tabs */}
-            <div className="hidden md:flex items-center bg-[#1a2332] rounded-lg p-1 border border-gray-800/50">
-              <button
-                onClick={() => setActiveTab('recent')}
-                className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${
-                  activeTab === 'recent' 
-                    ? 'bg-red-600 text-white' 
-                    : 'text-gray-400 hover:text-white'
-                }`}
-              >
-                <Sparkles className="w-4 h-4" />
-                Recent
-              </button>
-              <button
-                onClick={() => setActiveTab('videos')}
-                className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${
-                  activeTab === 'videos' 
-                    ? 'bg-red-600 text-white' 
-                    : 'text-gray-400 hover:text-white'
-                }`}
-              >
-                <Play className="w-4 h-4" />
-                Videos
-              </button>
-              <button
-                onClick={() => setActiveTab('posts')}
-                className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${
-                  activeTab === 'posts' 
-                    ? 'bg-red-600 text-white' 
-                    : 'text-gray-400 hover:text-white'
-                }`}
-              >
-                <BookOpen className="w-4 h-4" />
-                Blog
-              </button>
-            </div>
-            <button className="hidden md:flex items-center gap-2 text-red-400 hover:text-red-300 transition-colors font-medium">
-              View All
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
+          <Link to={createPageUrl('Resources')} className="hidden md:flex items-center gap-2 text-red-400 hover:text-red-300 transition-colors font-medium">
+            View All
+            <ChevronRight className="w-5 h-5" />
+          </Link>
         </div>
-
-        {/* Mobile Tabs */}
-        <div className="flex md:hidden items-center bg-[#1a2332] rounded-lg p-1 border border-gray-800/50 mb-6">
-          <button
-            onClick={() => setActiveTab('recent')}
-            className={`flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-md text-sm font-medium transition-all ${
-              activeTab === 'recent' 
-                ? 'bg-red-600 text-white' 
-                : 'text-gray-400 hover:text-white'
-            }`}
-          >
-            <Sparkles className="w-4 h-4" />
-            Recent
-          </button>
-          <button
-            onClick={() => setActiveTab('videos')}
-            className={`flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-md text-sm font-medium transition-all ${
-              activeTab === 'videos' 
-                ? 'bg-red-600 text-white' 
-                : 'text-gray-400 hover:text-white'
-            }`}
-          >
-            <Play className="w-4 h-4" />
-            Videos
-          </button>
-          <button
-            onClick={() => setActiveTab('posts')}
-            className={`flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-md text-sm font-medium transition-all ${
-              activeTab === 'posts' 
-                ? 'bg-red-600 text-white' 
-                : 'text-gray-400 hover:text-white'
-            }`}
-          >
-            <BookOpen className="w-4 h-4" />
-            Blog
-          </button>
-        </div>
-
-        {/* Recent Grid - All content sorted by date */}
-        {activeTab === 'recent' && (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-6">
-            {[...videos.map(v => ({...v, type: 'video'})), ...posts.map(p => ({...p, type: 'post'}))]
-              .sort((a, b) => new Date(b.date) - new Date(a.date))
-              .slice(0, 5)
-              .map((item) => (
-                item.type === 'video' ? (
-                  <div 
-                    key={`video-${item.id}`}
-                    className="group relative rounded-xl overflow-hidden bg-[#1a2332] border border-gray-800/50 hover:border-red-500/50 transition-all hover:scale-105 hover:shadow-xl hover:shadow-red-500/10 cursor-pointer"
-                  >
-                    <div className="aspect-[3/4] relative">
-                      <img 
-                        src={item.image}
-                        alt={item.title}
-                        className="w-full h-full object-cover"
-                      />
-                      <div className={`absolute inset-0 bg-gradient-to-t ${item.color} opacity-0 group-hover:opacity-30 transition-opacity`}></div>
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0a0e17] via-transparent to-transparent"></div>
-                      
-                      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                        <div className="w-14 h-14 bg-red-600/90 rounded-full flex items-center justify-center">
-                          <Play className="w-6 h-6 text-white fill-white ml-1" />
-                        </div>
-                      </div>
-                      
-                      <div className="absolute top-3 right-3 bg-black/70 text-white text-xs font-medium px-2 py-1 rounded flex items-center gap-1">
-                        <Clock className="w-3 h-3" />
-                        {item.duration}
-                      </div>
-                      
-                      <div className="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">
-                        Video
-                      </div>
-                      
-                      <div className="absolute bottom-3 left-3 bg-black/70 text-white text-xs font-medium px-2 py-1 rounded">
-                        {item.category}
-                      </div>
-                    </div>
-                    
-                    <div className="p-4">
-                      <h3 className="font-bold text-white mb-1 group-hover:text-red-400 transition-colors line-clamp-2">
-                        {item.title}
-                      </h3>
-                      <p className="text-xs text-gray-500 mb-2">{formatDate(item.date)}</p>
-                      <div className="flex items-center gap-2 text-xs text-gray-500">
-                        <Eye className="w-3 h-3" />
-                        <span>{formatViews(viewCounts[`video-${item.id}`] || item.views)} views</span>
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <Link 
-                    key={`post-${item.id}`}
-                    to={createPageUrl(item.slug || 'Resources')}
-                    className="group relative rounded-xl overflow-hidden bg-[#1a2332] border border-gray-800/50 hover:border-red-500/50 transition-all hover:scale-105 hover:shadow-xl hover:shadow-red-500/10 cursor-pointer"
-                  >
-                    <div className="aspect-[3/4] relative">
-                      <img 
-                        src={item.image}
-                        alt={item.title}
-                        className="w-full h-full object-cover"
-                      />
-                      <div className={`absolute inset-0 bg-gradient-to-t ${item.color} opacity-0 group-hover:opacity-30 transition-opacity`}></div>
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0a0e17] via-transparent to-transparent"></div>
-                      
-                      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                        <div className="w-14 h-14 bg-red-600/90 rounded-full flex items-center justify-center">
-                          <BookOpen className="w-6 h-6 text-white" />
-                        </div>
-                      </div>
-                      
-                      <div className="absolute top-3 right-3 bg-black/70 text-white text-xs font-medium px-2 py-1 rounded flex items-center gap-1">
-                        <BookOpen className="w-3 h-3" />
-                        {item.readTime}
-                      </div>
-                      
-                      <div className="absolute top-3 left-3 bg-purple-600 text-white text-xs font-bold px-2 py-1 rounded">
-                        Blog
-                      </div>
-                      
-                      <div className="absolute bottom-3 left-3 bg-black/70 text-white text-xs font-medium px-2 py-1 rounded">
-                        {item.category}
-                      </div>
-                    </div>
-                    
-                    <div className="p-4">
-                      <h3 className="font-bold text-white mb-1 group-hover:text-red-400 transition-colors line-clamp-2">
-                        {item.title}
-                      </h3>
-                      <p className="text-xs text-gray-500 mb-2">{formatDate(item.date)}</p>
-                      <div className="flex items-center gap-2 text-xs text-gray-500">
-                        <Eye className="w-3 h-3" />
-                        <span>{formatViews(viewCounts[`post-${item.id}`] || item.views)} views</span>
-                      </div>
-                    </div>
-                  </Link>
-                )
-              ))}
-          </div>
-        )}
-
-        {/* Videos Grid */}
-        {activeTab === 'videos' && (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-6">
-            {videos.length === 0 ? (
-              <div className="col-span-full text-center py-12">
-                <Play className="w-12 h-12 text-gray-600 mx-auto mb-4" />
-                <p className="text-gray-500">No videos yet. Check back soon!</p>
-              </div>
-            ) : videos.map((video) => (
-              <div 
-                key={video.id}
-                className="group relative rounded-xl overflow-hidden bg-[#1a2332] border border-gray-800/50 hover:border-red-500/50 transition-all hover:scale-105 hover:shadow-xl hover:shadow-red-500/10 cursor-pointer"
-              >
-                <div className="aspect-[3/4] relative">
-                  <img 
-                    src={video.image}
-                    alt={video.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className={`absolute inset-0 bg-gradient-to-t ${video.color} opacity-0 group-hover:opacity-30 transition-opacity`}></div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0e17] via-transparent to-transparent"></div>
-                  
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                    <div className="w-14 h-14 bg-red-600/90 rounded-full flex items-center justify-center">
-                      <Play className="w-6 h-6 text-white fill-white ml-1" />
-                    </div>
-                  </div>
-                  
-                  <div className="absolute top-3 right-3 bg-black/70 text-white text-xs font-medium px-2 py-1 rounded flex items-center gap-1">
-                    <Clock className="w-3 h-3" />
-                    {video.duration}
-                  </div>
-                  
-                  <div className="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">
-                    Video
-                  </div>
-                  
-                  <div className="absolute bottom-3 left-3 bg-black/70 text-white text-xs font-medium px-2 py-1 rounded">
-                    {video.category}
-                  </div>
-                </div>
-                
-                <div className="p-4">
-                  <h3 className="font-bold text-white mb-1 group-hover:text-red-400 transition-colors line-clamp-2">
-                    {video.title}
-                  </h3>
-                  <p className="text-xs text-gray-500 mb-2">{formatDate(video.date)}</p>
-                  <div className="flex items-center gap-2 text-xs text-gray-500">
-                    <Eye className="w-3 h-3" />
-                    <span>{formatViews(viewCounts[`video-${video.id}`] || video.views)} views</span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
 
         {/* Blog Posts Grid */}
-        {activeTab === 'posts' && (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-6">
-            {posts.slice(0, 5).map((post) => (
-              <Link 
-                key={post.id}
-                to={createPageUrl(post.slug || 'Resources')}
-                className="group relative rounded-xl overflow-hidden bg-[#1a2332] border border-gray-800/50 hover:border-red-500/50 transition-all hover:scale-105 hover:shadow-xl hover:shadow-red-500/10 cursor-pointer"
-              >
-                <div className="aspect-[3/4] relative">
-                  <img 
-                    src={post.image}
-                    alt={post.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className={`absolute inset-0 bg-gradient-to-t ${post.color} opacity-0 group-hover:opacity-30 transition-opacity`}></div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0e17] via-transparent to-transparent"></div>
-                  
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                    <div className="w-14 h-14 bg-red-600/90 rounded-full flex items-center justify-center">
-                      <BookOpen className="w-6 h-6 text-white" />
-                    </div>
-                  </div>
-                  
-                  <div className="absolute top-3 right-3 bg-black/70 text-white text-xs font-medium px-2 py-1 rounded flex items-center gap-1">
-                    <BookOpen className="w-3 h-3" />
-                    {post.readTime}
-                  </div>
-                  
-                  <div className="absolute top-3 left-3 bg-purple-600 text-white text-xs font-bold px-2 py-1 rounded">
-                    Blog
-                  </div>
-                  
-                  <div className="absolute bottom-3 left-3 bg-black/70 text-white text-xs font-medium px-2 py-1 rounded">
-                    {post.category}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-6">
+          {posts
+            .sort((a, b) => new Date(b.date) - new Date(a.date))
+            .slice(0, 5)
+            .map((post) => (
+            <Link 
+              key={post.id}
+              to={createPageUrl(post.slug || 'Resources')}
+              className="group relative rounded-xl overflow-hidden bg-[#1a2332] border border-gray-800/50 hover:border-red-500/50 transition-all hover:scale-105 hover:shadow-xl hover:shadow-red-500/10 cursor-pointer"
+            >
+              <div className="aspect-[3/4] relative">
+                <img 
+                  src={post.image}
+                  alt={post.title}
+                  className="w-full h-full object-cover"
+                />
+                <div className={`absolute inset-0 bg-gradient-to-t ${post.color} opacity-0 group-hover:opacity-30 transition-opacity`}></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0e17] via-transparent to-transparent"></div>
+                
+                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="w-14 h-14 bg-red-600/90 rounded-full flex items-center justify-center">
+                    <BookOpen className="w-6 h-6 text-white" />
                   </div>
                 </div>
                 
-                <div className="p-4">
-                  <h3 className="font-bold text-white mb-1 group-hover:text-red-400 transition-colors line-clamp-2">
-                    {post.title}
-                  </h3>
-                  <p className="text-xs text-gray-500 mb-2">{formatDate(post.date)}</p>
-                  <div className="flex items-center gap-2 text-xs text-gray-500">
-                    <Eye className="w-3 h-3" />
-                    <span>{formatViews(viewCounts[`post-${post.id}`] || post.views)} views</span>
-                  </div>
+                <div className="absolute top-3 right-3 bg-black/70 text-white text-xs font-medium px-2 py-1 rounded flex items-center gap-1">
+                  <BookOpen className="w-3 h-3" />
+                  {post.readTime}
                 </div>
-              </Link>
-            ))}
-          </div>
-        )}
+                
+                <div className="absolute top-3 left-3 bg-purple-600 text-white text-xs font-bold px-2 py-1 rounded">
+                  Blog
+                </div>
+                
+                <div className="absolute bottom-3 left-3 bg-black/70 text-white text-xs font-medium px-2 py-1 rounded">
+                  {post.category}
+                </div>
+              </div>
+              
+              <div className="p-4">
+                <h3 className="font-bold text-white mb-1 group-hover:text-red-400 transition-colors line-clamp-2">
+                  {post.title}
+                </h3>
+                <p className="text-xs text-gray-500 mb-2">{formatDate(post.date)}</p>
+                <div className="flex items-center gap-2 text-xs text-gray-500">
+                  <Eye className="w-3 h-3" />
+                  <span>{formatViews(viewCounts[`post-${post.id}`] || post.views)} views</span>
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
 
         {/* Mobile view all */}
-        <button className="md:hidden w-full mt-6 flex items-center justify-center gap-2 text-red-400 hover:text-red-300 transition-colors font-medium py-3 border border-red-500/30 rounded-lg">
-          View All {activeTab === 'recent' ? 'Content' : activeTab === 'videos' ? 'Videos' : 'Posts'}
+        <Link to={createPageUrl('Resources')} className="md:hidden w-full mt-6 flex items-center justify-center gap-2 text-red-400 hover:text-red-300 transition-colors font-medium py-3 border border-red-500/30 rounded-lg">
+          View All Posts
           <ChevronRight className="w-5 h-5" />
-        </button>
+        </Link>
       </div>
     </section>
   );

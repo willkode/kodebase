@@ -1,59 +1,52 @@
 import React from 'react';
-import { Play, Eye, Bookmark } from "lucide-react";
+import { Link } from 'react-router-dom';
+import { createPageUrl } from '../../utils';
+import { base44 } from '@/api/base44Client';
+import { useQuery } from '@tanstack/react-query';
+import { Play, Eye, Bookmark, Video } from "lucide-react";
 
-const streams = [
-  {
-    id: 1,
-    title: "Building a CRM from Scratch",
-    streamer: "Will Kode",
-    avatar: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/3ecc6b06a_wk.png",
-    thumbnail: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=600&h=340&fit=crop",
-    viewers: "2.1K",
-    topic: "Full Stack Development",
-    isLive: true
-  },
-  {
-    id: 2,
-    title: "Past Streams & Replays",
-    streamer: "KodeBase",
-    avatar: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/3ecc6b06a_wk.png",
-    thumbnail: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=340&fit=crop",
-    viewers: "45K+",
-    topic: "Archive",
-    isLive: false,
-    featured: true
-  },
-  {
-    id: 3,
-    title: "@WillKode on YouTube",
-    streamer: "Will Kode",
-    avatar: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/3ecc6b06a_wk.png",
-    thumbnail: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=600&h=340&fit=crop",
-    viewers: "15K",
-    topic: "Subscribe",
-    isLive: false,
-    hasYouTube: true
-  }
-];
+// Helper to extract YouTube video ID
+const getYouTubeId = (url) => {
+  if (!url) return null;
+  const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\s]+)/);
+  return match ? match[1] : null;
+};
 
 export default function FeaturedStreams() {
+  const { data: videos = [] } = useQuery({
+    queryKey: ['videos-home'],
+    queryFn: () => base44.entities.Video.filter({ status: 'published' }, '-created_date', 6),
+    initialData: [],
+  });
+
+  // If no videos, don't render section
+  if (videos.length === 0) {
+    return null;
+  }
+
   return (
     <section className="bg-[#0f1923] py-16 lg:py-24">
       <div className="container mx-auto px-6">
         {/* Header */}
-        <div className="mb-10">
-          <div className="inline-flex items-center gap-2 text-red-400 text-sm font-medium mb-3">
-            <span className="w-8 h-[2px] bg-red-400"></span>
-            LIVE & REPLAYS
+        <div className="flex items-center justify-between mb-10">
+          <div>
+            <div className="inline-flex items-center gap-2 text-red-400 text-sm font-medium mb-3">
+              <span className="w-8 h-[2px] bg-red-400"></span>
+              LIVE & REPLAYS
+            </div>
+            <h2 className="text-3xl lg:text-4xl font-bold text-white">
+              Featured Streams
+            </h2>
           </div>
-          <h2 className="text-3xl lg:text-4xl font-bold text-white">
-            Featured Streams
-          </h2>
+          <Link to={createPageUrl('Videos')} className="hidden md:flex items-center gap-2 text-red-400 hover:text-red-300 transition-colors font-medium">
+            View All
+            <Video className="w-5 h-5" />
+          </Link>
         </div>
 
-        {/* Streams Grid */}
+        {/* Videos Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {streams.map((stream) => (
+          {videos.map((video) => (
             <div 
               key={stream.id}
               className="group relative rounded-2xl overflow-hidden bg-[#1a2332] border border-gray-800/50 hover:border-red-500/50 transition-all cursor-pointer"
