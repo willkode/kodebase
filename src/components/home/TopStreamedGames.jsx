@@ -14,64 +14,10 @@ const formatViews = (views) => {
   return views.toString();
 };
 
-const videos = [
-  {
-    id: 1,
-    title: "Build a Dashboard with AI",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=300&h=400&fit=crop",
-    duration: "45:32",
-    views: 12400,
-    category: "Project Build",
-    color: "from-purple-500 to-pink-500",
-    date: "2024-11-28",
-    type: "video"
-  },
-  {
-    id: 2,
-    title: "Prompt Engineering 101",
-    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=300&h=400&fit=crop",
-    duration: "28:15",
-    views: 8900,
-    category: "Fundamentals",
-    color: "from-cyan-500 to-blue-500",
-    date: "2024-11-25",
-    type: "video"
-  },
-  {
-    id: 3,
-    title: "Full SaaS in 2 Hours",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=300&h=400&fit=crop",
-    duration: "2:12:45",
-    views: 23100,
-    category: "Live Build",
-    color: "from-green-500 to-emerald-500",
-    date: "2024-11-22",
-    type: "video"
-  },
-  {
-    id: 4,
-    title: "AI Tools Comparison",
-    image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=300&h=400&fit=crop",
-    duration: "35:20",
-    views: 6200,
-    category: "Reviews",
-    color: "from-orange-500 to-amber-500",
-    date: "2024-11-20",
-    type: "video"
-  },
-  {
-    id: 5,
-    title: "Debug Like a Pro",
-    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=300&h=400&fit=crop",
-    duration: "22:18",
-    views: 4800,
-    category: "Tips & Tricks",
-    color: "from-red-500 to-pink-500",
-    date: "2024-11-18",
-    type: "video"
-  }
-];
+// Videos will come from database - currently empty
+const videos = [];
 
+// Only real blog posts that exist
 const posts = [
   {
     id: 0,
@@ -98,7 +44,19 @@ const posts = [
     type: "post"
   },
   {
-    id: 8,
+    id: 2,
+    title: "Picking Your Platform — Why Base44 Is the Best Choice for Beginners",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=300&h=400&fit=crop",
+    readTime: "25 min",
+    views: 5200,
+    category: "Guide",
+    color: "from-blue-500 to-cyan-500",
+    slug: "the-complete-guide-to-choosing-your-mvp-tech-stack",
+    date: "2024-12-01",
+    type: "post"
+  },
+  {
+    id: 3,
     title: "How to Create Your First MVP Roadmap — The Simple 3-Step System",
     image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=300&h=400&fit=crop",
     readTime: "20 min",
@@ -107,50 +65,6 @@ const posts = [
     color: "from-green-500 to-emerald-500",
     slug: "how-to-create-your-first-mvp-roadmap",
     date: "2024-12-02",
-    type: "post"
-  },
-  {
-    id: 2,
-    title: "Top 10 AI Coding Tools You Should Know",
-    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=300&h=400&fit=crop",
-    readTime: "8 min",
-    views: 3100,
-    category: "Tools",
-    color: "from-blue-500 to-cyan-500",
-    date: "2024-11-15",
-    type: "post"
-  },
-  {
-    id: 3,
-    title: "From Zero to SaaS: A Beginner's Journey",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=300&h=400&fit=crop",
-    readTime: "12 min",
-    views: 4700,
-    category: "Tutorial",
-    color: "from-green-500 to-emerald-500",
-    date: "2024-11-12",
-    type: "post"
-  },
-  {
-    id: 4,
-    title: "Mastering AI Prompts for Developers",
-    image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=300&h=400&fit=crop",
-    readTime: "10 min",
-    views: 2800,
-    category: "Tips",
-    color: "from-orange-500 to-amber-500",
-    date: "2024-11-10",
-    type: "post"
-  },
-  {
-    id: 5,
-    title: "Building Your First MVP with AI",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=300&h=400&fit=crop",
-    readTime: "20 min",
-    views: 6100,
-    category: "Guide",
-    color: "from-purple-500 to-pink-500",
-    date: "2024-11-08",
     type: "post"
   }
 ];
@@ -383,7 +297,12 @@ export default function TopStreamedGames() {
         {/* Videos Grid */}
         {activeTab === 'videos' && (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-6">
-            {videos.map((video) => (
+            {videos.length === 0 ? (
+              <div className="col-span-full text-center py-12">
+                <Play className="w-12 h-12 text-gray-600 mx-auto mb-4" />
+                <p className="text-gray-500">No videos yet. Check back soon!</p>
+              </div>
+            ) : videos.map((video) => (
               <div 
                 key={video.id}
                 className="group relative rounded-xl overflow-hidden bg-[#1a2332] border border-gray-800/50 hover:border-red-500/50 transition-all hover:scale-105 hover:shadow-xl hover:shadow-red-500/10 cursor-pointer"
