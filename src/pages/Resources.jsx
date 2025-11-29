@@ -17,7 +17,7 @@ const posts = [
     date: "Nov 29, 2024",
     readTime: "25 min read",
     featured: true,
-    slug: "BlogPost"
+    slug: "the-ultimate-guide-for-beginning-your-vibe-coding-journey"
   },
   {
     id: 1,
@@ -28,7 +28,7 @@ const posts = [
     author: "Will Kode",
     date: "Nov 30, 2024",
     readTime: "20 min read",
-    slug: "BlogPost2"
+    slug: "the-vibe-coding-mindset-build-fast-dont-overthink"
   },
   {
     id: 2,

@@ -70,7 +70,7 @@ const posts = [
     views: "8.3K",
     category: "Guide",
     color: "from-red-500 to-rose-500",
-    slug: "BlogPost",
+    slug: "the-ultimate-guide-for-beginning-your-vibe-coding-journey",
     date: "2024-11-29",
     type: "post"
   },
@@ -82,7 +82,7 @@ const posts = [
     views: "6.1K",
     category: "Mindset",
     color: "from-purple-500 to-pink-500",
-    slug: "BlogPost2",
+    slug: "the-vibe-coding-mindset-build-fast-dont-overthink",
     date: "2024-11-30",
     type: "post"
   },
