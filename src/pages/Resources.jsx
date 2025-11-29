@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { createPageUrl } from '../utils';
 import { Button } from "@/components/ui/button";
 import { Search, Clock, User, ArrowRight, BookOpen } from "lucide-react";
 
@@ -6,15 +8,26 @@ const categories = ['All', 'Tutorials', 'Guides', 'Case Studies', 'Tips & Tricks
 
 const posts = [
   {
-    id: 1,
-    title: "The Complete Guide to Vibe Coding with AI",
-    excerpt: "Learn how to leverage AI tools to build applications faster than ever before. This comprehensive guide covers everything from setup to deployment.",
+    id: 0,
+    title: "The Ultimate Guide for Beginning Your Vibe Coding Journey",
+    excerpt: "Everything you need to know about MVPs, why they matter, and why skipping this step is the #1 killer of beginner projects.",
     image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=500&fit=crop",
     category: "Guides",
     author: "Will Kode",
+    date: "Nov 29, 2024",
+    readTime: "25 min read",
+    featured: true,
+    slug: "BlogPost"
+  },
+  {
+    id: 1,
+    title: "The Complete Guide to Vibe Coding with AI",
+    excerpt: "Learn how to leverage AI tools to build applications faster than ever before. This comprehensive guide covers everything from setup to deployment.",
+    image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&h=500&fit=crop",
+    category: "Guides",
+    author: "Will Kode",
     date: "Nov 25, 2024",
-    readTime: "12 min read",
-    featured: true
+    readTime: "12 min read"
   },
   {
     id: 2,
@@ -116,9 +129,11 @@ export default function Resources() {
                   <span>{featuredPost.date}</span>
                   <span className="flex items-center gap-1"><Clock className="w-4 h-4" /> {featuredPost.readTime}</span>
                 </div>
-                <Button className="bg-red-600 hover:bg-red-700 text-white w-fit">
-                  Read Article <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
+                <Link to={createPageUrl(featuredPost.slug || 'Resources')}>
+                  <Button className="bg-red-600 hover:bg-red-700 text-white w-fit">
+                    Read Article <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </Link>
               </div>
             </div>
           )}

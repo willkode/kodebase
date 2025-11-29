@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { createPageUrl } from '../../utils';
 import { ChevronRight, Play, Clock, BookOpen } from "lucide-react";
 
 const videos = [
@@ -51,13 +53,23 @@ const videos = [
 
 const posts = [
   {
+    id: 0,
+    title: "The Ultimate Guide for Beginning Your Vibe Coding Journey",
+    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=300&h=400&fit=crop",
+    readTime: "25 min",
+    views: "8.3K",
+    category: "Guide",
+    color: "from-red-500 to-rose-500",
+    slug: "BlogPost"
+  },
+  {
     id: 1,
     title: "The Complete Guide to Vibe Coding in 2024",
-    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=300&h=400&fit=crop",
+    image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=300&h=400&fit=crop",
     readTime: "15 min",
     views: "5.2K",
     category: "Guide",
-    color: "from-red-500 to-rose-500"
+    color: "from-blue-500 to-cyan-500"
   },
   {
     id: 2,
@@ -222,9 +234,10 @@ export default function TopStreamedGames() {
         {/* Blog Posts Grid */}
         {activeTab === 'posts' && (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-6">
-            {posts.map((post) => (
-              <div 
+            {posts.slice(0, 5).map((post) => (
+              <Link 
                 key={post.id}
+                to={createPageUrl(post.slug || 'Resources')}
                 className="group relative rounded-xl overflow-hidden bg-[#1a2332] border border-gray-800/50 hover:border-red-500/50 transition-all hover:scale-105 hover:shadow-xl hover:shadow-red-500/10 cursor-pointer"
               >
                 <div className="aspect-[3/4] relative">
@@ -259,11 +272,11 @@ export default function TopStreamedGames() {
                   <div className="flex items-center gap-2 text-xs text-gray-500">
                     <span>{post.views} views</span>
                   </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
+                  </div>
+                  </Link>
+                  ))}
+                  </div>
+                  )}
 
         {/* Mobile view all */}
         <button className="md:hidden w-full mt-6 flex items-center justify-center gap-2 text-red-400 hover:text-red-300 transition-colors font-medium py-3 border border-red-500/30 rounded-lg">
