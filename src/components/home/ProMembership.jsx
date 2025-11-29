@@ -94,11 +94,11 @@ export default function ProMembership() {
         </div>
 
         {/* Tools Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-20">
+        <div className="flex flex-wrap justify-center gap-4 mb-20">
           {tools.map((tool, index) => (
             <div 
               key={index}
-              className="bg-[#1a2332] border border-gray-800 rounded-xl p-5 hover:border-red-500/50 transition-all group cursor-pointer"
+              className="bg-[#1a2332] border border-gray-800 rounded-xl p-5 hover:border-red-500/50 transition-all group cursor-pointer w-[calc(50%-8px)] md:w-[calc(33.333%-11px)] lg:w-[calc(20%-13px)]"
             >
               <div className="text-3xl mb-3">{tool.icon}</div>
               <h4 className="font-semibold text-white mb-1 group-hover:text-red-400 transition-colors">
