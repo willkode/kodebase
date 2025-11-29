@@ -42,60 +42,14 @@ export default function StreamReminderModal({ isOpen, onClose }) {
 
         {!submitted ? (
           <>
-            {/* Header */}
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-red-500 to-rose-500 flex items-center justify-center">
-                <Play className="w-5 h-5 text-white fill-white ml-0.5" />
-              </div>
-              <div>
-                <span className="text-red-400 text-sm font-medium">30-Day Vibe Coding Challenge</span>
-                <h3 className="text-xl font-bold text-white">Lesson #1</h3>
-              </div>
+            {/* Lesson Image */}
+            <div className="mb-6 -mx-8 -mt-8">
+              <img 
+                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/0965bf764_Gemini_Generated_Image_el5plcel5plcel5p.png"
+                alt="Lesson #1 - Fundamentals of Vibe Coding"
+                className="w-full rounded-t-2xl"
+              />
             </div>
-
-            {/* Title */}
-            <h2 className="text-2xl lg:text-3xl font-bold text-white mb-4">
-              Fundamentals of <span className="text-red-500">Vibe Coding</span>
-            </h2>
-
-            {/* Theme */}
-            <p className="text-gray-400 mb-6">
-              <span className="text-gray-300 font-medium">Theme:</span> Start simple. Build with confidence. Understand your tools before you touch any code.
-            </p>
-
-            {/* What you'll learn */}
-            <div className="bg-[#0f1923] rounded-xl p-5 mb-6 border border-gray-800/50">
-              <h4 className="text-white font-semibold mb-3 flex items-center gap-2">
-                <span className="text-red-500">📍</span> What Is Vibe Coding? (The Mindset)
-              </h4>
-              <ul className="space-y-2 text-gray-400 text-sm">
-                <li className="flex items-start gap-2">
-                  <span className="text-orange-400 mt-0.5">✔</span>
-                  Vibe coding means building apps by flow, not by stress
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-orange-400 mt-0.5">✔</span>
-                  You don't need to memorize everything — follow your idea
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-orange-400 mt-0.5">✔</span>
-                  Balance of creativity, planning, and guided AI help
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-orange-400 mt-0.5">✔</span>
-                  Focus on the experience, not the complexity
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-orange-400 mt-0.5">✔</span>
-                  Use platforms that remove 80% of the heavy work
-                </li>
-              </ul>
-            </div>
-
-            {/* Quote */}
-            <blockquote className="border-l-2 border-red-500 pl-4 mb-6 italic text-gray-300">
-              "Vibe coding is how modern developers build fast, build smart, and stay in flow instead of getting stuck."
-            </blockquote>
 
             {/* Subscribe form */}
             <form onSubmit={handleSubmit} className="space-y-4">
