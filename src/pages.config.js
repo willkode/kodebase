@@ -13,8 +13,8 @@ import About from './pages/About';
 import Videos from './pages/Videos';
 import Community from './pages/Community';
 import HireMe from './pages/HireMe';
-import BlogPost from './pages/BlogPost';
-import BlogPost2 from './pages/BlogPost2';
+import theUltimateGuideForBeginningYourVibeCodingJourney from './pages/the-ultimate-guide-for-beginning-your-vibe-coding-journey';
+import theVibeCodingMindsetBuildFastDontOverthink from './pages/the-vibe-coding-mindset-build-fast-dont-overthink';
 import __Layout from './Layout.jsx';
 
 
@@ -34,8 +34,8 @@ export const PAGES = {
     "Videos": Videos,
     "Community": Community,
     "HireMe": HireMe,
-    "BlogPost": BlogPost,
-    "BlogPost2": BlogPost2,
+    "the-ultimate-guide-for-beginning-your-vibe-coding-journey": theUltimateGuideForBeginningYourVibeCodingJourney,
+    "the-vibe-coding-mindset-build-fast-dont-overthink": theVibeCodingMindsetBuildFastDontOverthink,
 }
 
 export const pagesConfig = {
