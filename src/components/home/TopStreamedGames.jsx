@@ -1,7 +1,18 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../../utils';
-import { ChevronRight, Play, Clock, BookOpen, Sparkles } from "lucide-react";
+import { ChevronRight, Play, Clock, BookOpen, Sparkles, Eye } from "lucide-react";
+
+const formatDate = (dateStr) => {
+  const date = new Date(dateStr);
+  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+};
+
+const formatViews = (views) => {
+  if (views >= 1000000) return (views / 1000000).toFixed(1) + 'M';
+  if (views >= 1000) return (views / 1000).toFixed(1) + 'K';
+  return views.toString();
+};
 
 const videos = [
   {
@@ -9,7 +20,7 @@ const videos = [
     title: "Build a Dashboard with AI",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=300&h=400&fit=crop",
     duration: "45:32",
-    views: "12.4K",
+    views: 12400,
     category: "Project Build",
     color: "from-purple-500 to-pink-500",
     date: "2024-11-28",
@@ -20,7 +31,7 @@ const videos = [
     title: "Prompt Engineering 101",
     image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=300&h=400&fit=crop",
     duration: "28:15",
-    views: "8.9K",
+    views: 8900,
     category: "Fundamentals",
     color: "from-cyan-500 to-blue-500",
     date: "2024-11-25",
@@ -31,7 +42,7 @@ const videos = [
     title: "Full SaaS in 2 Hours",
     image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=300&h=400&fit=crop",
     duration: "2:12:45",
-    views: "23.1K",
+    views: 23100,
     category: "Live Build",
     color: "from-green-500 to-emerald-500",
     date: "2024-11-22",
@@ -42,7 +53,7 @@ const videos = [
     title: "AI Tools Comparison",
     image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=300&h=400&fit=crop",
     duration: "35:20",
-    views: "6.2K",
+    views: 6200,
     category: "Reviews",
     color: "from-orange-500 to-amber-500",
     date: "2024-11-20",
@@ -53,7 +64,7 @@ const videos = [
     title: "Debug Like a Pro",
     image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=300&h=400&fit=crop",
     duration: "22:18",
-    views: "4.8K",
+    views: 4800,
     category: "Tips & Tricks",
     color: "from-red-500 to-pink-500",
     date: "2024-11-18",
@@ -67,7 +78,7 @@ const posts = [
     title: "The Ultimate Guide for Beginning Your Vibe Coding Journey",
     image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=300&h=400&fit=crop",
     readTime: "25 min",
-    views: "8.3K",
+    views: 8300,
     category: "Guide",
     color: "from-red-500 to-rose-500",
     slug: "the-ultimate-guide-for-beginning-your-vibe-coding-journey",
@@ -79,7 +90,7 @@ const posts = [
     title: "The Vibe Coding Mindset — Build Fast, Don't Overthink",
     image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=300&h=400&fit=crop",
     readTime: "20 min",
-    views: "6.1K",
+    views: 6100,
     category: "Mindset",
     color: "from-purple-500 to-pink-500",
     slug: "the-vibe-coding-mindset-build-fast-dont-overthink",
@@ -91,7 +102,7 @@ const posts = [
     title: "How to Create Your First MVP Roadmap — The Simple 3-Step System",
     image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=300&h=400&fit=crop",
     readTime: "20 min",
-    views: "4.2K",
+    views: 4200,
     category: "Guide",
     color: "from-green-500 to-emerald-500",
     slug: "how-to-create-your-first-mvp-roadmap",
@@ -103,7 +114,7 @@ const posts = [
     title: "Top 10 AI Coding Tools You Should Know",
     image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=300&h=400&fit=crop",
     readTime: "8 min",
-    views: "3.1K",
+    views: 3100,
     category: "Tools",
     color: "from-blue-500 to-cyan-500",
     date: "2024-11-15",
@@ -114,7 +125,7 @@ const posts = [
     title: "From Zero to SaaS: A Beginner's Journey",
     image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=300&h=400&fit=crop",
     readTime: "12 min",
-    views: "4.7K",
+    views: 4700,
     category: "Tutorial",
     color: "from-green-500 to-emerald-500",
     date: "2024-11-12",
@@ -125,7 +136,7 @@ const posts = [
     title: "Mastering AI Prompts for Developers",
     image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=300&h=400&fit=crop",
     readTime: "10 min",
-    views: "2.8K",
+    views: 2800,
     category: "Tips",
     color: "from-orange-500 to-amber-500",
     date: "2024-11-10",
@@ -136,7 +147,7 @@ const posts = [
     title: "Building Your First MVP with AI",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=300&h=400&fit=crop",
     readTime: "20 min",
-    views: "6.1K",
+    views: 6100,
     category: "Guide",
     color: "from-purple-500 to-pink-500",
     date: "2024-11-08",
@@ -146,6 +157,30 @@ const posts = [
 
 export default function TopStreamedGames() {
   const [activeTab, setActiveTab] = useState('recent');
+  const [viewCounts, setViewCounts] = useState({});
+
+  // Simulate real-time view counter
+  useEffect(() => {
+    const initialCounts = {};
+    videos.forEach(v => { initialCounts[`video-${v.id}`] = v.views; });
+    posts.forEach(p => { initialCounts[`post-${p.id}`] = p.views; });
+    setViewCounts(initialCounts);
+
+    const interval = setInterval(() => {
+      setViewCounts(prev => {
+        const updated = { ...prev };
+        const keys = Object.keys(updated);
+        // Randomly increment 1-2 items
+        const randomKey = keys[Math.floor(Math.random() * keys.length)];
+        if (randomKey) {
+          updated[randomKey] = updated[randomKey] + Math.floor(Math.random() * 3) + 1;
+        }
+        return updated;
+      });
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <section className="bg-[#0a0e17] py-16 lg:py-24">
@@ -274,18 +309,23 @@ export default function TopStreamedGames() {
                         {item.duration}
                       </div>
                       
-                      <div className="absolute top-3 left-3 bg-red-600/90 text-white text-xs font-bold px-2 py-1 rounded">
+                      <div className="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">
+                        Video
+                      </div>
+                      
+                      <div className="absolute bottom-3 left-3 bg-black/70 text-white text-xs font-medium px-2 py-1 rounded">
                         {item.category}
                       </div>
                     </div>
                     
                     <div className="p-4">
-                      <h3 className="font-bold text-white mb-2 group-hover:text-red-400 transition-colors line-clamp-2">
+                      <h3 className="font-bold text-white mb-1 group-hover:text-red-400 transition-colors line-clamp-2">
                         {item.title}
                       </h3>
+                      <p className="text-xs text-gray-500 mb-2">{formatDate(item.date)}</p>
                       <div className="flex items-center gap-2 text-xs text-gray-500">
-                        <Play className="w-3 h-3" />
-                        <span>{item.views} views</span>
+                        <Eye className="w-3 h-3" />
+                        <span>{formatViews(viewCounts[`video-${item.id}`] || item.views)} views</span>
                       </div>
                     </div>
                   </div>
@@ -315,18 +355,23 @@ export default function TopStreamedGames() {
                         {item.readTime}
                       </div>
                       
-                      <div className="absolute top-3 left-3 bg-purple-600/90 text-white text-xs font-bold px-2 py-1 rounded">
+                      <div className="absolute top-3 left-3 bg-purple-600 text-white text-xs font-bold px-2 py-1 rounded">
+                        Blog
+                      </div>
+                      
+                      <div className="absolute bottom-3 left-3 bg-black/70 text-white text-xs font-medium px-2 py-1 rounded">
                         {item.category}
                       </div>
                     </div>
                     
                     <div className="p-4">
-                      <h3 className="font-bold text-white mb-2 group-hover:text-red-400 transition-colors line-clamp-2">
+                      <h3 className="font-bold text-white mb-1 group-hover:text-red-400 transition-colors line-clamp-2">
                         {item.title}
                       </h3>
+                      <p className="text-xs text-gray-500 mb-2">{formatDate(item.date)}</p>
                       <div className="flex items-center gap-2 text-xs text-gray-500">
-                        <BookOpen className="w-3 h-3" />
-                        <span>{item.views} views</span>
+                        <Eye className="w-3 h-3" />
+                        <span>{formatViews(viewCounts[`post-${item.id}`] || item.views)} views</span>
                       </div>
                     </div>
                   </Link>
@@ -363,17 +408,23 @@ export default function TopStreamedGames() {
                     {video.duration}
                   </div>
                   
-                  <div className="absolute top-3 left-3 bg-red-600/90 text-white text-xs font-bold px-2 py-1 rounded">
+                  <div className="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">
+                    Video
+                  </div>
+                  
+                  <div className="absolute bottom-3 left-3 bg-black/70 text-white text-xs font-medium px-2 py-1 rounded">
                     {video.category}
                   </div>
                 </div>
                 
                 <div className="p-4">
-                  <h3 className="font-bold text-white mb-2 group-hover:text-red-400 transition-colors line-clamp-2">
+                  <h3 className="font-bold text-white mb-1 group-hover:text-red-400 transition-colors line-clamp-2">
                     {video.title}
                   </h3>
+                  <p className="text-xs text-gray-500 mb-2">{formatDate(video.date)}</p>
                   <div className="flex items-center gap-2 text-xs text-gray-500">
-                    <span>{video.views} views</span>
+                    <Eye className="w-3 h-3" />
+                    <span>{formatViews(viewCounts[`video-${video.id}`] || video.views)} views</span>
                   </div>
                 </div>
               </div>
@@ -410,23 +461,29 @@ export default function TopStreamedGames() {
                     {post.readTime}
                   </div>
                   
-                  <div className="absolute top-3 left-3 bg-red-600/90 text-white text-xs font-bold px-2 py-1 rounded">
+                  <div className="absolute top-3 left-3 bg-purple-600 text-white text-xs font-bold px-2 py-1 rounded">
+                    Blog
+                  </div>
+                  
+                  <div className="absolute bottom-3 left-3 bg-black/70 text-white text-xs font-medium px-2 py-1 rounded">
                     {post.category}
                   </div>
                 </div>
                 
                 <div className="p-4">
-                  <h3 className="font-bold text-white mb-2 group-hover:text-red-400 transition-colors line-clamp-2">
+                  <h3 className="font-bold text-white mb-1 group-hover:text-red-400 transition-colors line-clamp-2">
                     {post.title}
                   </h3>
+                  <p className="text-xs text-gray-500 mb-2">{formatDate(post.date)}</p>
                   <div className="flex items-center gap-2 text-xs text-gray-500">
-                    <span>{post.views} views</span>
+                    <Eye className="w-3 h-3" />
+                    <span>{formatViews(viewCounts[`post-${post.id}`] || post.views)} views</span>
                   </div>
-                  </div>
-                  </Link>
-                  ))}
-                  </div>
-                  )}
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
 
         {/* Mobile view all */}
         <button className="md:hidden w-full mt-6 flex items-center justify-center gap-2 text-red-400 hover:text-red-300 transition-colors font-medium py-3 border border-red-500/30 rounded-lg">
