@@ -31,16 +31,22 @@ export default function HeroSection() {
                   <span className="text-sm text-red-300">Hosted by: Will Kode</span>
                 </div>
 
-                <h1 className="text-5xl lg:text-7xl font-black leading-tight">
-                    <span className="text-white">Learn From a</span>
+                <h1 className="text-4xl lg:text-5xl font-black leading-tight">
+                    <span className="text-white">Build and Market Apps Like a Pro —</span>
                     <span className="block bg-gradient-to-r from-red-400 via-red-500 to-rose-400 bg-clip-text text-transparent">
-                      30-Year Expert.
+                      Guided by Someone Who's Done It for Decades
                     </span>
                   </h1>
 
-                  <p className="text-gray-300 text-xl max-w-lg leading-relaxed">Learn to build full-stack apps with AI, master prompt engineering, and get access to pro tools, templates, and a community of builders.
+                  <p className="text-gray-300 text-lg max-w-lg leading-relaxed">
+                    I've spent 28 years building software and 16 years mastering marketing. Now I'm teaching everything I know — the shortcuts, the mistakes, the wins, and the exact blueprints I use today to build production apps at record speed.
+                  </p>
 
-            </p>
+                  <div className="space-y-1 text-orange-400 text-sm">
+                    <p>✔ Step-by-step app builds (web, mobile, desktop)</p>
+                    <p>✔ Complete marketing strategy built for developers</p>
+                    <p>✔ Tools, templates & prompts to accelerate everything</p>
+                  </div>
             
             <div className="flex flex-wrap gap-4 pt-4">
                 <a href="#pricing">
@@ -59,7 +65,7 @@ export default function HeroSection() {
                                       </Button>
               </div>
 
-              <p className="text-orange-400 text-sm pt-2">✓ Pro Tools & Templates • ✓ Step-by-Step Tutorials • ✓ Community Access</p>
+
 
               {/* Stats */}
                 <div className="flex gap-8 pt-6">
