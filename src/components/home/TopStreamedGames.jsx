@@ -81,25 +81,11 @@ const posts = [
 export default function TopStreamedGames() {
   const [viewCounts, setViewCounts] = useState({});
 
-  // Simulate real-time view counter
+  // Initialize view counts once
   useEffect(() => {
     const initialCounts = {};
     posts.forEach(p => { initialCounts[`post-${p.id}`] = p.views; });
     setViewCounts(initialCounts);
-
-    const interval = setInterval(() => {
-      setViewCounts(prev => {
-        const updated = { ...prev };
-        const keys = Object.keys(updated);
-        const randomKey = keys[Math.floor(Math.random() * keys.length)];
-        if (randomKey) {
-          updated[randomKey] = updated[randomKey] + Math.floor(Math.random() * 3) + 1;
-        }
-        return updated;
-      });
-    }, 5000);
-
-    return () => clearInterval(interval);
   }, []);
 
   return (

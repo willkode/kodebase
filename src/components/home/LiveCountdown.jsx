@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Play } from "lucide-react";
 import StreamReminderModal from './StreamReminderModal';
 
@@ -24,39 +24,18 @@ export default function LiveCountdown() {
   };
 
   const [timeLeft, setTimeLeft] = useState(calculateTimeLeft);
-  const [flash, setFlash] = useState({
-    days: false,
-    hours: false,
-    minutes: false,
-    seconds: false
-  });
-  const prevTimeRef = useRef(timeLeft);
-
   useEffect(() => {
     const timer = setInterval(() => {
-      const prev = timeLeft;
-      const newTime = calculateTimeLeft();
-      
-      const newFlash = {
-        days: newTime.days !== prev.days,
-        hours: newTime.hours !== prev.hours,
-        minutes: newTime.minutes !== prev.minutes,
-        seconds: newTime.seconds !== prev.seconds
-      };
-      
-      setFlash(newFlash);
-      setTimeout(() => setFlash({ days: false, hours: false, minutes: false, seconds: false }), 300);
-      
-      setTimeLeft(newTime);
+      setTimeLeft(calculateTimeLeft());
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [timeLeft]);
+  }, []);
 
-  const TimeBox = ({ value, label, isFlashing }) => (
+  const TimeBox = ({ value, label }) => (
     <div className="text-center">
       <div className="bg-[#1a2332] border border-gray-700/50 rounded-lg px-4 py-3 min-w-[70px]">
-        <span className={`text-2xl lg:text-3xl font-bold font-mono transition-colors duration-150 ${isFlashing ? 'text-red-500' : 'text-white'}`}>
+        <span className="text-2xl lg:text-3xl font-bold font-mono text-white">
           {String(value).padStart(2, '0')}
         </span>
       </div>
@@ -87,13 +66,13 @@ export default function LiveCountdown() {
 
           {/* Countdown */}
           <div className="flex items-center gap-3">
-            <TimeBox value={timeLeft.days} label="Days" isFlashing={flash.days} />
+            <TimeBox value={timeLeft.days} label="Days" />
             <span className="text-2xl text-gray-600 font-bold mt-[-20px]">:</span>
-            <TimeBox value={timeLeft.hours} label="Hours" isFlashing={flash.hours} />
+            <TimeBox value={timeLeft.hours} label="Hours" />
             <span className="text-2xl text-gray-600 font-bold mt-[-20px]">:</span>
-            <TimeBox value={timeLeft.minutes} label="Mins" isFlashing={flash.minutes} />
+            <TimeBox value={timeLeft.minutes} label="Mins" />
             <span className="text-2xl text-gray-600 font-bold mt-[-20px]">:</span>
-            <TimeBox value={timeLeft.seconds} label="Secs" isFlashing={flash.seconds} />
+            <TimeBox value={timeLeft.seconds} label="Secs" />
           </div>
 
           {/* Notify button */}
