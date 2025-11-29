@@ -590,7 +590,7 @@ export default function BlogPost() {
                 <p className="text-gray-500 text-sm">30+ years building apps</p>
               </div>
             </div>
-            <Button variant="outline" className="border-gray-700 text-gray-300 hover:bg-gray-800">
+            <Button className="bg-purple-600 hover:bg-purple-700 text-white">
               <Share2 className="w-4 h-4 mr-2" />
               Share
             </Button>
