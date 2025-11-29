@@ -32,20 +32,21 @@ export default function HeroSection() {
                 </div>
 
                 <h1 className="text-4xl lg:text-5xl font-black leading-tight text-white">
-                    Build and Market Apps Like a Pro —
+                    Learn Vibe Coding by Watching a Pro Build Real Apps—Live
                   </h1>
-                  <h2 className="text-3xl lg:text-4xl font-black bg-gradient-to-r from-red-400 via-red-500 to-rose-400 bg-clip-text text-transparent">
-                    Guided by Someone Who's Done It for Decades
-                  </h2>
 
                   <p className="text-gray-300 text-lg max-w-lg leading-relaxed">
-                    I've spent 28 years building software and 16 years mastering marketing. Now I'm teaching everything I know — the shortcuts, the mistakes, the wins, and the exact blueprints I use today to build production apps at record speed.
+                    Follow me as I build full production apps from scratch using Base44 and modern tech stacks. You'll learn the why behind every step, not just the code.
+                  </p>
+                  
+                  <p className="text-white text-lg font-semibold">
+                    If you want to become dangerous fast — this is the place.
                   </p>
 
                   <div className="space-y-1 text-orange-400 text-sm">
-                    <p>✔ Step-by-step app builds (web, mobile, desktop)</p>
-                    <p>✔ Complete marketing strategy built for developers</p>
-                    <p>✔ Tools, templates & prompts to accelerate everything</p>
+                    <p>✔ Full-stack builds in real time</p>
+                    <p>✔ Deep-dive marketing lessons most devs never learn</p>
+                    <p>✔ Systems & templates you can copy into your own apps</p>
                   </div>
             
             <div className="flex flex-wrap gap-4 pt-4">
