@@ -51,15 +51,15 @@ export default function NextEvents() {
         {/* Header */}
         <div className="flex items-center justify-between mb-10">
           <div>
-            <div className="inline-flex items-center gap-2 text-amber-400 text-sm font-medium mb-3">
-              <span className="w-8 h-[2px] bg-amber-400"></span>
+            <div className="inline-flex items-center gap-2 text-red-400 text-sm font-medium mb-3">
+              <span className="w-8 h-[2px] bg-red-400"></span>
               UPCOMING
             </div>
             <h2 className="text-3xl lg:text-4xl font-bold text-white">
               Upcoming Streams & Events
             </h2>
           </div>
-          <button className="hidden md:flex items-center gap-2 text-amber-400 hover:text-amber-300 transition-colors font-medium">
+          <button className="hidden md:flex items-center gap-2 text-red-400 hover:text-red-300 transition-colors font-medium">
             View Calendar
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -70,7 +70,7 @@ export default function NextEvents() {
           {events.map((event) => (
             <div 
               key={event.id}
-              className="group flex flex-col md:flex-row md:items-center gap-4 md:gap-6 p-5 rounded-xl bg-[#1a2332] border border-gray-800/50 hover:border-amber-500/30 transition-all cursor-pointer"
+              className="group flex flex-col md:flex-row md:items-center gap-4 md:gap-6 p-5 rounded-xl bg-[#1a2332] border border-gray-800/50 hover:border-red-500/30 transition-all cursor-pointer"
             >
               {/* Image */}
               <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
@@ -79,18 +79,18 @@ export default function NextEvents() {
                   alt={event.title}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-br from-amber-500/30 to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-red-500/30 to-transparent"></div>
               </div>
 
               {/* Content */}
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-semibold text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded flex items-center gap-1">
+                  <span className="text-xs font-semibold text-red-400 bg-red-400/10 px-2 py-0.5 rounded flex items-center gap-1">
                     <Video className="w-3 h-3" />
                     {event.type}
                   </span>
                 </div>
-                <h3 className="font-bold text-white group-hover:text-amber-400 transition-colors truncate">
+                <h3 className="font-bold text-white group-hover:text-red-400 transition-colors truncate">
                   {event.title}
                 </h3>
               </div>
@@ -112,7 +112,7 @@ export default function NextEvents() {
               </div>
 
               {/* Action */}
-              <button className="hidden md:flex items-center gap-1 text-amber-400 hover:text-amber-300 transition-colors font-medium">
+              <button className="hidden md:flex items-center gap-1 text-red-400 hover:text-red-300 transition-colors font-medium">
                 <ExternalLink className="w-4 h-4" />
               </button>
             </div>
