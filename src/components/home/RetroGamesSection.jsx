@@ -71,12 +71,12 @@ export default function RetroGamesSection() {
             </div>
 
             <div className="bg-gradient-to-r from-red-500/10 to-rose-500/10 border border-red-500/30 rounded-xl p-5">
-              <p className="text-sm text-white font-medium mb-3">Now I help creators, founders, and teams build:</p>
+              <p className="text-sm text-white font-medium mb-3">Now I help creators, founders, and teams:</p>
               <div className="grid grid-cols-1 gap-2">
                 {[
-                  "Full-stack apps built fast with AI",
-                  "Advanced AI integrations",
-                  "Complete SaaS products from idea to launch"
+                  "Build Desktop, Web and Mobile Apps",
+                  "Develop Marketing Strategies that Work",
+                  "Teach others, because its a passion"
                 ].map((item, index) => (
                   <div key={index} className="flex items-center gap-2 text-gray-300 text-sm">
                     <ChevronRight className="w-4 h-4 text-red-400 flex-shrink-0" />
