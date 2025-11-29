@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Button } from "@/components/ui/button";
 import { Play, Clock, Eye, Filter, Search } from "lucide-react";
 
@@ -84,11 +84,11 @@ export default function Videos() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const filteredVideos = videos.filter(video => {
+  const filteredVideos = useMemo(() => videos.filter(video => {
     const matchesCategory = activeCategory === 'All' || video.category === activeCategory;
     const matchesSearch = video.title.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
-  });
+  }), [activeCategory, searchQuery]);
 
   const featuredVideo = videos.find(v => v.featured);
 

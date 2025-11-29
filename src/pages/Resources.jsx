@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
 import { Button } from "@/components/ui/button";
 import { Search, Clock, User, ArrowRight, BookOpen } from "lucide-react";
-import { useDebouncedCallback } from '../hooks/useDebounce';
 
 const categories = ['All', 'Tutorials', 'Guides', 'Case Studies', 'Tips & Tricks'];
 
@@ -120,11 +119,11 @@ export default function Resources() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const filteredPosts = posts.filter(post => {
+  const filteredPosts = useMemo(() => posts.filter(post => {
     const matchesCategory = activeCategory === 'All' || post.category === activeCategory;
     const matchesSearch = post.title.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
-  });
+  }), [activeCategory, searchQuery]);
 
   const featuredPost = posts.find(p => p.featured);
 
