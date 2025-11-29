@@ -41,11 +41,11 @@ export default function HeroSection() {
                     Learn to build full-stack apps with AI, master prompt engineering, and get access to pro tools, templates, and a community of builders.
                   </p>
 
-                  <div className="space-y-2 text-gray-300 text-base">
-                    <p className="flex items-center gap-2"><span className="text-red-500">✔</span> Build full-stack apps with AI assistance</p>
-                    <p className="flex items-center gap-2"><span className="text-red-500">✔</span> WebApps, Desktop Apps, Mobile Apps</p>
-                    <p className="flex items-center gap-2"><span className="text-red-500">✔</span> Learn prompt engineering for developers</p>
-                    <p className="flex items-center gap-2"><span className="text-red-500">✔</span> Learn marketing strategies to grow your app user base</p>
+                  <div className="space-y-2 text-orange-400 text-base">
+                    <p className="flex items-center gap-2"><span>✔</span> Build full-stack apps with AI assistance</p>
+                    <p className="flex items-center gap-2"><span>✔</span> WebApps, Desktop Apps, Mobile Apps</p>
+                    <p className="flex items-center gap-2"><span>✔</span> Learn prompt engineering for developers</p>
+                    <p className="flex items-center gap-2"><span>✔</span> Learn marketing strategies to grow your app user base</p>
                   </div>
             
             <div className="flex flex-wrap gap-4 pt-4">
@@ -56,13 +56,13 @@ export default function HeroSection() {
                   </Button>
                 </a>
                 <Button
-                variant="outline"
-                className="border-0 bg-transparent text-red-500 hover:bg-red-500/10 px-8 py-6 text-lg rounded-lg"
-                onClick={() => setShowJoinModal(true)}>
+                                    variant="outline"
+                                    className="border-0 bg-transparent text-white hover:bg-red-500/10 px-8 py-6 text-lg rounded-lg"
+                                    onClick={() => setShowJoinModal(true)}>
 
-                                        <Play className="w-5 h-5 mr-2" />
-                                        Watch Intro
-                                      </Button>
+                                                            <Play className="w-5 h-5 mr-2 text-red-500" />
+                                                            Watch Intro
+                                                          </Button>
               </div>
 
 
