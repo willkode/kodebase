@@ -1,5 +1,6 @@
-import React from 'react';
-import { ChevronRight, MapPin, Clock, Users, ExternalLink, Video } from "lucide-react";
+import React, { useState } from 'react';
+import { ChevronRight, MapPin, Clock, Users, ExternalLink, Video, Bell, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const events = [
   {
@@ -75,6 +76,25 @@ const events = [
 ];
 
 export default function NextEvents() {
+  const [reminderModal, setReminderModal] = useState(null);
+  const [email, setEmail] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSetReminder = (event) => {
+    setReminderModal(event);
+    setEmail('');
+    setSubmitted(false);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSubmitted(true);
+    setTimeout(() => {
+      setReminderModal(null);
+      setSubmitted(false);
+    }, 2000);
+  };
+
   return (
     <section className="bg-[#0f1923] py-16 lg:py-24">
       <div className="container mx-auto px-6">
@@ -143,13 +163,84 @@ export default function NextEvents() {
               </div>
 
               {/* Action */}
-              <button className="hidden md:flex items-center gap-1 text-red-400 hover:text-red-300 transition-colors font-medium">
-                <ExternalLink className="w-4 h-4" />
-              </button>
+              <div className="flex items-center gap-3">
+                <button 
+                  onClick={() => handleSetReminder(event)}
+                  className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg text-sm font-medium transition-colors"
+                >
+                  <Bell className="w-4 h-4" />
+                  <span className="hidden sm:inline">Set Reminder</span>
+                </button>
+                <button className="hidden md:flex items-center gap-1 text-red-400 hover:text-red-300 transition-colors font-medium">
+                  <ExternalLink className="w-4 h-4" />
+                </button>
+              </div>
             </div>
           ))}
         </div>
       </div>
+
+      {/* Reminder Modal */}
+      {reminderModal && (
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-[#1a2332] rounded-2xl border border-gray-800 max-w-md w-full p-6 relative">
+            <button 
+              onClick={() => setReminderModal(null)}
+              className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            {submitted ? (
+              <div className="text-center py-8">
+                <div className="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Bell className="w-8 h-8 text-green-400" />
+                </div>
+                <h3 className="text-xl font-bold text-white mb-2">Reminder Set!</h3>
+                <p className="text-gray-400">We'll send you an email before the stream starts.</p>
+              </div>
+            ) : (
+              <>
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-12 h-12 bg-red-600/20 rounded-lg flex items-center justify-center">
+                    <Bell className="w-6 h-6 text-red-400" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-white">Set Reminder</h3>
+                    <p className="text-sm text-gray-400">{reminderModal.title}</p>
+                  </div>
+                </div>
+
+                <div className="bg-[#0f1923] rounded-lg p-4 mb-6">
+                  <div className="flex items-center gap-3 text-sm text-gray-300">
+                    <Clock className="w-4 h-4 text-red-400" />
+                    <span>{reminderModal.date} at {reminderModal.time}</span>
+                  </div>
+                  <div className="flex items-center gap-3 text-sm text-gray-300 mt-2">
+                    <MapPin className="w-4 h-4 text-red-400" />
+                    <span>{reminderModal.location}</span>
+                  </div>
+                </div>
+
+                <form onSubmit={handleSubmit}>
+                  <label className="block text-sm text-gray-400 mb-2">Email Address</label>
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="your@email.com"
+                    className="w-full bg-[#0f1923] border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-500 mb-4"
+                  />
+                  <Button type="submit" className="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-lg font-medium">
+                    Get Reminder
+                  </Button>
+                </form>
+              </>
+            )}
+          </div>
+        </div>
+      )}
     </section>
   );
 }
