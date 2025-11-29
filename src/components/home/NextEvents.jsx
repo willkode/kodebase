@@ -5,63 +5,73 @@ import { Button } from "@/components/ui/button";
 const events = [
   {
     id: 1,
-    title: "Live Build: SaaS Dashboard from Scratch",
+    title: "Weekly Live Build Stream",
     date: "Dec 3",
     time: "1:00 PM CST",
     location: "YouTube Live",
     attendees: "Join us live!",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
-    type: "Live Build"
+    type: "Live Stream"
   },
   {
     id: 2,
-    title: "Q&A: Ask Me Anything About Vibe Coding",
-    date: "Dec 6",
-    time: "2:00 PM CST",
-    location: "YouTube Live",
-    attendees: "Join us live!",
-    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=100&h=100&fit=crop",
-    type: "Q&A"
-  },
-  {
-    id: 3,
-    title: "Live Build: AI-Powered Task Manager",
+    title: "Weekly Live Build Stream",
     date: "Dec 10",
     time: "1:00 PM CST",
     location: "YouTube Live",
     attendees: "Join us live!",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
-    type: "Live Build"
+    type: "Live Stream"
   },
   {
-    id: 4,
-    title: "Q&A: Prompt Engineering Deep Dive",
-    date: "Dec 13",
-    time: "2:00 PM CST",
-    location: "YouTube Live",
-    attendees: "Join us live!",
-    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=100&h=100&fit=crop",
-    type: "Q&A"
-  },
-  {
-    id: 5,
-    title: "Live Build: E-commerce Storefront",
+    id: 3,
+    title: "Weekly Live Build Stream",
     date: "Dec 17",
     time: "1:00 PM CST",
     location: "YouTube Live",
     attendees: "Join us live!",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
-    type: "Live Build"
+    type: "Live Stream"
+  },
+  {
+    id: 4,
+    title: "Weekly Live Build Stream",
+    date: "Dec 24",
+    time: "1:00 PM CST",
+    location: "YouTube Live",
+    attendees: "Join us live!",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
+    type: "Live Stream"
+  },
+  {
+    id: 5,
+    title: "Weekly Live Build Stream",
+    date: "Dec 31",
+    time: "1:00 PM CST",
+    location: "YouTube Live",
+    attendees: "Join us live!",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
+    type: "Live Stream"
   },
   {
     id: 6,
-    title: "Q&A: Building Your First MVP",
-    date: "Dec 20",
-    time: "2:00 PM CST",
+    title: "Weekly Live Build Stream",
+    date: "Jan 7, 2026",
+    time: "1:00 PM CST",
     location: "YouTube Live",
     attendees: "Join us live!",
-    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=100&h=100&fit=crop",
-    type: "Q&A"
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
+    type: "Live Stream"
+  },
+  {
+    id: 7,
+    title: "Weekly Live Build Stream",
+    date: "Jan 14, 2026",
+    time: "1:00 PM CST",
+    location: "YouTube Live",
+    attendees: "Join us live!",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
+    type: "Live Stream"
   }
 ];
 
@@ -126,14 +136,10 @@ export default function NextEvents() {
               {/* Content */}
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1">
-                  <span className={`text-xs font-semibold px-2 py-0.5 rounded flex items-center gap-1 ${
-                                          event.type === 'Q&A' 
-                                            ? 'text-purple-400 bg-purple-400/10' 
-                                            : 'text-red-400 bg-red-400/10'
-                                        }`}>
-                                        <Video className="w-3 h-3" />
-                                        {event.type}
-                                      </span>
+                  <span className="text-xs font-semibold text-red-400 bg-red-400/10 px-2 py-0.5 rounded flex items-center gap-1">
+                    <Video className="w-3 h-3" />
+                    {event.type}
+                  </span>
                 </div>
                 <h3 className="font-bold text-white group-hover:text-red-400 transition-colors truncate">
                   {event.title}
