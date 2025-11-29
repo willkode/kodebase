@@ -4,23 +4,13 @@ import { ChevronRight, MapPin, Clock, Users, ExternalLink, Video } from "lucide-
 const events = [
   {
     id: 1,
-    title: "Live Build: E-commerce Dashboard",
-    date: "Dec 20",
-    time: "7:00 PM EST",
+    title: "Weekly Live Build Stream",
+    date: "Every Wednesday",
+    time: "1:00 PM CST",
     location: "YouTube Live",
-    attendees: "2.1K interested",
+    attendees: "Join us weekly!",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
     type: "Live Stream"
-  },
-  {
-    id: 4,
-    title: "New Year Coding Marathon",
-    date: "Jan 1",
-    time: "12:00 PM EST",
-    location: "YouTube Live",
-    attendees: "5K+ expected",
-    image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=100&h=100&fit=crop",
-    type: "Marathon"
   }
 ];
 
