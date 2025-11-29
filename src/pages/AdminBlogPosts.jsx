@@ -32,6 +32,7 @@ export default function AdminBlogPosts() {
     categories: [],
     tags: '',
     prompt: '',
+    content: '',
     featured_image: '',
     status: 'draft'
   });
@@ -118,18 +119,21 @@ Return ONLY the HTML content for the article body (not including title or metada
   const handleSubmit = async (e) => {
     e.preventDefault();
     
-    const generated = await generateContent();
-    
     const slug = generateSlug(formData.title);
-    const postData = {
+    let postData = {
       ...formData,
       slug,
       tags: formData.tags.split(',').map(t => t.trim()).filter(Boolean),
-      content: generated.content,
-      excerpt: generated.excerpt,
-      read_time: generated.read_time,
       author: 'Will Kode'
     };
+
+    // Only generate content if no content was provided
+    if (!formData.content.trim()) {
+      const generated = await generateContent();
+      postData.content = generated.content;
+      postData.excerpt = generated.excerpt;
+      postData.read_time = generated.read_time;
+    }
 
     if (editingPost) {
       updateMutation.mutate({ id: editingPost.id, data: postData });
@@ -146,6 +150,7 @@ Return ONLY the HTML content for the article body (not including title or metada
         categories: post.categories || [],
         tags: Array.isArray(post.tags) ? post.tags.join(', ') : '',
         prompt: post.prompt || '',
+        content: post.content || '',
         featured_image: post.featured_image || '',
         status: post.status || 'draft'
       });
@@ -156,6 +161,7 @@ Return ONLY the HTML content for the article body (not including title or metada
         categories: [],
         tags: '',
         prompt: '',
+        content: '',
         featured_image: '',
         status: 'draft'
       });
@@ -333,8 +339,18 @@ Return ONLY the HTML content for the article body (not including title or metada
                   value={formData.prompt}
                   onChange={(e) => setFormData({ ...formData, prompt: e.target.value })}
                   placeholder="Write detailed instructions for how the AI should generate this blog post. Include key points, tone, examples to use, structure, etc."
-                  className="bg-[#0a0e17] border-gray-700 text-white min-h-[150px]"
+                  className="bg-[#0a0e17] border-gray-700 text-white min-h-[100px]"
                   required
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">Content (HTML)</label>
+                <Textarea
+                  value={formData.content}
+                  onChange={(e) => setFormData({ ...formData, content: e.target.value })}
+                  placeholder="Paste your article content here (HTML format). Leave empty to use AI generation."
+                  className="bg-[#0a0e17] border-gray-700 text-white min-h-[200px] font-mono text-sm"
                 />
               </div>
 
