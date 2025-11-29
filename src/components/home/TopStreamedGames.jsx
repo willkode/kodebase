@@ -1,5 +1,5 @@
-import React from 'react';
-import { ChevronRight, Play, Clock } from "lucide-react";
+import React, { useState } from 'react';
+import { ChevronRight, Play, Clock, BookOpen } from "lucide-react";
 
 const videos = [
   {
@@ -49,7 +49,57 @@ const videos = [
   }
 ];
 
+const posts = [
+  {
+    id: 1,
+    title: "The Complete Guide to Vibe Coding in 2024",
+    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=300&h=400&fit=crop",
+    readTime: "15 min",
+    views: "5.2K",
+    category: "Guide",
+    color: "from-red-500 to-rose-500"
+  },
+  {
+    id: 2,
+    title: "Top 10 AI Coding Tools You Should Know",
+    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=300&h=400&fit=crop",
+    readTime: "8 min",
+    views: "3.1K",
+    category: "Tools",
+    color: "from-blue-500 to-cyan-500"
+  },
+  {
+    id: 3,
+    title: "From Zero to SaaS: A Beginner's Journey",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=300&h=400&fit=crop",
+    readTime: "12 min",
+    views: "4.7K",
+    category: "Tutorial",
+    color: "from-green-500 to-emerald-500"
+  },
+  {
+    id: 4,
+    title: "Mastering AI Prompts for Developers",
+    image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=300&h=400&fit=crop",
+    readTime: "10 min",
+    views: "2.8K",
+    category: "Tips",
+    color: "from-orange-500 to-amber-500"
+  },
+  {
+    id: 5,
+    title: "Building Your First MVP with AI",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=300&h=400&fit=crop",
+    readTime: "20 min",
+    views: "6.1K",
+    category: "Guide",
+    color: "from-purple-500 to-pink-500"
+  }
+];
+
 export default function TopStreamedGames() {
+  const [activeTab, setActiveTab] = useState('videos');
+
   return (
     <section className="bg-[#0a0e17] py-16 lg:py-24">
       <div className="container mx-auto px-6">
@@ -61,67 +111,163 @@ export default function TopStreamedGames() {
               LATEST CONTENT
             </div>
             <h2 className="text-3xl lg:text-4xl font-bold text-white">
-              Recent Videos
+              Recent {activeTab === 'videos' ? 'Videos' : 'Blog Posts'}
             </h2>
           </div>
-          <button className="hidden md:flex items-center gap-2 text-red-400 hover:text-red-300 transition-colors font-medium">
-            View All Videos
-            <ChevronRight className="w-5 h-5" />
+          <div className="flex items-center gap-4">
+            {/* Tabs */}
+            <div className="hidden md:flex items-center bg-[#1a2332] rounded-lg p-1 border border-gray-800/50">
+              <button
+                onClick={() => setActiveTab('videos')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${
+                  activeTab === 'videos' 
+                    ? 'bg-red-600 text-white' 
+                    : 'text-gray-400 hover:text-white'
+                }`}
+              >
+                <Play className="w-4 h-4" />
+                Videos
+              </button>
+              <button
+                onClick={() => setActiveTab('posts')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${
+                  activeTab === 'posts' 
+                    ? 'bg-red-600 text-white' 
+                    : 'text-gray-400 hover:text-white'
+                }`}
+              >
+                <BookOpen className="w-4 h-4" />
+                Blog
+              </button>
+            </div>
+            <button className="hidden md:flex items-center gap-2 text-red-400 hover:text-red-300 transition-colors font-medium">
+              View All
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Tabs */}
+        <div className="flex md:hidden items-center bg-[#1a2332] rounded-lg p-1 border border-gray-800/50 mb-6">
+          <button
+            onClick={() => setActiveTab('videos')}
+            className={`flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${
+              activeTab === 'videos' 
+                ? 'bg-red-600 text-white' 
+                : 'text-gray-400 hover:text-white'
+            }`}
+          >
+            <Play className="w-4 h-4" />
+            Videos
+          </button>
+          <button
+            onClick={() => setActiveTab('posts')}
+            className={`flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${
+              activeTab === 'posts' 
+                ? 'bg-red-600 text-white' 
+                : 'text-gray-400 hover:text-white'
+            }`}
+          >
+            <BookOpen className="w-4 h-4" />
+            Blog
           </button>
         </div>
 
         {/* Videos Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-6">
-          {videos.map((video) => (
-            <div 
-              key={video.id}
-              className="group relative rounded-xl overflow-hidden bg-[#1a2332] border border-gray-800/50 hover:border-red-500/50 transition-all hover:scale-105 hover:shadow-xl hover:shadow-red-500/10 cursor-pointer"
-            >
-              <div className="aspect-[3/4] relative">
-                <img 
-                  src={video.image}
-                  alt={video.title}
-                  className="w-full h-full object-cover"
-                />
-                {/* Gradient overlay */}
-                <div className={`absolute inset-0 bg-gradient-to-t ${video.color} opacity-0 group-hover:opacity-30 transition-opacity`}></div>
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0e17] via-transparent to-transparent"></div>
-                
-                {/* Play button overlay */}
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                  <div className="w-14 h-14 bg-red-600/90 rounded-full flex items-center justify-center">
-                    <Play className="w-6 h-6 text-white fill-white ml-1" />
+        {activeTab === 'videos' && (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-6">
+            {videos.map((video) => (
+              <div 
+                key={video.id}
+                className="group relative rounded-xl overflow-hidden bg-[#1a2332] border border-gray-800/50 hover:border-red-500/50 transition-all hover:scale-105 hover:shadow-xl hover:shadow-red-500/10 cursor-pointer"
+              >
+                <div className="aspect-[3/4] relative">
+                  <img 
+                    src={video.image}
+                    alt={video.title}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className={`absolute inset-0 bg-gradient-to-t ${video.color} opacity-0 group-hover:opacity-30 transition-opacity`}></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0e17] via-transparent to-transparent"></div>
+                  
+                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="w-14 h-14 bg-red-600/90 rounded-full flex items-center justify-center">
+                      <Play className="w-6 h-6 text-white fill-white ml-1" />
+                    </div>
+                  </div>
+                  
+                  <div className="absolute top-3 right-3 bg-black/70 text-white text-xs font-medium px-2 py-1 rounded flex items-center gap-1">
+                    <Clock className="w-3 h-3" />
+                    {video.duration}
+                  </div>
+                  
+                  <div className="absolute top-3 left-3 bg-red-600/90 text-white text-xs font-bold px-2 py-1 rounded">
+                    {video.category}
                   </div>
                 </div>
                 
-                {/* Duration badge */}
-                <div className="absolute top-3 right-3 bg-black/70 text-white text-xs font-medium px-2 py-1 rounded flex items-center gap-1">
-                  <Clock className="w-3 h-3" />
-                  {video.duration}
+                <div className="p-4">
+                  <h3 className="font-bold text-white mb-2 group-hover:text-red-400 transition-colors line-clamp-2">
+                    {video.title}
+                  </h3>
+                  <div className="flex items-center gap-2 text-xs text-gray-500">
+                    <span>{video.views} views</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Blog Posts Grid */}
+        {activeTab === 'posts' && (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-6">
+            {posts.map((post) => (
+              <div 
+                key={post.id}
+                className="group relative rounded-xl overflow-hidden bg-[#1a2332] border border-gray-800/50 hover:border-red-500/50 transition-all hover:scale-105 hover:shadow-xl hover:shadow-red-500/10 cursor-pointer"
+              >
+                <div className="aspect-[3/4] relative">
+                  <img 
+                    src={post.image}
+                    alt={post.title}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className={`absolute inset-0 bg-gradient-to-t ${post.color} opacity-0 group-hover:opacity-30 transition-opacity`}></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0e17] via-transparent to-transparent"></div>
+                  
+                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="w-14 h-14 bg-red-600/90 rounded-full flex items-center justify-center">
+                      <BookOpen className="w-6 h-6 text-white" />
+                    </div>
+                  </div>
+                  
+                  <div className="absolute top-3 right-3 bg-black/70 text-white text-xs font-medium px-2 py-1 rounded flex items-center gap-1">
+                    <BookOpen className="w-3 h-3" />
+                    {post.readTime}
+                  </div>
+                  
+                  <div className="absolute top-3 left-3 bg-red-600/90 text-white text-xs font-bold px-2 py-1 rounded">
+                    {post.category}
+                  </div>
                 </div>
                 
-                {/* Category badge */}
-                <div className="absolute top-3 left-3 bg-red-600/90 text-white text-xs font-bold px-2 py-1 rounded">
-                  {video.category}
+                <div className="p-4">
+                  <h3 className="font-bold text-white mb-2 group-hover:text-red-400 transition-colors line-clamp-2">
+                    {post.title}
+                  </h3>
+                  <div className="flex items-center gap-2 text-xs text-gray-500">
+                    <span>{post.views} views</span>
+                  </div>
                 </div>
               </div>
-              
-              {/* Content */}
-              <div className="p-4">
-                <h3 className="font-bold text-white mb-2 group-hover:text-red-400 transition-colors line-clamp-2">
-                  {video.title}
-                </h3>
-                <div className="flex items-center gap-2 text-xs text-gray-500">
-                  <span>{video.views} views</span>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
 
         {/* Mobile view all */}
         <button className="md:hidden w-full mt-6 flex items-center justify-center gap-2 text-red-400 hover:text-red-300 transition-colors font-medium py-3 border border-red-500/30 rounded-lg">
-          View All Videos
+          View All {activeTab === 'videos' ? 'Videos' : 'Posts'}
           <ChevronRight className="w-5 h-5" />
         </button>
       </div>
