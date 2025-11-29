@@ -1,0 +1,371 @@
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { createPageUrl } from '../utils';
+import { base44 } from '@/api/base44Client';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { ArrowLeft, Plus, Pencil, Trash2, Eye, Loader2 } from 'lucide-react';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+const categoryOptions = ['Guides', 'Tutorials', 'Tips & Tricks', 'Case Studies', 'Mindset', 'Tools'];
+
+export default function AdminBlogPosts() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingPost, setEditingPost] = useState(null);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [formData, setFormData] = useState({
+    title: '',
+    categories: [],
+    tags: '',
+    prompt: '',
+    featured_image: '',
+    status: 'draft'
+  });
+
+  const queryClient = useQueryClient();
+
+  const { data: posts = [], isLoading } = useQuery({
+    queryKey: ['blogPosts'],
+    queryFn: () => base44.entities.BlogPost.list('-created_date'),
+  });
+
+  const createMutation = useMutation({
+    mutationFn: (data) => base44.entities.BlogPost.create(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['blogPosts'] });
+      closeModal();
+    },
+  });
+
+  const updateMutation = useMutation({
+    mutationFn: ({ id, data }) => base44.entities.BlogPost.update(id, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['blogPosts'] });
+      closeModal();
+    },
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: (id) => base44.entities.BlogPost.delete(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['blogPosts'] });
+    },
+  });
+
+  const generateSlug = (title) => {
+    return title
+      .toLowerCase()
+      .replace(/[^a-z0-9\s-]/g, '')
+      .replace(/\s+/g, '-')
+      .replace(/-+/g, '-')
+      .trim();
+  };
+
+  const generateContent = async () => {
+    setIsGenerating(true);
+    try {
+      const result = await base44.integrations.Core.InvokeLLM({
+        prompt: `You are writing a blog post for KodeBase, a platform teaching "vibe coding" - building apps fast with AI assistance.
+
+Title: ${formData.title}
+Categories: ${formData.categories.join(', ')}
+Tags: ${formData.tags}
+
+Author Instructions:
+${formData.prompt}
+
+Write engaging, conversational content in HTML format. Use:
+- <h2> for main sections with emoji icons
+- <p> for paragraphs with proper styling classes
+- <div> blocks for callouts, tips, and examples
+- Include practical examples and actionable advice
+- Keep the tone fun, energetic, and encouraging
+- Use analogies and real-world examples
+
+The content should feel like it's written by Will Kode - a 30-year developer who keeps things real and practical.
+
+Return ONLY the HTML content for the article body (not including title or metadata).`,
+        response_json_schema: {
+          type: "object",
+          properties: {
+            content: { type: "string", description: "The HTML content of the blog post" },
+            excerpt: { type: "string", description: "A 1-2 sentence summary for previews" },
+            read_time: { type: "string", description: "Estimated read time like '10 min read'" }
+          }
+        }
+      });
+
+      return result;
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    
+    const generated = await generateContent();
+    
+    const slug = generateSlug(formData.title);
+    const postData = {
+      ...formData,
+      slug,
+      tags: formData.tags.split(',').map(t => t.trim()).filter(Boolean),
+      content: generated.content,
+      excerpt: generated.excerpt,
+      read_time: generated.read_time,
+      author: 'Will Kode'
+    };
+
+    if (editingPost) {
+      updateMutation.mutate({ id: editingPost.id, data: postData });
+    } else {
+      createMutation.mutate(postData);
+    }
+  };
+
+  const openModal = (post = null) => {
+    if (post) {
+      setEditingPost(post);
+      setFormData({
+        title: post.title,
+        categories: post.categories || [],
+        tags: Array.isArray(post.tags) ? post.tags.join(', ') : '',
+        prompt: post.prompt || '',
+        featured_image: post.featured_image || '',
+        status: post.status || 'draft'
+      });
+    } else {
+      setEditingPost(null);
+      setFormData({
+        title: '',
+        categories: [],
+        tags: '',
+        prompt: '',
+        featured_image: '',
+        status: 'draft'
+      });
+    }
+    setIsModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setEditingPost(null);
+  };
+
+  const toggleCategory = (category) => {
+    setFormData(prev => ({
+      ...prev,
+      categories: prev.categories.includes(category)
+        ? prev.categories.filter(c => c !== category)
+        : [...prev.categories, category]
+    }));
+  };
+
+  return (
+    <div className="bg-[#0a0e17] min-h-screen py-12">
+      <div className="container mx-auto px-6">
+        <div className="flex items-center justify-between mb-8">
+          <div className="flex items-center gap-4">
+            <Link to={createPageUrl('Admin')} className="text-gray-400 hover:text-white">
+              <ArrowLeft className="w-5 h-5" />
+            </Link>
+            <h1 className="text-3xl font-bold text-white">Blog Posts</h1>
+          </div>
+          <Button onClick={() => openModal()} className="bg-red-600 hover:bg-red-700 text-white">
+            <Plus className="w-4 h-4 mr-2" />
+            New Post
+          </Button>
+        </div>
+
+        {isLoading ? (
+          <div className="flex items-center justify-center py-12">
+            <Loader2 className="w-8 h-8 text-red-500 animate-spin" />
+          </div>
+        ) : (
+          <div className="bg-[#1a2332] rounded-xl border border-gray-800 overflow-hidden">
+            <table className="w-full">
+              <thead className="bg-[#0f1520] border-b border-gray-800">
+                <tr>
+                  <th className="text-left text-gray-400 font-medium px-6 py-4">Title</th>
+                  <th className="text-left text-gray-400 font-medium px-6 py-4">Categories</th>
+                  <th className="text-left text-gray-400 font-medium px-6 py-4">Status</th>
+                  <th className="text-left text-gray-400 font-medium px-6 py-4">Date</th>
+                  <th className="text-right text-gray-400 font-medium px-6 py-4">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {posts.map((post) => (
+                  <tr key={post.id} className="border-b border-gray-800/50 hover:bg-[#0f1520]/50">
+                    <td className="px-6 py-4">
+                      <span className="text-white font-medium">{post.title}</span>
+                    </td>
+                    <td className="px-6 py-4">
+                      <div className="flex gap-1 flex-wrap">
+                        {post.categories?.map((cat) => (
+                          <span key={cat} className="bg-red-500/20 text-red-400 text-xs px-2 py-1 rounded">
+                            {cat}
+                          </span>
+                        ))}
+                      </div>
+                    </td>
+                    <td className="px-6 py-4">
+                      <span className={`text-xs px-2 py-1 rounded ${
+                        post.status === 'published' 
+                          ? 'bg-green-500/20 text-green-400' 
+                          : 'bg-yellow-500/20 text-yellow-400'
+                      }`}>
+                        {post.status}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 text-gray-400 text-sm">
+                      {new Date(post.created_date).toLocaleDateString()}
+                    </td>
+                    <td className="px-6 py-4">
+                      <div className="flex items-center justify-end gap-2">
+                        <Link to={createPageUrl(`resources/${post.slug}`)}>
+                          <Button variant="ghost" size="sm" className="text-gray-400 hover:text-white">
+                            <Eye className="w-4 h-4" />
+                          </Button>
+                        </Link>
+                        <Button variant="ghost" size="sm" className="text-gray-400 hover:text-white" onClick={() => openModal(post)}>
+                          <Pencil className="w-4 h-4" />
+                        </Button>
+                        <Button variant="ghost" size="sm" className="text-gray-400 hover:text-red-400" onClick={() => deleteMutation.mutate(post.id)}>
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+                {posts.length === 0 && (
+                  <tr>
+                    <td colSpan={5} className="px-6 py-12 text-center text-gray-500">
+                      No blog posts yet. Create your first one!
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+          <DialogContent className="bg-[#1a2332] border-gray-800 text-white max-w-2xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>{editingPost ? 'Edit Blog Post' : 'Create Blog Post'}</DialogTitle>
+            </DialogHeader>
+            
+            <form onSubmit={handleSubmit} className="space-y-6 mt-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">Title</label>
+                <Input
+                  value={formData.title}
+                  onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                  placeholder="The Ultimate Guide to..."
+                  className="bg-[#0a0e17] border-gray-700 text-white"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">Categories</label>
+                <div className="flex flex-wrap gap-2">
+                  {categoryOptions.map((cat) => (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => toggleCategory(cat)}
+                      className={`px-3 py-1.5 rounded-lg text-sm transition-colors ${
+                        formData.categories.includes(cat)
+                          ? 'bg-red-600 text-white'
+                          : 'bg-[#0a0e17] text-gray-400 hover:text-white border border-gray-700'
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">Tags (comma separated)</label>
+                <Input
+                  value={formData.tags}
+                  onChange={(e) => setFormData({ ...formData, tags: e.target.value })}
+                  placeholder="vibe coding, mvp, beginner"
+                  className="bg-[#0a0e17] border-gray-700 text-white"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">Featured Image URL</label>
+                <Input
+                  value={formData.featured_image}
+                  onChange={(e) => setFormData({ ...formData, featured_image: e.target.value })}
+                  placeholder="https://images.unsplash.com/..."
+                  className="bg-[#0a0e17] border-gray-700 text-white"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">Content Generation Prompt</label>
+                <Textarea
+                  value={formData.prompt}
+                  onChange={(e) => setFormData({ ...formData, prompt: e.target.value })}
+                  placeholder="Write detailed instructions for how the AI should generate this blog post. Include key points, tone, examples to use, structure, etc."
+                  className="bg-[#0a0e17] border-gray-700 text-white min-h-[150px]"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">Status</label>
+                <Select value={formData.status} onValueChange={(value) => setFormData({ ...formData, status: value })}>
+                  <SelectTrigger className="bg-[#0a0e17] border-gray-700 text-white">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="bg-[#1a2332] border-gray-700">
+                    <SelectItem value="draft">Draft</SelectItem>
+                    <SelectItem value="published">Published</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="flex justify-end gap-3 pt-4">
+                <Button type="button" variant="ghost" onClick={closeModal} className="text-gray-400">
+                  Cancel
+                </Button>
+                <Button type="submit" className="bg-red-600 hover:bg-red-700 text-white" disabled={isGenerating}>
+                  {isGenerating ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Generating...
+                    </>
+                  ) : (
+                    editingPost ? 'Update Post' : 'Generate & Create'
+                  )}
+                </Button>
+              </div>
+            </form>
+          </DialogContent>
+        </Dialog>
+      </div>
+    </div>
+  );
+}
