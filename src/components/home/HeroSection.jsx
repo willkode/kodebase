@@ -31,10 +31,12 @@ export default function HeroSection() {
                   <span className="text-sm text-red-300">Hosted by: Will Kode</span>
                 </div>
 
-                <h1 className="text-4xl lg:text-5xl font-black leading-tight">
-                    <span className="text-white">Master the Art of </span>
-                    <span className="text-red-500">Vibe Coding</span>
+                <h1 className="text-4xl lg:text-5xl font-black leading-tight text-white">
+                    Master the Art of
                   </h1>
+                  <h2 className="text-4xl lg:text-5xl font-black leading-tight text-red-500">
+                    Vibe Coding
+                  </h2>
 
                   <p className="text-gray-300 text-lg max-w-lg leading-relaxed">
                     Learn to build full-stack apps with AI, master prompt engineering, and get access to pro tools, templates, and a community of builders.
