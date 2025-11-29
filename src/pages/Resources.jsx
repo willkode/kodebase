@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
 import { Button } from "@/components/ui/button";
-import { Search, Clock, ArrowRight, BookOpen } from "lucide-react";
+import { Search, Clock, ArrowRight, BookOpen, Calendar, Zap } from "lucide-react";
 
 const categories = ['All', 'Tutorials', 'Guides', 'Case Studies', 'Tips & Tricks'];
 
@@ -17,7 +17,9 @@ const posts = [
     date: "Nov 29, 2024",
     readTime: "25 min read",
     featured: true,
-    slug: "the-ultimate-guide-for-beginning-your-vibe-coding-journey"
+    slug: "the-ultimate-guide-for-beginning-your-vibe-coding-journey",
+    series: "30 Day Vibe Coding Challenge",
+    day: 1
   },
   {
     id: 1,
@@ -28,7 +30,9 @@ const posts = [
     author: "Will Kode",
     date: "Nov 30, 2024",
     readTime: "20 min read",
-    slug: "the-vibe-coding-mindset-build-fast-dont-overthink"
+    slug: "the-vibe-coding-mindset-build-fast-dont-overthink",
+    series: "30 Day Vibe Coding Challenge",
+    day: 2
   },
   {
     id: 7,
@@ -39,7 +43,9 @@ const posts = [
     author: "Will Kode",
     date: "Dec 1, 2024",
     readTime: "25 min read",
-    slug: "the-complete-guide-to-choosing-your-mvp-tech-stack"
+    slug: "the-complete-guide-to-choosing-your-mvp-tech-stack",
+    series: "30 Day Vibe Coding Challenge",
+    day: 3
   },
   {
     id: 8,
@@ -50,7 +56,9 @@ const posts = [
     author: "Will Kode",
     date: "Dec 2, 2024",
     readTime: "20 min read",
-    slug: "how-to-create-your-first-mvp-roadmap"
+    slug: "how-to-create-your-first-mvp-roadmap",
+    series: "30 Day Vibe Coding Challenge",
+    day: 4
   },
   {
     id: 9,
@@ -61,7 +69,9 @@ const posts = [
     author: "Will Kode",
     date: "Dec 3, 2024",
     readTime: "25 min read",
-    slug: "essential-tools-every-new-builder-should-have"
+    slug: "essential-tools-every-new-builder-should-have",
+    series: "30 Day Vibe Coding Challenge",
+    day: 5
   },
   {
     id: 2,
