@@ -66,6 +66,18 @@ const posts = [
     slug: "how-to-create-your-first-mvp-roadmap",
     date: "2024-12-02",
     type: "post"
+  },
+  {
+    id: 4,
+    title: "Essential Tools Every New Builder Should Have",
+    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=300&h=400&fit=crop",
+    readTime: "25 min",
+    views: 3800,
+    category: "Tools",
+    color: "from-orange-500 to-amber-500",
+    slug: "essential-tools-every-new-builder-should-have",
+    date: "2024-12-03",
+    type: "post"
   }
 ];
 

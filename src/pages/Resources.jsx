@@ -53,6 +53,17 @@ const posts = [
     slug: "how-to-create-your-first-mvp-roadmap"
   },
   {
+    id: 9,
+    title: "Essential Tools Every New Builder Should Have (The KodeBase Builder Toolkit)",
+    excerpt: "The Complete Beginner-Friendly, ADHD-Safe, No-Jargon Guide to Building Fast, Smooth, and Organized.",
+    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=500&fit=crop",
+    category: "Tools",
+    author: "Will Kode",
+    date: "Dec 3, 2024",
+    readTime: "25 min read",
+    slug: "essential-tools-every-new-builder-should-have"
+  },
+  {
     id: 2,
     title: "10 Prompt Engineering Tips for Developers",
     excerpt: "Master the art of writing effective prompts to get better results from AI coding assistants.",
