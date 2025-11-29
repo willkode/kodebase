@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
 import { Button } from "@/components/ui/button";
-import { Search, Clock, User, ArrowRight, BookOpen } from "lucide-react";
+import { Search, Clock, ArrowRight, BookOpen } from "lucide-react";
 
 const categories = ['All', 'Tutorials', 'Guides', 'Case Studies', 'Tips & Tricks'];
 
