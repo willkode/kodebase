@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Play } from "lucide-react";
+import StreamReminderModal from './StreamReminderModal';
 
 export default function LiveCountdown() {
+  const [showReminderModal, setShowReminderModal] = useState(false);
   const [timeLeft, setTimeLeft] = useState({
     days: 23,
     hours: 14,
@@ -82,8 +84,8 @@ export default function LiveCountdown() {
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-red-400 text-sm font-medium">Upcoming Stream</span>
               </div>
-              <h3 className="text-xl lg:text-2xl font-bold text-white">Vibe Coding: Build a SaaS App</h3>
-              <p className="text-gray-400 text-sm">Live coding session with AI tools</p>
+              <h3 className="text-xl lg:text-2xl font-bold text-white">Fundamentals of Vibe Coding</h3>
+                              <p className="text-gray-400 text-sm">Lesson #1 — 30-Day Vibe Coding Challenge</p>
             </div>
           </div>
 
@@ -99,11 +101,19 @@ export default function LiveCountdown() {
           </div>
 
           {/* Notify button */}
-          <button className="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg font-semibold transition-all hover:shadow-lg hover:shadow-red-500/25 whitespace-nowrap">
-            🔔 Set Reminder
-          </button>
-        </div>
-      </div>
-    </section>
-  );
-}
+                      <button 
+                        onClick={() => setShowReminderModal(true)}
+                        className="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg font-semibold transition-all hover:shadow-lg hover:shadow-red-500/25 whitespace-nowrap"
+                      >
+                        🔔 Set Reminder
+                      </button>
+                    </div>
+                  </div>
+
+                  <StreamReminderModal 
+                    isOpen={showReminderModal} 
+                    onClose={() => setShowReminderModal(false)} 
+                  />
+                </section>
+              );
+            }
