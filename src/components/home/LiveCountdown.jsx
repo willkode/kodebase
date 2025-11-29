@@ -4,12 +4,26 @@ import StreamReminderModal from './StreamReminderModal';
 
 export default function LiveCountdown() {
   const [showReminderModal, setShowReminderModal] = useState(false);
-  const [timeLeft, setTimeLeft] = useState({
-    days: 23,
-    hours: 14,
-    minutes: 59,
-    seconds: 25
-  });
+  // Target date: December 3, 2025 at 1:00 PM CST (UTC-6)
+  const targetDate = new Date('2025-12-03T19:00:00Z'); // 1 PM CST = 7 PM UTC
+
+  const calculateTimeLeft = () => {
+    const now = new Date();
+    const difference = targetDate - now;
+    
+    if (difference <= 0) {
+      return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+    }
+    
+    return {
+      days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+      hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+      minutes: Math.floor((difference / (1000 * 60)) % 60),
+      seconds: Math.floor((difference / 1000) % 60)
+    };
+  };
+
+  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft);
   const [flash, setFlash] = useState({
     days: false,
     hours: false,
@@ -20,42 +34,24 @@ export default function LiveCountdown() {
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setTimeLeft(prev => {
-        let { days, hours, minutes, seconds } = prev;
-        const newFlash = { days: false, hours: false, minutes: false, seconds: true };
-        
-        seconds--;
-        if (seconds < 0) {
-          seconds = 59;
-          minutes--;
-          newFlash.minutes = true;
-        }
-        if (minutes < 0) {
-          minutes = 59;
-          hours--;
-          newFlash.hours = true;
-        }
-        if (hours < 0) {
-          hours = 23;
-          days--;
-          newFlash.days = true;
-        }
-        if (days < 0) {
-          days = 0;
-          hours = 0;
-          minutes = 0;
-          seconds = 0;
-        }
-        
-        setFlash(newFlash);
-        setTimeout(() => setFlash({ days: false, hours: false, minutes: false, seconds: false }), 300);
-        
-        return { days, hours, minutes, seconds };
-      });
+      const prev = timeLeft;
+      const newTime = calculateTimeLeft();
+      
+      const newFlash = {
+        days: newTime.days !== prev.days,
+        hours: newTime.hours !== prev.hours,
+        minutes: newTime.minutes !== prev.minutes,
+        seconds: newTime.seconds !== prev.seconds
+      };
+      
+      setFlash(newFlash);
+      setTimeout(() => setFlash({ days: false, hours: false, minutes: false, seconds: false }), 300);
+      
+      setTimeLeft(newTime);
     }, 1000);
 
     return () => clearInterval(timer);
-  }, []);
+  }, [timeLeft]);
 
   const TimeBox = ({ value, label, isFlashing }) => (
     <div className="text-center">
