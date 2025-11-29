@@ -89,7 +89,7 @@ export default function ProMembership() {
             <span className="bg-gradient-to-r from-red-400 to-rose-400 bg-clip-text text-transparent"> Tools</span>
           </h2>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            Get access to specialized tools designed to supercharge your vibe coding journey for just $15/mo
+            Get access to specialized tools designed to supercharge your vibe coding journey for just <span className="text-red-400 font-semibold">$15/mo</span>
           </p>
         </div>
 
