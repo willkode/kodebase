@@ -34,7 +34,7 @@ const plans = [
   {
     name: 'Pro',
     tagline: 'Full platform access for professionals',
-    price: '$5',
+    price: '$15',
     period: '/ per month',
     buttonText: 'Start Pro Membership',
     buttonStyle: 'bg-red-600 hover:bg-red-700',
