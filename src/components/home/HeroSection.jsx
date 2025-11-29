@@ -31,12 +31,12 @@ export default function HeroSection() {
                   <span className="text-sm text-red-300">Hosted by: Will Kode</span>
                 </div>
 
-                <h1 className="text-4xl lg:text-5xl font-black leading-tight">
-                    <span className="text-white">Build and Market Apps Like a Pro —</span>
-                    <span className="block bg-gradient-to-r from-red-400 via-red-500 to-rose-400 bg-clip-text text-transparent">
-                      Guided by Someone Who's Done It for Decades
-                    </span>
+                <h1 className="text-4xl lg:text-5xl font-black leading-tight text-white">
+                    Build and Market Apps Like a Pro —
                   </h1>
+                  <h2 className="text-3xl lg:text-4xl font-black bg-gradient-to-r from-red-400 via-red-500 to-rose-400 bg-clip-text text-transparent">
+                    Guided by Someone Who's Done It for Decades
+                  </h2>
 
                   <p className="text-gray-300 text-lg max-w-lg leading-relaxed">
                     I've spent 28 years building software and 16 years mastering marketing. Now I'm teaching everything I know — the shortcuts, the mistakes, the wins, and the exact blueprints I use today to build production apps at record speed.
