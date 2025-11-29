@@ -21,12 +21,15 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-const categoryOptions = ['Guides', 'Tutorials', 'Tips & Tricks', 'Case Studies', 'Mindset', 'Tools'];
+const defaultCategoryOptions = ['Guides', 'Tutorials', 'Tips & Tricks', 'Case Studies', 'Mindset', 'Tools'];
 
 export default function AdminBlogPosts() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingPost, setEditingPost] = useState(null);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [categoryOptions, setCategoryOptions] = useState(defaultCategoryOptions);
+  const [newCategory, setNewCategory] = useState('');
+  const [showAddCategory, setShowAddCategory] = useState(false);
   const [formData, setFormData] = useState({
     title: '',
     categories: [],
@@ -311,6 +314,51 @@ Return ONLY the HTML content for the article body (not including title or metada
                     </button>
                   ))}
                 </div>
+                {!showAddCategory ? (
+                  <button
+                    type="button"
+                    onClick={() => setShowAddCategory(true)}
+                    className="text-red-400 hover:text-red-300 text-sm mt-3 flex items-center gap-1"
+                  >
+                    <Plus className="w-3 h-3" /> Add new category
+                  </button>
+                ) : (
+                  <div className="flex gap-2 mt-3">
+                    <Input
+                      value={newCategory}
+                      onChange={(e) => setNewCategory(e.target.value)}
+                      placeholder="New category name"
+                      className="bg-[#0a0e17] border-gray-700 text-white text-sm h-8"
+                    />
+                    <Button
+                      type="button"
+                      size="sm"
+                      className="bg-red-600 hover:bg-red-700 text-white h-8"
+                      onClick={() => {
+                        if (newCategory.trim() && !categoryOptions.includes(newCategory.trim())) {
+                          setCategoryOptions([...categoryOptions, newCategory.trim()]);
+                          toggleCategory(newCategory.trim());
+                        }
+                        setNewCategory('');
+                        setShowAddCategory(false);
+                      }}
+                    >
+                      Add
+                    </Button>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="ghost"
+                      className="text-gray-400 h-8"
+                      onClick={() => {
+                        setNewCategory('');
+                        setShowAddCategory(false);
+                      }}
+                    >
+                      Cancel
+                    </Button>
+                  </div>
+                )}
               </div>
 
               <div>

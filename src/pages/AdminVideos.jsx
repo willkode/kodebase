@@ -20,11 +20,14 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-const categoryOptions = ['Project Build', 'Fundamentals', 'Live Build', 'Reviews', 'Tips & Tricks', 'Tutorial'];
+const defaultCategoryOptions = ['Project Build', 'Fundamentals', 'Live Build', 'Reviews', 'Tips & Tricks', 'Tutorial'];
 
 export default function AdminVideos() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingVideo, setEditingVideo] = useState(null);
+  const [categoryOptions, setCategoryOptions] = useState(defaultCategoryOptions);
+  const [newCategory, setNewCategory] = useState('');
+  const [showAddCategory, setShowAddCategory] = useState(false);
   const [formData, setFormData] = useState({
     title: '',
     category: '',
@@ -223,6 +226,51 @@ export default function AdminVideos() {
                     ))}
                   </SelectContent>
                 </Select>
+                {!showAddCategory ? (
+                  <button
+                    type="button"
+                    onClick={() => setShowAddCategory(true)}
+                    className="text-red-400 hover:text-red-300 text-sm mt-2 flex items-center gap-1"
+                  >
+                    <Plus className="w-3 h-3" /> Add new category
+                  </button>
+                ) : (
+                  <div className="flex gap-2 mt-2">
+                    <Input
+                      value={newCategory}
+                      onChange={(e) => setNewCategory(e.target.value)}
+                      placeholder="New category name"
+                      className="bg-[#0a0e17] border-gray-700 text-white text-sm h-8"
+                    />
+                    <Button
+                      type="button"
+                      size="sm"
+                      className="bg-red-600 hover:bg-red-700 text-white h-8"
+                      onClick={() => {
+                        if (newCategory.trim() && !categoryOptions.includes(newCategory.trim())) {
+                          setCategoryOptions([...categoryOptions, newCategory.trim()]);
+                          setFormData({ ...formData, category: newCategory.trim() });
+                        }
+                        setNewCategory('');
+                        setShowAddCategory(false);
+                      }}
+                    >
+                      Add
+                    </Button>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="ghost"
+                      className="text-gray-400 h-8"
+                      onClick={() => {
+                        setNewCategory('');
+                        setShowAddCategory(false);
+                      }}
+                    >
+                      Cancel
+                    </Button>
+                  </div>
+                )}
               </div>
 
               <div>
