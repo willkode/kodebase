@@ -26,8 +26,8 @@ export default function BlogPost() {
           
           <div className="max-w-4xl">
             <div className="flex items-center gap-3 mb-6">
-              <span className="bg-red-600 text-white text-sm font-bold px-3 py-1 rounded">Day 1</span>
-              <span className="bg-red-500/20 text-red-400 text-sm font-medium px-3 py-1 rounded">30-Day Challenge</span>
+              <span className="bg-red-600 text-white text-sm font-bold px-3 py-1 rounded">Guide</span>
+              <span className="bg-red-500/20 text-red-400 text-sm font-medium px-3 py-1 rounded">Vibe Coding</span>
             </div>
             
             <h1 className="text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight">
