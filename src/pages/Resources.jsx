@@ -182,7 +182,7 @@ export default function Resources() {
           {/* Posts Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredPosts.filter(p => !p.featured).map(post => (
-              <article key={post.id} className="bg-[#1a2332] rounded-xl overflow-hidden border border-gray-800 hover:border-red-500/50 transition-colors group cursor-pointer">
+              <Link key={post.id} to={createPageUrl(post.slug || 'Resources')} className="bg-[#1a2332] rounded-xl overflow-hidden border border-gray-800 hover:border-red-500/50 transition-colors group cursor-pointer block">
                 <div className="relative overflow-hidden">
                   <img 
                     src={post.image} 
