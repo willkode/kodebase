@@ -42,6 +42,17 @@ const posts = [
     slug: "the-complete-guide-to-choosing-your-mvp-tech-stack"
   },
   {
+    id: 8,
+    title: "How to Create Your First MVP Roadmap — The Simple 3-Step System",
+    excerpt: "The Crystal-Clear Plan That Helps Beginners Build Fast, Stay Focused, and Actually Launch.",
+    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=500&fit=crop",
+    category: "Guides",
+    author: "Will Kode",
+    date: "Dec 2, 2024",
+    readTime: "20 min read",
+    slug: "how-to-create-your-first-mvp-roadmap"
+  },
+  {
     id: 2,
     title: "10 Prompt Engineering Tips for Developers",
     excerpt: "Master the art of writing effective prompts to get better results from AI coding assistants.",

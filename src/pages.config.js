@@ -19,6 +19,7 @@ import Admin from './pages/Admin';
 import AdminBlogPosts from './pages/AdminBlogPosts';
 import AdminVideos from './pages/AdminVideos';
 import theCompleteGuideToChoosingYourMvpTechStack from './pages/the-complete-guide-to-choosing-your-mvp-tech-stack';
+import howToCreateYourFirstMvpRoadmap from './pages/how-to-create-your-first-mvp-roadmap';
 import __Layout from './Layout.jsx';
 
 
@@ -44,6 +45,7 @@ export const PAGES = {
     "AdminBlogPosts": AdminBlogPosts,
     "AdminVideos": AdminVideos,
     "the-complete-guide-to-choosing-your-mvp-tech-stack": theCompleteGuideToChoosingYourMvpTechStack,
+    "how-to-create-your-first-mvp-roadmap": howToCreateYourFirstMvpRoadmap,
 }
 
 export const pagesConfig = {

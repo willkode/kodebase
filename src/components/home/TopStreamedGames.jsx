@@ -87,6 +87,18 @@ const posts = [
     type: "post"
   },
   {
+    id: 8,
+    title: "How to Create Your First MVP Roadmap — The Simple 3-Step System",
+    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=300&h=400&fit=crop",
+    readTime: "20 min",
+    views: "4.2K",
+    category: "Guide",
+    color: "from-green-500 to-emerald-500",
+    slug: "how-to-create-your-first-mvp-roadmap",
+    date: "2024-12-02",
+    type: "post"
+  },
+  {
     id: 2,
     title: "Top 10 AI Coding Tools You Should Know",
     image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=300&h=400&fit=crop",
