@@ -182,6 +182,56 @@ export default function Resources() {
             </div>
           )}
 
+          {/* 30 Day Vibe Coding Challenge Section */}
+          <div className="mb-16">
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 bg-gradient-to-br from-red-600 to-orange-500 rounded-xl flex items-center justify-center">
+                  <Zap className="w-6 h-6 text-white" />
+                </div>
+                <div>
+                  <h2 className="text-2xl font-bold text-white">30 Day Vibe Coding Challenge</h2>
+                  <p className="text-gray-400 text-sm">Master vibe coding in 30 days with daily lessons</p>
+                </div>
+              </div>
+              <div className="hidden md:flex items-center gap-2 bg-red-600/20 border border-red-500/30 rounded-full px-4 py-2">
+                <Calendar className="w-4 h-4 text-red-400" />
+                <span className="text-sm text-red-300">5 of 30 Days</span>
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-4">
+              {posts.filter(p => p.series === "30 Day Vibe Coding Challenge").sort((a, b) => a.day - b.day).map(post => (
+                <Link 
+                  key={post.id} 
+                  to={createPageUrl(post.slug)} 
+                  onClick={() => window.scrollTo(0, 0)} 
+                  className="bg-[#1a2332] rounded-xl overflow-hidden border border-gray-800 hover:border-red-500/50 transition-all group"
+                >
+                  <div className="relative">
+                    <img 
+                      src={post.image} 
+                      alt={post.title}
+                      className="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <div className="absolute top-2 left-2 bg-gradient-to-r from-red-600 to-orange-500 text-white text-xs font-bold px-2 py-1 rounded">
+                      Day {post.day}
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <h3 className="font-semibold text-white group-hover:text-red-400 transition-colors line-clamp-2 text-sm mb-2">
+                      {post.title}
+                    </h3>
+                    <div className="flex items-center gap-2 text-gray-500 text-xs">
+                      <Clock className="w-3 h-3" />
+                      <span>{post.readTime}</span>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+
           {/* Search & Filter */}
           <div className="flex flex-col md:flex-row gap-4 mb-8">
             <div className="relative flex-1">
