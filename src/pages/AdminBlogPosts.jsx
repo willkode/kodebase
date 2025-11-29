@@ -205,6 +205,7 @@ Return ONLY the HTML content for the article body (not including title or metada
                   <th className="text-left text-gray-400 font-medium px-6 py-4">Title</th>
                   <th className="text-left text-gray-400 font-medium px-6 py-4">Categories</th>
                   <th className="text-left text-gray-400 font-medium px-6 py-4">Status</th>
+                  <th className="text-left text-gray-400 font-medium px-6 py-4">Views</th>
                   <th className="text-left text-gray-400 font-medium px-6 py-4">Date</th>
                   <th className="text-right text-gray-400 font-medium px-6 py-4">Actions</th>
                 </tr>
@@ -234,11 +235,14 @@ Return ONLY the HTML content for the article body (not including title or metada
                       </span>
                     </td>
                     <td className="px-6 py-4 text-gray-400 text-sm">
+                      {post.views || 0}
+                    </td>
+                    <td className="px-6 py-4 text-gray-400 text-sm">
                       {new Date(post.created_date).toLocaleDateString()}
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex items-center justify-end gap-2">
-                        <Link to={createPageUrl(`resources/${post.slug}`)}>
+                        <Link to={createPageUrl(post.slug)}>
                           <Button variant="ghost" size="sm" className="text-gray-400 hover:text-white">
                             <Eye className="w-4 h-4" />
                           </Button>
@@ -255,7 +259,7 @@ Return ONLY the HTML content for the article body (not including title or metada
                 ))}
                 {posts.length === 0 && (
                   <tr>
-                    <td colSpan={5} className="px-6 py-12 text-center text-gray-500">
+                    <td colSpan={6} className="px-6 py-12 text-center text-gray-500">
                       No blog posts yet. Create your first one!
                     </td>
                   </tr>
