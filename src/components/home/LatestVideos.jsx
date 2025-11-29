@@ -15,7 +15,7 @@ const getYouTubeId = (url) => {
 export default function LatestVideos() {
   const { data: videos = [] } = useQuery({
     queryKey: ['videos-latest'],
-    queryFn: () => base44.entities.Video.filter({ status: 'published' }, '-created_date', 5),
+    queryFn: () => base44.entities.Video.filter({ status: 'published' }, '-created_date', 4),
     initialData: [],
   });
 
@@ -24,7 +24,7 @@ export default function LatestVideos() {
   }
 
   const featuredVideo = videos[0];
-  const sideVideos = videos.slice(1, 5);
+  const sideVideos = videos.slice(1, 4);
   
   const featuredYoutubeId = getYouTubeId(featuredVideo?.youtube_url);
   const featuredThumbnail = featuredVideo?.cover_image || (featuredYoutubeId ? `https://img.youtube.com/vi/${featuredYoutubeId}/maxresdefault.jpg` : null);
@@ -107,7 +107,7 @@ export default function LatestVideos() {
           )}
 
           {/* Side Videos - Right side */}
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-3 h-full">
             {sideVideos.map((video) => {
               const youtubeId = getYouTubeId(video.youtube_url);
               const thumbnail = video.cover_image || (youtubeId ? `https://img.youtube.com/vi/${youtubeId}/maxresdefault.jpg` : null);
@@ -118,7 +118,7 @@ export default function LatestVideos() {
                   href={video.youtube_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex gap-4 bg-[#1a2332] rounded-xl border border-gray-800/50 hover:border-red-500/50 transition-all overflow-hidden"
+                  className="group flex gap-4 bg-[#1a2332] rounded-xl border border-gray-800/50 hover:border-red-500/50 transition-all overflow-hidden flex-1"
                 >
                   {/* Thumbnail */}
                   <div className="relative w-40 md:w-48 flex-shrink-0">
