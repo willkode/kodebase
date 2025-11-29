@@ -18,6 +18,7 @@ import theVibeCodingMindsetBuildFastDontOverthink from './pages/the-vibe-coding-
 import Admin from './pages/Admin';
 import AdminBlogPosts from './pages/AdminBlogPosts';
 import AdminVideos from './pages/AdminVideos';
+import theCompleteGuideToChoosingYourMvpTechStack from './pages/the-complete-guide-to-choosing-your-mvp-tech-stack';
 import __Layout from './Layout.jsx';
 
 
@@ -42,6 +43,7 @@ export const PAGES = {
     "Admin": Admin,
     "AdminBlogPosts": AdminBlogPosts,
     "AdminVideos": AdminVideos,
+    "the-complete-guide-to-choosing-your-mvp-tech-stack": theCompleteGuideToChoosingYourMvpTechStack,
 }
 
 export const pagesConfig = {
