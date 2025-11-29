@@ -5,10 +5,70 @@ const events = [
   {
     id: 1,
     title: "Weekly Live Build Stream",
-    date: "Every Wednesday",
+    date: "Dec 3",
     time: "1:00 PM CST",
     location: "YouTube Live",
-    attendees: "Join us weekly!",
+    attendees: "Join us live!",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
+    type: "Live Stream"
+  },
+  {
+    id: 2,
+    title: "Weekly Live Build Stream",
+    date: "Dec 10",
+    time: "1:00 PM CST",
+    location: "YouTube Live",
+    attendees: "Join us live!",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
+    type: "Live Stream"
+  },
+  {
+    id: 3,
+    title: "Weekly Live Build Stream",
+    date: "Dec 17",
+    time: "1:00 PM CST",
+    location: "YouTube Live",
+    attendees: "Join us live!",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
+    type: "Live Stream"
+  },
+  {
+    id: 4,
+    title: "Weekly Live Build Stream",
+    date: "Dec 24",
+    time: "1:00 PM CST",
+    location: "YouTube Live",
+    attendees: "Join us live!",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
+    type: "Live Stream"
+  },
+  {
+    id: 5,
+    title: "Weekly Live Build Stream",
+    date: "Dec 31",
+    time: "1:00 PM CST",
+    location: "YouTube Live",
+    attendees: "Join us live!",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
+    type: "Live Stream"
+  },
+  {
+    id: 6,
+    title: "Weekly Live Build Stream",
+    date: "Jan 7, 2026",
+    time: "1:00 PM CST",
+    location: "YouTube Live",
+    attendees: "Join us live!",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
+    type: "Live Stream"
+  },
+  {
+    id: 7,
+    title: "Weekly Live Build Stream",
+    date: "Jan 14, 2026",
+    time: "1:00 PM CST",
+    location: "YouTube Live",
+    attendees: "Join us live!",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
     type: "Live Stream"
   }
