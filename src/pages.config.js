@@ -24,6 +24,7 @@ import essentialToolsEveryNewBuilderShouldHave from './pages/essential-tools-eve
 import AdminSEO from './pages/AdminSEO';
 import AdminEvents from './pages/AdminEvents';
 import BlogPost from './pages/BlogPost';
+import ResourcesSlug from './pages/ResourcesSlug';
 import __Layout from './Layout.jsx';
 
 
@@ -54,6 +55,7 @@ export const PAGES = {
     "AdminSEO": AdminSEO,
     "AdminEvents": AdminEvents,
     "BlogPost": BlogPost,
+    "ResourcesSlug": ResourcesSlug,
 }
 
 export const pagesConfig = {
