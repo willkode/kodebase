@@ -5,12 +5,10 @@ import { Check, X, Sparkles, Zap, Crown } from "lucide-react";
 const tools = [
   { name: 'Tasks', description: 'Manage your projects and tasks', icon: '📋' },
   { name: 'Prompt Engine', description: 'AI-powered prompt generator', icon: '🚀' },
-  { name: 'Spaces', description: 'Lightweight VPS environment', icon: '☁️' },
   { name: 'MVP Mapper', description: 'Transform ideas into projects', icon: '🗺️' },
   { name: 'Prompt Analyzer', description: 'Analyze and score your prompts', icon: '📊' },
   { name: 'UI Generator', description: 'Generate beautiful UI templates', icon: '🎨' },
   { name: 'API Library', description: '500+ ready-to-use API prompts', icon: '📚' },
-  { name: 'PromptLabs', description: 'Interactive prompt engineering', icon: '🧪' },
   { name: 'Resources', description: 'Documentation and guides', icon: '📖' },
 ];
 
