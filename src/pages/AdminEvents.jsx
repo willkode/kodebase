@@ -1,0 +1,301 @@
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { createPageUrl } from '../utils';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { base44 } from '@/api/base44Client';
+import { ArrowLeft, Plus, Pencil, Trash2, Calendar, Clock, MapPin } from 'lucide-react';
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { format } from 'date-fns';
+
+export default function AdminEvents() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingEvent, setEditingEvent] = useState(null);
+  const [formData, setFormData] = useState({
+    title: '',
+    date: '',
+    time: '1:00 PM CST',
+    location: 'YouTube Live',
+    type: 'Live Build',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop',
+    status: 'upcoming'
+  });
+
+  const queryClient = useQueryClient();
+
+  const { data: events = [], isLoading } = useQuery({
+    queryKey: ['events'],
+    queryFn: () => base44.entities.Event.list('date'),
+  });
+
+  const createMutation = useMutation({
+    mutationFn: (data) => base44.entities.Event.create(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['events'] });
+      closeModal();
+    }
+  });
+
+  const updateMutation = useMutation({
+    mutationFn: ({ id, data }) => base44.entities.Event.update(id, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['events'] });
+      closeModal();
+    }
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: (id) => base44.entities.Event.delete(id),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['events'] })
+  });
+
+  const openModal = (event = null) => {
+    if (event) {
+      setEditingEvent(event);
+      setFormData({
+        title: event.title,
+        date: event.date,
+        time: event.time,
+        location: event.location || 'YouTube Live',
+        type: event.type || 'Live Build',
+        image: event.image || 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop',
+        status: event.status || 'upcoming'
+      });
+    } else {
+      setEditingEvent(null);
+      setFormData({
+        title: '',
+        date: '',
+        time: '1:00 PM CST',
+        location: 'YouTube Live',
+        type: 'Live Build',
+        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop',
+        status: 'upcoming'
+      });
+    }
+    setIsModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setEditingEvent(null);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (editingEvent) {
+      updateMutation.mutate({ id: editingEvent.id, data: formData });
+    } else {
+      createMutation.mutate(formData);
+    }
+  };
+
+  const handleDelete = (id) => {
+    if (confirm('Are you sure you want to delete this event?')) {
+      deleteMutation.mutate(id);
+    }
+  };
+
+  const getStatusColor = (status) => {
+    switch (status) {
+      case 'upcoming': return 'bg-blue-500/20 text-blue-400';
+      case 'live': return 'bg-red-500/20 text-red-400';
+      case 'completed': return 'bg-green-500/20 text-green-400';
+      case 'cancelled': return 'bg-gray-500/20 text-gray-400';
+      default: return 'bg-gray-500/20 text-gray-400';
+    }
+  };
+
+  return (
+    <div className="bg-[#0a0e17] min-h-screen py-12">
+      <div className="container mx-auto px-6">
+        <Link to={createPageUrl('Admin')} className="inline-flex items-center gap-2 text-gray-400 hover:text-white mb-6 transition-colors">
+          <ArrowLeft className="w-4 h-4" />
+          Back to Admin
+        </Link>
+
+        <div className="flex items-center justify-between mb-8">
+          <h1 className="text-3xl font-bold text-white">Manage Events</h1>
+          <Button onClick={() => openModal()} className="bg-red-600 hover:bg-red-700 text-white">
+            <Plus className="w-4 h-4 mr-2" />
+            Add Event
+          </Button>
+        </div>
+
+        <div className="bg-[#1a2332] border border-gray-800 rounded-xl overflow-hidden">
+          <Table>
+            <TableHeader>
+              <TableRow className="border-gray-800 hover:bg-transparent">
+                <TableHead className="text-gray-400">Title</TableHead>
+                <TableHead className="text-gray-400">Date</TableHead>
+                <TableHead className="text-gray-400">Time</TableHead>
+                <TableHead className="text-gray-400">Type</TableHead>
+                <TableHead className="text-gray-400">Status</TableHead>
+                <TableHead className="text-gray-400 text-right">Actions</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {isLoading ? (
+                <TableRow>
+                  <TableCell colSpan={6} className="text-center text-gray-500 py-8">Loading...</TableCell>
+                </TableRow>
+              ) : events.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={6} className="text-center text-gray-500 py-8">No events yet. Add your first event!</TableCell>
+                </TableRow>
+              ) : (
+                events.map((event) => (
+                  <TableRow key={event.id} className="border-gray-800">
+                    <TableCell className="text-white font-medium">{event.title}</TableCell>
+                    <TableCell className="text-gray-300">
+                      {event.date ? format(new Date(event.date), 'MMM d, yyyy') : '-'}
+                    </TableCell>
+                    <TableCell className="text-gray-300">{event.time}</TableCell>
+                    <TableCell>
+                      <span className="text-xs px-2 py-1 rounded bg-red-500/20 text-red-400">
+                        {event.type}
+                      </span>
+                    </TableCell>
+                    <TableCell>
+                      <span className={`text-xs px-2 py-1 rounded ${getStatusColor(event.status)}`}>
+                        {event.status}
+                      </span>
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex items-center justify-end gap-2">
+                        <Button variant="ghost" size="sm" onClick={() => openModal(event)} className="text-gray-400 hover:text-white">
+                          <Pencil className="w-4 h-4" />
+                        </Button>
+                        <Button variant="ghost" size="sm" onClick={() => handleDelete(event.id)} className="text-gray-400 hover:text-red-400">
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))
+              )}
+            </TableBody>
+          </Table>
+        </div>
+
+        <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+          <DialogContent className="bg-[#1a2332] border-gray-800 text-white max-w-lg">
+            <DialogHeader>
+              <DialogTitle>{editingEvent ? 'Edit Event' : 'Add New Event'}</DialogTitle>
+            </DialogHeader>
+            <form onSubmit={handleSubmit} className="space-y-4 mt-4">
+              <div>
+                <label className="block text-sm text-gray-400 mb-1">Title</label>
+                <Input
+                  value={formData.title}
+                  onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                  placeholder="Live Build: Project Name"
+                  className="bg-[#0f1923] border-gray-700 text-white"
+                  required
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm text-gray-400 mb-1">Date</label>
+                  <Input
+                    type="date"
+                    value={formData.date}
+                    onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                    className="bg-[#0f1923] border-gray-700 text-white"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm text-gray-400 mb-1">Time</label>
+                  <Input
+                    value={formData.time}
+                    onChange={(e) => setFormData({ ...formData, time: e.target.value })}
+                    placeholder="1:00 PM CST"
+                    className="bg-[#0f1923] border-gray-700 text-white"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm text-gray-400 mb-1">Type</label>
+                  <Select value={formData.type} onValueChange={(value) => setFormData({ ...formData, type: value })}>
+                    <SelectTrigger className="bg-[#0f1923] border-gray-700 text-white">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent className="bg-[#1a2332] border-gray-700">
+                      <SelectItem value="Live Build">Live Build</SelectItem>
+                      <SelectItem value="Q&A">Q&A</SelectItem>
+                      <SelectItem value="Workshop">Workshop</SelectItem>
+                      <SelectItem value="Tutorial">Tutorial</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div>
+                  <label className="block text-sm text-gray-400 mb-1">Status</label>
+                  <Select value={formData.status} onValueChange={(value) => setFormData({ ...formData, status: value })}>
+                    <SelectTrigger className="bg-[#0f1923] border-gray-700 text-white">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent className="bg-[#1a2332] border-gray-700">
+                      <SelectItem value="upcoming">Upcoming</SelectItem>
+                      <SelectItem value="live">Live</SelectItem>
+                      <SelectItem value="completed">Completed</SelectItem>
+                      <SelectItem value="cancelled">Cancelled</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-sm text-gray-400 mb-1">Location</label>
+                <Input
+                  value={formData.location}
+                  onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                  placeholder="YouTube Live"
+                  className="bg-[#0f1923] border-gray-700 text-white"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm text-gray-400 mb-1">Image URL</label>
+                <Input
+                  value={formData.image}
+                  onChange={(e) => setFormData({ ...formData, image: e.target.value })}
+                  placeholder="https://..."
+                  className="bg-[#0f1923] border-gray-700 text-white"
+                />
+              </div>
+
+              <div className="flex justify-end gap-3 pt-4">
+                <Button type="button" variant="outline" onClick={closeModal} className="border-gray-700 text-gray-300 hover:bg-gray-800">
+                  Cancel
+                </Button>
+                <Button type="submit" className="bg-red-600 hover:bg-red-700 text-white">
+                  {editingEvent ? 'Update Event' : 'Create Event'}
+                </Button>
+              </div>
+            </form>
+          </DialogContent>
+        </Dialog>
+      </div>
+    </div>
+  );
+}

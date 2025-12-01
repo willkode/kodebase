@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 const menuItems = [
   { name: 'Blog Posts', icon: FileText, page: 'AdminBlogPosts' },
   { name: 'Videos', icon: Video, page: 'AdminVideos' },
+  { name: 'Events', icon: Video, page: 'AdminEvents' },
   { name: 'SEO Settings', icon: Search, page: 'AdminSEO' },
 ];
 
