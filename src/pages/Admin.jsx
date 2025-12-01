@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
-import { FileText, Video, Settings, Plus, Search } from 'lucide-react';
+import { FileText, Video, Settings, Plus, Search, Calendar } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 
 const menuItems = [
   { name: 'Blog Posts', icon: FileText, page: 'AdminBlogPosts' },
   { name: 'Videos', icon: Video, page: 'AdminVideos' },
-  { name: 'Events', icon: Video, page: 'AdminEvents' },
+  { name: 'Events', icon: Calendar, page: 'AdminEvents' },
   { name: 'SEO Settings', icon: Search, page: 'AdminSEO' },
 ];
 
