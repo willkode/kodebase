@@ -39,18 +39,25 @@ const values = [
 ];
 
 const expertise = [
-  { icon: TrendingUp, label: "Marketing Strategy" },
+  { icon: TrendingUp, label: "Growth & SEO" },
   { icon: Code, label: "Full-Stack Dev" },
-  { icon: Bot, label: "AI Integration" },
-  { icon: Target, label: "CRO Optimization" },
-  { icon: Rocket, label: "SaaS Building" }
+  { icon: Bot, label: "AI & Automation" },
+  { icon: Target, label: "Infrastructure" },
+  { icon: Rocket, label: "Base44 Partner" }
+];
+
+const coreSkills = [
+  { category: "Infrastructure & Security", items: "Linux/Windows, DNS, firewalls, SSL/TLS, IAM/RBAC, backups, monitoring" },
+  { category: "AI & Automation", items: "Base44 agents, prompts, retrieval, task orchestration, internal tools" },
+  { category: "Cloud & Edge", items: "Cloudflare Workers/D1/KV/R2, serverless functions, cron, webhooks" },
+  { category: "Software", items: "JavaScript/TypeScript, Node/Deno, Python, REST APIs, Stripe/Paddle, PostgreSQL" },
 ];
 
 const workHistory = [
-  "Web application development",
-  "Desktop software development", 
-  "Network administration",
-  "Information security"
+  { role: "Base44 Partner & Moderator", period: "2022–Present", desc: "Build AI agents, secure client portals, and internal tools; guide community best practices." },
+  { role: "Freelance Contractor", period: "2021–2025", desc: "Projects for Saltmine, Expel, Indie Ridge, Chemboys, Sente Labs, mbanc, and more." },
+  { role: "Senior Search Specialist, Charles River Interactive", period: "2020–2022", desc: "Enterprise sites: IDG, PCWorld, Macworld. Technical audits and Core Web Vitals." },
+  { role: "Senior Marketing Manager, Velocity Restorations", period: "2015–2020", desc: "Scaled revenue from $8M to $60M+. Built marketing function and analytics stack." },
 ];
 
 export default function About() {
@@ -149,37 +156,37 @@ export default function About() {
             <div className="space-y-6">
               <div className="inline-flex items-center gap-2 text-red-400 text-sm font-medium">
                 <span className="w-8 h-[2px] bg-red-400"></span>
-                ABOUT WILL KODE
+                ABOUT WILLIAM BURGESS
               </div>
               
               <h2 className="text-3xl lg:text-4xl font-bold text-white leading-tight">
-                30 Years in Development.
-                <span className="block text-red-400">16 Years in Marketing.</span>
+                Senior IT & AI Leader
+                <span className="block text-red-400">Base44 Partner & Moderator</span>
               </h2>
 
               <div className="space-y-4 text-gray-400 leading-relaxed">
                 <p>
-                  I started as a heavy full-stack developer, building web apps, desktop apps, and managing servers long before "full-stack" was a trendy title.
+                  30+ years running servers, networks, and software projects from planning to production. Built and led teams, owned uptime and security, and delivered full-stack apps and automation.
                 </p>
                 
+                <p>
+                  The last 3 years focused on AI workflows and Base44: partner, trusted moderator, and builder of AI-assisted apps including agents, automations, client portals, payments, and edge deployments.
+                </p>
+
                 <div className="bg-[#1a2332] border border-gray-800 rounded-lg p-4">
-                  <p className="text-sm text-gray-500 mb-2">I worked in:</p>
-                  <div className="grid grid-cols-2 gap-2">
-                    {workHistory.map((item, index) => (
-                      <div key={index} className="flex items-center gap-2 text-sm text-gray-300">
-                        <span className="w-1.5 h-1.5 bg-red-400 rounded-full"></span>
-                        {item}
+                  <p className="text-sm text-gray-500 mb-3">Core Skills:</p>
+                  <div className="space-y-3">
+                    {coreSkills.map((skill, index) => (
+                      <div key={index}>
+                        <p className="text-sm text-white font-medium">{skill.category}</p>
+                        <p className="text-xs text-gray-500">{skill.items}</p>
                       </div>
                     ))}
                   </div>
                 </div>
-
-                <p>
-                  For decades, coding was my foundation. Then I spent 16 years in digital marketing, SEO, and conversion optimization, helping brands build growth systems that actually scale.
-                </p>
                 
                 <p>
-                  That mix — <span className="text-white font-semibold">deep technical skill + deep marketing experience</span> — is what shaped the creator I am today.
+                  Track record of measurable impact: <span className="text-white font-semibold">high-availability systems, faster delivery, and improved conversion.</span>
                 </p>
               </div>
             </div>
@@ -187,64 +194,55 @@ export default function About() {
         </div>
       </section>
 
-      {/* Why I Built KodeBase Section */}
+      {/* Professional Experience Section */}
       <section className="py-16 lg:py-24 bg-[#0f1923]">
         <div className="container mx-auto px-6">
-          <div className="max-w-3xl mx-auto">
+          <div className="max-w-4xl mx-auto">
             <div className="text-center mb-10">
               <div className="inline-flex items-center gap-2 text-red-400 text-sm font-medium mb-3">
                 <span className="w-8 h-[2px] bg-red-400"></span>
-                THE ORIGIN STORY
+                PROFESSIONAL EXPERIENCE
                 <span className="w-8 h-[2px] bg-red-400"></span>
               </div>
               <h2 className="text-3xl lg:text-4xl font-bold text-white">
-                Why I Built KodeBase
+                Career Highlights
               </h2>
             </div>
 
-            <div className="space-y-6 text-gray-400 leading-relaxed">
-              <p className="text-lg">
-                I hit the same wall over and over again:
-              </p>
-              
-              <div className="grid md:grid-cols-3 gap-4">
-                {["Traditional development was too slow.", "Too expensive.", "Too disconnected from real business growth."].map((item, index) => (
-                  <div key={index} className="bg-[#1a2332] border border-red-500/20 rounded-lg p-4 text-center">
-                    <p className="text-white font-medium">{item}</p>
+            <div className="space-y-4">
+              {workHistory.map((job, index) => (
+                <div key={index} className="bg-[#1a2332] border border-gray-800 rounded-xl p-6 hover:border-red-500/30 transition-colors">
+                  <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-2">
+                    <h3 className="text-lg font-bold text-white">{job.role}</h3>
+                    <span className="text-red-400 text-sm font-medium">{job.period}</span>
+                  </div>
+                  <p className="text-gray-400">{job.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-10 bg-gradient-to-r from-red-500/10 to-rose-500/10 border border-red-500/30 rounded-xl p-6">
+              <p className="text-lg text-white font-medium mb-4">Notable Projects & Results:</p>
+              <div className="grid md:grid-cols-2 gap-3">
+                {[
+                  "Built multi-tenant client portals with AI agent helpers",
+                  "Deployed edge APIs and schedulers on Cloudflare Workers",
+                  "Implemented centralized error tracing and debug tooling",
+                  "Led enterprise SEO improvements increasing traffic & conversions",
+                  "Founder projects: KodeBase, VibeSpaces, Zasks"
+                ].map((item, index) => (
+                  <div key={index} className="flex items-center gap-2 text-gray-300">
+                    <ChevronRight className="w-4 h-4 text-red-400 flex-shrink-0" />
+                    {item}
                   </div>
                 ))}
               </div>
+            </div>
 
-              <p>
-                So I went back to my roots. I rebuilt myself into a <span className="text-white font-semibold">modern full-stack developer specializing in AI-native software</span>. I embraced tools like Base44, Lovable, Replit, Cursor, and built custom AI agents to handle the repetitive, slow parts of development.
-              </p>
-
-              <div className="bg-gradient-to-r from-red-500/10 to-rose-500/10 border border-red-500/30 rounded-xl p-6">
-                <p className="text-lg text-white font-medium mb-4">Now I help creators, founders, and teams build:</p>
-                <div className="grid md:grid-cols-2 gap-3">
-                  {[
-                    "Marketing strategy that connects to revenue",
-                    "Full-stack apps built fast with AI",
-                    "Advanced AI integrations",
-                    "CRO-driven user experiences",
-                    "Complete SaaS products from idea to launch"
-                  ].map((item, index) => (
-                    <div key={index} className="flex items-center gap-2 text-gray-300">
-                      <ChevronRight className="w-4 h-4 text-red-400 flex-shrink-0" />
-                      {item}
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="bg-[#1a2332] border border-gray-800 rounded-xl p-6 text-center">
-                <p className="text-xl text-white font-medium">
-                  I believe the future of software belongs to builders who embrace AI — <span className="text-red-400">not as a shortcut, but as a force multiplier.</span>
-                </p>
-                <p className="text-2xl font-bold text-white mt-4">
-                  KodeBase is where that future is happening.
-                </p>
-              </div>
+            <div className="mt-8 bg-[#1a2332] border border-gray-800 rounded-xl p-6">
+              <p className="text-sm text-gray-500 mb-3">Education & Community:</p>
+              <p className="text-gray-300">BA, University of West Florida • Additional coursework: Advanced Competitive Strategy (LMU), Inspiring Leadership (CWRU), Exploratory Data Analysis (JHU)</p>
+              <p className="text-gray-400 mt-2">Base44 Partner & Trusted Moderator — mentor builders, publish templates/prompts, and support production use cases.</p>
             </div>
           </div>
         </div>
