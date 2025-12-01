@@ -36,7 +36,7 @@ const events = [
   {
     id: 4,
     title: "Live Build: Portfolio Website",
-    date: "Dec 25",
+    date: "Jan 2",
     time: "1:00 PM CST",
     location: "YouTube Live",
     attendees: "Join us live!",
@@ -46,7 +46,7 @@ const events = [
   {
     id: 5,
     title: "Live Build: Blog Platform",
-    date: "Jan 1",
+    date: "Jan 9",
     time: "1:00 PM CST",
     location: "YouTube Live",
     attendees: "Join us live!",
@@ -56,7 +56,7 @@ const events = [
   {
     id: 6,
     title: "Live Build: CRM Dashboard",
-    date: "Jan 8",
+    date: "Jan 16",
     time: "1:00 PM CST",
     location: "YouTube Live",
     attendees: "Join us live!",
