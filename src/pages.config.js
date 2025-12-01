@@ -21,6 +21,7 @@ import AdminVideos from './pages/AdminVideos';
 import theCompleteGuideToChoosingYourMvpTechStack from './pages/the-complete-guide-to-choosing-your-mvp-tech-stack';
 import howToCreateYourFirstMvpRoadmap from './pages/how-to-create-your-first-mvp-roadmap';
 import essentialToolsEveryNewBuilderShouldHave from './pages/essential-tools-every-new-builder-should-have';
+import AdminSEO from './pages/AdminSEO';
 import __Layout from './Layout.jsx';
 
 
@@ -48,6 +49,7 @@ export const PAGES = {
     "the-complete-guide-to-choosing-your-mvp-tech-stack": theCompleteGuideToChoosingYourMvpTechStack,
     "how-to-create-your-first-mvp-roadmap": howToCreateYourFirstMvpRoadmap,
     "essential-tools-every-new-builder-should-have": essentialToolsEveryNewBuilderShouldHave,
+    "AdminSEO": AdminSEO,
 }
 
 export const pagesConfig = {

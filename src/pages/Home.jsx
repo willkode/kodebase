@@ -13,7 +13,7 @@ import TwitterFeed from '../components/home/TwitterFeed';
 export default function Home() {
   return (
     <div className="bg-[#0a0e17]">
-      <SEO />
+      <SEO pageName="Home" />
       <HeroSection />
       <LiveCountdown />
       <RetroGamesSection />
