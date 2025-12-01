@@ -116,7 +116,7 @@ export default function TopStreamedGames() {
             .map((post) => (
             <Link 
               key={post.id}
-              to={`/resources/${post.slug}`}
+              to={createPageUrl(post.slug || 'Resources')}
               className="group relative rounded-xl overflow-hidden bg-[#1a2332] border border-gray-800/50 hover:border-red-500/50 transition-all hover:scale-105 hover:shadow-xl hover:shadow-red-500/10 cursor-pointer"
             >
               <div className="aspect-[3/4] relative">

@@ -173,7 +173,7 @@ export default function Resources() {
                   <span>{featuredPost.date}</span>
                   <span className="flex items-center gap-1"><Clock className="w-4 h-4" /> {featuredPost.readTime}</span>
                 </div>
-                <Link to={`/resources/${featuredPost.slug}`} onClick={() => window.scrollTo(0, 0)}>
+                <Link to={createPageUrl(featuredPost.slug || 'Resources')} onClick={() => window.scrollTo(0, 0)}>
                   <Button className="bg-red-600 hover:bg-red-700 text-white w-fit">
                     Read Article <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
@@ -204,7 +204,7 @@ export default function Resources() {
               {posts.filter(p => p.series === "30 Day Vibe Coding Challenge").sort((a, b) => a.day - b.day).map(post => (
                 <Link 
                   key={post.id} 
-                  to={`/resources/${post.slug}`} 
+                  to={createPageUrl(post.slug)} 
                   onClick={() => window.scrollTo(0, 0)} 
                   className="bg-[#1a2332] rounded-xl overflow-hidden border border-gray-800 hover:border-red-500/50 transition-all group"
                 >
