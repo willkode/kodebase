@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { HelmetProvider } from 'react-helmet-async';
 import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from './utils';
 import { Search, Menu, X, ChevronDown, User, Settings, LogOut } from 'lucide-react';
@@ -31,6 +32,7 @@ export default function Layout({ children }) {
   }, [location.pathname]);
 
   return (
+    <HelmetProvider>
     <div className="min-h-screen bg-[#0a0e17] text-white">
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0a0e17]/95 backdrop-blur-md border-b border-gray-800/50">
@@ -249,5 +251,6 @@ export default function Layout({ children }) {
         </div>
       </footer>
     </div>
+    </HelmetProvider>
   );
 }
