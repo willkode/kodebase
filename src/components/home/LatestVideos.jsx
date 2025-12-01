@@ -13,14 +13,23 @@ const getYouTubeId = (url) => {
 };
 
 export default function LatestVideos() {
-  const { data: videos = [] } = useQuery({
+  const { data: videos = [], isLoading } = useQuery({
     queryKey: ['videos-latest'],
     queryFn: () => base44.entities.Video.filter({ status: 'published' }, '-created_date', 4),
     staleTime: 5 * 60 * 1000, // Cache for 5 minutes
-    initialData: [],
   });
 
-  if (videos.length === 0) {
+  if (isLoading) {
+    return (
+      <section className="bg-[#0a0e17] py-16 lg:py-24">
+        <div className="container mx-auto px-6">
+          <div className="text-center text-gray-400">Loading videos...</div>
+        </div>
+      </section>
+    );
+  }
+
+  if (!videos || videos.length === 0) {
     return null;
   }
 
