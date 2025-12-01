@@ -5,73 +5,63 @@ import { Button } from "@/components/ui/button";
 const events = [
   {
     id: 1,
-    title: "Weekly Live Build Stream",
-    date: "Dec 3",
+    title: "Live Build: SaaS Dashboard from Scratch",
+    date: "Dec 4",
     time: "1:00 PM CST",
     location: "YouTube Live",
     attendees: "Join us live!",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
-    type: "Live Stream"
+    type: "Live Build"
   },
   {
     id: 2,
-    title: "Weekly Live Build Stream",
-    date: "Dec 10",
+    title: "Live Build: AI-Powered Task Manager",
+    date: "Dec 11",
     time: "1:00 PM CST",
     location: "YouTube Live",
     attendees: "Join us live!",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
-    type: "Live Stream"
+    type: "Live Build"
   },
   {
     id: 3,
-    title: "Weekly Live Build Stream",
-    date: "Dec 17",
+    title: "Live Build: E-commerce Storefront",
+    date: "Dec 18",
     time: "1:00 PM CST",
     location: "YouTube Live",
     attendees: "Join us live!",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
-    type: "Live Stream"
+    type: "Live Build"
   },
   {
     id: 4,
-    title: "Weekly Live Build Stream",
-    date: "Dec 24",
+    title: "Live Build: Portfolio Website",
+    date: "Dec 25",
     time: "1:00 PM CST",
     location: "YouTube Live",
     attendees: "Join us live!",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
-    type: "Live Stream"
+    type: "Live Build"
   },
   {
     id: 5,
-    title: "Weekly Live Build Stream",
-    date: "Dec 31",
+    title: "Live Build: Blog Platform",
+    date: "Jan 1",
     time: "1:00 PM CST",
     location: "YouTube Live",
     attendees: "Join us live!",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
-    type: "Live Stream"
+    type: "Live Build"
   },
   {
     id: 6,
-    title: "Weekly Live Build Stream",
-    date: "Jan 7, 2026",
+    title: "Live Build: CRM Dashboard",
+    date: "Jan 8",
     time: "1:00 PM CST",
     location: "YouTube Live",
     attendees: "Join us live!",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
-    type: "Live Stream"
-  },
-  {
-    id: 7,
-    title: "Weekly Live Build Stream",
-    date: "Jan 14, 2026",
-    time: "1:00 PM CST",
-    location: "YouTube Live",
-    attendees: "Join us live!",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
-    type: "Live Stream"
+    type: "Live Build"
   }
 ];
 
@@ -136,10 +126,14 @@ export default function NextEvents() {
               {/* Content */}
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-semibold text-red-400 bg-red-400/10 px-2 py-0.5 rounded flex items-center gap-1">
-                    <Video className="w-3 h-3" />
-                    {event.type}
-                  </span>
+                  <span className={`text-xs font-semibold px-2 py-0.5 rounded flex items-center gap-1 ${
+                                          event.type === 'Q&A' 
+                                            ? 'text-purple-400 bg-purple-400/10' 
+                                            : 'text-red-400 bg-red-400/10'
+                                        }`}>
+                                        <Video className="w-3 h-3" />
+                                        {event.type}
+                                      </span>
                 </div>
                 <h3 className="font-bold text-white group-hover:text-red-400 transition-colors truncate">
                   {event.title}

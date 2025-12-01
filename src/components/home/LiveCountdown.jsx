@@ -4,8 +4,24 @@ import StreamReminderModal from './StreamReminderModal';
 
 export default function LiveCountdown() {
   const [showReminderModal, setShowReminderModal] = useState(false);
-  // Target date: December 3, 2025 at 1:00 PM CST (UTC-6)
-  const targetDate = new Date('2025-12-03T19:00:00Z'); // 1 PM CST = 7 PM UTC
+  
+  // Find next Thursday at 1:00 PM CST (UTC-6)
+  const getNextThursday = () => {
+    const now = new Date();
+    const day = now.getUTCDay();
+    const daysUntilThursday = (4 - day + 7) % 7 || 7; // Thursday is 4, if today is Thursday, get next week
+    const nextThursday = new Date(now);
+    nextThursday.setUTCDate(now.getUTCDate() + daysUntilThursday);
+    nextThursday.setUTCHours(19, 0, 0, 0); // 1 PM CST = 7 PM UTC
+    
+    // If it's Thursday but past 1 PM CST, get next Thursday
+    if (daysUntilThursday === 0 && now >= nextThursday) {
+      nextThursday.setUTCDate(nextThursday.getUTCDate() + 7);
+    }
+    return nextThursday;
+  };
+  
+  const targetDate = getNextThursday();
 
   const calculateTimeLeft = () => {
     const now = new Date();
