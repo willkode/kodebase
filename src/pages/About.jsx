@@ -263,7 +263,7 @@ export default function About() {
                 Get Started Free
                 <ChevronRight className="ml-2 w-5 h-5" />
               </Button>
-              <Button variant="outline" className="border-gray-600 text-white hover:bg-white/10 px-8 py-6 text-lg rounded-lg">
+              <Button variant="outline" className="border-white bg-transparent text-white hover:bg-white/10 px-8 py-6 text-lg rounded-lg">
                 Contact Us
               </Button>
             </div>
