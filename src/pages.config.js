@@ -23,6 +23,7 @@ import howToCreateYourFirstMvpRoadmap from './pages/how-to-create-your-first-mvp
 import essentialToolsEveryNewBuilderShouldHave from './pages/essential-tools-every-new-builder-should-have';
 import AdminSEO from './pages/AdminSEO';
 import AdminEvents from './pages/AdminEvents';
+import Contact from './pages/Contact';
 import __Layout from './Layout.jsx';
 
 
@@ -52,6 +53,7 @@ export const PAGES = {
     "essential-tools-every-new-builder-should-have": essentialToolsEveryNewBuilderShouldHave,
     "AdminSEO": AdminSEO,
     "AdminEvents": AdminEvents,
+    "Contact": Contact,
 }
 
 export const pagesConfig = {
