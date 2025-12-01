@@ -169,7 +169,7 @@ export default function AdminEvents() {
                   <TableRow key={event.id} className="border-gray-800">
                     <TableCell className="text-white font-medium">{event.title}</TableCell>
                     <TableCell className="text-gray-300">
-                      {event.date ? format(new Date(event.date), 'MMM d, yyyy') : '-'}
+                      {event.date ? format(new Date(event.date + 'T00:00:00'), 'MMM d, yyyy') : '-'}
                     </TableCell>
                     <TableCell className="text-gray-300">{event.time}</TableCell>
                     <TableCell>

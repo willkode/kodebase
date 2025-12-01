@@ -21,7 +21,7 @@ export default function NextEvents() {
 
   const formatEventDate = (dateStr) => {
     if (!dateStr) return '';
-    return format(new Date(dateStr), 'MMM d');
+    return format(new Date(dateStr + 'T00:00:00'), 'MMM d');
   };
 
   const handleSetReminder = (event) => {

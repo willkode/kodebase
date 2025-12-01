@@ -25,7 +25,7 @@ export default function LiveCountdown() {
     
     // Parse time
     const timeMatch = timeStr.match(/(\d+):(\d+)\s*(AM|PM)/i);
-    if (!timeMatch) return new Date(dateStr);
+    if (!timeMatch) return new Date(dateStr + 'T12:00:00');
     
     let hours = parseInt(timeMatch[1]);
     const minutes = parseInt(timeMatch[2]);
@@ -35,16 +35,24 @@ export default function LiveCountdown() {
     if (!isPM && hours === 12) hours = 0;
     
     // CST is UTC-6
-    const targetDate = new Date(dateStr);
-    targetDate.setUTCHours(hours + 6, minutes, 0, 0);
+    const targetDate = new Date(dateStr + 'T00:00:00');
+    targetDate.setHours(hours + 6, minutes, 0, 0); // Adjust for CST to local
     return targetDate;
   };
 
-  const targetDate = getTargetDate();
+  const [targetDate, setTargetDate] = useState(null);
+  
+  useEffect(() => {
+    if (nextEvent) {
+      setTargetDate(getTargetDate());
+    }
+  }, [nextEvent]);
 
-  const calculateTimeLeft = () => {
+  const calculateTimeLeft = (target) => {
+    if (!target) return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+    
     const now = new Date();
-    const difference = targetDate - now;
+    const difference = target - now;
     
     if (difference <= 0) {
       return { days: 0, hours: 0, minutes: 0, seconds: 0 };
@@ -58,14 +66,18 @@ export default function LiveCountdown() {
     };
   };
 
-  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft);
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  
   useEffect(() => {
+    if (!targetDate) return;
+    
+    setTimeLeft(calculateTimeLeft(targetDate));
     const timer = setInterval(() => {
-      setTimeLeft(calculateTimeLeft());
+      setTimeLeft(calculateTimeLeft(targetDate));
     }, 1000);
 
     return () => clearInterval(timer);
-  }, []);
+  }, [targetDate]);
 
   const TimeBox = ({ value, label }) => (
     <div className="text-center">
