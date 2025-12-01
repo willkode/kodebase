@@ -1,27 +1,46 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Play } from "lucide-react";
 import StreamReminderModal from './StreamReminderModal';
+import { useQuery } from '@tanstack/react-query';
+import { base44 } from '@/api/base44Client';
 
 export default function LiveCountdown() {
   const [showReminderModal, setShowReminderModal] = useState(false);
-  
-  // Find next Thursday at 1:00 PM CST (UTC-6)
-  const getNextThursday = () => {
-    const now = new Date();
-    const day = now.getUTCDay();
-    const daysUntilThursday = (4 - day + 7) % 7 || 7; // Thursday is 4, if today is Thursday, get next week
-    const nextThursday = new Date(now);
-    nextThursday.setUTCDate(now.getUTCDate() + daysUntilThursday);
-    nextThursday.setUTCHours(19, 0, 0, 0); // 1 PM CST = 7 PM UTC
+
+  const { data: nextEvent } = useQuery({
+    queryKey: ['nextUpcomingEvent'],
+    queryFn: async () => {
+      const events = await base44.entities.Event.filter({ status: 'upcoming' }, 'date', 1);
+      return events[0] || null;
+    },
+    staleTime: 5 * 60 * 1000
+  });
+
+  // Parse event date and time to create target date
+  const getTargetDate = () => {
+    if (!nextEvent?.date || !nextEvent?.time) return null;
     
-    // If it's Thursday but past 1 PM CST, get next Thursday
-    if (daysUntilThursday === 0 && now >= nextThursday) {
-      nextThursday.setUTCDate(nextThursday.getUTCDate() + 7);
-    }
-    return nextThursday;
+    const dateStr = nextEvent.date;
+    const timeStr = nextEvent.time; // e.g., "1:00 PM CST"
+    
+    // Parse time
+    const timeMatch = timeStr.match(/(\d+):(\d+)\s*(AM|PM)/i);
+    if (!timeMatch) return new Date(dateStr);
+    
+    let hours = parseInt(timeMatch[1]);
+    const minutes = parseInt(timeMatch[2]);
+    const isPM = timeMatch[3].toUpperCase() === 'PM';
+    
+    if (isPM && hours !== 12) hours += 12;
+    if (!isPM && hours === 12) hours = 0;
+    
+    // CST is UTC-6
+    const targetDate = new Date(dateStr);
+    targetDate.setUTCHours(hours + 6, minutes, 0, 0);
+    return targetDate;
   };
-  
-  const targetDate = getNextThursday();
+
+  const targetDate = getTargetDate();
 
   const calculateTimeLeft = () => {
     const now = new Date();
@@ -75,8 +94,12 @@ export default function LiveCountdown() {
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-red-400 text-sm font-medium">Upcoming Stream</span>
               </div>
-              <h3 className="text-xl lg:text-2xl font-bold text-white">Fundamentals of Vibe Coding</h3>
-                              <p className="text-gray-400 text-sm">Lesson #1 — 30-Day Vibe Coding Challenge</p>
+              <h3 className="text-xl lg:text-2xl font-bold text-white">
+                {nextEvent?.title || 'No upcoming streams'}
+              </h3>
+              <p className="text-gray-400 text-sm">
+                {nextEvent?.type || 'Live Build'} • {nextEvent?.location || 'YouTube Live'}
+              </p>
             </div>
           </div>
 

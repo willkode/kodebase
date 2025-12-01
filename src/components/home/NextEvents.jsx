@@ -1,74 +1,28 @@
 import React, { useState } from 'react';
 import { ChevronRight, MapPin, Clock, Users, ExternalLink, Video, Bell, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const events = [
-  {
-    id: 1,
-    title: "Live Build: SaaS Dashboard from Scratch",
-    date: "Dec 4",
-    time: "1:00 PM CST",
-    location: "YouTube Live",
-    attendees: "Join us live!",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
-    type: "Live Build"
-  },
-  {
-    id: 2,
-    title: "Live Build: AI-Powered Task Manager",
-    date: "Dec 11",
-    time: "1:00 PM CST",
-    location: "YouTube Live",
-    attendees: "Join us live!",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
-    type: "Live Build"
-  },
-  {
-    id: 3,
-    title: "Live Build: E-commerce Storefront",
-    date: "Dec 18",
-    time: "1:00 PM CST",
-    location: "YouTube Live",
-    attendees: "Join us live!",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
-    type: "Live Build"
-  },
-  {
-    id: 4,
-    title: "Live Build: Portfolio Website",
-    date: "Jan 2",
-    time: "1:00 PM CST",
-    location: "YouTube Live",
-    attendees: "Join us live!",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
-    type: "Live Build"
-  },
-  {
-    id: 5,
-    title: "Live Build: Blog Platform",
-    date: "Jan 9",
-    time: "1:00 PM CST",
-    location: "YouTube Live",
-    attendees: "Join us live!",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
-    type: "Live Build"
-  },
-  {
-    id: 6,
-    title: "Live Build: CRM Dashboard",
-    date: "Jan 16",
-    time: "1:00 PM CST",
-    location: "YouTube Live",
-    attendees: "Join us live!",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop",
-    type: "Live Build"
-  }
-];
+import { useQuery } from '@tanstack/react-query';
+import { base44 } from '@/api/base44Client';
+import { format } from 'date-fns';
 
 export default function NextEvents() {
   const [reminderModal, setReminderModal] = useState(null);
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
+
+  const { data: events = [] } = useQuery({
+    queryKey: ['upcomingEvents'],
+    queryFn: async () => {
+      const allEvents = await base44.entities.Event.filter({ status: 'upcoming' }, 'date', 6);
+      return allEvents;
+    },
+    staleTime: 5 * 60 * 1000
+  });
+
+  const formatEventDate = (dateStr) => {
+    if (!dateStr) return '';
+    return format(new Date(dateStr), 'MMM d');
+  };
 
   const handleSetReminder = (event) => {
     setReminderModal(event);
@@ -115,7 +69,7 @@ export default function NextEvents() {
               {/* Image */}
               <div className="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
                 <img 
-                  src={event.image}
+                  src={event.image || 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop'}
                   alt={event.title}
                   loading="lazy"
                   className="w-full h-full object-cover"
@@ -132,7 +86,7 @@ export default function NextEvents() {
                                             : 'text-red-400 bg-red-400/10'
                                         }`}>
                                         <Video className="w-3 h-3" />
-                                        {event.type}
+                                        {event.type || 'Live Build'}
                                       </span>
                 </div>
                 <h3 className="font-bold text-white group-hover:text-red-400 transition-colors truncate">
@@ -144,15 +98,15 @@ export default function NextEvents() {
               <div className="flex flex-wrap md:flex-nowrap items-center gap-4 md:gap-8 text-sm text-gray-400">
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-gray-500" />
-                  <span>{event.date} • {event.time}</span>
+                  <span>{formatEventDate(event.date)} • {event.time}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <MapPin className="w-4 h-4 text-gray-500" />
-                  <span>{event.location}</span>
+                  <span>{event.location || 'YouTube Live'}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Users className="w-4 h-4 text-gray-500" />
-                  <span>{event.attendees}</span>
+                  <span>Join us live!</span>
                 </div>
               </div>
 
@@ -208,7 +162,7 @@ export default function NextEvents() {
                 <div className="bg-[#0f1923] rounded-lg p-4 mb-6">
                   <div className="flex items-center gap-3 text-sm text-gray-300">
                     <Clock className="w-4 h-4 text-red-400" />
-                    <span>{reminderModal.date} at {reminderModal.time}</span>
+                    <span>{formatEventDate(reminderModal.date)} at {reminderModal.time}</span>
                   </div>
                   <div className="flex items-center gap-3 text-sm text-gray-300 mt-2">
                     <MapPin className="w-4 h-4 text-red-400" />
