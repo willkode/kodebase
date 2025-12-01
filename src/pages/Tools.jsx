@@ -89,37 +89,22 @@ export default function Tools() {
           </p>
 
           {/* CTA Buttons */}
-          <div className="flex flex-wrap justify-center gap-4 mb-8">
+          <div className="flex flex-wrap justify-center gap-4 mb-10">
             <Button className="bg-red-600 hover:bg-red-700 text-white px-8 py-6 text-lg font-semibold rounded-lg shadow-lg shadow-red-500/25">
               <Zap className="w-5 h-5 mr-2" />
               Subscribe now - $5/mo
             </Button>
-            <Button variant="outline" className="border-gray-600 text-gray-300 hover:text-white hover:bg-gray-800/50 px-8 py-6 text-lg rounded-lg">
+            <Button variant="outline" className="border-gray-600 text-white hover:text-white hover:bg-gray-800/50 px-8 py-6 text-lg rounded-lg">
               <Sparkles className="w-5 h-5 mr-2" />
               Explore 25+ Tools
             </Button>
-          </div>
-
-          {/* Promo Banner */}
-          <div className="inline-block bg-[#1a2332] border border-amber-500/30 rounded-xl p-5 mb-10">
-            <div className="flex items-center gap-2 justify-center text-amber-400 font-medium mb-2">
-              <Star className="w-4 h-4" />
-              Limited Time Launch Offer
-              <Star className="w-4 h-4" />
-            </div>
-            <p className="text-gray-300 text-sm">
-              Use code <span className="bg-gray-700 px-2 py-1 rounded font-mono text-white">LAUNCH50</span> to get <span className="text-white font-bold">50% off</span> your first month
-            </p>
-            <p className="text-gray-500 text-xs mt-2">
-              $5/mo → $2.50/mo • Full access to all 25+ tools • Cancel anytime
-            </p>
           </div>
 
           {/* Trust badges */}
           <div className="flex flex-wrap justify-center gap-8 text-sm text-gray-500">
             <span className="flex items-center gap-2">
               <Check className="w-4 h-4 text-green-500" />
-              50% off launch pricing
+              Full access to all tools
             </span>
             <span className="flex items-center gap-2">
               <Check className="w-4 h-4 text-green-500" />
