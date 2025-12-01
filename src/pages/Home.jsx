@@ -1,4 +1,5 @@
 import React from 'react';
+import SEO from '../components/SEO';
 import HeroSection from '../components/home/HeroSection';
 import LiveCountdown from '../components/home/LiveCountdown';
 import RetroGamesSection from '../components/home/RetroGamesSection';
@@ -12,6 +13,7 @@ import TwitterFeed from '../components/home/TwitterFeed';
 export default function Home() {
   return (
     <div className="bg-[#0a0e17]">
+      <SEO />
       <HeroSection />
       <LiveCountdown />
       <RetroGamesSection />
