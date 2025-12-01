@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
-import { FileText, Video, Settings, Plus } from 'lucide-react';
+import { FileText, Video, Settings, Plus, Search } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 
 const menuItems = [
   { name: 'Blog Posts', icon: FileText, page: 'AdminBlogPosts' },
   { name: 'Videos', icon: Video, page: 'AdminVideos' },
+  { name: 'SEO Settings', icon: Search, page: 'AdminSEO' },
 ];
 
 export default function Admin() {
