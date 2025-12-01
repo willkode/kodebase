@@ -1,9 +1,10 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
-import { Play, Search, User, ExternalLink } from "lucide-react";
+import { Play, Search, User, ExternalLink, Bell } from "lucide-react";
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { formatDistanceToNow } from 'date-fns';
+import StreamReminderModal from '../components/home/StreamReminderModal';
 
 const getYouTubeId = (url) => {
   if (!url) return null;
@@ -19,6 +20,57 @@ const getYouTubeThumbnail = (url) => {
 export default function Videos() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [showReminderModal, setShowReminderModal] = useState(false);
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+
+  const { data: nextEvent } = useQuery({
+    queryKey: ['nextUpcomingEvent'],
+    queryFn: async () => {
+      const events = await base44.entities.Event.filter({ status: 'upcoming' }, 'date', 1);
+      return events[0] || null;
+    },
+    staleTime: 5 * 60 * 1000
+  });
+
+  useEffect(() => {
+    if (!nextEvent?.date || !nextEvent?.time) return;
+    
+    const getTargetDate = () => {
+      const timeMatch = nextEvent.time.match(/(\d+):(\d+)\s*(AM|PM)/i);
+      if (!timeMatch) return new Date(nextEvent.date + 'T12:00:00');
+      
+      let hours = parseInt(timeMatch[1]);
+      const minutes = parseInt(timeMatch[2]);
+      const isPM = timeMatch[3].toUpperCase() === 'PM';
+      
+      if (isPM && hours !== 12) hours += 12;
+      if (!isPM && hours === 12) hours = 0;
+      
+      const targetDate = new Date(nextEvent.date + 'T00:00:00');
+      targetDate.setHours(hours + 6, minutes, 0, 0);
+      return targetDate;
+    };
+
+    const targetDate = getTargetDate();
+    
+    const calculateTimeLeft = () => {
+      const now = new Date();
+      const difference = targetDate - now;
+      
+      if (difference <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+      
+      return {
+        days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+        minutes: Math.floor((difference / (1000 * 60)) % 60),
+        seconds: Math.floor((difference / 1000) % 60)
+      };
+    };
+
+    setTimeLeft(calculateTimeLeft());
+    const timer = setInterval(() => setTimeLeft(calculateTimeLeft()), 1000);
+    return () => clearInterval(timer);
+  }, [nextEvent]);
 
   const { data: videos = [], isLoading } = useQuery({
     queryKey: ['videos'],
@@ -179,6 +231,51 @@ export default function Videos() {
                 </div>
               </div>
 
+              {/* Upcoming Stream Bar */}
+              {nextEvent && (
+                <div className="bg-gradient-to-r from-[#1a2332] to-[#1f2940] rounded-xl p-4 lg:p-5 flex flex-col lg:flex-row items-center justify-between gap-4 border border-gray-800/50 mb-8">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-red-500 to-rose-500 flex items-center justify-center flex-shrink-0">
+                      <Play className="w-5 h-5 text-white fill-white ml-0.5" />
+                    </div>
+                    <div>
+                      <span className="text-red-400 text-sm font-medium">Upcoming Stream</span>
+                      <h3 className="text-lg font-bold text-white">{nextEvent.title}</h3>
+                      <p className="text-gray-400 text-sm">{nextEvent.type || 'Workshop'} • {nextEvent.location || 'YouTube Live'}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    {[
+                      { value: timeLeft.days, label: 'DAYS' },
+                      { value: timeLeft.hours, label: 'HOURS' },
+                      { value: timeLeft.minutes, label: 'MINS' },
+                      { value: timeLeft.seconds, label: 'SECS' }
+                    ].map((item, idx) => (
+                      <React.Fragment key={item.label}>
+                        <div className="text-center">
+                          <div className="bg-[#1a2332] border border-gray-700/50 rounded-lg px-3 py-2 min-w-[50px]">
+                            <span className="text-xl font-bold font-mono text-white">
+                              {String(item.value).padStart(2, '0')}
+                            </span>
+                          </div>
+                          <span className="text-[10px] text-gray-500 mt-1 block">{item.label}</span>
+                        </div>
+                        {idx < 3 && <span className="text-xl text-gray-600 font-bold mt-[-16px]">:</span>}
+                      </React.Fragment>
+                    ))}
+                  </div>
+
+                  <button 
+                    onClick={() => setShowReminderModal(true)}
+                    className="bg-red-600 hover:bg-red-700 text-white px-5 py-2.5 rounded-lg font-semibold transition-all flex items-center gap-2 whitespace-nowrap"
+                  >
+                    <Bell className="w-4 h-4" />
+                    Set Reminder
+                  </button>
+                </div>
+              )}
+
               {/* Search & Filter */}
               <div className="flex flex-col md:flex-row gap-4 mb-8">
                 <div className="relative flex-1">
@@ -250,6 +347,10 @@ export default function Videos() {
           )}
         </div>
       </section>
+      <StreamReminderModal 
+        isOpen={showReminderModal} 
+        onClose={() => setShowReminderModal(false)} 
+      />
     </div>
   );
 }
