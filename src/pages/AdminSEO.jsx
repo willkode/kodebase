@@ -157,7 +157,7 @@ export default function AdminSEO() {
                   variant="outline"
                   size="sm"
                   onClick={() => openCreateModal(page)}
-                  className="border-yellow-500/50 text-yellow-400 hover:bg-yellow-500/10"
+                  className="border-yellow-500/50 text-yellow-400 hover:bg-yellow-500/10 bg-transparent"
                 >
                   <Plus className="w-4 h-4 mr-1" />
                   {page.name}
