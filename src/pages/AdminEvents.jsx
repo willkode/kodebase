@@ -28,11 +28,13 @@ export default function AdminEvents() {
   const [editingEvent, setEditingEvent] = useState(null);
   const [formData, setFormData] = useState({
     title: '',
+    subtitle: '',
     date: '',
     time: '1:00 PM CST',
     location: 'YouTube Live',
     type: 'Live Build',
     image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop',
+    featured_image: '',
     status: 'upcoming'
   });
 
@@ -69,22 +71,26 @@ export default function AdminEvents() {
       setEditingEvent(event);
       setFormData({
         title: event.title,
+        subtitle: event.subtitle || '',
         date: event.date,
         time: event.time,
         location: event.location || 'YouTube Live',
         type: event.type || 'Live Build',
         image: event.image || 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop',
+        featured_image: event.featured_image || '',
         status: event.status || 'upcoming'
       });
     } else {
       setEditingEvent(null);
       setFormData({
         title: '',
+        subtitle: '',
         date: '',
         time: '1:00 PM CST',
         location: 'YouTube Live',
         type: 'Live Build',
         image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop',
+        featured_image: '',
         status: 'upcoming'
       });
     }
@@ -210,6 +216,16 @@ export default function AdminEvents() {
                 />
               </div>
 
+              <div>
+                <label className="block text-sm text-gray-400 mb-1">Subtitle</label>
+                <Input
+                  value={formData.subtitle}
+                  onChange={(e) => setFormData({ ...formData, subtitle: e.target.value })}
+                  placeholder="Lesson #1 — 30-Day Vibe Coding Challenge"
+                  className="bg-[#0f1923] border-gray-700 text-white"
+                />
+              </div>
+
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm text-gray-400 mb-1">Date</label>
@@ -275,13 +291,26 @@ export default function AdminEvents() {
               </div>
 
               <div>
-                <label className="block text-sm text-gray-400 mb-1">Image URL</label>
+                <label className="block text-sm text-gray-400 mb-1">Thumbnail Image URL</label>
                 <Input
                   value={formData.image}
                   onChange={(e) => setFormData({ ...formData, image: e.target.value })}
                   placeholder="https://..."
                   className="bg-[#0f1923] border-gray-700 text-white"
                 />
+              </div>
+
+              <div>
+                <label className="block text-sm text-gray-400 mb-1">Featured Image URL</label>
+                <Input
+                  value={formData.featured_image}
+                  onChange={(e) => setFormData({ ...formData, featured_image: e.target.value })}
+                  placeholder="https://..."
+                  className="bg-[#0f1923] border-gray-700 text-white"
+                />
+                {formData.featured_image && (
+                  <img src={formData.featured_image} alt="Preview" className="mt-2 rounded-lg max-h-32 object-cover" />
+                )}
               </div>
 
               <div className="flex justify-end gap-3 pt-4">
