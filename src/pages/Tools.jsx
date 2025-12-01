@@ -94,7 +94,7 @@ export default function Tools() {
               <Zap className="w-5 h-5 mr-2" />
               Subscribe now - $5/mo
             </Button>
-            <Button variant="outline" className="border-gray-600 text-white hover:text-white hover:bg-gray-800/50 px-8 py-6 text-lg rounded-lg">
+            <Button variant="outline" className="bg-transparent border-white text-white hover:bg-white/10 px-8 py-6 text-lg rounded-lg">
               <Sparkles className="w-5 h-5 mr-2" />
               Explore 25+ Tools
             </Button>
