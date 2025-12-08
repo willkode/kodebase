@@ -2,6 +2,7 @@ import React from 'react';
 import { Button } from "@/components/ui/button";
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
+import SEO from '../components/SEO';
 import { 
   Users, 
   MessageSquare, 
@@ -63,6 +64,11 @@ const workHistory = [
 export default function About() {
   return (
     <div className="bg-[#0a0e17] min-h-screen">
+      <SEO 
+        title="About KodeBase - Will Kode"
+        description="Learn about KodeBase and Will Kode, a 30+ year IT veteran, Base44 Partner, and AI development expert helping builders create amazing apps."
+        pageName="About"
+      />
       {/* Hero Section */}
       <section className="relative py-20 lg:py-32 overflow-hidden">
         <div className="absolute top-20 left-10 w-72 h-72 bg-red-600/20 rounded-full blur-[120px]"></div>

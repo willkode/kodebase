@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import SEO from '../components/SEO';
 import { Mail, MessageSquare, Send, CheckCircle } from "lucide-react";
 
 export default function Contact() {
@@ -21,6 +22,11 @@ export default function Contact() {
 
   return (
     <div className="bg-[#0a0e17] min-h-screen">
+      <SEO 
+        title="Contact Us - KodeBase"
+        description="Get in touch with KodeBase. Have questions or want to work together? We'd love to hear from you."
+        pageName="Contact"
+      />
       <section className="relative py-20 lg:py-32 overflow-hidden">
         <div className="absolute top-20 left-10 w-72 h-72 bg-red-600/20 rounded-full blur-[120px]"></div>
         <div className="absolute bottom-20 right-20 w-96 h-96 bg-rose-500/10 rounded-full blur-[150px]"></div>
