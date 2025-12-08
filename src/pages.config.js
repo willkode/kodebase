@@ -24,6 +24,8 @@ import essentialToolsEveryNewBuilderShouldHave from './pages/essential-tools-eve
 import AdminSEO from './pages/AdminSEO';
 import AdminEvents from './pages/AdminEvents';
 import Contact from './pages/Contact';
+import PaymentSuccess from './pages/PaymentSuccess';
+import PaymentCancelled from './pages/PaymentCancelled';
 import __Layout from './Layout.jsx';
 
 
@@ -54,6 +56,8 @@ export const PAGES = {
     "AdminSEO": AdminSEO,
     "AdminEvents": AdminEvents,
     "Contact": Contact,
+    "PaymentSuccess": PaymentSuccess,
+    "PaymentCancelled": PaymentCancelled,
 }
 
 export const pagesConfig = {

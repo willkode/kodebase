@@ -72,6 +72,22 @@ const plans = [
 ];
 
 export default function ProMembership() {
+  const [loading, setLoading] = useState(null);
+
+  const handleCheckout = async (priceId, mode) => {
+    try {
+      setLoading(priceId);
+      const { data } = await base44.functions.invoke('createCheckout', { 
+        priceId, 
+        mode 
+      });
+      window.location.href = data.url;
+    } catch (error) {
+      console.error('Checkout error:', error);
+      alert('Failed to start checkout. Please try again.');
+      setLoading(null);
+    }
+  };
   return (
     <section id="pricing" className="bg-[#0a0e17] py-20">
       <div className="container mx-auto px-6">
