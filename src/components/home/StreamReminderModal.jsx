@@ -2,17 +2,33 @@ import React, { useState } from 'react';
 import { X, Play, Bell, CheckCircle } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { base44 } from '@/api/base44Client';
 
-export default function StreamReminderModal({ isOpen, onClose }) {
+export default function StreamReminderModal({ isOpen, onClose, event }) {
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (email) {
-      setSubmitted(true);
+      setLoading(true);
+      try {
+        await base44.functions.invoke('addEventReminder', {
+          eventId: event?.id || 'default-event',
+          eventTitle: event?.title || 'Fundamentals of Vibe Coding',
+          eventDate: event?.date ? new Date(event.date + ' ' + event.time).toISOString() : new Date().toISOString(),
+          userEmail: email
+        });
+        setSubmitted(true);
+      } catch (error) {
+        console.error('Failed to set reminder:', error);
+        alert('Failed to set reminder. Please try again.');
+      } finally {
+        setLoading(false);
+      }
     }
   };
 
@@ -107,10 +123,11 @@ export default function StreamReminderModal({ isOpen, onClose }) {
               </div>
               <Button 
                 type="submit"
-                className="w-full bg-red-600 hover:bg-red-700 text-white h-12 font-semibold"
+                disabled={loading}
+                className="w-full bg-red-600 hover:bg-red-700 text-white h-12 font-semibold disabled:opacity-50"
               >
                 <Bell className="w-4 h-4 mr-2" />
-                Set Reminder
+                {loading ? 'Setting Reminder...' : 'Set Reminder'}
               </Button>
             </form>
           </>
@@ -121,7 +138,7 @@ export default function StreamReminderModal({ isOpen, onClose }) {
             </div>
             <h3 className="text-2xl font-bold text-white mb-2">You're on the list!</h3>
             <p className="text-gray-400 mb-6">
-              We'll send you a reminder before "Fundamentals of Vibe Coding" goes live.
+              We'll send you reminders the day before, 1 hour before, 5 minutes before, and when the event goes live.
             </p>
             <Button 
               onClick={handleClose}
