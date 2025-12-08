@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Check, X, Sparkles, Zap, Crown } from "lucide-react";
+import { base44 } from '@/api/base44Client';
 
 const tools = [
   { name: 'Tasks', description: 'Manage your projects and tasks', icon: '📋' },
@@ -32,11 +33,13 @@ const plans = [
   {
     name: 'Pro',
     tagline: 'Full platform access for professionals',
-    price: '$15',
+    price: '$10',
     period: '/ per month',
     buttonText: 'Start Pro Membership',
     buttonStyle: 'bg-red-600 hover:bg-red-700',
     popular: true,
+    priceId: 'price_1Sc7R40ksSrvWl45dTGhnnKB',
+    mode: 'subscription',
     features: [
       { text: 'Access to Prompt Engine', included: true },
       { text: 'Access to Prompt Analyzer', included: true },
@@ -58,6 +61,8 @@ const plans = [
     buttonText: 'Get Lifetime Access',
     buttonStyle: 'bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600',
     bestValue: true,
+    priceId: 'price_1Sc7RI0ksSrvWl45nYZeZUPJ',
+    mode: 'payment',
     features: [
       { text: 'Everything in Pro', included: true },
       { text: '200 prompt credits per month', included: true },
@@ -103,7 +108,7 @@ export default function ProMembership() {
             <span className="bg-gradient-to-r from-red-400 to-rose-400 bg-clip-text text-transparent"> Tools</span>
           </h2>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            Get access to specialized tools designed to supercharge your vibe coding journey for just <span className="text-red-400 font-semibold">$15/mo</span>
+            Get access to specialized tools designed to supercharge your vibe coding journey for just <span className="text-red-400 font-semibold">$10/mo</span>
           </p>
         </div>
 
@@ -158,8 +163,12 @@ export default function ProMembership() {
                 )}
               </div>
 
-              <Button className={`w-full py-5 mb-6 font-semibold text-white ${plan.buttonStyle}`}>
-                {plan.buttonText}
+              <Button 
+                onClick={() => plan.priceId && handleCheckout(plan.priceId, plan.mode)}
+                disabled={loading === plan.priceId || !plan.priceId}
+                className={`w-full py-5 mb-6 font-semibold text-white ${plan.buttonStyle} disabled:opacity-50 disabled:cursor-not-allowed`}
+              >
+                {loading === plan.priceId ? 'Loading...' : plan.buttonText}
               </Button>
 
               <ul className="space-y-3">
