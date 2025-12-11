@@ -163,13 +163,14 @@ export default function ProMembership() {
                 )}
               </div>
 
-              <Button 
-                onClick={() => plan.priceId && handleCheckout(plan.priceId, plan.mode)}
-                disabled={loading === plan.priceId || !plan.priceId}
-                className={`w-full py-5 mb-6 font-semibold text-white ${plan.buttonStyle} disabled:opacity-50 disabled:cursor-not-allowed`}
-              >
-                {loading === plan.priceId ? 'Loading...' : plan.buttonText}
-              </Button>
+              <a href="https://pro.kodebase.us/Pricing" target="_blank" rel="noopener noreferrer">
+                <Button 
+                  disabled={!plan.priceId}
+                  className={`w-full py-5 mb-6 font-semibold text-white ${plan.buttonStyle} disabled:opacity-50 disabled:cursor-not-allowed`}
+                >
+                  {plan.buttonText}
+                </Button>
+              </a>
 
               <ul className="space-y-3">
                 {plan.features.map((feature, fIndex) => (

@@ -184,10 +184,12 @@ export default function APILibrary() {
         <div className="container mx-auto px-6 text-center">
           <h2 className="text-4xl font-bold text-white mb-4">Access {prompts.length}+ API Prompts</h2>
           <p className="text-gray-400 text-lg mb-8">Get full access with a Pro membership</p>
-          <Button className="bg-red-600 hover:bg-red-700 text-white px-8 py-6 text-lg font-semibold">
-            Upgrade to Pro - $10/mo
-            <ArrowRight className="w-5 h-5 ml-2" />
-          </Button>
+          <a href="https://pro.kodebase.us/Pricing" target="_blank" rel="noopener noreferrer">
+            <Button className="bg-red-600 hover:bg-red-700 text-white px-8 py-6 text-lg font-semibold">
+              Upgrade to Pro - $10/mo
+              <ArrowRight className="w-5 h-5 ml-2" />
+            </Button>
+          </a>
         </div>
       </section>
     </div>
