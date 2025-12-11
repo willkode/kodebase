@@ -132,13 +132,13 @@ export default function LatestVideos() {
                   className="group flex gap-4 bg-[#1a2332] rounded-xl border border-gray-800/50 hover:border-red-500/50 transition-all overflow-hidden flex-1"
                 >
                   {/* Thumbnail */}
-                  <div className="relative w-40 md:w-48 flex-shrink-0">
-                    <img 
-                      src={thumbnail}
-                      alt={video.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover aspect-video group-hover:scale-105 transition-transform duration-500"
-                    />
+                  <div className="relative w-32 sm:w-40 md:w-48 flex-shrink-0">
+                   <img 
+                     src={thumbnail}
+                     alt={video.title}
+                     loading="lazy"
+                     className="w-full h-full object-cover aspect-video group-hover:scale-105 transition-transform duration-500"
+                   />
                     <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                       <div className="w-10 h-10 bg-red-600/90 rounded-full flex items-center justify-center">
                         <Play className="w-4 h-4 text-white fill-white ml-0.5" />
@@ -147,24 +147,24 @@ export default function LatestVideos() {
                   </div>
                   
                   {/* Content */}
-                  <div className="flex-1 py-4 pr-4 flex flex-col justify-center">
-                    {video.category && (
-                      <span className="inline-block bg-red-600/20 text-red-400 text-xs font-medium px-2 py-0.5 rounded mb-2 w-fit">
-                        {video.category}
-                      </span>
-                    )}
-                    <h4 className="font-bold text-white group-hover:text-red-400 transition-colors line-clamp-2 mb-2">
-                      {video.title}
-                    </h4>
-                    <div className="flex items-center gap-3 text-xs text-gray-500">
-                      <span>Will Kode</span>
-                      {video.tags && video.tags.length > 0 && (
-                        <>
-                          <span>•</span>
-                          <span>{video.tags[0]}</span>
-                        </>
-                      )}
-                    </div>
+                  <div className="flex-1 py-3 sm:py-4 pr-3 sm:pr-4 flex flex-col justify-center">
+                   {video.category && (
+                     <span className="inline-block bg-red-600/20 text-red-400 text-xs font-medium px-2 py-0.5 rounded mb-2 w-fit">
+                       {video.category}
+                     </span>
+                   )}
+                   <h4 className="font-bold text-sm sm:text-base text-white group-hover:text-red-400 transition-colors line-clamp-2 mb-2">
+                     {video.title}
+                   </h4>
+                   <div className="hidden sm:flex items-center gap-3 text-xs text-gray-500">
+                     <span>Will Kode</span>
+                     {video.tags && video.tags.length > 0 && (
+                       <>
+                         <span>•</span>
+                         <span>{video.tags[0]}</span>
+                       </>
+                     )}
+                   </div>
                   </div>
                   
                   {/* Arrow */}

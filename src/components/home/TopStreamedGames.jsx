@@ -149,8 +149,8 @@ export default function TopStreamedGames() {
                 </div>
               </div>
               
-              <div className="p-4">
-                <h3 className="font-bold text-white mb-1 group-hover:text-red-400 transition-colors line-clamp-2">
+              <div className="p-3 sm:p-4">
+                <h3 className="font-bold text-sm sm:text-base text-white mb-1 group-hover:text-red-400 transition-colors line-clamp-2">
                   {post.title}
                 </h3>
                 <p className="text-xs text-gray-500 mb-2">{formatDate(post.date)}</p>

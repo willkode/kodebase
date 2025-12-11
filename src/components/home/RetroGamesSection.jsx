@@ -101,18 +101,18 @@ export default function RetroGamesSection() {
             </div>
             
             {/* Stats row */}
-            <div className="grid grid-cols-3 gap-6 pt-8 border-t border-gray-800 mt-8">
+            <div className="grid grid-cols-3 gap-4 sm:gap-6 pt-8 border-t border-gray-800 mt-8">
               <div>
-                <div className="text-3xl font-bold text-red-400">30+</div>
-                <div className="text-sm text-gray-500">Years Dev</div>
+                <div className="text-2xl sm:text-3xl font-bold text-red-400">30+</div>
+                <div className="text-xs sm:text-sm text-gray-500">Years Dev</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-rose-400">16+</div>
-                <div className="text-sm text-gray-500">Years Marketing</div>
+                <div className="text-2xl sm:text-3xl font-bold text-rose-400">16+</div>
+                <div className="text-xs sm:text-sm text-gray-500">Years Marketing</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-red-300">130+</div>
-                <div className="text-sm text-gray-500">Apps Shipped</div>
+                <div className="text-2xl sm:text-3xl font-bold text-red-300">130+</div>
+                <div className="text-xs sm:text-sm text-gray-500">Apps Shipped</div>
               </div>
             </div>
           </div>
