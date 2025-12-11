@@ -27,6 +27,7 @@ import Contact from './pages/Contact';
 import PaymentSuccess from './pages/PaymentSuccess';
 import PaymentCancelled from './pages/PaymentCancelled';
 import PromptGeneratorLP from './pages/PromptGeneratorLP';
+import PromptAnalyzerLP from './pages/PromptAnalyzerLP';
 import __Layout from './Layout.jsx';
 
 
@@ -60,6 +61,7 @@ export const PAGES = {
     "PaymentSuccess": PaymentSuccess,
     "PaymentCancelled": PaymentCancelled,
     "PromptGeneratorLP": PromptGeneratorLP,
+    "PromptAnalyzerLP": PromptAnalyzerLP,
 }
 
 export const pagesConfig = {
