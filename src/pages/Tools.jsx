@@ -26,7 +26,7 @@ const toolCategories = [
   {
     name: 'UI/UX Design',
     tools: [
-      { name: 'UI Generator', description: 'Generate beautiful UI templates instantly', icon: '🎨', url: 'https://pro.kodebase.us/UIGeneratorLP' },
+      { name: 'UI Generator', description: 'Generate beautiful UI templates instantly', icon: '🎨', url: createPageUrl('UIGeneratorLP') },
       { name: 'MVP Mapper', description: 'Transform ideas into structured projects', icon: '🗺️', url: createPageUrl('MVPMapperLP') },
       { name: 'PromptLabs', description: 'Interactive prompt engineering playground', icon: '🧪', url: 'https://pro.kodebase.us/PromptEngineLP' },
     ]
