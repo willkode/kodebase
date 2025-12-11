@@ -17,7 +17,7 @@ const toolCategories = [
     tools: [
       { name: 'Prompt Generator', description: 'Advanced multi-stage prompt generation with context analysis', icon: '🚀', url: createPageUrl('PromptGeneratorLP') },
       { name: 'Prompt Analyzer', description: 'Deep quality analysis with optimization suggestions', icon: '📊', url: createPageUrl('PromptAnalyzerLP') },
-      { name: 'Prompt Library', description: '150+ production-ready prompts for APIs & workflows', icon: '📚', url: 'https://pro.kodebase.us/APILibraryLP' },
+      { name: 'Prompt Library', description: '150+ production-ready prompts for APIs & workflows', icon: '📚', url: createPageUrl('APILibraryLP') },
       { name: 'Addon Prompts', description: 'Specialized prompts for advanced features', icon: '🔌', url: 'https://pro.kodebase.us/PromptEngineLP' },
       { name: 'SaaS Ideas', description: 'AI-generated SaaS concepts with full implementation plans', icon: '💡', url: 'https://pro.kodebase.us/MVPMapperLP' },
       { name: 'Workflows', description: 'Automated multi-step AI workflows', icon: '⚡', url: 'https://pro.kodebase.us/PromptEngineLP' },
