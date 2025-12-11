@@ -1,279 +1,251 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { createPageUrl } from '../utils';
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import { createPageUrl } from "@/utils";
+import { motion } from "framer-motion";
+import {
+  Sparkles,
+  Code,
+  Server,
+  BarChart3,
+  ArrowRight,
+  Check,
+  Zap,
+  Map,
+  Layout
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Check, Sparkles, Zap, Users, Layers, ArrowRight, Star } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
-const stats = [
-  { value: '25+', label: 'Pro Tools' },
-  { value: '150+', label: 'UI Components' },
-  { value: '200+', label: 'Prompt Templates' },
-  { value: '2,000+', label: 'Active Users' },
-];
-
-const toolCategories = [
+const tools = [
   {
-    name: 'AI Prompt Engineering',
-    tools: [
-      { name: 'Prompt Generator', description: 'Advanced multi-stage prompt generation with context analysis', icon: '🚀', url: createPageUrl('PromptGeneratorLP') },
-      { name: 'Prompt Analyzer', description: 'Deep quality analysis with optimization suggestions', icon: '📊', url: createPageUrl('PromptAnalyzerLP') },
-      { name: 'Prompt Library', description: '150+ production-ready prompts for APIs & workflows', icon: '📚', url: createPageUrl('APILibraryLP') },
-      { name: 'Addon Prompts', description: 'Specialized prompts for advanced features', icon: '🔌', url: 'https://pro.kodebase.us/PromptEngineLP' },
-      { name: 'SaaS Ideas', description: 'AI-generated SaaS concepts with full implementation plans', icon: '💡', url: 'https://pro.kodebase.us/MVPMapperLP' },
-      { name: 'Workflows', description: 'Automated multi-step AI workflows', icon: '⚡', url: 'https://pro.kodebase.us/PromptEngineLP' },
-    ]
+    name: "MVP Mapper",
+    description: "Transform ideas into structured project plans with AI guidance",
+    icon: Map,
+    gradient: "from-orange-600 to-red-600",
+    link: createPageUrl("MVPMapperLP"),
+    features: ["Guided planning", "Feature breakdown", "Risk analysis"],
   },
   {
-    name: 'UI/UX Design',
-    tools: [
-      { name: 'UI Generator', description: 'Generate beautiful UI templates instantly', icon: '🎨', url: createPageUrl('UIGeneratorLP') },
-      { name: 'MVP Mapper', description: 'Transform ideas into structured projects', icon: '🗺️', url: createPageUrl('MVPMapperLP') },
-      { name: 'PromptLabs', description: 'Interactive prompt engineering playground', icon: '🧪', url: 'https://pro.kodebase.us/PromptEngineLP' },
-    ]
+    name: "Prompt Engine",
+    description: "Generate powerful AI prompts for any use case with expert guidance",
+    icon: Sparkles,
+    gradient: "from-purple-600 to-pink-600",
+    link: createPageUrl("PromptGeneratorLP"),
+    features: ["Expert & guided modes", "Multi-prompt generation", "Quality scoring"],
   },
   {
-    name: 'Developer Tools',
-    tools: [
-      { name: 'Tasks', description: 'Manage your projects and tasks', icon: '📋', url: createPageUrl('TasksLP') },
-      { name: 'Spaces', description: 'Lightweight VPS environment', icon: '☁️', url: createPageUrl('SpacesLP') },
-      { name: 'Resources', description: 'Documentation and guides', icon: '📖', url: createPageUrl('ResourcesLP') },
-    ]
+    name: "Prompt Analyzer",
+    description: "Analyze and optimize your prompts for better AI responses",
+    icon: BarChart3,
+    gradient: "from-blue-600 to-cyan-600",
+    link: createPageUrl("PromptAnalyzerLP"),
+    features: ["Quality scoring", "Optimization suggestions", "Cost estimation"],
+  },
+  {
+    name: "API Prompt Library",
+    description: "500+ ready-to-use API integration prompts for popular services",
+    icon: Code,
+    gradient: "from-green-600 to-emerald-600",
+    link: createPageUrl("APILibraryLP"),
+    features: ["500+ APIs", "Code examples", "Authentication guides"],
+  },
+  {
+    name: "UI Template Generator",
+    description: "Generate beautiful UI components and templates with AI",
+    icon: Layout,
+    gradient: "from-indigo-600 to-purple-600",
+    link: createPageUrl("UIGeneratorLP"),
+    features: ["Component generation", "Multiple frameworks", "Responsive designs"],
+  },
+  {
+    name: "Spaces",
+    description: "Lightweight VPS environment for cron jobs and backend automation",
+    icon: Server,
+    gradient: "from-teal-600 to-cyan-600",
+    link: createPageUrl("SpacesLP"),
+    features: ["Cron jobs", "Custom functions", "Webhooks"],
+    badge: "Coming Soon",
   }
 ];
 
-const steps = [
-  { number: '01', title: 'Generate', description: 'Use AI-powered tools to generate prompts, UI kits, and design systems tailored to your brand' },
-  { number: '02', title: 'Customize', description: 'Refine and adjust generated assets with our advanced editing tools and component library' },
-  { number: '03', title: 'Ship', description: 'Export production-ready code and deploy to your favorite platform in minutes' },
-];
-
-const testimonials = [
-  { quote: "KodeBase cut my development time by 70%. The prompt library alone is worth the subscription.", name: "Sarah Chen", role: "Indie Maker" },
-  { quote: "Finally, a tool that understands the vibe coder workflow. It's like having a senior dev on demand.", name: "Marcus Rodriguez", role: "Startup Founder" },
-  { quote: "The UI Kit Generator saved me weeks of design work. Generated a complete design system in minutes.", name: "Priya Patel", role: "Product Designer" },
+const benefits = [
+  {
+    icon: Zap,
+    title: "Ship Faster",
+    description: "Reduce development time by up to 70% with AI-powered tools"
+  },
+  {
+    icon: Map,
+    title: "Stay Focused",
+    description: "Spend less time on setup and more time building features"
+  },
+  {
+    icon: BarChart3,
+    title: "Scale Confidently",
+    description: "Built-in best practices ensure your code is production-ready"
+  },
+  {
+    icon: Layout,
+    title: "All-in-One Platform",
+    description: "Everything you need in one integrated ecosystem"
+  }
 ];
 
 export default function Tools() {
+  const navigate = useNavigate();
+
+  React.useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
-    <div className="bg-[#0a0e17] min-h-screen">
+    <div className="min-h-screen bg-[#0f1116] text-gray-100">
       {/* Hero Section */}
-      <section className="relative pt-20 pb-24 overflow-hidden">
-        {/* Glowing orbs */}
-        <div className="absolute top-20 left-10 w-72 h-72 bg-red-600/20 rounded-full blur-[120px]"></div>
-        <div className="absolute bottom-20 right-20 w-96 h-96 bg-rose-500/15 rounded-full blur-[150px]"></div>
-
-        <div className="container mx-auto px-6 text-center">
-          {/* Badges */}
-          <div className="flex flex-wrap justify-center gap-3 mb-8">
-            <span className="inline-flex items-center gap-2 bg-red-600/20 border border-red-500/30 rounded-full px-4 py-2 text-sm text-red-300">
-              <Sparkles className="w-4 h-4" />
-              Prompt Engine v4 Released!
-              <span className="bg-red-500 text-white text-xs px-2 py-0.5 rounded-full">NEW</span>
-            </span>
-            <span className="inline-flex items-center gap-2 bg-gray-800/50 border border-gray-700 rounded-full px-4 py-2 text-sm text-gray-300">
-              <Zap className="w-4 h-4" />
-              25+ Pro Tools Available
-            </span>
-          </div>
-
-          {/* Headline */}
-          <h1 className="text-5xl md:text-7xl font-black mb-6">
-            <span className="text-white">Build </span>
-            <span className="bg-gradient-to-r from-red-400 to-rose-400 bg-clip-text text-transparent">10x Faster</span>
-            <br />
-            <span className="text-white">With AI-Native Tools</span>
-          </h1>
-
-          <p className="text-gray-400 text-lg md:text-xl max-w-3xl mx-auto mb-10">
-            The complete toolkit for vibe coders: Advanced prompts, UI generation, design system tools, and production-ready components. Ship MVPs in hours, not weeks.
-          </p>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-wrap justify-center gap-4 mb-10">
-            <a href="https://pro.kodebase.us/Pricing" target="_blank" rel="noopener noreferrer">
-              <Button className="bg-red-600 hover:bg-red-700 text-white px-8 py-6 text-lg font-semibold rounded-lg shadow-lg shadow-red-500/25">
-                <Zap className="w-5 h-5 mr-2" />
-                Subscribe now - $10/mo
-              </Button>
-            </a>
-            <a href="https://pro.kodebase.us/Pricing" target="_blank" rel="noopener noreferrer">
-              <Button variant="outline" className="bg-transparent border-white text-white hover:bg-white/10 px-8 py-6 text-lg rounded-lg">
-                <Sparkles className="w-5 h-5 mr-2" />
-                Explore 25+ Tools
-              </Button>
-            </a>
-          </div>
-
-          {/* Trust badges */}
-          <div className="flex flex-wrap justify-center gap-8 text-sm text-gray-500">
-            <span className="flex items-center gap-2">
-              <Check className="w-4 h-4 text-green-500" />
-              Full access to all tools
-            </span>
-            <span className="flex items-center gap-2">
-              <Check className="w-4 h-4 text-green-500" />
-              Cancel anytime
-            </span>
-            <span className="flex items-center gap-2">
-              <Check className="w-4 h-4 text-green-500" />
-              2,000+ developers
-            </span>
-          </div>
+      <div className="relative overflow-hidden bg-gradient-to-b from-[#0B0F14] to-[#0f1116] border-b border-gray-800">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-[128px] animate-pulse"></div>
+          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-[128px] animate-pulse delay-1000"></div>
         </div>
-      </section>
 
-      {/* Stats */}
-      <section className="py-12 border-y border-gray-800/50">
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-red-400 to-rose-400 bg-clip-text text-transparent mb-2">
-                  {stat.value}
-                </div>
-                <div className="text-gray-500">{stat.label}</div>
-              </div>
-            ))}
-          </div>
+        <div className="max-w-7xl mx-auto px-6 py-20 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center max-w-4xl mx-auto">
+
+            <Badge className="bg-indigo-600/20 text-indigo-400 border-indigo-500/30 mb-6 text-sm px-4 py-1">
+              <Sparkles className="w-4 h-4 mr-2" />
+              Developer Tools
+            </Badge>
+
+            <h1 className="text-6xl font-bold text-white mb-6 leading-tight">
+              Everything You Need to <br />
+              <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent"> Build Faster</span>
+            </h1>
+
+            <p className="text-xl text-gray-400 mb-8 leading-relaxed">
+              From planning to deployment, our suite of AI-powered tools helps you ship quality software in record time.
+            </p>
+
+            <Button
+              onClick={() => navigate(createPageUrl("Home"))}
+              size="lg"
+              className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-600/30">
+              Get Started Free
+              <ArrowRight className="w-5 h-5 ml-2" />
+            </Button>
+          </motion.div>
         </div>
-      </section>
+      </div>
 
       {/* Tools Grid */}
-      <section className="py-20">
-        <div className="container mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6 py-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
+          {tools.map((tool, index) => {
+            const Icon = tool.icon;
+            return (
+              <motion.div
+                key={tool.name}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}>
+
+                <Card className="bg-[#16181d] border-gray-700/50 hover:border-indigo-500/50 transition-all duration-300 h-full">
+                  <CardContent className="p-0">
+                    <div className={`relative p-8 bg-gradient-to-br ${tool.gradient} overflow-hidden`}>
+                      <div className="absolute inset-0 bg-black/20"></div>
+                      <div className="relative z-10">
+                        <div className="flex items-center gap-3 mb-3">
+                          <div className="p-2 bg-white/20 rounded-lg backdrop-blur-sm">
+                            <Icon className="w-8 h-8 text-white" />
+                          </div>
+                          <h2 className="text-2xl font-bold text-white">{tool.name}</h2>
+                          {tool.badge && (
+                            <Badge className="ml-2 px-3 py-1 text-xs font-medium bg-gradient-to-r from-teal-400 to-cyan-500 text-white shadow-md">
+                              {tool.badge}
+                            </Badge>
+                          )}
+                        </div>
+                        <p className="text-white/90 leading-relaxed">{tool.description}</p>
+                      </div>
+                    </div>
+
+                    <div className="p-6">
+                      <ul className="space-y-3 mb-6">
+                        {tool.features.map((feature, i) => (
+                          <li key={i} className="flex items-center gap-2 text-gray-300 text-sm">
+                            <Check className="w-4 h-4 text-green-400 flex-shrink-0" />
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <Button
+                        onClick={() => navigate(tool.link)}
+                        className="w-full bg-gray-800 hover:bg-gray-700 text-white border-gray-700">
+                        {`Explore ${tool.name}`}
+                        <ArrowRight className="w-4 h-4 ml-2" />
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* Benefits Section */}
+        <div className="mb-20">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-white mb-4">25+ Pro Tools</h2>
-            <p className="text-gray-400 text-lg">Everything you need to build, design, and ship production-ready applications</p>
+            <h2 className="text-4xl font-bold text-white mb-4">Why Developers Love KodeBase</h2>
+            <p className="text-xl text-gray-400">Built by developers, for developers</p>
           </div>
 
-          {toolCategories.map((category, catIndex) => (
-            <div key={catIndex} className="mb-12">
-              <h3 className="text-xl font-semibold text-red-400 mb-6">{category.name}</h3>
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {category.tools.map((tool, toolIndex) => (
-                  <a 
-                    key={toolIndex}
-                    href={tool.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-[#1a2332] border border-gray-800 rounded-xl p-6 hover:border-red-500/50 transition-all group"
-                  >
-                    <div className="text-3xl mb-3">{tool.icon}</div>
-                    <h4 className="font-semibold text-white mb-2 group-hover:text-red-400 transition-colors flex items-center gap-2">
-                      {tool.name}
-                      <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </h4>
-                    <p className="text-gray-500 text-sm">{tool.description}</p>
-                  </a>
-                ))}
-              </div>
-            </div>
-          ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {benefits.map((benefit, index) => {
+              const Icon = benefit.icon;
+              return (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1 }}>
 
-          <div className="text-center">
-            <a href="https://pro.kodebase.us/Pricing" target="_blank" rel="noopener noreferrer">
-              <Button className="bg-gray-800 hover:bg-gray-700 text-white px-6 py-3">
-                Explore All Tools
+                  <Card className="bg-[#16181d] border-gray-700/50 h-full">
+                    <CardContent className="p-6">
+                      <div className="w-12 h-12 bg-indigo-600/20 rounded-lg flex items-center justify-center mb-4">
+                        <Icon className="w-6 h-6 text-indigo-400" />
+                      </div>
+                      <h3 className="text-lg font-semibold text-white mb-2">{benefit.title}</h3>
+                      <p className="text-sm text-gray-400">{benefit.description}</p>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* CTA Section */}
+        <div className="text-center">
+          <Card className="bg-gradient-to-r from-indigo-600/20 to-purple-600/20 border-indigo-500/30">
+            <CardContent className="p-12">
+              <h2 className="text-3xl font-bold text-white mb-4">Ready to Build Something Amazing?</h2>
+              <p className="text-gray-300 mb-8 max-w-2xl mx-auto">
+                Join thousands of developers who are shipping faster with KodeBase tools.
+              </p>
+              <Button
+                onClick={() => navigate(createPageUrl("Home"))}
+                size="lg"
+                className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg">
+                Start Building Today
+                <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
-            </a>
-          </div>
+            </CardContent>
+          </Card>
         </div>
-      </section>
-
-      {/* How It Works */}
-      <section className="py-20 bg-[#0f1923]">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-white mb-4">How It Works</h2>
-            <p className="text-gray-400 text-lg">From idea to production in three simple steps</p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {steps.map((step, index) => (
-              <div key={index} className="text-center">
-                <div className="text-6xl font-black text-red-500/20 mb-4">{step.number}</div>
-                <h3 className="text-2xl font-bold text-white mb-3">{step.title}</h3>
-                <p className="text-gray-400">{step.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="py-20">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-white mb-4">Loved by Builders</h2>
-            <p className="text-gray-400 text-lg">Join 2,000+ developers shipping faster with KodeBase</p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {testimonials.map((testimonial, index) => (
-              <div key={index} className="bg-[#1a2332] border border-gray-800 rounded-xl p-6">
-                <p className="text-gray-300 mb-6 italic">"{testimonial.quote}"</p>
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-gradient-to-br from-red-500 to-rose-500 rounded-full flex items-center justify-center text-white font-bold">
-                    {testimonial.name[0]}
-                  </div>
-                  <div>
-                    <div className="font-semibold text-white">{testimonial.name}</div>
-                    <div className="text-gray-500 text-sm">{testimonial.role}</div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-br from-red-900/20 to-rose-900/20">
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="text-4xl font-bold text-white mb-4">Ready to Build Faster?</h2>
-          <p className="text-gray-400 text-lg mb-8">
-            Join thousands of developers shipping MVPs 10x faster with AI-native tools
-          </p>
-
-          <div className="inline-block bg-[#1a2332] border border-gray-700 rounded-xl p-8 mb-8">
-            <div className="text-3xl font-bold text-white mb-2">$10/month</div>
-            <p className="text-gray-400 mb-4">Full access to all tools • Cancel anytime</p>
-            <p className="text-green-400 text-sm mb-6">💚 Launch offer: Use LAUNCH50 for 50% off</p>
-            <a href="https://pro.kodebase.us/Pricing" target="_blank" rel="noopener noreferrer" className="block">
-              <Button className="w-full bg-red-600 hover:bg-red-700 text-white py-6 font-semibold text-lg">
-                Get Started
-              </Button>
-            </a>
-            <div className="flex flex-wrap justify-center gap-4 mt-4 text-sm text-gray-500">
-              <span>25+ Pro Tools</span>
-              <span>•</span>
-              <span>150+ Components</span>
-              <span>•</span>
-              <span>Priority Support</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Final CTA */}
-      <section className="py-20 border-t border-gray-800/50">
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="text-4xl font-bold text-white mb-4">Join the Vibe Coding Revolution</h2>
-          <p className="text-gray-400 text-lg mb-8">2,000+ developers are already building faster. Your turn.</p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <a href="https://pro.kodebase.us/Pricing" target="_blank" rel="noopener noreferrer">
-              <Button className="bg-red-600 hover:bg-red-700 text-white px-8 py-6 text-lg font-semibold">
-                Start Building Now
-              </Button>
-            </a>
-            <a href="https://pro.kodebase.us/Pricing" target="_blank" rel="noopener noreferrer">
-              <Button variant="outline" className="border-gray-600 text-gray-300 hover:bg-gray-800/50 px-8 py-6 text-lg">
-                Join Community
-              </Button>
-            </a>
-          </div>
-        </div>
-      </section>
+      </div>
     </div>
   );
 }
