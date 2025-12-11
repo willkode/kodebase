@@ -37,6 +37,8 @@ import UIGeneratorLP from './pages/UIGeneratorLP';
 import WorkflowApp from './pages/WorkflowApp';
 import CreateWorkspace from './pages/CreateWorkspace';
 import AgentLibrary from './pages/AgentLibrary';
+import CreateAgent from './pages/CreateAgent';
+import CreateWorkflow from './pages/CreateWorkflow';
 import __Layout from './Layout.jsx';
 
 
@@ -80,6 +82,8 @@ export const PAGES = {
     "WorkflowApp": WorkflowApp,
     "CreateWorkspace": CreateWorkspace,
     "AgentLibrary": AgentLibrary,
+    "CreateAgent": CreateAgent,
+    "CreateWorkflow": CreateWorkflow,
 }
 
 export const pagesConfig = {
