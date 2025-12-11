@@ -90,14 +90,18 @@ export default function Tools() {
 
           {/* CTA Buttons */}
           <div className="flex flex-wrap justify-center gap-4 mb-10">
-            <Button className="bg-red-600 hover:bg-red-700 text-white px-8 py-6 text-lg font-semibold rounded-lg shadow-lg shadow-red-500/25">
-              <Zap className="w-5 h-5 mr-2" />
-              Subscribe now - $5/mo
-            </Button>
-            <Button variant="outline" className="bg-transparent border-white text-white hover:bg-white/10 px-8 py-6 text-lg rounded-lg">
-              <Sparkles className="w-5 h-5 mr-2" />
-              Explore 25+ Tools
-            </Button>
+            <a href="https://pro.kodebase.us/Pricing" target="_blank" rel="noopener noreferrer">
+              <Button className="bg-red-600 hover:bg-red-700 text-white px-8 py-6 text-lg font-semibold rounded-lg shadow-lg shadow-red-500/25">
+                <Zap className="w-5 h-5 mr-2" />
+                Subscribe now - $10/mo
+              </Button>
+            </a>
+            <a href="https://pro.kodebase.us/Pricing" target="_blank" rel="noopener noreferrer">
+              <Button variant="outline" className="bg-transparent border-white text-white hover:bg-white/10 px-8 py-6 text-lg rounded-lg">
+                <Sparkles className="w-5 h-5 mr-2" />
+                Explore 25+ Tools
+              </Button>
+            </a>
           </div>
 
           {/* Trust badges */}
@@ -167,9 +171,11 @@ export default function Tools() {
           ))}
 
           <div className="text-center">
-            <Button className="bg-gray-800 hover:bg-gray-700 text-white px-6 py-3">
-              Explore All Tools
-            </Button>
+            <a href="https://pro.kodebase.us/Pricing" target="_blank" rel="noopener noreferrer">
+              <Button className="bg-gray-800 hover:bg-gray-700 text-white px-6 py-3">
+                Explore All Tools
+              </Button>
+            </a>
           </div>
         </div>
       </section>
@@ -230,12 +236,14 @@ export default function Tools() {
           </p>
 
           <div className="inline-block bg-[#1a2332] border border-gray-700 rounded-xl p-8 mb-8">
-            <div className="text-3xl font-bold text-white mb-2">$5/month</div>
+            <div className="text-3xl font-bold text-white mb-2">$10/month</div>
             <p className="text-gray-400 mb-4">Full access to all tools • Cancel anytime</p>
             <p className="text-green-400 text-sm mb-6">💚 Launch offer: Use LAUNCH50 for 50% off</p>
-            <Button className="w-full bg-red-600 hover:bg-red-700 text-white py-6 font-semibold text-lg">
-              Get Started
-            </Button>
+            <a href="https://pro.kodebase.us/Pricing" target="_blank" rel="noopener noreferrer" className="block">
+              <Button className="w-full bg-red-600 hover:bg-red-700 text-white py-6 font-semibold text-lg">
+                Get Started
+              </Button>
+            </a>
             <div className="flex flex-wrap justify-center gap-4 mt-4 text-sm text-gray-500">
               <span>25+ Pro Tools</span>
               <span>•</span>
@@ -253,12 +261,16 @@ export default function Tools() {
           <h2 className="text-4xl font-bold text-white mb-4">Join the Vibe Coding Revolution</h2>
           <p className="text-gray-400 text-lg mb-8">2,000+ developers are already building faster. Your turn.</p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Button className="bg-red-600 hover:bg-red-700 text-white px-8 py-6 text-lg font-semibold">
-              Start Building Now
-            </Button>
-            <Button variant="outline" className="border-gray-600 text-gray-300 hover:bg-gray-800/50 px-8 py-6 text-lg">
-              Join Community
-            </Button>
+            <a href="https://pro.kodebase.us/Pricing" target="_blank" rel="noopener noreferrer">
+              <Button className="bg-red-600 hover:bg-red-700 text-white px-8 py-6 text-lg font-semibold">
+                Start Building Now
+              </Button>
+            </a>
+            <a href="https://pro.kodebase.us/Pricing" target="_blank" rel="noopener noreferrer">
+              <Button variant="outline" className="border-gray-600 text-gray-300 hover:bg-gray-800/50 px-8 py-6 text-lg">
+                Join Community
+              </Button>
+            </a>
           </div>
         </div>
       </section>
