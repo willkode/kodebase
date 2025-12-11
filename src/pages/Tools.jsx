@@ -36,7 +36,7 @@ const toolCategories = [
     tools: [
       { name: 'Tasks', description: 'Manage your projects and tasks', icon: '📋', url: 'https://pro.kodebase.us/MVPMapperLP' },
       { name: 'Spaces', description: 'Lightweight VPS environment', icon: '☁️', url: 'https://pro.kodebase.us/SpacesLP' },
-      { name: 'Resources', description: 'Documentation and guides', icon: '📖', url: 'https://pro.kodebase.us/APILibraryLP' },
+      { name: 'Resources', description: 'Documentation and guides', icon: '📖', url: createPageUrl('ResourcesLP') },
     ]
   }
 ];
