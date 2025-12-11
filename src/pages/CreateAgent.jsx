@@ -223,9 +223,8 @@ export default function CreateAgent() {
                 </Button>
                 <Button
                   type="button"
-                  variant="outline"
                   onClick={() => navigate(createPageUrl('WorkflowApp'))}
-                  className="border-gray-700 text-gray-300 hover:bg-gray-800"
+                  className="bg-gray-800 hover:bg-gray-700 text-white border-gray-700"
                 >
                   Cancel
                 </Button>

@@ -136,7 +136,7 @@ export default function WorkflowApp() {
               </select>
               
               <Link to={createPageUrl('CreateWorkspace')}>
-                <Button variant="outline" size="sm" className="border-gray-700 text-gray-300 hover:bg-gray-800">
+                <Button size="sm" className="bg-gray-800 hover:bg-gray-700 text-white border-gray-700">
                   <Plus className="w-4 h-4 mr-2" />
                   New Workspace
                 </Button>
