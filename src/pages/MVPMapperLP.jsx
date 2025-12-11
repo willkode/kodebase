@@ -107,7 +107,7 @@ export default function MVPMapperLP() {
               breaking down your vision into prioritized features, tech stack recommendations, and actionable tasks.
             </p>
 
-            <div className="flex items-center justify-center gap-4 mb-12">
+            <div className="flex items-center justify-center mb-12">
               <a href="https://pro.kodebase.us/MVPMapper" target="_blank" rel="noopener noreferrer">
                 <Button
                   size="lg"
@@ -116,15 +116,6 @@ export default function MVPMapperLP() {
                   <Zap className="w-5 h-5 mr-2" />
                   Start Mapping Now
                   <ArrowRight className="w-5 h-5 ml-2" />
-                </Button>
-              </a>
-              <a href="https://pro.kodebase.us/Pricing" target="_blank" rel="noopener noreferrer">
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="border-gray-700 hover:bg-gray-800 hover:text-white text-gray-300 px-8 py-6 text-lg">
-
-                  Get Started Free
                 </Button>
               </a>
             </div>
