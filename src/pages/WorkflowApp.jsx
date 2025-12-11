@@ -1,292 +1,285 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { base44 } from '@/api/base44Client';
-import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
-import { Plus, Workflow, Bot, Clock, CheckCircle2, XCircle, Loader } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { createPageUrl } from '@/utils';
+import { Sparkles, Copy, CheckCircle2, Loader, Zap } from 'lucide-react';
 
 export default function WorkflowApp() {
-  const [selectedWorkspace, setSelectedWorkspace] = useState(null);
-
-  // Fetch user's workspaces
-  const { data: workspaceMembers = [], isLoading: loadingWorkspaces } = useQuery({
-    queryKey: ['workspace-members'],
-    queryFn: async () => {
-      const user = await base44.auth.me();
-      return await base44.entities.WorkspaceMember.filter({ user_email: user.email });
-    }
+  const [loading, setLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [generatedPrompt, setGeneratedPrompt] = useState('');
+  
+  const [formData, setFormData] = useState({
+    agentName: '',
+    purpose: '',
+    features: '',
+    tone: 'professional'
   });
 
-  // Fetch workspace details
-  const { data: workspaces = [] } = useQuery({
-    queryKey: ['workspaces', workspaceMembers],
-    queryFn: async () => {
-      if (workspaceMembers.length === 0) return [];
-      const workspaceIds = workspaceMembers.map(m => m.workspace_id);
-      const workspaces = await Promise.all(
-        workspaceIds.map(id => base44.entities.Workspace.filter({ id }))
-      );
-      return workspaces.flat();
-    },
-    enabled: workspaceMembers.length > 0
-  });
+  const generatePrompt = async () => {
+    setLoading(true);
+    try {
+      const prompt = `Create a detailed Base44 agent prompt based on the following requirements:
 
-  // Auto-select first workspace
-  useEffect(() => {
-    if (!selectedWorkspace && workspaces.length > 0) {
-      setSelectedWorkspace(workspaces[0]);
-    }
-  }, [workspaces, selectedWorkspace]);
+Agent Name: ${formData.agentName}
+Purpose: ${formData.purpose}
+Key Features/Capabilities: ${formData.features}
+Tone & Style: ${formData.tone}
 
-  // Fetch agents for selected workspace
-  const { data: agents = [] } = useQuery({
-    queryKey: ['agents', selectedWorkspace?.id],
-    queryFn: () => base44.entities.Agent.filter({ workspace_id: selectedWorkspace.id }),
-    enabled: !!selectedWorkspace
-  });
+Generate a comprehensive prompt that includes:
+1. System instructions for the agent
+2. Personality and communication style
+3. Key capabilities and features
+4. Example interactions
+5. Best practices and guidelines
 
-  // Fetch workflows for selected workspace
-  const { data: workflows = [] } = useQuery({
-    queryKey: ['workflows', selectedWorkspace?.id],
-    queryFn: () => base44.entities.Workflow.filter({ workspace_id: selectedWorkspace.id }),
-    enabled: !!selectedWorkspace
-  });
+Format the output as a ready-to-use prompt that can be copied directly into Base44.`;
 
-  // Fetch recent runs
-  const { data: recentRuns = [] } = useQuery({
-    queryKey: ['recent-runs', selectedWorkspace?.id],
-    queryFn: async () => {
-      const runs = await base44.entities.WorkflowRun.filter(
-        { workspace_id: selectedWorkspace.id },
-        '-created_date',
-        5
-      );
-      return runs;
-    },
-    enabled: !!selectedWorkspace
-  });
+      const response = await base44.integrations.Core.InvokeLLM({
+        prompt,
+        add_context_from_internet: false
+      });
 
-  const getStatusIcon = (status) => {
-    switch (status) {
-      case 'completed': return <CheckCircle2 className="w-4 h-4 text-green-500" />;
-      case 'failed': return <XCircle className="w-4 h-4 text-red-500" />;
-      case 'running': return <Loader className="w-4 h-4 text-blue-500 animate-spin" />;
-      default: return <Clock className="w-4 h-4 text-gray-500" />;
+      setGeneratedPrompt(response);
+    } catch (error) {
+      console.error('Error generating prompt:', error);
+    } finally {
+      setLoading(false);
     }
   };
 
-  if (loadingWorkspaces) {
-    return (
-      <div className="min-h-screen bg-[#0a0e17] flex items-center justify-center">
-        <Loader className="w-8 h-8 animate-spin text-purple-400" />
-      </div>
-    );
-  }
+  const copyPrompt = () => {
+    navigator.clipboard.writeText(generatedPrompt);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
-  if (workspaces.length === 0) {
-    return (
-      <div className="min-h-screen bg-[#0a0e17] flex items-center justify-center p-6">
-        <Card className="max-w-md w-full bg-[#1a2332] border-gray-800">
-          <CardHeader>
-            <CardTitle className="text-white">Welcome to Agent Workflow</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <p className="text-gray-400">
-              You don't have any workspaces yet. Create your first workspace to get started.
-            </p>
-            <Link to={createPageUrl('CreateWorkspace')}>
-              <Button className="w-full bg-purple-600 hover:bg-purple-700">
-                <Plus className="w-4 h-4 mr-2" />
-                Create Workspace
-              </Button>
-            </Link>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    generatePrompt();
+  };
 
   return (
     <div className="min-h-screen bg-[#0a0e17]">
       {/* Header */}
       <div className="bg-[#0B0F14] border-b border-gray-800">
-        <div className="max-w-7xl mx-auto px-6 py-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold text-white">Agent Workflow</h1>
-              <p className="text-sm text-gray-400">Design and manage AI agent workflows</p>
+        <div className="max-w-7xl mx-auto px-6 py-8">
+          <div className="flex items-center gap-3 mb-2">
+            <div className="w-12 h-12 bg-purple-600/20 rounded-lg flex items-center justify-center">
+              <Sparkles className="w-6 h-6 text-purple-400" />
             </div>
-            
-            {/* Workspace Selector */}
-            <div className="flex items-center gap-4">
-              <select
-                value={selectedWorkspace?.id || ''}
-                onChange={(e) => {
-                  const ws = workspaces.find(w => w.id === e.target.value);
-                  setSelectedWorkspace(ws);
-                }}
-                className="border border-gray-700 rounded-lg px-4 py-2 bg-[#1a2332] text-white text-sm"
-              >
-                {workspaces.map(ws => (
-                  <option key={ws.id} value={ws.id}>{ws.name}</option>
-                ))}
-              </select>
-              
-              <Link to={createPageUrl('CreateWorkspace')}>
-                <Button size="sm" className="bg-gray-800 hover:bg-gray-700 text-white border-gray-700">
-                  <Plus className="w-4 h-4 mr-2" />
-                  New Workspace
-                </Button>
-              </Link>
+            <div>
+              <h1 className="text-3xl font-bold text-white">Agent Prompt Generator</h1>
+              <p className="text-gray-400 mt-1">Describe your agent and get a ready-to-use Base44 prompt</p>
             </div>
           </div>
         </div>
       </div>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-6 py-8">
-        {/* Quick Actions */}
-        <div className="grid md:grid-cols-2 gap-4 mb-8">
-          <Link to={createPageUrl('CreateAgent') + `?workspace=${selectedWorkspace?.id}`}>
-            <Card className="bg-[#1a2332] border-gray-800 hover:border-purple-500 transition-all cursor-pointer">
-              <CardContent className="p-6">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-purple-600/20 rounded-lg flex items-center justify-center">
-                    <Bot className="w-6 h-6 text-purple-400" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-white">Create Agent</h3>
-                    <p className="text-sm text-gray-400">Define a new AI agent persona</p>
-                  </div>
+      <div className="max-w-7xl mx-auto px-6 py-12">
+        <div className="grid lg:grid-cols-2 gap-8">
+          {/* Input Form */}
+          <Card className="bg-[#1a2332] border-gray-800">
+            <CardHeader>
+              <CardTitle className="text-white flex items-center gap-2">
+                <Zap className="w-5 h-5 text-purple-400" />
+                Describe Your Agent
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div>
+                  <Label htmlFor="agentName" className="text-gray-300">Agent Name *</Label>
+                  <Input
+                    id="agentName"
+                    value={formData.agentName}
+                    onChange={(e) => setFormData({ ...formData, agentName: e.target.value })}
+                    placeholder="Customer Support Agent"
+                    className="bg-[#0f1116] border-gray-700 text-white placeholder:text-gray-500"
+                    required
+                  />
                 </div>
-              </CardContent>
-            </Card>
-          </Link>
 
-          <Link to={createPageUrl('CreateWorkflow') + `?workspace=${selectedWorkspace?.id}`}>
-            <Card className="bg-[#1a2332] border-gray-800 hover:border-blue-500 transition-all cursor-pointer">
-              <CardContent className="p-6">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-blue-600/20 rounded-lg flex items-center justify-center">
-                    <Workflow className="w-6 h-6 text-blue-400" />
+                <div>
+                  <Label htmlFor="purpose" className="text-gray-300">Purpose & Goals *</Label>
+                  <Textarea
+                    id="purpose"
+                    value={formData.purpose}
+                    onChange={(e) => setFormData({ ...formData, purpose: e.target.value })}
+                    placeholder="Help customers resolve their issues quickly and provide excellent support"
+                    className="bg-[#0f1116] border-gray-700 text-white placeholder:text-gray-500"
+                    rows={4}
+                    required
+                  />
+                  <p className="text-xs text-gray-500 mt-2">What should this agent do? What are its main objectives?</p>
+                </div>
+
+                <div>
+                  <Label htmlFor="features" className="text-gray-300">Key Features & Capabilities *</Label>
+                  <Textarea
+                    id="features"
+                    value={formData.features}
+                    onChange={(e) => setFormData({ ...formData, features: e.target.value })}
+                    placeholder="- Answer common questions&#10;- Escalate complex issues&#10;- Track ticket status&#10;- Provide troubleshooting steps"
+                    className="bg-[#0f1116] border-gray-700 text-white placeholder:text-gray-500"
+                    rows={6}
+                    required
+                  />
+                  <p className="text-xs text-gray-500 mt-2">What specific things should the agent be able to do?</p>
+                </div>
+
+                <div>
+                  <Label htmlFor="tone" className="text-gray-300">Tone & Style</Label>
+                  <select
+                    id="tone"
+                    value={formData.tone}
+                    onChange={(e) => setFormData({ ...formData, tone: e.target.value })}
+                    className="w-full bg-[#0f1116] border border-gray-700 rounded-lg px-3 py-2 text-white"
+                  >
+                    <option value="professional">Professional</option>
+                    <option value="friendly">Friendly & Casual</option>
+                    <option value="formal">Formal</option>
+                    <option value="enthusiastic">Enthusiastic</option>
+                    <option value="technical">Technical & Precise</option>
+                  </select>
+                </div>
+
+                <Button
+                  type="submit"
+                  disabled={loading || !formData.agentName || !formData.purpose || !formData.features}
+                  className="w-full bg-purple-600 hover:bg-purple-700"
+                >
+                  {loading ? (
+                    <>
+                      <Loader className="w-4 h-4 mr-2 animate-spin" />
+                      Generating Prompt...
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="w-4 h-4 mr-2" />
+                      Generate Agent Prompt
+                    </>
+                  )}
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
+
+          {/* Generated Prompt */}
+          <Card className="bg-[#1a2332] border-gray-800">
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <CardTitle className="text-white">Generated Prompt</CardTitle>
+                {generatedPrompt && (
+                  <Button
+                    size="sm"
+                    onClick={copyPrompt}
+                    className="bg-green-600 hover:bg-green-700"
+                  >
+                    {copied ? (
+                      <>
+                        <CheckCircle2 className="w-4 h-4 mr-2" />
+                        Copied!
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-4 h-4 mr-2" />
+                        Copy Prompt
+                      </>
+                    )}
+                  </Button>
+                )}
+              </div>
+            </CardHeader>
+            <CardContent>
+              {!generatedPrompt && !loading && (
+                <div className="flex flex-col items-center justify-center py-12 text-center">
+                  <Sparkles className="w-16 h-16 text-gray-600 mb-4" />
+                  <p className="text-gray-400 mb-2">Your generated prompt will appear here</p>
+                  <p className="text-sm text-gray-500">Fill in the form and click generate to create your agent prompt</p>
+                </div>
+              )}
+
+              {loading && (
+                <div className="flex flex-col items-center justify-center py-12">
+                  <Loader className="w-12 h-12 text-purple-400 animate-spin mb-4" />
+                  <p className="text-gray-400">Generating your agent prompt...</p>
+                </div>
+              )}
+
+              {generatedPrompt && !loading && (
+                <div className="space-y-4">
+                  <div className="bg-[#0f1116] rounded-lg p-4 border border-gray-700">
+                    <pre className="text-gray-300 text-sm whitespace-pre-wrap font-mono leading-relaxed">
+                      {generatedPrompt}
+                    </pre>
                   </div>
-                  <div>
-                    <h3 className="font-semibold text-white">Create Workflow</h3>
-                    <p className="text-sm text-gray-400">Build a multi-step workflow</p>
+
+                  <div className="bg-blue-600/10 border border-blue-500/30 rounded-lg p-4">
+                    <h4 className="text-blue-400 font-semibold mb-2">How to use this prompt:</h4>
+                    <ol className="text-gray-300 text-sm space-y-1 list-decimal list-inside">
+                      <li>Copy the generated prompt above</li>
+                      <li>Go to Base44 and create a new agent</li>
+                      <li>Paste this prompt into the agent's system instructions</li>
+                      <li>Customize further if needed</li>
+                      <li>Save and start using your agent!</li>
+                    </ol>
                   </div>
                 </div>
-              </CardContent>
-            </Card>
-          </Link>
+              )}
+            </CardContent>
+          </Card>
         </div>
 
-        {/* Dashboard Grid */}
-        <div className="grid md:grid-cols-3 gap-6">
-          {/* Agents */}
-          <Card className="bg-[#1a2332] border-gray-800">
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-lg font-semibold text-white">Agents</CardTitle>
-              <Bot className="w-5 h-5 text-purple-400" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold text-white mb-4">{agents.length}</div>
-              {agents.length > 0 ? (
-                <div className="space-y-2">
-                  {agents.slice(0, 3).map(agent => (
-                    <Link key={agent.id} to={createPageUrl('AgentDetail') + `?id=${agent.id}`}>
-                      <div className="p-2 bg-[#0f1116] rounded hover:bg-[#1a1e2d] transition-colors">
-                        <div className="font-medium text-sm text-white">{agent.name}</div>
-                        <div className="text-xs text-gray-400 truncate">{agent.description}</div>
-                      </div>
-                    </Link>
-                  ))}
-                  {agents.length > 3 && (
-                    <Link to={createPageUrl('AgentLibrary') + `?workspace=${selectedWorkspace?.id}`}>
-                      <Button variant="link" size="sm" className="w-full text-purple-400 hover:text-purple-300">
-                        View all {agents.length} agents →
-                      </Button>
-                    </Link>
-                  )}
+        {/* Examples Section */}
+        <Card className="bg-[#1a2332] border-gray-800 mt-8">
+          <CardHeader>
+            <CardTitle className="text-white">Example Use Cases</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid md:grid-cols-3 gap-4">
+              {[
+                {
+                  name: 'Customer Support Bot',
+                  purpose: 'Handle customer inquiries and support tickets',
+                  features: 'Answer FAQs, escalate issues, track tickets'
+                },
+                {
+                  name: 'Sales Assistant',
+                  purpose: 'Help qualify leads and book meetings',
+                  features: 'Qualify leads, schedule calls, send follow-ups'
+                },
+                {
+                  name: 'Content Writer',
+                  purpose: 'Generate blog posts and marketing copy',
+                  features: 'Write articles, create social posts, optimize SEO'
+                }
+              ].map((example, idx) => (
+                <div
+                  key={idx}
+                  onClick={() => setFormData({
+                    agentName: example.name,
+                    purpose: example.purpose,
+                    features: example.features,
+                    tone: 'professional'
+                  })}
+                  className="p-4 bg-[#0f1116] rounded-lg border border-gray-700 hover:border-purple-500 transition-colors cursor-pointer"
+                >
+                  <h4 className="font-semibold text-white mb-2">{example.name}</h4>
+                  <p className="text-sm text-gray-400 mb-2">{example.purpose}</p>
+                  <Badge variant="outline" className="border-gray-600 text-gray-400 text-xs">
+                    Click to use
+                  </Badge>
                 </div>
-              ) : (
-                <p className="text-sm text-gray-400">No agents yet</p>
-              )}
-            </CardContent>
-          </Card>
-
-          {/* Workflows */}
-          <Card className="bg-[#1a2332] border-gray-800">
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-lg font-semibold text-white">Workflows</CardTitle>
-              <Workflow className="w-5 h-5 text-blue-400" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold text-white mb-4">{workflows.length}</div>
-              {workflows.length > 0 ? (
-                <div className="space-y-2">
-                  {workflows.slice(0, 3).map(workflow => (
-                    <Link key={workflow.id} to={createPageUrl('WorkflowBuilder') + `?id=${workflow.id}`}>
-                      <div className="p-2 bg-[#0f1116] rounded hover:bg-[#1a1e2d] transition-colors">
-                        <div className="flex items-center justify-between">
-                          <div className="font-medium text-sm text-white">{workflow.name}</div>
-                          <Badge variant={workflow.status === 'active' ? 'default' : 'secondary'} className={workflow.status === 'active' ? 'bg-green-600' : 'bg-gray-700 text-gray-300'}>
-                            {workflow.status}
-                          </Badge>
-                        </div>
-                      </div>
-                    </Link>
-                  ))}
-                  {workflows.length > 3 && (
-                    <Link to={createPageUrl('WorkflowList') + `?workspace=${selectedWorkspace?.id}`}>
-                      <Button variant="link" size="sm" className="w-full text-blue-400 hover:text-blue-300">
-                        View all {workflows.length} workflows →
-                      </Button>
-                    </Link>
-                  )}
-                </div>
-              ) : (
-                <p className="text-sm text-gray-400">No workflows yet</p>
-              )}
-            </CardContent>
-          </Card>
-
-          {/* Recent Runs */}
-          <Card className="bg-[#1a2332] border-gray-800">
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-lg font-semibold text-white">Recent Runs</CardTitle>
-              <Clock className="w-5 h-5 text-gray-400" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold text-white mb-4">{recentRuns.length}</div>
-              {recentRuns.length > 0 ? (
-                <div className="space-y-2">
-                  {recentRuns.map(run => (
-                    <Link key={run.id} to={createPageUrl('RunDebug') + `?id=${run.id}`}>
-                      <div className="p-2 bg-[#0f1116] rounded hover:bg-[#1a1e2d] transition-colors">
-                        <div className="flex items-center justify-between">
-                          {getStatusIcon(run.status)}
-                          <span className="text-xs text-gray-400">
-                            {new Date(run.created_date).toLocaleDateString()}
-                          </span>
-                        </div>
-                      </div>
-                    </Link>
-                  ))}
-                  <Link to={createPageUrl('RunHistory') + `?workspace=${selectedWorkspace?.id}`}>
-                    <Button variant="link" size="sm" className="w-full text-gray-400 hover:text-gray-300">
-                      View all runs →
-                    </Button>
-                  </Link>
-                </div>
-              ) : (
-                <p className="text-sm text-gray-400">No runs yet</p>
-              )}
-            </CardContent>
-          </Card>
-        </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );

@@ -35,12 +35,6 @@ import SpacesLP from './pages/SpacesLP';
 import TasksLP from './pages/TasksLP';
 import UIGeneratorLP from './pages/UIGeneratorLP';
 import WorkflowApp from './pages/WorkflowApp';
-import CreateWorkspace from './pages/CreateWorkspace';
-import AgentLibrary from './pages/AgentLibrary';
-import CreateAgent from './pages/CreateAgent';
-import CreateWorkflow from './pages/CreateWorkflow';
-import AgentDetail from './pages/AgentDetail';
-import WorkflowBuilder from './pages/WorkflowBuilder';
 import __Layout from './Layout.jsx';
 
 
@@ -82,12 +76,6 @@ export const PAGES = {
     "TasksLP": TasksLP,
     "UIGeneratorLP": UIGeneratorLP,
     "WorkflowApp": WorkflowApp,
-    "CreateWorkspace": CreateWorkspace,
-    "AgentLibrary": AgentLibrary,
-    "CreateAgent": CreateAgent,
-    "CreateWorkflow": CreateWorkflow,
-    "AgentDetail": AgentDetail,
-    "WorkflowBuilder": WorkflowBuilder,
 }
 
 export const pagesConfig = {
