@@ -80,25 +80,25 @@ export default function WorkflowApp() {
 
   if (loadingWorkspaces) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <Loader className="w-8 h-8 animate-spin text-purple-600" />
+      <div className="min-h-screen bg-[#0a0e17] flex items-center justify-center">
+        <Loader className="w-8 h-8 animate-spin text-purple-400" />
       </div>
     );
   }
 
   if (workspaces.length === 0) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-6">
-        <Card className="max-w-md w-full">
+      <div className="min-h-screen bg-[#0a0e17] flex items-center justify-center p-6">
+        <Card className="max-w-md w-full bg-[#1a2332] border-gray-800">
           <CardHeader>
-            <CardTitle>Welcome to Agent Workflow</CardTitle>
+            <CardTitle className="text-white">Welcome to Agent Workflow</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <p className="text-gray-600">
+            <p className="text-gray-400">
               You don't have any workspaces yet. Create your first workspace to get started.
             </p>
             <Link to={createPageUrl('CreateWorkspace')}>
-              <Button className="w-full">
+              <Button className="w-full bg-purple-600 hover:bg-purple-700">
                 <Plus className="w-4 h-4 mr-2" />
                 Create Workspace
               </Button>
@@ -110,14 +110,14 @@ export default function WorkflowApp() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-[#0a0e17]">
       {/* Header */}
-      <div className="bg-white border-b">
+      <div className="bg-[#0B0F14] border-b border-gray-800">
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">Agent Workflow</h1>
-              <p className="text-sm text-gray-600">Design and manage AI agent workflows</p>
+              <h1 className="text-2xl font-bold text-white">Agent Workflow</h1>
+              <p className="text-sm text-gray-400">Design and manage AI agent workflows</p>
             </div>
             
             {/* Workspace Selector */}
@@ -128,7 +128,7 @@ export default function WorkflowApp() {
                   const ws = workspaces.find(w => w.id === e.target.value);
                   setSelectedWorkspace(ws);
                 }}
-                className="border border-gray-300 rounded-lg px-4 py-2 bg-white text-sm"
+                className="border border-gray-700 rounded-lg px-4 py-2 bg-[#1a2332] text-white text-sm"
               >
                 {workspaces.map(ws => (
                   <option key={ws.id} value={ws.id}>{ws.name}</option>
@@ -136,7 +136,7 @@ export default function WorkflowApp() {
               </select>
               
               <Link to={createPageUrl('CreateWorkspace')}>
-                <Button variant="outline" size="sm">
+                <Button variant="outline" size="sm" className="border-gray-700 text-gray-300 hover:bg-gray-800">
                   <Plus className="w-4 h-4 mr-2" />
                   New Workspace
                 </Button>
@@ -151,15 +151,15 @@ export default function WorkflowApp() {
         {/* Quick Actions */}
         <div className="grid md:grid-cols-2 gap-4 mb-8">
           <Link to={createPageUrl('CreateAgent') + `?workspace=${selectedWorkspace?.id}`}>
-            <Card className="hover:shadow-lg transition-shadow cursor-pointer border-2 border-transparent hover:border-purple-500">
+            <Card className="bg-[#1a2332] border-gray-800 hover:border-purple-500 transition-all cursor-pointer">
               <CardContent className="p-6">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-                    <Bot className="w-6 h-6 text-purple-600" />
+                  <div className="w-12 h-12 bg-purple-600/20 rounded-lg flex items-center justify-center">
+                    <Bot className="w-6 h-6 text-purple-400" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-900">Create Agent</h3>
-                    <p className="text-sm text-gray-600">Define a new AI agent persona</p>
+                    <h3 className="font-semibold text-white">Create Agent</h3>
+                    <p className="text-sm text-gray-400">Define a new AI agent persona</p>
                   </div>
                 </div>
               </CardContent>
@@ -167,15 +167,15 @@ export default function WorkflowApp() {
           </Link>
 
           <Link to={createPageUrl('CreateWorkflow') + `?workspace=${selectedWorkspace?.id}`}>
-            <Card className="hover:shadow-lg transition-shadow cursor-pointer border-2 border-transparent hover:border-blue-500">
+            <Card className="bg-[#1a2332] border-gray-800 hover:border-blue-500 transition-all cursor-pointer">
               <CardContent className="p-6">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                    <Workflow className="w-6 h-6 text-blue-600" />
+                  <div className="w-12 h-12 bg-blue-600/20 rounded-lg flex items-center justify-center">
+                    <Workflow className="w-6 h-6 text-blue-400" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-900">Create Workflow</h3>
-                    <p className="text-sm text-gray-600">Build a multi-step workflow</p>
+                    <h3 className="font-semibold text-white">Create Workflow</h3>
+                    <p className="text-sm text-gray-400">Build a multi-step workflow</p>
                   </div>
                 </div>
               </CardContent>
@@ -186,53 +186,53 @@ export default function WorkflowApp() {
         {/* Dashboard Grid */}
         <div className="grid md:grid-cols-3 gap-6">
           {/* Agents */}
-          <Card>
+          <Card className="bg-[#1a2332] border-gray-800">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-lg font-semibold">Agents</CardTitle>
-              <Bot className="w-5 h-5 text-purple-600" />
+              <CardTitle className="text-lg font-semibold text-white">Agents</CardTitle>
+              <Bot className="w-5 h-5 text-purple-400" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-gray-900 mb-4">{agents.length}</div>
+              <div className="text-3xl font-bold text-white mb-4">{agents.length}</div>
               {agents.length > 0 ? (
                 <div className="space-y-2">
                   {agents.slice(0, 3).map(agent => (
                     <Link key={agent.id} to={createPageUrl('AgentDetail') + `?id=${agent.id}`}>
-                      <div className="p-2 bg-gray-50 rounded hover:bg-gray-100 transition-colors">
-                        <div className="font-medium text-sm text-gray-900">{agent.name}</div>
-                        <div className="text-xs text-gray-600 truncate">{agent.description}</div>
+                      <div className="p-2 bg-[#0f1116] rounded hover:bg-[#1a1e2d] transition-colors">
+                        <div className="font-medium text-sm text-white">{agent.name}</div>
+                        <div className="text-xs text-gray-400 truncate">{agent.description}</div>
                       </div>
                     </Link>
                   ))}
                   {agents.length > 3 && (
                     <Link to={createPageUrl('AgentLibrary') + `?workspace=${selectedWorkspace?.id}`}>
-                      <Button variant="link" size="sm" className="w-full">
+                      <Button variant="link" size="sm" className="w-full text-purple-400 hover:text-purple-300">
                         View all {agents.length} agents →
                       </Button>
                     </Link>
                   )}
                 </div>
               ) : (
-                <p className="text-sm text-gray-600">No agents yet</p>
+                <p className="text-sm text-gray-400">No agents yet</p>
               )}
             </CardContent>
           </Card>
 
           {/* Workflows */}
-          <Card>
+          <Card className="bg-[#1a2332] border-gray-800">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-lg font-semibold">Workflows</CardTitle>
-              <Workflow className="w-5 h-5 text-blue-600" />
+              <CardTitle className="text-lg font-semibold text-white">Workflows</CardTitle>
+              <Workflow className="w-5 h-5 text-blue-400" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-gray-900 mb-4">{workflows.length}</div>
+              <div className="text-3xl font-bold text-white mb-4">{workflows.length}</div>
               {workflows.length > 0 ? (
                 <div className="space-y-2">
                   {workflows.slice(0, 3).map(workflow => (
                     <Link key={workflow.id} to={createPageUrl('WorkflowBuilder') + `?id=${workflow.id}`}>
-                      <div className="p-2 bg-gray-50 rounded hover:bg-gray-100 transition-colors">
+                      <div className="p-2 bg-[#0f1116] rounded hover:bg-[#1a1e2d] transition-colors">
                         <div className="flex items-center justify-between">
-                          <div className="font-medium text-sm text-gray-900">{workflow.name}</div>
-                          <Badge variant={workflow.status === 'active' ? 'default' : 'secondary'}>
+                          <div className="font-medium text-sm text-white">{workflow.name}</div>
+                          <Badge variant={workflow.status === 'active' ? 'default' : 'secondary'} className={workflow.status === 'active' ? 'bg-green-600' : 'bg-gray-700 text-gray-300'}>
                             {workflow.status}
                           </Badge>
                         </div>
@@ -241,34 +241,34 @@ export default function WorkflowApp() {
                   ))}
                   {workflows.length > 3 && (
                     <Link to={createPageUrl('WorkflowList') + `?workspace=${selectedWorkspace?.id}`}>
-                      <Button variant="link" size="sm" className="w-full">
+                      <Button variant="link" size="sm" className="w-full text-blue-400 hover:text-blue-300">
                         View all {workflows.length} workflows →
                       </Button>
                     </Link>
                   )}
                 </div>
               ) : (
-                <p className="text-sm text-gray-600">No workflows yet</p>
+                <p className="text-sm text-gray-400">No workflows yet</p>
               )}
             </CardContent>
           </Card>
 
           {/* Recent Runs */}
-          <Card>
+          <Card className="bg-[#1a2332] border-gray-800">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-lg font-semibold">Recent Runs</CardTitle>
-              <Clock className="w-5 h-5 text-gray-600" />
+              <CardTitle className="text-lg font-semibold text-white">Recent Runs</CardTitle>
+              <Clock className="w-5 h-5 text-gray-400" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-gray-900 mb-4">{recentRuns.length}</div>
+              <div className="text-3xl font-bold text-white mb-4">{recentRuns.length}</div>
               {recentRuns.length > 0 ? (
                 <div className="space-y-2">
                   {recentRuns.map(run => (
                     <Link key={run.id} to={createPageUrl('RunDebug') + `?id=${run.id}`}>
-                      <div className="p-2 bg-gray-50 rounded hover:bg-gray-100 transition-colors">
+                      <div className="p-2 bg-[#0f1116] rounded hover:bg-[#1a1e2d] transition-colors">
                         <div className="flex items-center justify-between">
                           {getStatusIcon(run.status)}
-                          <span className="text-xs text-gray-600">
+                          <span className="text-xs text-gray-400">
                             {new Date(run.created_date).toLocaleDateString()}
                           </span>
                         </div>
@@ -276,13 +276,13 @@ export default function WorkflowApp() {
                     </Link>
                   ))}
                   <Link to={createPageUrl('RunHistory') + `?workspace=${selectedWorkspace?.id}`}>
-                    <Button variant="link" size="sm" className="w-full">
+                    <Button variant="link" size="sm" className="w-full text-gray-400 hover:text-gray-300">
                       View all runs →
                     </Button>
                   </Link>
                 </div>
               ) : (
-                <p className="text-sm text-gray-600">No runs yet</p>
+                <p className="text-sm text-gray-400">No runs yet</p>
               )}
             </CardContent>
           </Card>

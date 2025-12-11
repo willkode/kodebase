@@ -54,44 +54,46 @@ export default function CreateWorkspace() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12 px-6">
+    <div className="min-h-screen bg-[#0a0e17] py-12 px-6">
       <div className="max-w-2xl mx-auto">
         <Button
           variant="ghost"
           onClick={() => navigate(createPageUrl('WorkflowApp'))}
-          className="mb-6"
+          className="mb-6 text-gray-400 hover:text-white"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
           Back to Dashboard
         </Button>
 
-        <Card>
+        <Card className="bg-[#1a2332] border-gray-800">
           <CardHeader>
-            <CardTitle>Create Workspace</CardTitle>
+            <CardTitle className="text-white">Create Workspace</CardTitle>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
-                <Label htmlFor="name">Workspace Name</Label>
+                <Label htmlFor="name" className="text-gray-300">Workspace Name</Label>
                 <Input
                   id="name"
                   value={name}
                   onChange={(e) => handleNameChange(e.target.value)}
                   placeholder="My Workspace"
+                  className="bg-[#0f1116] border-gray-700 text-white placeholder:text-gray-500"
                   required
                 />
               </div>
 
               <div>
-                <Label htmlFor="slug">Workspace Slug</Label>
+                <Label htmlFor="slug" className="text-gray-300">Workspace Slug</Label>
                 <Input
                   id="slug"
                   value={slug}
                   onChange={(e) => setSlug(e.target.value)}
                   placeholder="my-workspace"
+                  className="bg-[#0f1116] border-gray-700 text-white placeholder:text-gray-500"
                   required
                 />
-                <p className="text-xs text-gray-600 mt-1">
+                <p className="text-xs text-gray-500 mt-1">
                   URL-friendly identifier for your workspace
                 </p>
               </div>
@@ -100,6 +102,7 @@ export default function CreateWorkspace() {
                 <Button
                   type="submit"
                   disabled={createWorkspace.isPending || !name || !slug}
+                  className="bg-purple-600 hover:bg-purple-700"
                 >
                   {createWorkspace.isPending ? 'Creating...' : 'Create Workspace'}
                 </Button>
@@ -107,6 +110,7 @@ export default function CreateWorkspace() {
                   type="button"
                   variant="outline"
                   onClick={() => navigate(createPageUrl('WorkflowApp'))}
+                  className="border-gray-700 text-gray-300 hover:bg-gray-800"
                 >
                   Cancel
                 </Button>

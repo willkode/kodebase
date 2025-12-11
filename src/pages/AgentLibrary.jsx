@@ -37,14 +37,14 @@ export default function AgentLibrary() {
   });
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-[#0a0e17]">
       {/* Header */}
-      <div className="bg-white border-b">
+      <div className="bg-[#0B0F14] border-b border-gray-800">
         <div className="max-w-7xl mx-auto px-6 py-6">
           <Button
             variant="ghost"
             onClick={() => navigate(createPageUrl('WorkflowApp'))}
-            className="mb-4"
+            className="mb-4 text-gray-400 hover:text-white"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to Dashboard
@@ -52,12 +52,12 @@ export default function AgentLibrary() {
 
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">Agent Library</h1>
-              <p className="text-gray-600 mt-1">Browse and manage your AI agents</p>
+              <h1 className="text-3xl font-bold text-white">Agent Library</h1>
+              <p className="text-gray-400 mt-1">Browse and manage your AI agents</p>
             </div>
             
             <Link to={createPageUrl('CreateAgent') + `?workspace=${workspaceId}`}>
-              <Button>
+              <Button className="bg-purple-600 hover:bg-purple-700">
                 <Plus className="w-4 h-4 mr-2" />
                 Create Agent
               </Button>
@@ -70,12 +70,12 @@ export default function AgentLibrary() {
       <div className="max-w-7xl mx-auto px-6 py-6">
         <div className="flex gap-4 mb-6">
           <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-500" />
             <Input
               placeholder="Search agents..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10"
+              className="pl-10 bg-[#1a2332] border-gray-700 text-white placeholder:text-gray-500"
             />
           </div>
         </div>
@@ -84,7 +84,7 @@ export default function AgentLibrary() {
           <div className="flex gap-2 flex-wrap mb-6">
             <Badge
               variant={selectedTag === null ? 'default' : 'outline'}
-              className="cursor-pointer"
+              className={`cursor-pointer ${selectedTag === null ? 'bg-purple-600' : 'border-gray-700 text-gray-400 hover:text-white'}`}
               onClick={() => setSelectedTag(null)}
             >
               All
@@ -93,7 +93,7 @@ export default function AgentLibrary() {
               <Badge
                 key={tag}
                 variant={selectedTag === tag ? 'default' : 'outline'}
-                className="cursor-pointer"
+                className={`cursor-pointer ${selectedTag === tag ? 'bg-purple-600' : 'border-gray-700 text-gray-400 hover:text-white'}`}
                 onClick={() => setSelectedTag(tag)}
               >
                 {tag}
@@ -104,14 +104,14 @@ export default function AgentLibrary() {
 
         {/* Agents Grid */}
         {isLoading ? (
-          <div className="text-center py-12 text-gray-600">Loading agents...</div>
+          <div className="text-center py-12 text-gray-400">Loading agents...</div>
         ) : filteredAgents.length === 0 ? (
-          <Card>
+          <Card className="bg-[#1a2332] border-gray-800">
             <CardContent className="text-center py-12">
-              <Bot className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-              <p className="text-gray-600 mb-4">No agents found</p>
+              <Bot className="w-12 h-12 text-gray-600 mx-auto mb-4" />
+              <p className="text-gray-400 mb-4">No agents found</p>
               <Link to={createPageUrl('CreateAgent') + `?workspace=${workspaceId}`}>
-                <Button>
+                <Button className="bg-purple-600 hover:bg-purple-700">
                   <Plus className="w-4 h-4 mr-2" />
                   Create Your First Agent
                 </Button>
@@ -122,33 +122,33 @@ export default function AgentLibrary() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredAgents.map(agent => (
               <Link key={agent.id} to={createPageUrl('AgentDetail') + `?id=${agent.id}`}>
-                <Card className="h-full hover:shadow-lg transition-shadow cursor-pointer">
+                <Card className="h-full bg-[#1a2332] border-gray-800 hover:border-purple-500/50 transition-all cursor-pointer">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-3 mb-4">
-                      <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <Bot className="w-5 h-5 text-purple-600" />
+                      <div className="w-10 h-10 bg-purple-600/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <Bot className="w-5 h-5 text-purple-400" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h3 className="font-semibold text-gray-900 mb-1">{agent.name}</h3>
+                        <h3 className="font-semibold text-white mb-1">{agent.name}</h3>
                         {agent.is_template && (
-                          <Badge variant="secondary" className="text-xs">Template</Badge>
+                          <Badge variant="secondary" className="text-xs bg-gray-700 text-gray-300">Template</Badge>
                         )}
                       </div>
                     </div>
                     
-                    <p className="text-sm text-gray-600 mb-4 line-clamp-2">
+                    <p className="text-sm text-gray-400 mb-4 line-clamp-2">
                       {agent.description || agent.primary_goal}
                     </p>
                     
                     {agent.tags && agent.tags.length > 0 && (
                       <div className="flex gap-2 flex-wrap">
                         {agent.tags.slice(0, 3).map(tag => (
-                          <Badge key={tag} variant="outline" className="text-xs">
+                          <Badge key={tag} variant="outline" className="text-xs border-gray-700 text-gray-400">
                             {tag}
                           </Badge>
                         ))}
                         {agent.tags.length > 3 && (
-                          <Badge variant="outline" className="text-xs">
+                          <Badge variant="outline" className="text-xs border-gray-700 text-gray-400">
                             +{agent.tags.length - 3}
                           </Badge>
                         )}
