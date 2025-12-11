@@ -22,6 +22,8 @@ const plans = [
     buttonText: 'Get Started Free',
     buttonStyle: 'bg-gray-700 hover:bg-gray-600',
     features: [
+      { text: 'Access to Prompt Engine', included: true },
+      { text: 'Access to Prompt Analyzer', included: true },
       { text: 'Access to Resource Center', included: true },
       { text: 'Access to Community', included: true },
       { text: 'Access to API Prompt Library', included: true },
