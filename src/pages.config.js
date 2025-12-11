@@ -31,6 +31,7 @@ import PromptAnalyzerLP from './pages/PromptAnalyzerLP';
 import ResourcesLP from './pages/ResourcesLP';
 import APILibraryLP from './pages/APILibraryLP';
 import MVPMapperLP from './pages/MVPMapperLP';
+import SpacesLP from './pages/SpacesLP';
 import __Layout from './Layout.jsx';
 
 
@@ -68,6 +69,7 @@ export const PAGES = {
     "ResourcesLP": ResourcesLP,
     "APILibraryLP": APILibraryLP,
     "MVPMapperLP": MVPMapperLP,
+    "SpacesLP": SpacesLP,
 }
 
 export const pagesConfig = {
