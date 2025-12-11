@@ -290,7 +290,7 @@ export default function MVPMapperLP() {
                   Stop planning in your head. Start mapping with AI-powered guidance today.
                 </p>
                 <div className="flex items-center justify-center gap-4">
-                  <a href="https://pro.kodebase.us/MVPMapper" target="_blank" rel="noopener noreferrer">
+                  <a href="https://pro.kodebase.us/Pricing" target="_blank" rel="noopener noreferrer">
                     <Button
                       size="lg"
                       className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-lg shadow-blue-500/30 transition-all duration-200 hover:scale-105 text-lg px-8 py-6">

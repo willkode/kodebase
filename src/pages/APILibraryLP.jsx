@@ -264,7 +264,7 @@ export default function APILibraryLP() {
                   Join thousands of developers integrating APIs in minutes instead of hours.
                 </p>
                 <div className="flex items-center justify-center gap-4">
-                  <a href="https://pro.kodebase.us/APILibrary" target="_blank" rel="noopener noreferrer">
+                  <a href="https://pro.kodebase.us/Pricing" target="_blank" rel="noopener noreferrer">
                     <Button
                       size="lg"
                       className="bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white shadow-lg shadow-orange-500/30 transition-all duration-200 hover:scale-105 text-lg px-8 py-6">

@@ -281,7 +281,7 @@ export default function SpacesLP() {
                   Start building with Spaces today. Create your first environment and deploy custom code in minutes.
                 </p>
                 <div className="flex items-center justify-center gap-4">
-                  <a href="https://pro.kodebase.us/Spaces" target="_blank" rel="noopener noreferrer">
+                  <a href="https://pro.kodebase.us/Pricing" target="_blank" rel="noopener noreferrer">
                     <Button
                       className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white shadow-lg"
                       size="lg">
