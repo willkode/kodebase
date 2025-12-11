@@ -34,6 +34,9 @@ import MVPMapperLP from './pages/MVPMapperLP';
 import SpacesLP from './pages/SpacesLP';
 import TasksLP from './pages/TasksLP';
 import UIGeneratorLP from './pages/UIGeneratorLP';
+import WorkflowApp from './pages/WorkflowApp';
+import CreateWorkspace from './pages/CreateWorkspace';
+import AgentLibrary from './pages/AgentLibrary';
 import __Layout from './Layout.jsx';
 
 
@@ -74,6 +77,9 @@ export const PAGES = {
     "SpacesLP": SpacesLP,
     "TasksLP": TasksLP,
     "UIGeneratorLP": UIGeneratorLP,
+    "WorkflowApp": WorkflowApp,
+    "CreateWorkspace": CreateWorkspace,
+    "AgentLibrary": AgentLibrary,
 }
 
 export const pagesConfig = {
