@@ -48,7 +48,7 @@ export default function TwitterFeed() {
           </div>
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {tweets.map((tweet) => (
+            {tweets.slice(0, 3).map((tweet) => (
               <a 
                 key={tweet.id}
                 href={`https://x.com/iamwillkode/status/${tweet.id}`}
