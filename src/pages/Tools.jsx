@@ -128,13 +128,14 @@ export default function Tools() {
               From planning to deployment, our suite of AI-powered tools helps you ship quality software in record time.
             </p>
 
-            <Button
-              onClick={() => navigate(createPageUrl("Home"))}
-              size="lg"
-              className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-600/30">
-              Get Started Free
-              <ArrowRight className="w-5 h-5 ml-2" />
-            </Button>
+            <a href="https://pro.kodebase.us/login" target="_blank" rel="noopener noreferrer">
+              <Button
+                size="lg"
+                className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-600/30">
+                Get Started for Free
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </Button>
+            </a>
           </motion.div>
         </div>
       </div>
@@ -235,13 +236,14 @@ export default function Tools() {
               <p className="text-gray-300 mb-8 max-w-2xl mx-auto">
                 Join thousands of developers who are shipping faster with KodeBase tools.
               </p>
-              <Button
-                onClick={() => navigate(createPageUrl("Home"))}
-                size="lg"
-                className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg">
-                Start Building Today
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
+              <a href="https://pro.kodebase.us/login" target="_blank" rel="noopener noreferrer">
+                <Button
+                  size="lg"
+                  className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg">
+                  Start Building Today
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </Button>
+              </a>
             </CardContent>
           </Card>
         </div>
