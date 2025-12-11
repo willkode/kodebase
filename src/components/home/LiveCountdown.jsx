@@ -93,7 +93,7 @@ export default function LiveCountdown() {
   return (
     <section className="bg-[#0f1923] py-8">
       <div className="container mx-auto px-6">
-        <div className="bg-gradient-to-r from-[#1a2332] to-[#1f2940] rounded-2xl p-4 sm:p-6 lg:p-8 flex flex-col items-center gap-4 sm:gap-6 border border-gray-800/50">
+        <div className="bg-gradient-to-r from-[#1a2332] to-[#1f2940] rounded-2xl p-4 sm:p-6 lg:p-8 flex flex-col lg:flex-row items-center justify-between gap-4 sm:gap-6 border border-gray-800/50">
           {/* Left side */}
           <div className="flex items-center gap-3 sm:gap-4 w-full">
             <div className="relative flex-shrink-0">
