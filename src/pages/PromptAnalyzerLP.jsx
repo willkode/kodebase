@@ -233,7 +233,7 @@ export default function PromptAnalyzerLP() {
                 <p className="text-xl text-gray-300 mb-8">
                   Get instant analysis and actionable improvements for your AI prompts.
                 </p>
-                <a href="https://pro.kodebase.us/PromptAnalyzer" target="_blank" rel="noopener noreferrer">
+                <a href="https://pro.kodebase.us/Pricing" target="_blank" rel="noopener noreferrer">
                   <Button
                     size="lg"
                     className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white shadow-lg shadow-blue-500/30 transition-all duration-200 hover:scale-105 text-lg px-8 py-6">

@@ -170,7 +170,7 @@ export default function UIGeneratorLP() {
                 <p className="text-xl text-gray-300 mb-8">
                   Stop coding components from scratch. Generate them instantly.
                 </p>
-                <a href="https://pro.kodebase.us/UIGenerator" target="_blank" rel="noopener noreferrer">
+                <a href="https://pro.kodebase.us/Pricing" target="_blank" rel="noopener noreferrer">
                   <Button
                     size="lg"
                     className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg shadow-purple-500/30 transition-all duration-200 hover:scale-105 text-lg px-8 py-6">
