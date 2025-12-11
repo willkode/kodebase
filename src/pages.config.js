@@ -33,6 +33,7 @@ import APILibraryLP from './pages/APILibraryLP';
 import MVPMapperLP from './pages/MVPMapperLP';
 import SpacesLP from './pages/SpacesLP';
 import TasksLP from './pages/TasksLP';
+import UIGeneratorLP from './pages/UIGeneratorLP';
 import __Layout from './Layout.jsx';
 
 
@@ -72,6 +73,7 @@ export const PAGES = {
     "MVPMapperLP": MVPMapperLP,
     "SpacesLP": SpacesLP,
     "TasksLP": TasksLP,
+    "UIGeneratorLP": UIGeneratorLP,
 }
 
 export const pagesConfig = {
