@@ -157,16 +157,16 @@ export default function Resources() {
 
           {/* Featured Post */}
           {featuredPost && (
-            <div className="grid lg:grid-cols-2 gap-8 mb-12 bg-[#1a2332] rounded-2xl overflow-hidden border border-gray-800">
+            <div className="grid lg:grid-cols-2 gap-0 mb-12 bg-[#1a2332] rounded-2xl overflow-hidden border border-gray-800">
               <img 
                 src={featuredPost.image} 
                 alt={featuredPost.title}
-                className="w-full h-full object-cover"
+                className="w-full h-64 lg:h-full object-cover"
               />
-              <div className="p-8 flex flex-col justify-center">
+              <div className="p-6 md:p-8 flex flex-col justify-center">
                 <span className="inline-block bg-red-600 text-white text-xs px-3 py-1 rounded-full mb-4 w-fit">Featured</span>
                 <span className="text-red-400 text-sm font-medium mb-2">{featuredPost.category}</span>
-                <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">{featuredPost.title}</h2>
+                <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-white mb-4">{featuredPost.title}</h2>
                 <p className="text-gray-400 mb-6">{featuredPost.excerpt}</p>
                 <div className="flex items-center gap-4 text-gray-500 text-sm mb-6">
                   <span>{featuredPost.author}</span>
@@ -200,7 +200,7 @@ export default function Resources() {
               </div>
             </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
               {posts.filter(p => p.series === "30 Day Vibe Coding Challenge").sort((a, b) => a.day - b.day).map(post => (
                 <Link 
                   key={post.id} 
@@ -262,7 +262,7 @@ export default function Resources() {
           </div>
 
           {/* Posts Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredPosts.filter(p => !p.featured).map(post => (
               <Link key={post.id} to={createPageUrl(post.slug || 'Resources')} onClick={() => window.scrollTo(0, 0)} className="bg-[#1a2332] rounded-xl overflow-hidden border border-gray-800 hover:border-red-500/50 transition-colors group cursor-pointer block">
                 <div className="relative overflow-hidden">

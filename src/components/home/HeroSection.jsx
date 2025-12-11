@@ -32,13 +32,13 @@ export default function HeroSection() {
                   <span className="text-sm text-red-300">Hosted by: Will Kode</span>
                 </div>
 
-                <h1 className="text-4xl lg:text-5xl font-black leading-tight">
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight">
                     <span className="text-white">Master the Art of</span>
                     <br />
                     <span className="text-red-500">Vibe Coding</span>
                   </h1>
 
-                  <p className="text-gray-300 text-lg max-w-lg leading-relaxed">
+                  <p className="text-gray-300 text-base sm:text-lg max-w-lg leading-relaxed">
                     Learn to build full-stack apps with AI, master prompt engineering, and get access to pro tools, templates, and a community of builders.
                   </p>
 
@@ -69,30 +69,30 @@ export default function HeroSection() {
 
 
               {/* Stats */}
-                <div className="flex gap-8 pt-6">
+                <div className="grid grid-cols-3 gap-4 sm:gap-8 pt-6">
                   <div>
-                    <div className="text-2xl font-bold text-white">30+</div>
-                    <div className="text-sm text-gray-500">Years Experience</div>
+                    <div className="text-xl sm:text-2xl font-bold text-white">30+</div>
+                    <div className="text-xs sm:text-sm text-gray-500">Years Experience</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-white">130+</div>
-                    <div className="text-sm text-gray-500">Apps Shipped</div>
+                    <div className="text-xl sm:text-2xl font-bold text-white">130+</div>
+                    <div className="text-xs sm:text-sm text-gray-500">Apps Shipped</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-bold text-white">2K+</div>
-                    <div className="text-sm text-gray-500">Members</div>
+                    <div className="text-xl sm:text-2xl font-bold text-white">2K+</div>
+                    <div className="text-xs sm:text-sm text-gray-500">Members</div>
                   </div>
                 </div>
           </div>
           
           {/* Right content - Will Kode */}
-          <div className="relative flex justify-center z-30">
+          <div className="relative flex justify-center z-30 hidden lg:block">
             <div className="relative">
               {/* Glow behind character */}
               <div className="absolute inset-0 bg-gradient-to-t from-red-600/40 via-transparent to-transparent blur-3xl"></div>
               
               {/* Will Kode image */}
-              <div className="relative w-[700px] h-[800px] flex items-center justify-center">
+              <div className="relative w-full max-w-[700px] h-[400px] sm:h-[600px] lg:h-[800px] flex items-center justify-center">
                                 <img
                   src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/8d813722e_willkode.png"
                   alt="Will Kode"

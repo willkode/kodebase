@@ -115,23 +115,23 @@ export default function ProMembership() {
         </div>
 
         {/* Tools Grid */}
-        <div className="flex flex-wrap justify-center gap-4 mb-20">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 mb-20">
           {tools.map((tool, index) => (
             <div 
               key={index}
-              className="bg-[#1a2332] border border-gray-800 rounded-xl p-5 hover:border-red-500/50 transition-all group cursor-pointer w-[calc(50%-8px)] md:w-[calc(33.333%-11px)] lg:w-[calc(20%-13px)]"
+              className="bg-[#1a2332] border border-gray-800 rounded-xl p-4 sm:p-5 hover:border-red-500/50 transition-all group cursor-pointer"
             >
-              <div className="text-3xl mb-3">{tool.icon}</div>
-              <h4 className="font-semibold text-white mb-1 group-hover:text-red-400 transition-colors">
+              <div className="text-2xl sm:text-3xl mb-2 sm:mb-3">{tool.icon}</div>
+              <h4 className="font-semibold text-white text-sm sm:text-base mb-1 group-hover:text-red-400 transition-colors">
                 {tool.name}
               </h4>
-              <p className="text-gray-500 text-sm">{tool.description}</p>
+              <p className="text-gray-500 text-xs sm:text-sm line-clamp-2">{tool.description}</p>
             </div>
           ))}
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {plans.map((plan, index) => (
             <div 
               key={index}
