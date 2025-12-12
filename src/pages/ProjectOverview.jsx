@@ -186,78 +186,84 @@ export default function ProjectOverview() {
 
 
 
-        {/* Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* MVP Stats */}
-          <Card className="bg-gray-800/50 border-gray-700">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Map className="w-5 h-5 text-blue-400" />
-                MVP Map Overview
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-gray-400">Total Features</span>
-                  <span className="text-2xl font-bold">{mvpStats.features}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-gray-400">User Flows</span>
-                  <span className="text-2xl font-bold">{mvpStats.userFlows}</span>
-                </div>
-                <div className="border-t border-gray-700 pt-4">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm text-gray-400">Must Have</span>
-                    <span className="text-sm font-semibold text-red-400">{mvpStats.mustHave}</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-gray-400">Should Have</span>
-                    <span className="text-sm font-semibold text-yellow-400">{mvpStats.shouldHave}</span>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Task Stats */}
-          <Card className="bg-gray-800/50 border-gray-700">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <BarChart3 className="w-5 h-5 text-green-400" />
-                Task Progress
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-gray-400">Total Tasks</span>
-                  <span className="text-2xl font-bold">{taskStats.total}</span>
-                </div>
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-gray-400">To Do</span>
-                    <span className="font-semibold">{taskStats.todo}</span>
-                  </div>
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-blue-400">In Progress</span>
-                    <span className="font-semibold text-blue-400">{taskStats.inProgress}</span>
-                  </div>
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-green-400">Done</span>
-                    <span className="font-semibold text-green-400">{taskStats.done}</span>
-                  </div>
-                  {taskStats.blocked > 0 && (
-                    <div className="flex items-center justify-between text-sm">
-                      <span className="text-red-400">Blocked</span>
-                      <span className="font-semibold text-red-400">{taskStats.blocked}</span>
+            {/* Stats */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {/* MVP Stats */}
+              <Card className="bg-gray-800/50 border-gray-700">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Map className="w-5 h-5 text-blue-400" />
+                    MVP Map Overview
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-400">Total Features</span>
+                      <span className="text-2xl font-bold">{mvpStats.features}</span>
                     </div>
-                  )}
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-400">User Flows</span>
+                      <span className="text-2xl font-bold">{mvpStats.userFlows}</span>
+                    </div>
+                    <div className="border-t border-gray-700 pt-4">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm text-gray-400">Must Have</span>
+                        <span className="text-sm font-semibold text-red-400">{mvpStats.mustHave}</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-400">Should Have</span>
+                        <span className="text-sm font-semibold text-yellow-400">{mvpStats.shouldHave}</span>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Task Stats */}
+              <Card className="bg-gray-800/50 border-gray-700">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <BarChart3 className="w-5 h-5 text-green-400" />
+                    Task Progress
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-400">Total Tasks</span>
+                      <span className="text-2xl font-bold">{taskStats.total}</span>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between text-sm">
+                        <span className="text-gray-400">To Do</span>
+                        <span className="font-semibold">{taskStats.todo}</span>
+                      </div>
+                      <div className="flex items-center justify-between text-sm">
+                        <span className="text-blue-400">In Progress</span>
+                        <span className="font-semibold text-blue-400">{taskStats.inProgress}</span>
+                      </div>
+                      <div className="flex items-center justify-between text-sm">
+                        <span className="text-green-400">Done</span>
+                        <span className="font-semibold text-green-400">{taskStats.done}</span>
+                      </div>
+                      {taskStats.blocked > 0 && (
+                        <div className="flex items-center justify-between text-sm">
+                          <span className="text-red-400">Blocked</span>
+                          <span className="font-semibold text-red-400">{taskStats.blocked}</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </>
+        )}
+
+        {activeSection === 'code-review' && (
+          <CodeReviewTab projectId={projectId} />
+        )}
       </div>
     </div>
   );
