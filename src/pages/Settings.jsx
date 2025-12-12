@@ -3,17 +3,19 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Plus, Trash2, Edit, Save, BarChart3 } from "lucide-react";
+import { Plus, Trash2, Edit, Save, BarChart3, Wand2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { NewPromptTemplateWizard } from "@/components/NewPromptTemplateWizard";
 import toast from "react-hot-toast";
 
 export default function Settings() {
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [wizardOpen, setWizardOpen] = useState(false);
   const [editingTemplate, setEditingTemplate] = useState(null);
   const [formData, setFormData] = useState({
     name: '',
@@ -146,6 +148,13 @@ export default function Settings() {
                       View Analytics
                     </Button>
                   </Link>
+                  <Button 
+                    className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+                    onClick={() => setWizardOpen(true)}
+                  >
+                    <Wand2 className="w-4 h-4 mr-2" />
+                    AI Wizard
+                  </Button>
                   <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
                     <DialogTrigger asChild>
                       <Button className="bg-purple-600 hover:bg-purple-700" onClick={resetForm}>
@@ -274,6 +283,18 @@ export default function Settings() {
           </Card>
         </div>
       </div>
+
+      {/* AI Wizard Modal */}
+      {wizardOpen && user?.workspace_id && (
+        <NewPromptTemplateWizard
+          workspaceId={user.workspace_id}
+          onClose={() => setWizardOpen(false)}
+          onCreated={() => {
+            queryClient.invalidateQueries(['templates']);
+            setWizardOpen(false);
+          }}
+        />
+      )}
     </div>
   );
 }
