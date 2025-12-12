@@ -26,6 +26,8 @@ export default function MVPMap() {
   const [expandedType, setExpandedType] = useState('feature');
   const [newItem, setNewItem] = useState({ type: 'feature', title: '', description: '', priority: 'must_have' });
   const [generatingTasks, setGeneratingTasks] = useState(false);
+  const [includeShould, setIncludeShould] = useState(true);
+  const [includeCould, setIncludeCould] = useState(false);
 
   const queryClient = useQueryClient();
 
@@ -68,8 +70,13 @@ export default function MVPMap() {
   const handleGenerateTasks = async () => {
     setGeneratingTasks(true);
     try {
-      const response = await base44.functions.invoke('generateTasks', { project_id: projectId });
-      toast.success(response.data.message);
+      const response = await base44.functions.invoke('generateTasks', { 
+        project_id: projectId,
+        include_should: includeShould,
+        include_could: includeCould
+      });
+      const count = response.data.created || 0;
+      toast.success(`Created ${count} new tasks from MVP map`);
       queryClient.invalidateQueries(['tasks']);
     } catch (error) {
       toast.error('Failed to generate tasks');
@@ -98,20 +105,40 @@ export default function MVPMap() {
               <h1 className="text-4xl font-bold mb-2">MVP Map</h1>
               <p className="text-gray-400">{project?.name}</p>
             </div>
-            <div className="flex gap-2">
+            <div className="flex gap-3 items-center">
               <Link to={createPageUrl('TaskBoard') + `?projectId=${projectId}`}>
                 <Button variant="outline">
                   <CheckSquare className="w-4 h-4 mr-2" />
                   View Tasks
                 </Button>
               </Link>
+              <div className="flex gap-3 items-center bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-2">
+                <label className="flex items-center gap-2 text-sm cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={includeShould}
+                    onChange={(e) => setIncludeShould(e.target.checked)}
+                    className="w-4 h-4 rounded border-gray-600 bg-gray-700 text-purple-600 focus:ring-purple-500"
+                  />
+                  <span className="text-gray-300">Include "should have"</span>
+                </label>
+                <label className="flex items-center gap-2 text-sm cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={includeCould}
+                    onChange={(e) => setIncludeCould(e.target.checked)}
+                    className="w-4 h-4 rounded border-gray-600 bg-gray-700 text-purple-600 focus:ring-purple-500"
+                  />
+                  <span className="text-gray-300">Include "could have"</span>
+                </label>
+              </div>
               <Button
                 onClick={handleGenerateTasks}
                 disabled={generatingTasks}
                 className="bg-purple-600 hover:bg-purple-700"
               >
                 <Sparkles className="w-4 h-4 mr-2" />
-                {generatingTasks ? 'Generating...' : 'Generate Tasks from Map'}
+                {generatingTasks ? 'Generating...' : 'Generate Tasks'}
               </Button>
             </div>
           </div>
