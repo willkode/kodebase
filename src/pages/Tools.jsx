@@ -100,9 +100,9 @@ export default function Tools() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0f1116] text-gray-100">
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white">
       {/* Hero Section */}
-      <div className="relative overflow-hidden bg-gradient-to-b from-[#0B0F14] to-[#0f1116] border-b border-gray-800">
+      <div className="relative overflow-hidden border-b border-gray-800">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-[128px] animate-pulse"></div>
           <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-[128px] animate-pulse delay-1000"></div>
@@ -114,7 +114,7 @@ export default function Tools() {
             animate={{ opacity: 1, y: 0 }}
             className="text-center max-w-4xl mx-auto">
 
-            <Badge className="bg-indigo-600/20 text-indigo-400 border-indigo-500/30 mb-6 text-sm px-4 py-1">
+            <Badge className="bg-purple-600/20 text-purple-400 border-purple-500/30 mb-6 text-sm px-4 py-1">
               <Sparkles className="w-4 h-4 mr-2" />
               Developer Tools
             </Badge>
@@ -131,7 +131,7 @@ export default function Tools() {
             <a href="https://pro.kodebase.us/login" target="_blank" rel="noopener noreferrer">
               <Button
                 size="lg"
-                className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-600/30">
+                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-6 text-lg shadow-lg">
                 Get Started for Free
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
@@ -152,7 +152,7 @@ export default function Tools() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}>
 
-                <Card className="bg-[#16181d] border-gray-700/50 hover:border-indigo-500/50 transition-all duration-300 h-full">
+                <Card className="bg-gray-800/50 border-gray-700 hover:border-indigo-500/50 transition-all duration-300 h-full">
                   <CardContent className="p-0">
                     <div className={`relative p-8 bg-gradient-to-br ${tool.gradient} overflow-hidden`}>
                       <div className="absolute inset-0 bg-black/20"></div>
@@ -213,7 +213,7 @@ export default function Tools() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.1 }}>
 
-                  <Card className="bg-[#16181d] border-gray-700/50 h-full">
+                  <Card className="bg-gray-800/50 border-gray-700 h-full">
                     <CardContent className="p-6">
                       <div className="w-12 h-12 bg-indigo-600/20 rounded-lg flex items-center justify-center mb-4">
                         <Icon className="w-6 h-6 text-indigo-400" />
@@ -239,7 +239,7 @@ export default function Tools() {
               <a href="https://pro.kodebase.us/login" target="_blank" rel="noopener noreferrer">
                 <Button
                   size="lg"
-                  className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg">
+                  className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-6 text-lg shadow-lg">
                   Start Building Today
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
