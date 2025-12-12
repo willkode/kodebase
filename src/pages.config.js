@@ -37,6 +37,7 @@ import UIGeneratorLP from './pages/UIGeneratorLP';
 import WorkflowApp from './pages/WorkflowApp';
 import Dashboard from './pages/Dashboard';
 import Projects from './pages/Projects';
+import ProjectOverview from './pages/ProjectOverview';
 import __Layout from './Layout.jsx';
 
 
@@ -80,6 +81,7 @@ export const PAGES = {
     "WorkflowApp": WorkflowApp,
     "Dashboard": Dashboard,
     "Projects": Projects,
+    "ProjectOverview": ProjectOverview,
 }
 
 export const pagesConfig = {
