@@ -261,7 +261,7 @@ export default function ProjectOverview() {
           </>
         )}
 
-        {activeSection === 'code-review' && (
+        {activeSection === 'code-review' && projectId && (
           <CodeReviewTab projectId={projectId} />
         )}
       </div>
