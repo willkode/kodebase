@@ -3,17 +3,19 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Map, CheckSquare, Sparkles, ArrowLeft, BarChart3 } from "lucide-react";
+import { Map, CheckSquare, Sparkles, ArrowLeft, BarChart3, Bug } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MvpDetailHeader } from "@/components/MvpDetailHeader";
 import { TaskGenerationPreviewModal } from "@/components/TaskGenerationPreviewModal";
+import { CodeReviewTab } from "@/components/CodeReviewTab";
 import toast from "react-hot-toast";
 
 export default function ProjectOverview() {
   const [searchParams] = useSearchParams();
   const projectId = searchParams.get('id');
   const [showPreviewModal, setShowPreviewModal] = useState(false);
+  const [activeSection, setActiveSection] = useState('overview');
 
   const queryClient = useQueryClient();
 
@@ -100,56 +102,87 @@ export default function ProjectOverview() {
           onTasksCreated={handleTasksCreated}
         />
 
-        {/* Quick Actions */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-          <Link to={createPageUrl('MVPMap') + `?projectId=${projectId}`}>
-            <Card className="bg-gray-800/50 border-gray-700 hover:border-blue-500 transition-all cursor-pointer h-full">
-              <CardContent className="p-6">
-                <div className="flex items-center gap-4">
-                  <div className="p-3 bg-blue-600/20 rounded-lg">
-                    <Map className="w-6 h-6 text-blue-400" />
-                  </div>
-                  <div>
-                    <div className="font-semibold">MVP Map</div>
-                    <div className="text-xs text-gray-400">Plan your features</div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
-
-          <Link to={createPageUrl('TaskBoard') + `?projectId=${projectId}`}>
-            <Card className="bg-gray-800/50 border-gray-700 hover:border-green-500 transition-all cursor-pointer h-full">
-              <CardContent className="p-6">
-                <div className="flex items-center gap-4">
-                  <div className="p-3 bg-green-600/20 rounded-lg">
-                    <CheckSquare className="w-6 h-6 text-green-400" />
-                  </div>
-                  <div>
-                    <div className="font-semibold">Task Board</div>
-                    <div className="text-xs text-gray-400">Manage tasks</div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
-
-          <Link to={createPageUrl('PromptStudio') + `?projectId=${projectId}`}>
-            <Card className="bg-gray-800/50 border-gray-700 hover:border-purple-500 transition-all cursor-pointer h-full">
-              <CardContent className="p-6">
-                <div className="flex items-center gap-4">
-                  <div className="p-3 bg-purple-600/20 rounded-lg">
-                    <Sparkles className="w-6 h-6 text-purple-400" />
-                  </div>
-                  <div>
-                    <div className="font-semibold">Prompt Studio</div>
-                    <div className="text-xs text-gray-400">Generate prompts</div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
+        {/* Tabs */}
+        <div className="mb-8">
+          <div className="border-b border-gray-700">
+            <div className="flex gap-6">
+              <button
+                onClick={() => setActiveSection('overview')}
+                className={`pb-3 px-1 border-b-2 transition-colors ${
+                  activeSection === 'overview'
+                    ? 'border-purple-500 text-white'
+                    : 'border-transparent text-gray-400 hover:text-white'
+                }`}
+              >
+                Overview
+              </button>
+              <button
+                onClick={() => setActiveSection('code-review')}
+                className={`pb-3 px-1 border-b-2 transition-colors flex items-center gap-2 ${
+                  activeSection === 'code-review'
+                    ? 'border-purple-500 text-white'
+                    : 'border-transparent text-gray-400 hover:text-white'
+                }`}
+              >
+                <Bug className="w-4 h-4" />
+                Code Review
+              </button>
+            </div>
+          </div>
         </div>
+
+        {activeSection === 'overview' && (
+          <>
+            {/* Quick Actions */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+              <Link to={createPageUrl('MVPMap') + `?projectId=${projectId}`}>
+                <Card className="bg-gray-800/50 border-gray-700 hover:border-blue-500 transition-all cursor-pointer h-full">
+                  <CardContent className="p-6">
+                    <div className="flex items-center gap-4">
+                      <div className="p-3 bg-blue-600/20 rounded-lg">
+                        <Map className="w-6 h-6 text-blue-400" />
+                      </div>
+                      <div>
+                        <div className="font-semibold">MVP Map</div>
+                        <div className="text-xs text-gray-400">Plan your features</div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </Link>
+
+              <Link to={createPageUrl('TaskBoard') + `?projectId=${projectId}`}>
+                <Card className="bg-gray-800/50 border-gray-700 hover:border-green-500 transition-all cursor-pointer h-full">
+                  <CardContent className="p-6">
+                    <div className="flex items-center gap-4">
+                      <div className="p-3 bg-green-600/20 rounded-lg">
+                        <CheckSquare className="w-6 h-6 text-green-400" />
+                      </div>
+                      <div>
+                        <div className="font-semibold">Task Board</div>
+                        <div className="text-xs text-gray-400">Manage tasks</div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </Link>
+
+              <Link to={createPageUrl('PromptStudio') + `?projectId=${projectId}`}>
+                <Card className="bg-gray-800/50 border-gray-700 hover:border-purple-500 transition-all cursor-pointer h-full">
+                  <CardContent className="p-6">
+                    <div className="flex items-center gap-4">
+                      <div className="p-3 bg-purple-600/20 rounded-lg">
+                        <Sparkles className="w-6 h-6 text-purple-400" />
+                      </div>
+                      <div>
+                        <div className="font-semibold">Prompt Studio</div>
+                        <div className="text-xs text-gray-400">Generate prompts</div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </Link>
+            </div>
 
 
 
