@@ -14,6 +14,15 @@ import toast from "react-hot-toast";
 export default function MVPVault() {
   const [search, setSearch] = useState("");
   const [stageFilter, setStageFilter] = useState("all");
+
+  const stageConfig = {
+    idea: { label: 'Idea', color: 'bg-gray-600/20 text-gray-400', icon: '💡' },
+    mapped: { label: 'Mapped', color: 'bg-blue-600/20 text-blue-400', icon: '🗺️' },
+    tasks_generated: { label: 'Tasks Ready', color: 'bg-cyan-600/20 text-cyan-400', icon: '📋' },
+    in_progress: { label: 'In Progress', color: 'bg-purple-600/20 text-purple-400', icon: '🚀' },
+    launched: { label: 'Launched', color: 'bg-green-600/20 text-green-400', icon: '🎉' },
+    archived: { label: 'Archived', color: 'bg-gray-700/20 text-gray-500', icon: '📦' },
+  };
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
   const [newMvpName, setNewMvpName] = useState("");
   const [newMvpDescription, setNewMvpDescription] = useState("");
@@ -55,6 +64,8 @@ export default function MVPVault() {
         status: 'planning',
         app_type: 'web',
         target_platform: 'base44',
+        kind: 'mvp',
+        stage: 'idea',
       });
 
       toast.success('MVP created!');
@@ -123,10 +134,12 @@ export default function MVPVault() {
               </SelectTrigger>
               <SelectContent className="bg-gray-800 border-gray-700">
                 <SelectItem value="all">All Stages</SelectItem>
-                <SelectItem value="planning">Planning</SelectItem>
-                <SelectItem value="in_progress">In Progress</SelectItem>
-                <SelectItem value="completed">Completed</SelectItem>
-                <SelectItem value="archived">Archived</SelectItem>
+                <SelectItem value="idea">💡 Idea</SelectItem>
+                <SelectItem value="mapped">🗺️ Mapped</SelectItem>
+                <SelectItem value="tasks_generated">📋 Tasks Ready</SelectItem>
+                <SelectItem value="in_progress">🚀 In Progress</SelectItem>
+                <SelectItem value="launched">🎉 Launched</SelectItem>
+                <SelectItem value="archived">📦 Archived</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -164,13 +177,10 @@ export default function MVPVault() {
                 <CardHeader>
                   <div className="flex items-start justify-between mb-2">
                     <CardTitle className="text-lg">{mvp.name}</CardTitle>
-                    <span className={`text-xs px-2 py-1 rounded ${
-                      mvp.status === 'completed' ? 'bg-green-600/20 text-green-400' :
-                      mvp.status === 'in_progress' ? 'bg-blue-600/20 text-blue-400' :
-                      mvp.status === 'archived' ? 'bg-gray-600/20 text-gray-400' :
-                      'bg-purple-600/20 text-purple-400'
+                    <span className={`text-xs px-2 py-1 rounded font-medium ${
+                      stageConfig[mvp.stage]?.color || 'bg-gray-600/20 text-gray-400'
                     }`}>
-                      {mvp.status}
+                      {stageConfig[mvp.stage]?.icon} {stageConfig[mvp.stage]?.label || mvp.stage}
                     </span>
                   </div>
                   <p className="text-sm text-gray-400 line-clamp-2">

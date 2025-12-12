@@ -35,7 +35,12 @@ Deno.serve(async (req) => {
       description: sourceProject.description,
       app_type: sourceProject.app_type,
       target_platform: sourceProject.target_platform,
-      status: 'planning'
+      status: 'planning',
+      kind: 'mvp',
+      stage: 'idea',
+      tags: sourceProject.tags || [],
+      icon: sourceProject.icon,
+      color: sourceProject.color
     });
 
     // 3. Copy MVP map items

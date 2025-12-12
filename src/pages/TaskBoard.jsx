@@ -51,8 +51,16 @@ export default function TaskBoard() {
 
   const updateMutation = useMutation({
     mutationFn: ({ id, data }) => base44.entities.Task.update(id, data),
-    onSuccess: () => {
+    onSuccess: async () => {
       queryClient.invalidateQueries(['tasks']);
+      // Refresh project stage after task status change
+      if (projectId) {
+        try {
+          await base44.functions.invoke('refreshMvpStage', { project_id: projectId });
+        } catch (err) {
+          console.error('Failed to refresh stage:', err);
+        }
+      }
     },
   });
 

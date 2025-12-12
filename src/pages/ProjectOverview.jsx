@@ -23,6 +23,15 @@ export default function ProjectOverview() {
     enabled: !!projectId,
   });
 
+  const stageConfig = {
+    idea: { label: 'Idea', color: 'bg-gray-600/20 text-gray-400 border-gray-500/30' },
+    mapped: { label: 'Mapped', color: 'bg-blue-600/20 text-blue-400 border-blue-500/30' },
+    tasks_generated: { label: 'Tasks Ready', color: 'bg-cyan-600/20 text-cyan-400 border-cyan-500/30' },
+    in_progress: { label: 'In Progress', color: 'bg-purple-600/20 text-purple-400 border-purple-500/30' },
+    launched: { label: 'Launched', color: 'bg-green-600/20 text-green-400 border-green-500/30' },
+    archived: { label: 'Archived', color: 'bg-gray-700/20 text-gray-500 border-gray-600/30' },
+  };
+
   const { data: mvpItems = [] } = useQuery({
     queryKey: ['mvp-items', projectId],
     queryFn: () => base44.entities.MVPMapItem.filter({ project_id: projectId }),
@@ -92,6 +101,13 @@ export default function ProjectOverview() {
           <h1 className="text-4xl font-bold mb-2">{project.name}</h1>
           <p className="text-gray-400">{project.description || 'No description'}</p>
           <div className="flex gap-2 mt-4">
+            {project.stage && (
+              <span className={`text-xs px-3 py-1 rounded-full border ${
+                stageConfig[project.stage]?.color || 'bg-gray-700 text-gray-400'
+              }`}>
+                {stageConfig[project.stage]?.label || project.stage}
+              </span>
+            )}
             <span className="text-xs px-3 py-1 bg-blue-600/20 text-blue-400 rounded-full">
               {project.target_platform}
             </span>

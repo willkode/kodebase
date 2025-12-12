@@ -34,12 +34,21 @@ Deno.serve(async (req) => {
       projects = projects.filter(p => p.status === stage);
     }
 
-    // Get stats for each project
+    // Get stats for each project and auto-refresh stage
     const mvps = await Promise.all(projects.slice(0, limit).map(async (project) => {
       const [mapItems, tasks] = await Promise.all([
         base44.entities.MVPMapItem.filter({ project_id: project.id }),
         base44.entities.Task.filter({ project_id: project.id })
       ]);
+
+      // Auto-refresh stage for this project
+      if (project.kind === 'mvp' && project.stage !== 'archived') {
+        try {
+          await base44.functions.invoke('refreshMvpStage', { project_id: project.id });
+        } catch (err) {
+          console.error('Failed to refresh stage for', project.id, err);
+        }
+      }
 
       return {
         id: project.id,
@@ -47,6 +56,11 @@ Deno.serve(async (req) => {
         name: project.name,
         description: project.description,
         status: project.status,
+        stage: project.stage,
+        kind: project.kind,
+        tags: project.tags || [],
+        icon: project.icon,
+        color: project.color,
         app_type: project.app_type,
         target_platform: project.target_platform,
         created_date: project.created_date,
