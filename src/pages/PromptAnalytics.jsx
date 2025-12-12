@@ -1,16 +1,19 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { ArrowLeft, TrendingUp, AlertTriangle, Star, CheckCircle, XCircle, FileText, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { RefactorTemplateModal } from "@/components/RefactorTemplateModal";
 
 export default function PromptAnalytics() {
   const [minUses, setMinUses] = useState(0);
   const [showUnderperforming, setShowUnderperforming] = useState(false);
   const [refactorTemplateId, setRefactorTemplateId] = useState(null);
+
+  const queryClient = useQueryClient();
 
   const { data: user } = useQuery({
     queryKey: ['user'],
@@ -271,6 +274,18 @@ export default function PromptAnalytics() {
           </Card>
         )}
       </div>
+
+      {/* Refactor Modal */}
+      {refactorTemplateId && (
+        <RefactorTemplateModal
+          templateId={refactorTemplateId}
+          onClose={() => setRefactorTemplateId(null)}
+          onUpdated={() => {
+            setRefactorTemplateId(null);
+            queryClient.invalidateQueries(['prompt-stats']);
+          }}
+        />
+      )}
     </div>
   );
 }
