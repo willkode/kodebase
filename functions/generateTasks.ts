@@ -44,6 +44,15 @@ Deno.serve(async (req) => {
       }
     }
 
+    // Auto-refresh stage after generating tasks
+    if (createdCount > 0) {
+      try {
+        await base44.functions.invoke('refreshMvpStage', { project_id });
+      } catch (err) {
+        console.error('Failed to refresh stage:', err);
+      }
+    }
+
     return Response.json({
       success: true,
       created: createdCount,
