@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
-import { ChevronLeft, ChevronRight, Sparkles, Plus, Trash2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Sparkles, Plus, Trash2, X, Wand2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { PROMPT_TEMPLATE_PRESETS } from "./promptTemplatePresets";
 import toast from "react-hot-toast";
 
 export function NewPromptTemplateWizard({ workspaceId, onClose, onCreated }) {
@@ -45,6 +46,25 @@ export function NewPromptTemplateWizard({ workspaceId, onClose, onCreated }) {
 
   const [isDrafting, setIsDrafting] = useState(false);
   const [isCreating, setIsCreating] = useState(false);
+
+  function loadPreset(presetId) {
+    const preset = PROMPT_TEMPLATE_PRESETS.find(p => p.id === presetId);
+    if (!preset) return;
+
+    const defaults = preset.wizardDefaults;
+    setName(defaults.name);
+    setUseCase(defaults.useCase);
+    setTargetTool(defaults.targetTool);
+    setDescription(defaults.description);
+    setVariables(defaults.variables);
+    setOutputFormat(defaults.outputFormat);
+    setOutputShapeHint(defaults.outputShapeHint || "");
+    setModelRole(defaults.modelRole);
+    setTone(defaults.tone);
+    setConstraints(defaults.constraints || "");
+    
+    toast.success(`Loaded preset: ${preset.label}`);
+  }
 
   function addVariable() {
     setVariables((prev) => [
@@ -142,6 +162,33 @@ export function NewPromptTemplateWizard({ workspaceId, onClose, onCreated }) {
           {/* Step 1: Basics */}
           {step === 1 && (
             <div className="space-y-4">
+              {/* Preset Selector */}
+              <div className="p-4 bg-purple-900/20 border border-purple-500/30 rounded-lg">
+                <div className="flex items-center justify-between mb-3">
+                  <div>
+                    <h3 className="text-sm font-semibold text-purple-400 flex items-center gap-2">
+                      <Wand2 className="w-4 h-4" />
+                      Start with a Preset
+                    </h3>
+                    <p className="text-xs text-gray-400 mt-1">
+                      Load a pre-configured template to get started quickly
+                    </p>
+                  </div>
+                </div>
+                <Select onValueChange={loadPreset}>
+                  <SelectTrigger className="bg-gray-900 border-gray-700 text-white">
+                    <SelectValue placeholder="Choose a preset..." />
+                  </SelectTrigger>
+                  <SelectContent className="bg-gray-800 border-gray-700">
+                    {PROMPT_TEMPLATE_PRESETS.map(preset => (
+                      <SelectItem key={preset.id} value={preset.id}>
+                        {preset.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
               <div>
                 <label className="block text-sm font-medium text-white mb-2">
                   Template Name
