@@ -10,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 export default function PromptAnalytics() {
   const [minUses, setMinUses] = useState(0);
   const [showUnderperforming, setShowUnderperforming] = useState(false);
+  const [refactorTemplateId, setRefactorTemplateId] = useState(null);
 
   const { data: user } = useQuery({
     queryKey: ['user'],
@@ -195,12 +196,22 @@ export default function PromptAnalytics() {
                               (tpl.avg_rating !== null && tpl.avg_rating < 3.5) || 
                               tpl.worked_well_ratio < 0.6
                             ) && (
-                              <Link to={createPageUrl('TemplateImprovement') + `?templateId=${tpl.template_id}`}>
-                                <Button size="sm" variant="ghost" className="h-6 px-2 text-xs text-orange-400 hover:text-orange-300">
+                              <>
+                                <Button 
+                                  size="sm" 
+                                  variant="ghost" 
+                                  onClick={() => setRefactorTemplateId(tpl.template_id)}
+                                  className="h-6 px-2 text-xs text-orange-400 hover:text-orange-300"
+                                >
                                   <Wrench className="w-3 h-3 mr-1" />
-                                  Improve
+                                  Refactor
                                 </Button>
-                              </Link>
+                                <Link to={createPageUrl('TemplateImprovement') + `?templateId=${tpl.template_id}`}>
+                                  <Button size="sm" variant="ghost" className="h-6 px-2 text-xs text-gray-400 hover:text-gray-300">
+                                    Full View
+                                  </Button>
+                                </Link>
+                              </>
                             )}
                           </div>
                         </td>
