@@ -121,7 +121,10 @@ Please implement this task following Base44 best practices. Create clean, mainta
       prompt_template_id: template.id || 'default',
       title,
       prompt_body: promptBody,
-      variables_used: vars
+      variables_used: vars,
+      model_used: 'Base44 AI',
+      agent_name: 'Base44 Code Agent',
+      notes: null
     });
 
     return Response.json({
