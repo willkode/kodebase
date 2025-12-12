@@ -38,6 +38,8 @@ import WorkflowApp from './pages/WorkflowApp';
 import Dashboard from './pages/Dashboard';
 import Projects from './pages/Projects';
 import ProjectOverview from './pages/ProjectOverview';
+import MVPMap from './pages/MVPMap';
+import TaskBoard from './pages/TaskBoard';
 import __Layout from './Layout.jsx';
 
 
@@ -82,6 +84,8 @@ export const PAGES = {
     "Dashboard": Dashboard,
     "Projects": Projects,
     "ProjectOverview": ProjectOverview,
+    "MVPMap": MVPMap,
+    "TaskBoard": TaskBoard,
 }
 
 export const pagesConfig = {
