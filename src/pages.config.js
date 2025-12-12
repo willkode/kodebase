@@ -46,6 +46,7 @@ import MVPWizard from './pages/MVPWizard';
 import PromptAnalytics from './pages/PromptAnalytics';
 import TemplateImprovement from './pages/TemplateImprovement';
 import MVPVault from './pages/MVPVault';
+import MVPStudioLP from './pages/MVPStudioLP';
 import __Layout from './Layout.jsx';
 
 
@@ -98,6 +99,7 @@ export const PAGES = {
     "PromptAnalytics": PromptAnalytics,
     "TemplateImprovement": TemplateImprovement,
     "MVPVault": MVPVault,
+    "MVPStudioLP": MVPStudioLP,
 }
 
 export const pagesConfig = {
