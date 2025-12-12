@@ -1,8 +1,8 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.4';
 
 /**
- * Generate tasks from MVP map items following the exact specification.
- * Converts features and user_flows into spec/ui/logic/data/qa tasks.
+ * AI-powered MVP task generator.
+ * Converts MVP map items into actionable implementation tasks.
  */
 Deno.serve(async (req) => {
   try {
@@ -13,50 +13,197 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { project_id, include_should = false, include_could = false } = await req.json();
+    const { project_id, mode = 'create', max_tasks = 50 } = await req.json();
     
     if (!project_id) {
       return Response.json({ error: 'project_id is required' }, { status: 400 });
     }
 
-    // Build allowed priorities
-    const allowedPriorities = ['must_have'];
-    if (include_should) allowedPriorities.push('should_have');
-    if (include_could) allowedPriorities.push('could_have');
+    // 1. Load project
+    const projects = await base44.entities.Project.filter({ id: project_id });
+    const project = projects[0];
+    
+    if (!project) {
+      return Response.json({ error: 'Project not found' }, { status: 404 });
+    }
 
-    // Get eligible MVP items
-    const allItems = await base44.entities.MVPMapItem.filter({ project_id });
-    const eligibleItems = allItems.filter(item => 
-      (item.type === 'feature' || item.type === 'user_flow') &&
-      allowedPriorities.includes(item.priority)
-    );
+    // 2. Load MVP map items
+    const mapItems = await base44.entities.MVPMapItem.filter({ project_id });
+    
+    if (mapItems.length === 0) {
+      return Response.json({ 
+        mode,
+        project_id,
+        tasks: [],
+        message: 'No map items to generate tasks from'
+      });
+    }
 
-    // Get existing tasks to check for duplicates
+    // 3. Load existing tasks
     const existingTasks = await base44.entities.Task.filter({ project_id });
 
-    let createdCount = 0;
+    // 4. Build AI prompt
+    const mapItemsBlock = mapItems.map((m, idx) => 
+      `  ${idx + 1}. id=${m.id}\n     title="${m.title}"\n     type="${m.type || 'unknown'}"\n     priority="${m.priority || 'normal'}"\n     description="${(m.description || '').replace(/"/g, '\\"')}"`
+    ).join('\n');
 
-    for (const item of eligibleItems) {
-      if (item.type === 'feature') {
-        createdCount += await ensureFeatureTasks(base44, project_id, item, existingTasks);
-      } else if (item.type === 'user_flow') {
-        createdCount += await ensureFlowTasks(base44, project_id, item, existingTasks);
+    const existingTasksBlock = existingTasks.length === 0 
+      ? '  (none yet)' 
+      : existingTasks.map((t, idx) => 
+          `  ${idx + 1}. title="${t.title}"\n     map_item_id=${t.map_item_id || 'null'}`
+        ).join('\n');
+
+    const prompt = `You are a senior product engineer and project planner.
+
+Your job is to convert an MVP map into a set of **implementation tasks** for a dev team (or AI coding agent) to execute.
+
+Each task should be:
+- Concrete and actionable (someone can sit down and do it).
+- Scoped small enough to complete in a reasonable amount of time.
+- Clearly tied to a specific map item when possible.
+
+=== PROJECT CONTEXT ===
+Name: ${project.name}
+Summary: ${project.description || '(none provided)'}
+Target Platform: ${project.target_platform || 'base44'}
+
+=== MVP MAP ITEMS ===
+Each item has a stable id that you must reference in tasks as map_item_id.
+
+${mapItemsBlock}
+
+=== EXISTING TASKS (DO NOT DUPLICATE) ===
+These tasks already exist. Avoid creating near-duplicates.
+
+${existingTasksBlock}
+
+=== YOUR TASK ===
+1. Analyze the MVP map items and project context.
+2. Propose a set of implementation tasks that together cover the core MVP.
+3. Prioritize tasks that:
+   - Deliver a usable end-to-end slice.
+   - Set up key data structures and flows.
+   - Enable UI and UX for the primary user journeys.
+4. For each task, decide:
+   - Which map_item_id it belongs to (or null if it is cross-cutting).
+   - A short title.
+   - A clear description of what to build or change.
+   - A category: "spec", "ui", "logic", "data", "integration", "qa", or "other".
+   - A priority: "low", "medium", "high".
+   - An order_index to define execution order.
+5. Do not create more than ${max_tasks} tasks.
+6. Do not duplicate existing tasks. If something is partially covered, create complementary tasks, not clones.
+
+=== OUTPUT FORMAT ===
+Return **only** a JSON object with this shape:
+
+{
+  "tasks": [
+    {
+      "map_item_id": "uuid-or-null",
+      "title": "Short task title",
+      "description": "Clear explanation of what to implement.",
+      "category": "spec | ui | logic | data | integration | qa | other",
+      "priority": "low | medium | high",
+      "status": "todo",
+      "order_index": 0
+    }
+  ]
+}
+
+- The "tasks" array may be empty if there is not enough information, but try to propose something reasonable if the map has items.
+- order_index should start at 0 and increment by 1 in execution order.
+- Do not include any comments, markdown, or text outside the JSON.`;
+
+    // 5. Call AI to generate tasks
+    const aiResponse = await base44.integrations.Core.InvokeLLM({
+      prompt,
+      response_json_schema: {
+        type: 'object',
+        properties: {
+          tasks: {
+            type: 'array',
+            items: {
+              type: 'object',
+              properties: {
+                map_item_id: { type: ['string', 'null'] },
+                title: { type: 'string' },
+                description: { type: 'string' },
+                category: { type: 'string', enum: ['spec', 'ui', 'logic', 'data', 'integration', 'qa', 'other'] },
+                priority: { type: 'string', enum: ['low', 'medium', 'high'] },
+                status: { type: 'string' },
+                order_index: { type: 'number' }
+              },
+              required: ['title', 'description', 'category', 'priority', 'status', 'order_index']
+            }
+          }
+        },
+        required: ['tasks']
       }
+    });
+
+    const generatedTasks = aiResponse.tasks || [];
+
+    // Validate and normalize tasks
+    const tasks = generatedTasks.map((t, index) => ({
+      map_item_id: typeof t.map_item_id === 'string' ? t.map_item_id : null,
+      title: String(t.title || '').slice(0, 200),
+      description: String(t.description || '').slice(0, 5000),
+      category: t.category || 'other',
+      priority: t.priority || 'medium',
+      status: 'todo',
+      order_index: typeof t.order_index === 'number' ? t.order_index : index
+    }));
+
+    // If preview mode, return tasks without creating
+    if (mode === 'preview') {
+      return Response.json({
+        mode,
+        project_id,
+        tasks
+      });
+    }
+
+    // 6. Create tasks in database
+    if (tasks.length === 0) {
+      return Response.json({
+        mode,
+        project_id,
+        tasks: [],
+        created: 0,
+        message: 'No tasks generated'
+      });
+    }
+
+    const createdTasks = [];
+    for (const task of tasks) {
+      const created = await base44.asServiceRole.entities.Task.create({
+        project_id,
+        map_item_id: task.map_item_id,
+        title: task.title,
+        description: task.description,
+        category: task.category,
+        status: task.status,
+        complexity: task.priority === 'high' ? 'l' : task.priority === 'low' ? 's' : 'm',
+        estimated_minutes: task.category === 'spec' || task.category === 'qa' ? 45 : 90
+      });
+      createdTasks.push(created);
     }
 
     // Auto-refresh stage after generating tasks
-    if (createdCount > 0) {
-      try {
-        await base44.functions.invoke('refreshMvpStage', { project_id });
-      } catch (err) {
-        console.error('Failed to refresh stage:', err);
-      }
+    try {
+      await base44.functions.invoke('refreshMvpStage', { project_id });
+    } catch (err) {
+      console.error('Failed to refresh stage:', err);
     }
 
     return Response.json({
-      success: true,
-      created: createdCount,
-      message: `Created ${createdCount} new tasks from ${eligibleItems.length} MVP items`
+      mode,
+      project_id,
+      tasks,
+      created: createdTasks.length,
+      created_task_ids: createdTasks.map(t => t.id),
+      message: `Generated ${createdTasks.length} new tasks from ${mapItems.length} MVP items`
     });
 
   } catch (error) {
@@ -64,132 +211,3 @@ Deno.serve(async (req) => {
     return Response.json({ error: error.message }, { status: 500 });
   }
 });
-
-/**
- * Create tasks for a feature item (5 tasks: spec, ui, logic, data, qa)
- */
-async function ensureFeatureTasks(base44, projectId, item, existingTasks) {
-  let created = 0;
-
-  const taskDefinitions = [
-    {
-      category: 'spec',
-      title: `[Spec] ${item.title}`,
-      description: `Define user story and acceptance criteria for "${item.title}".`,
-      complexity: 's',
-      estimated_minutes: 30
-    },
-    {
-      category: 'ui',
-      title: `[UI] ${item.title}`,
-      description: `Design and implement the UI for the feature "${item.title}".`,
-      complexity: 'm',
-      estimated_minutes: 90
-    },
-    {
-      category: 'logic',
-      title: `[Logic] ${item.title}`,
-      description: `Implement front-end and application logic for "${item.title}".`,
-      complexity: 'm',
-      estimated_minutes: 120
-    },
-    {
-      category: 'data',
-      title: `[Data] ${item.title}`,
-      description: `Create or update database tables and row-level security for "${item.title}".`,
-      complexity: 'm',
-      estimated_minutes: 90
-    },
-    {
-      category: 'qa',
-      title: `[QA] ${item.title}`,
-      description: `Test the feature "${item.title}" end-to-end and log issues.`,
-      complexity: 's',
-      estimated_minutes: 45
-    }
-  ];
-
-  for (const taskDef of taskDefinitions) {
-    if (await createTaskIfMissing(base44, projectId, item.id, taskDef, existingTasks)) {
-      created++;
-    }
-  }
-
-  return created;
-}
-
-/**
- * Create tasks for a user_flow item (4 tasks: spec, ui, logic, qa)
- */
-async function ensureFlowTasks(base44, projectId, item, existingTasks) {
-  let created = 0;
-
-  const taskDefinitions = [
-    {
-      category: 'spec',
-      title: `[Spec] Flow – ${item.title}`,
-      description: `Define this user flow in detail, including edge cases: "${item.title}".`,
-      complexity: 's',
-      estimated_minutes: 30
-    },
-    {
-      category: 'ui',
-      title: `[UI] Flow – ${item.title}`,
-      description: `Design the screens and navigation for the user flow "${item.title}".`,
-      complexity: 'm',
-      estimated_minutes: 60
-    },
-    {
-      category: 'logic',
-      title: `[Logic] Flow – ${item.title}`,
-      description: `Implement the transitions and logic for the user flow "${item.title}".`,
-      complexity: 'm',
-      estimated_minutes: 90
-    },
-    {
-      category: 'qa',
-      title: `[QA] Flow – ${item.title}`,
-      description: `Test this flow end-to-end: "${item.title}".`,
-      complexity: 's',
-      estimated_minutes: 45
-    }
-  ];
-
-  for (const taskDef of taskDefinitions) {
-    if (await createTaskIfMissing(base44, projectId, item.id, taskDef, existingTasks)) {
-      created++;
-    }
-  }
-
-  return created;
-}
-
-/**
- * Create a task if not already present for (project_id, map_item_id, category)
- */
-async function createTaskIfMissing(base44, projectId, mapItemId, taskDef, existingTasks) {
-  // Check if task already exists
-  const exists = existingTasks.some(task => 
-    task.project_id === projectId &&
-    task.map_item_id === mapItemId &&
-    task.category === taskDef.category
-  );
-
-  if (exists) {
-    return false;
-  }
-
-  // Create the task
-  await base44.asServiceRole.entities.Task.create({
-    project_id: projectId,
-    map_item_id: mapItemId,
-    title: taskDef.title,
-    description: taskDef.description,
-    category: taskDef.category,
-    status: 'todo',
-    complexity: taskDef.complexity,
-    estimated_minutes: taskDef.estimated_minutes
-  });
-
-  return true;
-}
