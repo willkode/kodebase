@@ -5,13 +5,13 @@ import { motion } from "framer-motion";
 import {
   Sparkles,
   Code,
-  Server,
   BarChart3,
   ArrowRight,
   Check,
   Zap,
   Map,
-  Layout
+  Layout,
+  Rocket
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -19,53 +19,20 @@ import { Badge } from "@/components/ui/badge";
 
 const tools = [
   {
-    name: "MVP Mapper",
-    description: "Transform ideas into structured project plans with AI guidance",
-    icon: Map,
-    gradient: "from-orange-600 to-red-600",
-    link: createPageUrl("MVPMapperLP"),
-    features: ["Guided planning", "Feature breakdown", "Risk analysis"],
-  },
-  {
-    name: "Prompt Engine",
-    description: "Generate powerful AI prompts for any use case with expert guidance",
-    icon: Sparkles,
+    name: "MVP Studio",
+    description: "Your AI-powered control center for mapping ideas, generating tasks, and shipping MVPs faster",
+    icon: Rocket,
     gradient: "from-purple-600 to-pink-600",
-    link: createPageUrl("PromptGeneratorLP"),
-    features: ["Expert & guided modes", "Multi-prompt generation", "Quality scoring"],
+    link: createPageUrl("MVPStudioLP"),
+    features: ["MVP mapping & planning", "AI task generation", "Dev prompt studio"],
   },
   {
-    name: "Prompt Analyzer",
-    description: "Analyze and optimize your prompts for better AI responses",
-    icon: BarChart3,
-    gradient: "from-blue-600 to-cyan-600",
-    link: createPageUrl("PromptAnalyzerLP"),
-    features: ["Quality scoring", "Optimization suggestions", "Cost estimation"],
-  },
-  {
-    name: "API Prompt Library",
-    description: "500+ ready-to-use API integration prompts for popular services",
+    name: "Code Quality Reviewer",
+    description: "AI-powered code reviews that turn repos into clear, actionable work",
     icon: Code,
-    gradient: "from-green-600 to-emerald-600",
-    link: createPageUrl("APILibraryLP"),
-    features: ["500+ APIs", "Code examples", "Authentication guides"],
-  },
-  {
-    name: "UI Template Generator",
-    description: "Generate beautiful UI components and templates with AI",
-    icon: Layout,
-    gradient: "from-indigo-600 to-purple-600",
-    link: createPageUrl("UIGeneratorLP"),
-    features: ["Component generation", "Multiple frameworks", "Responsive designs"],
-  },
-  {
-    name: "Spaces",
-    description: "Lightweight VPS environment for cron jobs and backend automation",
-    icon: Server,
-    gradient: "from-teal-600 to-cyan-600",
-    link: createPageUrl("SpacesLP"),
-    features: ["Cron jobs", "Custom functions", "Webhooks"],
-    badge: "Coming Soon",
+    gradient: "from-red-600 to-orange-600",
+    link: createPageUrl("CodeQualityReviewerLP"),
+    features: ["Security & performance analysis", "Issue tracking", "Fix prompts"],
   }
 ];
 
