@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Plus, Trash2, Edit, Save } from "lucide-react";
+import { Link } from "react-router-dom";
+import { createPageUrl } from "@/utils";
+import { Plus, Trash2, Edit, Save, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -137,13 +139,20 @@ export default function Settings() {
             <CardHeader>
               <div className="flex items-center justify-between">
                 <CardTitle>Prompt Templates</CardTitle>
-                <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-                  <DialogTrigger asChild>
-                    <Button className="bg-purple-600 hover:bg-purple-700" onClick={resetForm}>
-                      <Plus className="w-4 h-4 mr-2" />
-                      New Template
+                <div className="flex gap-2">
+                  <Link to={createPageUrl('PromptAnalytics')}>
+                    <Button variant="outline">
+                      <BarChart3 className="w-4 h-4 mr-2" />
+                      View Analytics
                     </Button>
-                  </DialogTrigger>
+                  </Link>
+                  <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+                    <DialogTrigger asChild>
+                      <Button className="bg-purple-600 hover:bg-purple-700" onClick={resetForm}>
+                        <Plus className="w-4 h-4 mr-2" />
+                        New Template
+                      </Button>
+                    </DialogTrigger>
                   <DialogContent className="bg-gray-800 border-gray-700 text-white max-w-3xl">
                     <DialogHeader>
                       <DialogTitle>{editingTemplate ? 'Edit Template' : 'Create New Template'}</DialogTitle>
