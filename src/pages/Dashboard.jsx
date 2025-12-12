@@ -92,12 +92,20 @@ export default function Dashboard() {
         <div className="mb-8">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-2xl font-bold">Your Projects</h2>
-            <Link to={createPageUrl('Projects')}>
-              <Button className="bg-blue-600 hover:bg-blue-700">
-                <Plus className="w-4 h-4 mr-2" />
-                New Project
-              </Button>
-            </Link>
+            <div className="flex gap-2">
+              <Link to={createPageUrl('MVPWizard')}>
+                <Button className="bg-purple-600 hover:bg-purple-700">
+                  <Sparkles className="w-4 h-4 mr-2" />
+                  MVP Wizard
+                </Button>
+              </Link>
+              <Link to={createPageUrl('Projects')}>
+                <Button className="bg-blue-600 hover:bg-blue-700">
+                  <Plus className="w-4 h-4 mr-2" />
+                  New Project
+                </Button>
+              </Link>
+            </div>
           </div>
 
           {projects.length === 0 ? (
