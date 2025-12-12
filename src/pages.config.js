@@ -43,6 +43,7 @@ import TaskBoard from './pages/TaskBoard';
 import PromptStudio from './pages/PromptStudio';
 import Settings from './pages/Settings';
 import MVPWizard from './pages/MVPWizard';
+import PromptAnalytics from './pages/PromptAnalytics';
 import __Layout from './Layout.jsx';
 
 
@@ -92,6 +93,7 @@ export const PAGES = {
     "PromptStudio": PromptStudio,
     "Settings": Settings,
     "MVPWizard": MVPWizard,
+    "PromptAnalytics": PromptAnalytics,
 }
 
 export const pagesConfig = {
