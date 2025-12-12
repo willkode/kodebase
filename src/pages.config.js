@@ -44,6 +44,7 @@ import PromptStudio from './pages/PromptStudio';
 import Settings from './pages/Settings';
 import MVPWizard from './pages/MVPWizard';
 import PromptAnalytics from './pages/PromptAnalytics';
+import TemplateImprovement from './pages/TemplateImprovement';
 import __Layout from './Layout.jsx';
 
 
@@ -94,6 +95,7 @@ export const PAGES = {
     "Settings": Settings,
     "MVPWizard": MVPWizard,
     "PromptAnalytics": PromptAnalytics,
+    "TemplateImprovement": TemplateImprovement,
 }
 
 export const pagesConfig = {

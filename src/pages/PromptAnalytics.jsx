@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { ArrowLeft, TrendingUp, AlertTriangle, Star, CheckCircle, XCircle, FileText } from "lucide-react";
+import { ArrowLeft, TrendingUp, AlertTriangle, Star, CheckCircle, XCircle, FileText, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -188,7 +188,22 @@ export default function PromptAnalytics() {
                           tpl.worked_well_ratio < 0.6
                         ) ? 'bg-red-900/10' : ''
                       }`}>
-                        <td className="px-4 py-3 font-medium">{tpl.name}</td>
+                        <td className="px-4 py-3">
+                          <div className="flex items-center gap-2">
+                            <span className="font-medium">{tpl.name}</span>
+                            {tpl.total_uses >= 5 && (
+                              (tpl.avg_rating !== null && tpl.avg_rating < 3.5) || 
+                              tpl.worked_well_ratio < 0.6
+                            ) && (
+                              <Link to={createPageUrl('TemplateImprovement') + `?templateId=${tpl.template_id}`}>
+                                <Button size="sm" variant="ghost" className="h-6 px-2 text-xs text-orange-400 hover:text-orange-300">
+                                  <Wrench className="w-3 h-3 mr-1" />
+                                  Improve
+                                </Button>
+                              </Link>
+                            )}
+                          </div>
+                        </td>
                         <td className="px-4 py-3 text-gray-400">{tpl.use_case || '—'}</td>
                         <td className="px-4 py-3 text-gray-400">{tpl.target_tool || '—'}</td>
                         <td className="px-4 py-3 text-center">
