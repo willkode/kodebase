@@ -35,6 +35,8 @@ import SpacesLP from './pages/SpacesLP';
 import TasksLP from './pages/TasksLP';
 import UIGeneratorLP from './pages/UIGeneratorLP';
 import WorkflowApp from './pages/WorkflowApp';
+import Dashboard from './pages/Dashboard';
+import Projects from './pages/Projects';
 import __Layout from './Layout.jsx';
 
 
@@ -76,6 +78,8 @@ export const PAGES = {
     "TasksLP": TasksLP,
     "UIGeneratorLP": UIGeneratorLP,
     "WorkflowApp": WorkflowApp,
+    "Dashboard": Dashboard,
+    "Projects": Projects,
 }
 
 export const pagesConfig = {
