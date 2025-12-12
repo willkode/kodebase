@@ -40,6 +40,8 @@ import Projects from './pages/Projects';
 import ProjectOverview from './pages/ProjectOverview';
 import MVPMap from './pages/MVPMap';
 import TaskBoard from './pages/TaskBoard';
+import PromptStudio from './pages/PromptStudio';
+import Settings from './pages/Settings';
 import __Layout from './Layout.jsx';
 
 
@@ -86,6 +88,8 @@ export const PAGES = {
     "ProjectOverview": ProjectOverview,
     "MVPMap": MVPMap,
     "TaskBoard": TaskBoard,
+    "PromptStudio": PromptStudio,
+    "Settings": Settings,
 }
 
 export const pagesConfig = {
