@@ -9,7 +9,7 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { task_id, prompt_template_id } = await req.json();
+    const { task_id, prompt_template_id, model, extra_variables } = await req.json();
     
     if (!task_id || !prompt_template_id) {
       return Response.json({ error: 'task_id and prompt_template_id are required' }, { status: 400 });
@@ -45,19 +45,31 @@ Deno.serve(async (req) => {
       .map(item => `- ${item.type}: ${item.title} (${item.description})`)
       .join('\n');
 
-    // Build replacements map
-    const replacements = {
-      '{{project_name}}': project?.name || 'Untitled Project',
-      '{{project_description}}': project?.description || '',
-      '{{project_platform}}': project?.target_platform || 'base44',
-      '{{task_title}}': task.title,
-      '{{task_description}}': task.description || '',
-      '{{task_category}}': task.category,
-      '{{task_complexity}}': task.complexity,
-      '{{mvp_context}}': mvpContext,
-      '{{linked_feature}}': linkedItem ? `${linkedItem.title}: ${linkedItem.description}` : 'None',
-      '{{target_tool}}': template.target_tool
+    // Build variables map
+    const variables = {
+      project_name: project?.name || 'Untitled Project',
+      project_summary: project?.description || '',
+      product_audience: project?.audience || '',
+      overall_goal: project?.overall_goal || '',
+      stack_summary: project?.target_platform || 'base44',
+      task_title: task.title,
+      task_description: task.description || '',
+      task_category: task.category || '',
+      mvp_context: mvpContext,
+      constraints: project?.constraints || '',
+      code_snippet: task.code_snippet || ''
     };
+
+    // Merge extra_variables on top
+    if (extra_variables) {
+      Object.assign(variables, extra_variables);
+    }
+
+    // Build replacements map with {{ }} syntax
+    const replacements = {};
+    for (const [key, value] of Object.entries(variables)) {
+      replacements[`{{${key}}}`] = value;
+    }
 
     // Replace placeholders in template
     let promptText = template.template_body;
@@ -66,17 +78,20 @@ Deno.serve(async (req) => {
     }
 
     // Save prompt instance
+    const effectiveModel = model || user.preferred_ai_model || null;
     const promptInstance = await base44.asServiceRole.entities.PromptInstance.create({
       task_id,
       prompt_template_id,
-      model: user.preferred_ai_model || 'gpt-4',
+      model: effectiveModel,
       prompt_text: promptText
     });
 
     return Response.json({
-      success: true,
+      prompt_instance_id: promptInstance.id,
       prompt_text: promptText,
-      instance_id: promptInstance.id
+      template_name: template.name,
+      model: effectiveModel,
+      variables
     });
 
   } catch (error) {

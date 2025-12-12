@@ -3,11 +3,13 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSearchParams, Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { ArrowLeft, Plus, Filter } from "lucide-react";
+import { ArrowLeft, Plus, Filter, Sparkles, Copy, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Textarea } from "@/components/ui/textarea";
+import toast from "react-hot-toast";
 
 const statusColumns = [
   { value: 'todo', label: 'To Do', color: 'bg-gray-600' },
@@ -36,6 +38,17 @@ export default function TaskBoard() {
     enabled: !!projectId,
   });
 
+  const { data: user } = useQuery({
+    queryKey: ['user'],
+    queryFn: () => base44.auth.me(),
+  });
+
+  const { data: templates = [] } = useQuery({
+    queryKey: ['templates', user?.workspace_id],
+    queryFn: () => base44.entities.PromptTemplate.filter({ workspace_id: user.workspace_id }),
+    enabled: !!user?.workspace_id,
+  });
+
   const updateMutation = useMutation({
     mutationFn: ({ id, data }) => base44.entities.Task.update(id, data),
     onSuccess: () => {
@@ -49,6 +62,47 @@ export default function TaskBoard() {
 
   const handleStatusChange = (taskId, newStatus) => {
     updateMutation.mutate({ id: taskId, data: { status: newStatus } });
+  };
+
+  // Prompt generation state
+  const [selectedTemplateId, setSelectedTemplateId] = useState(null);
+  const [promptModel, setPromptModel] = useState('');
+  const [generatedPrompt, setGeneratedPrompt] = useState('');
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const handleGeneratePrompt = async (taskId) => {
+    if (!selectedTemplateId) {
+      toast.error('Please select a prompt template');
+      return;
+    }
+
+    setIsGenerating(true);
+    setGeneratedPrompt('');
+    
+    try {
+      const response = await base44.functions.invoke('generatePrompt', {
+        task_id: taskId,
+        prompt_template_id: selectedTemplateId,
+        model: promptModel || undefined
+      });
+      
+      setGeneratedPrompt(response.data.prompt_text);
+      toast.success('Prompt generated successfully');
+    } catch (error) {
+      toast.error('Failed to generate prompt');
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
+  const handleCopyPrompt = () => {
+    if (generatedPrompt) {
+      navigator.clipboard.writeText(generatedPrompt);
+      setCopied(true);
+      toast.success('Copied to clipboard');
+      setTimeout(() => setCopied(false), 2000);
+    }
   };
 
   return (
@@ -155,12 +209,84 @@ export default function TaskBoard() {
                               </div>
                             )}
                           </div>
-                          <div className="pt-4 border-t border-gray-700">
-                            <Link to={createPageUrl('PromptStudio') + `?projectId=${projectId}&taskId=${task.id}`}>
-                              <Button className="w-full bg-purple-600 hover:bg-purple-700">
-                                Generate AI Prompt
+                          {/* Prompt Studio */}
+                          <div className="pt-4 border-t border-gray-700 space-y-3">
+                            <h4 className="text-sm font-semibold flex items-center gap-2">
+                              <Sparkles className="w-4 h-4 text-purple-400" />
+                              Prompt Studio
+                            </h4>
+                            
+                            <div className="space-y-2">
+                              <div>
+                                <label className="text-xs text-gray-400 mb-1 block">Template</label>
+                                <Select
+                                  value={selectedTemplateId || ''}
+                                  onValueChange={setSelectedTemplateId}
+                                >
+                                  <SelectTrigger className="bg-gray-900 border-gray-700">
+                                    <SelectValue placeholder="Select template..." />
+                                  </SelectTrigger>
+                                  <SelectContent className="bg-gray-800 border-gray-700">
+                                    {templates.map((tpl) => (
+                                      <SelectItem key={tpl.id} value={tpl.id}>
+                                        {tpl.name} {tpl.use_case && `– ${tpl.use_case}`}
+                                      </SelectItem>
+                                    ))}
+                                  </SelectContent>
+                                </Select>
+                              </div>
+
+                              <div>
+                                <label className="text-xs text-gray-400 mb-1 block">Model (optional)</label>
+                                <input
+                                  type="text"
+                                  className="w-full px-3 py-2 bg-gray-900 border border-gray-700 rounded-md text-sm text-white placeholder-gray-500"
+                                  placeholder="claude-3.5, gpt-4, etc."
+                                  value={promptModel}
+                                  onChange={(e) => setPromptModel(e.target.value)}
+                                />
+                              </div>
+
+                              <Button
+                                onClick={() => handleGeneratePrompt(task.id)}
+                                disabled={isGenerating || !selectedTemplateId}
+                                className="w-full bg-purple-600 hover:bg-purple-700"
+                              >
+                                <Sparkles className="w-4 h-4 mr-2" />
+                                {isGenerating ? 'Generating...' : 'Generate Prompt'}
                               </Button>
-                            </Link>
+
+                              {generatedPrompt && (
+                                <div className="space-y-2">
+                                  <div className="flex items-center justify-between">
+                                    <label className="text-xs text-gray-400">Generated Prompt</label>
+                                    <Button
+                                      size="sm"
+                                      variant="ghost"
+                                      onClick={handleCopyPrompt}
+                                      className="h-7 px-2 text-xs"
+                                    >
+                                      {copied ? (
+                                        <>
+                                          <Check className="w-3 h-3 mr-1" />
+                                          Copied
+                                        </>
+                                      ) : (
+                                        <>
+                                          <Copy className="w-3 h-3 mr-1" />
+                                          Copy
+                                        </>
+                                      )}
+                                    </Button>
+                                  </div>
+                                  <Textarea
+                                    readOnly
+                                    value={generatedPrompt}
+                                    className="bg-gray-900 border-gray-700 font-mono text-xs h-64 resize-none"
+                                  />
+                                </div>
+                              )}
+                            </div>
                           </div>
                         </div>
                       </DialogContent>
