@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { TaskDevPromptModal } from "@/components/TaskDevPromptModal";
+import { PromptHistoryPanel } from "@/components/PromptHistoryPanel";
 import toast from "react-hot-toast";
 
 const statusColumns = [
@@ -26,6 +27,7 @@ export default function TaskBoard() {
   const [selectedTask, setSelectedTask] = useState(null);
   const [devPromptTaskId, setDevPromptTaskId] = useState(null);
   const [showDevPrompt, setShowDevPrompt] = useState(false);
+  const [activeTab, setActiveTab] = useState('details');
 
   const queryClient = useQueryClient();
 
@@ -236,10 +238,39 @@ export default function TaskBoard() {
                           </CardContent>
                         </Card>
                       </DialogTrigger>
-                      <DialogContent className="bg-gray-800 border-gray-700 text-white max-w-2xl">
+                      <DialogContent className="bg-gray-800 border-gray-700 text-white max-w-3xl max-h-[90vh] overflow-hidden flex flex-col">
                         <DialogHeader>
                           <DialogTitle>{task.title}</DialogTitle>
                         </DialogHeader>
+                        
+                        {/* Tabs */}
+                        <div className="flex gap-4 border-b border-gray-700 pb-2">
+                          <button
+                            type="button"
+                            onClick={() => setActiveTab('details')}
+                            className={`text-sm font-medium pb-1 transition-colors ${
+                              activeTab === 'details'
+                                ? 'text-white border-b-2 border-purple-500'
+                                : 'text-gray-400 hover:text-white'
+                            }`}
+                          >
+                            Details
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setActiveTab('history')}
+                            className={`text-sm font-medium pb-1 transition-colors ${
+                              activeTab === 'history'
+                                ? 'text-white border-b-2 border-purple-500'
+                                : 'text-gray-400 hover:text-white'
+                            }`}
+                          >
+                            Prompt History
+                          </button>
+                        </div>
+
+                        <div className="flex-1 overflow-auto">
+                          {activeTab === 'details' && (
                         <div className="space-y-4">
                           <div>
                             <label className="text-sm text-gray-400">Description</label>
@@ -431,6 +462,14 @@ export default function TaskBoard() {
                               )}
                             </div>
                           </div>
+                        </div>
+                          )}
+
+                          {activeTab === 'history' && (
+                            <div className="py-4">
+                              <PromptHistoryPanel taskId={task.id} />
+                            </div>
+                          )}
                         </div>
                       </DialogContent>
                     </Dialog>
