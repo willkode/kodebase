@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { MvpStageFunnel } from "@/components/MvpStageFunnel";
 import toast from "react-hot-toast";
 
 export default function MVPVault() {
@@ -105,6 +106,13 @@ export default function MVPVault() {
           <h1 className="text-4xl font-bold mb-2">MVP Vault</h1>
           <p className="text-gray-400">Manage all your MVP blueprints in one place</p>
         </div>
+
+        {/* Funnel */}
+        {user?.workspace_id && (
+          <div className="mb-8">
+            <MvpStageFunnel workspaceId={user.workspace_id} />
+          </div>
+        )}
 
         {/* Toolbar */}
         <div className="flex flex-wrap items-center gap-4 mb-8">
