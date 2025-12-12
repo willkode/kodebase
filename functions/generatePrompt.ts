@@ -77,13 +77,39 @@ Deno.serve(async (req) => {
       promptText = promptText.replaceAll(key, value);
     }
 
-    // Save prompt instance
+    // Get current max version for this task + template
+    const existingInstances = await base44.entities.PromptInstance.filter({
+      task_id,
+      prompt_template_id
+    });
+
+    const maxVersion = existingInstances.length > 0
+      ? Math.max(...existingInstances.map(i => i.version || 0))
+      : 0;
+    const newVersion = maxVersion + 1;
+
+    // Mark all existing instances as not latest
+    for (const instance of existingInstances) {
+      if (instance.is_latest) {
+        await base44.asServiceRole.entities.PromptInstance.update(instance.id, {
+          is_latest: false
+        });
+      }
+    }
+
+    // Save new prompt instance as latest
     const effectiveModel = model || user.preferred_ai_model || null;
     const promptInstance = await base44.asServiceRole.entities.PromptInstance.create({
       task_id,
       prompt_template_id,
       model: effectiveModel,
-      prompt_text: promptText
+      prompt_text: promptText,
+      version: newVersion,
+      is_latest: true,
+      rating: null,
+      worked_well: null,
+      reason: null,
+      notes: null
     });
 
     return Response.json({
@@ -91,6 +117,7 @@ Deno.serve(async (req) => {
       prompt_text: promptText,
       template_name: template.name,
       model: effectiveModel,
+      version: newVersion,
       variables
     });
 

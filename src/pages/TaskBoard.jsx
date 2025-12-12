@@ -68,8 +68,16 @@ export default function TaskBoard() {
   const [selectedTemplateId, setSelectedTemplateId] = useState(null);
   const [promptModel, setPromptModel] = useState('');
   const [generatedPrompt, setGeneratedPrompt] = useState('');
+  const [currentPromptInstanceId, setCurrentPromptInstanceId] = useState(null);
+  const [currentVersion, setCurrentVersion] = useState(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [rating, setRating] = useState(null);
+  const [workedWell, setWorkedWell] = useState(null);
+  const [feedbackReason, setFeedbackReason] = useState('');
+  const [feedbackNotes, setFeedbackNotes] = useState('');
+  const [isSavingFeedback, setIsSavingFeedback] = useState(false);
+  const [feedbackSaved, setFeedbackSaved] = useState(false);
 
   const handleGeneratePrompt = async (taskId) => {
     if (!selectedTemplateId) {
@@ -79,6 +87,13 @@ export default function TaskBoard() {
 
     setIsGenerating(true);
     setGeneratedPrompt('');
+    setCurrentPromptInstanceId(null);
+    setCurrentVersion(null);
+    setRating(null);
+    setWorkedWell(null);
+    setFeedbackReason('');
+    setFeedbackNotes('');
+    setFeedbackSaved(false);
     
     try {
       const response = await base44.functions.invoke('generatePrompt', {
@@ -88,11 +103,37 @@ export default function TaskBoard() {
       });
       
       setGeneratedPrompt(response.data.prompt_text);
-      toast.success('Prompt generated successfully');
+      setCurrentPromptInstanceId(response.data.prompt_instance_id);
+      setCurrentVersion(response.data.version);
+      toast.success(`Prompt v${response.data.version} generated successfully`);
     } catch (error) {
       toast.error('Failed to generate prompt');
     } finally {
       setIsGenerating(false);
+    }
+  };
+
+  const handleSaveFeedback = async () => {
+    if (!currentPromptInstanceId) return;
+
+    setIsSavingFeedback(true);
+    setFeedbackSaved(false);
+
+    try {
+      await base44.functions.invoke('updatePromptFeedback', {
+        prompt_instance_id: currentPromptInstanceId,
+        rating: rating || undefined,
+        worked_well: workedWell,
+        reason: feedbackReason || undefined,
+        notes: feedbackNotes || undefined
+      });
+      
+      setFeedbackSaved(true);
+      toast.success('Feedback saved');
+    } catch (error) {
+      toast.error('Failed to save feedback');
+    } finally {
+      setIsSavingFeedback(false);
     }
   };
 
@@ -257,9 +298,11 @@ export default function TaskBoard() {
                               </Button>
 
                               {generatedPrompt && (
-                                <div className="space-y-2">
+                                <div className="space-y-3">
                                   <div className="flex items-center justify-between">
-                                    <label className="text-xs text-gray-400">Generated Prompt</label>
+                                    <label className="text-xs text-gray-400">
+                                      Generated Prompt {currentVersion && <span className="text-purple-400">(v{currentVersion})</span>}
+                                    </label>
                                     <Button
                                       size="sm"
                                       variant="ghost"
@@ -284,6 +327,78 @@ export default function TaskBoard() {
                                     value={generatedPrompt}
                                     className="bg-gray-900 border-gray-700 font-mono text-xs h-64 resize-none"
                                   />
+
+                                  {/* Feedback Section */}
+                                  <div className="border-t border-gray-700 pt-3 space-y-2">
+                                    <div className="flex items-center justify-between">
+                                      <span className="text-xs font-semibold text-gray-300">Prompt Feedback</span>
+                                      {feedbackSaved && <span className="text-xs text-green-400">✓ Saved</span>}
+                                    </div>
+
+                                    <div className="flex items-center gap-2">
+                                      <span className="text-xs text-gray-400">Rating:</span>
+                                      {[1, 2, 3, 4, 5].map((n) => (
+                                        <button
+                                          key={n}
+                                          type="button"
+                                          onClick={() => setRating(n)}
+                                          className={`text-lg ${rating === n ? 'text-yellow-400' : 'text-gray-600'} hover:text-yellow-400`}
+                                        >
+                                          ★
+                                        </button>
+                                      ))}
+                                    </div>
+
+                                    <div className="flex items-center gap-2">
+                                      <span className="text-xs text-gray-400">Worked well?</span>
+                                      <button
+                                        type="button"
+                                        onClick={() => setWorkedWell(true)}
+                                        className={`px-3 py-1 text-xs rounded border ${
+                                          workedWell === true 
+                                            ? 'bg-green-600 border-green-500 text-white' 
+                                            : 'border-gray-700 text-gray-400 hover:border-green-600'
+                                        }`}
+                                      >
+                                        Yes
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={() => setWorkedWell(false)}
+                                        className={`px-3 py-1 text-xs rounded border ${
+                                          workedWell === false 
+                                            ? 'bg-red-600 border-red-500 text-white' 
+                                            : 'border-gray-700 text-gray-400 hover:border-red-600'
+                                        }`}
+                                      >
+                                        No
+                                      </button>
+                                    </div>
+
+                                    <input
+                                      type="text"
+                                      className="w-full px-3 py-2 bg-gray-900 border border-gray-700 rounded text-xs text-white placeholder-gray-500"
+                                      placeholder="Short reason (e.g., 'too vague', 'perfect')"
+                                      value={feedbackReason}
+                                      onChange={(e) => setFeedbackReason(e.target.value)}
+                                    />
+
+                                    <Textarea
+                                      className="bg-gray-900 border-gray-700 text-xs h-16"
+                                      placeholder="Notes on what worked or should change..."
+                                      value={feedbackNotes}
+                                      onChange={(e) => setFeedbackNotes(e.target.value)}
+                                    />
+
+                                    <Button
+                                      size="sm"
+                                      onClick={handleSaveFeedback}
+                                      disabled={isSavingFeedback}
+                                      className="w-full bg-blue-600 hover:bg-blue-700 text-xs"
+                                    >
+                                      {isSavingFeedback ? 'Saving...' : 'Save Feedback'}
+                                    </Button>
+                                  </div>
                                 </div>
                               )}
                             </div>
