@@ -110,7 +110,11 @@ export default function MVPVault() {
         {/* Funnel */}
         {user?.workspace_id && (
           <div className="mb-8">
-            <MvpStageFunnel workspaceId={user.workspace_id} />
+            <MvpStageFunnel 
+              workspaceId={user.workspace_id} 
+              stageFilter={stageFilter}
+              onStageClick={setStageFilter}
+            />
           </div>
         )}
 

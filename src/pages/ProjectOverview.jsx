@@ -6,6 +6,7 @@ import { createPageUrl } from "@/utils";
 import { Map, CheckSquare, Sparkles, ArrowLeft, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { MvpDetailHeader } from "@/components/MvpDetailHeader";
 import toast from "react-hot-toast";
 
 export default function ProjectOverview() {
@@ -92,33 +93,20 @@ export default function ProjectOverview() {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <Link to={createPageUrl('Projects')}>
-            <Button variant="ghost" className="mb-4">
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Projects
-            </Button>
-          </Link>
-          <h1 className="text-4xl font-bold mb-2">{project.name}</h1>
-          <p className="text-gray-400">{project.description || 'No description'}</p>
-          <div className="flex gap-2 mt-4">
-            {project.stage && (
-              <span className={`text-xs px-3 py-1 rounded-full border ${
-                stageConfig[project.stage]?.color || 'bg-gray-700 text-gray-400'
-              }`}>
-                {stageConfig[project.stage]?.label || project.stage}
-              </span>
-            )}
-            <span className="text-xs px-3 py-1 bg-blue-600/20 text-blue-400 rounded-full">
-              {project.target_platform}
-            </span>
-            <span className="text-xs px-3 py-1 bg-purple-600/20 text-purple-400 rounded-full">
-              {project.app_type}
-            </span>
-            <span className="text-xs px-3 py-1 bg-gray-700 rounded-full">
-              {project.status}
-            </span>
+            <Link to={createPageUrl('MVPVault')}>
+              <Button variant="ghost" className="mb-4">
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back to MVP Vault
+              </Button>
+            </Link>
+            <MvpDetailHeader 
+              projectId={projectId}
+              onTasksGenerated={() => {
+                queryClient.invalidateQueries(['tasks']);
+                queryClient.invalidateQueries(['mvp-items']);
+              }}
+            />
           </div>
-        </div>
 
         {/* Quick Actions */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
