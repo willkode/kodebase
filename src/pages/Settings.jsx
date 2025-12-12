@@ -153,7 +153,7 @@ export default function Settings() {
                         New Template
                       </Button>
                     </DialogTrigger>
-                  <DialogContent className="bg-gray-800 border-gray-700 text-white max-w-3xl">
+                    <DialogContent className="bg-gray-800 border-gray-700 text-white max-w-3xl">
                     <DialogHeader>
                       <DialogTitle>{editingTemplate ? 'Edit Template' : 'Create New Template'}</DialogTitle>
                     </DialogHeader>
@@ -222,8 +222,9 @@ export default function Settings() {
                         </Button>
                       </div>
                     </form>
-                  </DialogContent>
-                </Dialog>
+                    </DialogContent>
+                  </Dialog>
+                </div>
               </div>
             </CardHeader>
             <CardContent>
