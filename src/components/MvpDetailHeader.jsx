@@ -6,8 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import toast from "react-hot-toast";
 
-export function MvpDetailHeader({ projectId, onTasksGenerated }) {
-  const [isGenerating, setIsGenerating] = useState(false);
+export function MvpDetailHeader({ projectId, onGenerateTasksClick, onTasksGenerated }) {
   const queryClient = useQueryClient();
 
   const { data, isLoading, error } = useQuery({
@@ -22,25 +21,6 @@ export function MvpDetailHeader({ projectId, onTasksGenerated }) {
   });
 
   const project = data?.project;
-
-  const handleGenerateTasks = async () => {
-    setIsGenerating(true);
-    try {
-      const response = await base44.functions.invoke('generateTasks', {
-        project_id: projectId,
-        include_should: true,
-        include_could: false
-      });
-      toast.success(`Generated ${response.data.created} tasks!`);
-      queryClient.invalidateQueries(['mvp-project-overview']);
-      queryClient.invalidateQueries(['tasks']);
-      if (onTasksGenerated) onTasksGenerated();
-    } catch (error) {
-      toast.error('Failed to generate tasks');
-    } finally {
-      setIsGenerating(false);
-    }
-  };
 
   const handleRefreshStage = async () => {
     try {
@@ -69,7 +49,7 @@ export function MvpDetailHeader({ projectId, onTasksGenerated }) {
   }
 
   const { task_counts } = project;
-  const canGenerateTasks = project.map_item_count > 0 && !isGenerating;
+  const canGenerateTasks = project.map_item_count > 0;
 
   const stageConfig = {
     idea: { label: 'Idea', color: 'bg-gray-600/20 text-gray-400 border-gray-500/30' },
@@ -166,7 +146,7 @@ export function MvpDetailHeader({ projectId, onTasksGenerated }) {
               className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 disabled:from-gray-700 disabled:to-gray-700"
             >
               <Sparkles className="w-4 h-4 mr-2" />
-              {isGenerating ? 'Generating...' : 'Generate Tasks'}
+              Generate Tasks
             </Button>
             {!canGenerateTasks && project.map_item_count === 0 && (
               <p className="text-xs text-gray-500 text-center max-w-[200px]">

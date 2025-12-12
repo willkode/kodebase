@@ -7,14 +7,13 @@ import { Map, CheckSquare, Sparkles, ArrowLeft, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MvpDetailHeader } from "@/components/MvpDetailHeader";
+import { TaskGenerationPreviewModal } from "@/components/TaskGenerationPreviewModal";
 import toast from "react-hot-toast";
 
 export default function ProjectOverview() {
   const [searchParams] = useSearchParams();
   const projectId = searchParams.get('id');
-  const [generatingTasks, setGeneratingTasks] = useState(false);
-  const [includeShould, setIncludeShould] = useState(true);
-  const [includeCould, setIncludeCould] = useState(false);
+  const [showPreviewModal, setShowPreviewModal] = useState(false);
 
   const queryClient = useQueryClient();
 
@@ -60,22 +59,10 @@ export default function ProjectOverview() {
     blocked: tasks.filter(t => t.status === 'blocked').length,
   };
 
-  const handleGenerateTasks = async () => {
-    setGeneratingTasks(true);
-    try {
-      const response = await base44.functions.invoke('generateTasks', { 
-        project_id: projectId,
-        include_should: includeShould,
-        include_could: includeCould
-      });
-      const count = response.data.created || 0;
-      toast.success(`Created ${count} new tasks from MVP map`);
-      queryClient.invalidateQueries(['tasks']);
-    } catch (error) {
-      toast.error('Failed to generate tasks');
-    } finally {
-      setGeneratingTasks(false);
-    }
+  const handleTasksCreated = () => {
+    queryClient.invalidateQueries(['tasks']);
+    queryClient.invalidateQueries(['mvp-items']);
+    queryClient.invalidateQueries(['mvp-project-overview']);
   };
 
   if (!project) {
@@ -93,20 +80,25 @@ export default function ProjectOverview() {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-            <Link to={createPageUrl('MVPVault')}>
-              <Button variant="ghost" className="mb-4">
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Back to MVP Vault
-              </Button>
-            </Link>
-            <MvpDetailHeader 
-              projectId={projectId}
-              onTasksGenerated={() => {
-                queryClient.invalidateQueries(['tasks']);
-                queryClient.invalidateQueries(['mvp-items']);
-              }}
-            />
-          </div>
+          <Link to={createPageUrl('MVPVault')}>
+            <Button variant="ghost" className="mb-4">
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back to MVP Vault
+            </Button>
+          </Link>
+          <MvpDetailHeader 
+            projectId={projectId}
+            onGenerateTasksClick={() => setShowPreviewModal(true)}
+            onTasksGenerated={handleTasksCreated}
+          />
+        </div>
+
+        <TaskGenerationPreviewModal
+          projectId={projectId}
+          isOpen={showPreviewModal}
+          onClose={() => setShowPreviewModal(false)}
+          onTasksCreated={handleTasksCreated}
+        />
 
         {/* Quick Actions */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
@@ -159,47 +151,7 @@ export default function ProjectOverview() {
           </Link>
         </div>
 
-        {/* Generate Tasks Section */}
-        <Card className="bg-gray-800/50 border-gray-700 mb-8">
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="text-lg font-semibold mb-1">Generate Tasks from MVP Map</h3>
-                <p className="text-sm text-gray-400">Convert your MVP features and flows into actionable tasks</p>
-              </div>
-              <div className="flex gap-3 items-center">
-                <div className="flex gap-3 items-center bg-gray-900/50 border border-gray-700 rounded-lg px-4 py-2">
-                  <label className="flex items-center gap-2 text-sm cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={includeShould}
-                      onChange={(e) => setIncludeShould(e.target.checked)}
-                      className="w-4 h-4 rounded border-gray-600 bg-gray-700 text-purple-600 focus:ring-purple-500"
-                    />
-                    <span className="text-gray-300">Should have</span>
-                  </label>
-                  <label className="flex items-center gap-2 text-sm cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={includeCould}
-                      onChange={(e) => setIncludeCould(e.target.checked)}
-                      className="w-4 h-4 rounded border-gray-600 bg-gray-700 text-purple-600 focus:ring-purple-500"
-                    />
-                    <span className="text-gray-300">Could have</span>
-                  </label>
-                </div>
-                <Button
-                  onClick={handleGenerateTasks}
-                  disabled={generatingTasks}
-                  className="bg-purple-600 hover:bg-purple-700"
-                >
-                  <Sparkles className="w-4 h-4 mr-2" />
-                  {generatingTasks ? 'Generating...' : 'Generate Tasks'}
-                </Button>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+
 
         {/* Stats */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
