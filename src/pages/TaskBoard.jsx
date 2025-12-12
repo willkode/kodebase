@@ -3,12 +3,13 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSearchParams, Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { ArrowLeft, Plus, Filter, Sparkles, Copy, Check } from "lucide-react";
+import { ArrowLeft, Plus, Filter, Sparkles, Copy, Check, Code } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
+import { TaskDevPromptModal } from "@/components/TaskDevPromptModal";
 import toast from "react-hot-toast";
 
 const statusColumns = [
@@ -23,6 +24,8 @@ export default function TaskBoard() {
   const projectId = searchParams.get('projectId');
   const [filterCategory, setFilterCategory] = useState('all');
   const [selectedTask, setSelectedTask] = useState(null);
+  const [devPromptTaskId, setDevPromptTaskId] = useState(null);
+  const [showDevPrompt, setShowDevPrompt] = useState(false);
 
   const queryClient = useQueryClient();
 
@@ -420,7 +423,17 @@ export default function TaskBoard() {
             );
           })}
         </div>
-      </div>
-    </div>
-  );
-}
+        </div>
+
+        {/* Dev Prompt Modal */}
+        <TaskDevPromptModal
+        taskId={devPromptTaskId}
+        isOpen={showDevPrompt}
+        onClose={() => {
+          setShowDevPrompt(false);
+          setDevPromptTaskId(null);
+        }}
+        />
+        </div>
+        );
+        }
