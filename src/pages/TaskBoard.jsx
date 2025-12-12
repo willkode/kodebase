@@ -441,15 +441,16 @@ export default function TaskBoard() {
           })}
         </div>
 
-        {/* Dev Prompt Modal */}
-        <TaskDevPromptModal
-          taskId={devPromptTaskId}
-          isOpen={showDevPrompt}
-          onClose={() => {
-            setShowDevPrompt(false);
-            setDevPromptTaskId(null);
-          }}
-        />
+      {/* Dev Prompt Modal */}
+      <TaskDevPromptModal
+        taskId={devPromptTaskId}
+        isOpen={showDevPrompt}
+        onClose={() => {
+          setShowDevPrompt(false);
+          setDevPromptTaskId(null);
+        }}
+      />
       </div>
-    );
-  }
+    </div>
+  );
+}
