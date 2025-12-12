@@ -209,12 +209,29 @@ export default function TaskBoard() {
                   {columnTasks.map((task) => (
                     <Dialog key={task.id}>
                       <DialogTrigger asChild>
-                        <Card className="bg-gray-800/50 border-gray-700 hover:border-blue-500 transition-all cursor-pointer">
+                        <Card className="bg-gray-800/50 border-gray-700 hover:border-blue-500 transition-all cursor-pointer group">
                           <CardContent className="p-4">
-                            <h4 className="font-medium mb-2 line-clamp-2">{task.title}</h4>
-                            <div className="flex items-center gap-2 text-xs">
-                              <span className="px-2 py-0.5 bg-gray-700 rounded">{task.category}</span>
-                              <span className="px-2 py-0.5 bg-gray-700 rounded">{task.complexity}</span>
+                            <div className="flex items-start justify-between gap-2">
+                              <div className="flex-1">
+                                <h4 className="font-medium mb-2 line-clamp-2">{task.title}</h4>
+                                <div className="flex items-center gap-2 text-xs">
+                                  <span className="px-2 py-0.5 bg-gray-700 rounded">{task.category}</span>
+                                  <span className="px-2 py-0.5 bg-gray-700 rounded">{task.complexity}</span>
+                                </div>
+                              </div>
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setDevPromptTaskId(task.id);
+                                  setShowDevPrompt(true);
+                                }}
+                                className="opacity-0 group-hover:opacity-100 transition-opacity text-gray-400 hover:text-purple-400 h-8 w-8"
+                                title="Generate dev prompt"
+                              >
+                                <Code className="w-4 h-4" />
+                              </Button>
                             </div>
                           </CardContent>
                         </Card>
@@ -423,17 +440,16 @@ export default function TaskBoard() {
             );
           })}
         </div>
-        </div>
 
         {/* Dev Prompt Modal */}
         <TaskDevPromptModal
-        taskId={devPromptTaskId}
-        isOpen={showDevPrompt}
-        onClose={() => {
-          setShowDevPrompt(false);
-          setDevPromptTaskId(null);
-        }}
+          taskId={devPromptTaskId}
+          isOpen={showDevPrompt}
+          onClose={() => {
+            setShowDevPrompt(false);
+            setDevPromptTaskId(null);
+          }}
         />
-        </div>
-        );
-        }
+      </div>
+    );
+  }
