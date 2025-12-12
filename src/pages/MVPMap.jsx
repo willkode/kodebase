@@ -28,6 +28,8 @@ export default function MVPMap() {
   const [generatingTasks, setGeneratingTasks] = useState(false);
   const [includeShould, setIncludeShould] = useState(true);
   const [includeCould, setIncludeCould] = useState(false);
+  const [preview, setPreview] = useState(null);
+  const [isPreviewLoading, setIsPreviewLoading] = useState(false);
 
   const queryClient = useQueryClient();
 
@@ -67,6 +69,22 @@ export default function MVPMap() {
     }
   };
 
+  const handlePreviewTasks = async () => {
+    setIsPreviewLoading(true);
+    try {
+      const response = await base44.functions.invoke('previewMvpTasks', { 
+        project_id: projectId,
+        include_should: includeShould,
+        include_could: includeCould
+      });
+      setPreview(response.data);
+    } catch (error) {
+      toast.error('Failed to preview tasks');
+    } finally {
+      setIsPreviewLoading(false);
+    }
+  };
+
   const handleGenerateTasks = async () => {
     setGeneratingTasks(true);
     try {
@@ -78,6 +96,7 @@ export default function MVPMap() {
       const count = response.data.created || 0;
       toast.success(`Created ${count} new tasks from MVP map`);
       queryClient.invalidateQueries(['tasks']);
+      setPreview(null); // Clear preview after generation
     } catch (error) {
       toast.error('Failed to generate tasks');
     } finally {
@@ -105,7 +124,7 @@ export default function MVPMap() {
               <h1 className="text-4xl font-bold mb-2">MVP Map</h1>
               <p className="text-gray-400">{project?.name}</p>
             </div>
-            <div className="flex gap-3 items-center">
+            <div className="flex gap-3 items-center flex-wrap">
               <Link to={createPageUrl('TaskBoard') + `?projectId=${projectId}`}>
                 <Button variant="outline">
                   <CheckSquare className="w-4 h-4 mr-2" />
@@ -120,7 +139,7 @@ export default function MVPMap() {
                     onChange={(e) => setIncludeShould(e.target.checked)}
                     className="w-4 h-4 rounded border-gray-600 bg-gray-700 text-purple-600 focus:ring-purple-500"
                   />
-                  <span className="text-gray-300">Include "should have"</span>
+                  <span className="text-gray-300">Should have</span>
                 </label>
                 <label className="flex items-center gap-2 text-sm cursor-pointer">
                   <input
@@ -129,20 +148,129 @@ export default function MVPMap() {
                     onChange={(e) => setIncludeCould(e.target.checked)}
                     className="w-4 h-4 rounded border-gray-600 bg-gray-700 text-purple-600 focus:ring-purple-500"
                   />
-                  <span className="text-gray-300">Include "could have"</span>
+                  <span className="text-gray-300">Could have</span>
                 </label>
               </div>
+              <Button
+                onClick={handlePreviewTasks}
+                disabled={isPreviewLoading}
+                variant="outline"
+                className="border-blue-600 text-blue-400 hover:bg-blue-600/10"
+              >
+                {isPreviewLoading ? 'Loading...' : 'Preview Tasks'}
+              </Button>
               <Button
                 onClick={handleGenerateTasks}
                 disabled={generatingTasks}
                 className="bg-purple-600 hover:bg-purple-700"
               >
                 <Sparkles className="w-4 h-4 mr-2" />
-                {generatingTasks ? 'Generating...' : 'Generate Tasks'}
+                {generatingTasks ? 'Generating...' : 'Confirm & Create'}
               </Button>
             </div>
           </div>
         </div>
+
+        {/* Preview Panel */}
+        {preview && (
+          <Card className="bg-gray-800/50 border-blue-600/50 mb-6">
+            <CardHeader>
+              <CardTitle className="text-lg">Task Generation Preview</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="flex gap-6 text-sm">
+                <div>
+                  <span className="text-gray-400">Eligible items:</span>{' '}
+                  <span className="font-semibold">{preview.summary.eligibleMapItems}</span>
+                  <span className="text-gray-500"> / {preview.summary.totalMapItems}</span>
+                </div>
+                <div>
+                  <span className="text-gray-400">Existing tasks:</span>{' '}
+                  <span className="font-semibold">{preview.summary.totalExistingTasks}</span>
+                </div>
+                <div>
+                  <span className="text-gray-400">New tasks to create:</span>{' '}
+                  <span className="font-semibold text-green-400">{preview.summary.totalNewTasks}</span>
+                </div>
+              </div>
+
+              <div className="max-h-96 overflow-auto border border-gray-700 rounded-lg">
+                <table className="min-w-full text-xs">
+                  <thead className="bg-gray-900 sticky top-0">
+                    <tr>
+                      <th className="px-3 py-2 text-left font-semibold">MVP Item</th>
+                      <th className="px-3 py-2 text-left font-semibold">Type</th>
+                      <th className="px-3 py-2 text-left font-semibold">Priority</th>
+                      <th className="px-3 py-2 text-center font-semibold">Spec</th>
+                      <th className="px-3 py-2 text-center font-semibold">UI</th>
+                      <th className="px-3 py-2 text-center font-semibold">Logic</th>
+                      <th className="px-3 py-2 text-center font-semibold">Data</th>
+                      <th className="px-3 py-2 text-center font-semibold">QA</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {preview.items.map((item) => (
+                      <tr key={item.mvpItemId} className="border-t border-gray-700 hover:bg-gray-800/30">
+                        <td className="px-3 py-2">{item.title}</td>
+                        <td className="px-3 py-2">
+                          <span className={`px-2 py-0.5 rounded text-xs ${
+                            item.type === 'feature' ? 'bg-blue-600/20 text-blue-400' : 'bg-purple-600/20 text-purple-400'
+                          }`}>
+                            {item.type === 'feature' ? 'Feature' : 'User Flow'}
+                          </span>
+                        </td>
+                        <td className="px-3 py-2">
+                          <span className={`px-2 py-0.5 rounded text-xs ${
+                            item.priority === 'must_have' ? 'bg-red-600/20 text-red-400' :
+                            item.priority === 'should_have' ? 'bg-yellow-600/20 text-yellow-400' :
+                            'bg-green-600/20 text-green-400'
+                          }`}>
+                            {item.priority.replace('_', ' ')}
+                          </span>
+                        </td>
+                        {['spec', 'ui', 'logic', 'data', 'qa'].map((cat) => {
+                          const info = item.categories[cat];
+                          if (!info) {
+                            return <td key={cat} className="px-3 py-2 text-center text-gray-600">–</td>;
+                          }
+                          return (
+                            <td key={cat} className="px-3 py-2 text-center">
+                              {info.exists ? (
+                                <span className="text-gray-400" title="Task already exists">✓</span>
+                              ) : info.willCreate ? (
+                                <span className="text-green-400 font-semibold" title="Will create new task">+</span>
+                              ) : (
+                                <span className="text-gray-600">–</span>
+                              )}
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="flex items-center justify-between pt-2">
+                <p className="text-xs text-gray-400">
+                  <span className="text-gray-400">✓ = existing</span>
+                  <span className="mx-2">•</span>
+                  <span className="text-green-400">+ = will create</span>
+                  <span className="mx-2">•</span>
+                  <span className="text-gray-600">– = not applicable</span>
+                </p>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => setPreview(null)}
+                  className="text-gray-400"
+                >
+                  Close Preview
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         <div className="space-y-6">
           {groupedItems.map((group) => (
