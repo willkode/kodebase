@@ -365,7 +365,7 @@ export default function MVPWizard() {
         {/* Step Content */}
         <Card className="bg-gray-800/50 border-gray-700 mb-6">
           <CardHeader>
-            <CardTitle className="text-2xl">{STEPS[currentStep]}</CardTitle>
+            <CardTitle className="text-2xl text-white">{STEPS[currentStep]}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
             {/* Step 1: Vision */}
