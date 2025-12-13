@@ -143,7 +143,7 @@ export default function Settings() {
                 <CardTitle>Prompt Templates</CardTitle>
                 <div className="flex gap-2">
                   <Link to={createPageUrl('PromptAnalytics')}>
-                    <Button variant="outline">
+                    <Button variant="outline" className="border-gray-600 text-white hover:bg-gray-700 bg-gray-800">
                       <BarChart3 className="w-4 h-4 mr-2" />
                       View Analytics
                     </Button>
@@ -164,22 +164,22 @@ export default function Settings() {
                     </DialogTrigger>
                     <DialogContent className="bg-gray-800 border-gray-700 text-white max-w-3xl">
                     <DialogHeader>
-                      <DialogTitle>{editingTemplate ? 'Edit Template' : 'Create New Template'}</DialogTitle>
+                      <DialogTitle className="text-white">{editingTemplate ? 'Edit Template' : 'Create New Template'}</DialogTitle>
                     </DialogHeader>
                     <form onSubmit={handleSubmit} className="space-y-4">
                       <div>
-                        <label className="text-sm font-medium mb-2 block">Template Name</label>
+                        <label className="text-sm font-medium mb-2 block text-white">Template Name</label>
                         <Input
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           placeholder="e.g., Build Page for Base44"
                           required
-                          className="bg-gray-900 border-gray-700"
+                          className="bg-gray-900 border-gray-700 text-white placeholder-gray-400"
                         />
                       </div>
                       <div className="grid grid-cols-2 gap-4">
                         <div>
-                          <label className="text-sm font-medium mb-2 block">Target Tool</label>
+                          <label className="text-sm font-medium mb-2 block text-white">Target Tool</label>
                           <Select value={formData.target_tool} onValueChange={(value) => setFormData({ ...formData, target_tool: value })}>
                             <SelectTrigger className="bg-gray-900 border-gray-700">
                               <SelectValue />
@@ -193,7 +193,7 @@ export default function Settings() {
                           </Select>
                         </div>
                         <div>
-                          <label className="text-sm font-medium mb-2 block">Use Case</label>
+                          <label className="text-sm font-medium mb-2 block text-white">Use Case</label>
                           <Select value={formData.use_case} onValueChange={(value) => setFormData({ ...formData, use_case: value })}>
                             <SelectTrigger className="bg-gray-900 border-gray-700">
                               <SelectValue />
@@ -210,12 +210,12 @@ export default function Settings() {
                         </div>
                       </div>
                       <div>
-                        <label className="text-sm font-medium mb-2 block">Template Body</label>
+                        <label className="text-sm font-medium mb-2 block text-white">Template Body</label>
                         <Textarea
                           value={formData.template_body}
                           onChange={(e) => setFormData({ ...formData, template_body: e.target.value })}
                           placeholder="Use placeholders like {{project_name}}, {{task_title}}, {{task_description}}, {{mvp_context}}"
-                          className="bg-gray-900 border-gray-700 min-h-[300px] font-mono text-sm"
+                          className="bg-gray-900 border-gray-700 text-white placeholder-gray-400 min-h-[300px] font-mono text-sm"
                           required
                         />
                         <p className="text-xs text-gray-400 mt-2">
@@ -223,7 +223,7 @@ export default function Settings() {
                         </p>
                       </div>
                       <div className="flex justify-end gap-2">
-                        <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
+                        <Button type="button" variant="outline" className="border-gray-600 text-white hover:bg-gray-700 bg-gray-800" onClick={() => setDialogOpen(false)}>
                           Cancel
                         </Button>
                         <Button type="submit" className="bg-purple-600 hover:bg-purple-700">

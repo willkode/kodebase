@@ -201,7 +201,7 @@ Provide the corrected code with clear comments explaining the changes.`;
               )}
               {issue.task_id && (
                 <Link to={createPageUrl('TaskBoard') + `?projectId=${issue.project_id}`} className="flex-1">
-                  <Button variant="outline" className="w-full border-green-500 text-green-400">
+                  <Button variant="outline" className="w-full border-green-500 text-green-400 bg-gray-800 hover:bg-gray-700">
                     <ExternalLink className="w-4 h-4 mr-2" />
                     View Task
                   </Button>

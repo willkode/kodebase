@@ -372,30 +372,30 @@ export default function MVPWizard() {
             {currentStep === 0 && (
               <>
                 <div>
-                  <label className="text-sm font-medium mb-2 block">What is the working name of your app?</label>
+                  <label className="text-sm font-medium mb-2 block text-white">What is the working name of your app?</label>
                   <Input
                     value={wizardData.projectName}
                     onChange={(e) => updateField('projectName', e.target.value)}
                     placeholder="e.g., TaskMaster Pro"
-                    className="bg-gray-900 border-gray-700"
+                    className="bg-gray-900 border-gray-700 text-white placeholder-gray-400"
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium mb-2 block">In one sentence, describe what your app does</label>
+                  <label className="text-sm font-medium mb-2 block text-white">In one sentence, describe what your app does</label>
                   <Input
                     value={wizardData.oneLiner}
                     onChange={(e) => updateField('oneLiner', e.target.value)}
                     placeholder="e.g., Helps teams manage projects and track progress in real-time"
-                    className="bg-gray-900 border-gray-700"
+                    className="bg-gray-900 border-gray-700 text-white placeholder-gray-400"
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium mb-2 block">Describe the vision (3-5 sentences)</label>
+                  <label className="text-sm font-medium mb-2 block text-white">Describe the vision (3-5 sentences)</label>
                   <Textarea
                     value={wizardData.vision}
                     onChange={(e) => updateField('vision', e.target.value)}
                     placeholder="What does success look like?"
-                    className="bg-gray-900 border-gray-700 min-h-[120px]"
+                    className="bg-gray-900 border-gray-700 text-white placeholder-gray-400 min-h-[120px]"
                   />
                 </div>
               </>
@@ -405,23 +405,23 @@ export default function MVPWizard() {
             {currentStep === 1 && (
               <>
                 <div>
-                  <label className="text-sm font-medium mb-2 block">Who is your primary audience?</label>
+                  <label className="text-sm font-medium mb-2 block text-white">Who is your primary audience?</label>
                   <Input
                     value={wizardData.primaryAudience}
                     onChange={(e) => updateField('primaryAudience', e.target.value)}
                     placeholder="e.g., Solo founders, marketing teams, contractors"
-                    className="bg-gray-900 border-gray-700"
+                    className="bg-gray-900 border-gray-700 text-white placeholder-gray-400"
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium mb-2 block">List up to 3 user types or roles</label>
+                  <label className="text-sm font-medium mb-2 block text-white">List up to 3 user types or roles</label>
                   {wizardData.userTypes.map((type, idx) => (
                     <div key={idx} className="flex gap-2 mb-2">
                       <Input
                         value={type}
                         onChange={(e) => updateArrayField('userTypes', idx, e.target.value)}
                         placeholder={`User type ${idx + 1}`}
-                        className="bg-gray-900 border-gray-700"
+                        className="bg-gray-900 border-gray-700 text-white placeholder-gray-400"
                       />
                       {idx > 0 && (
                         <Button variant="ghost" onClick={() => removeArrayItem('userTypes', idx)}>×</Button>
@@ -429,18 +429,18 @@ export default function MVPWizard() {
                     </div>
                   ))}
                   {wizardData.userTypes.length < 3 && (
-                    <Button variant="outline" size="sm" onClick={() => addArrayItem('userTypes')}>
+                    <Button variant="outline" size="sm" className="border-gray-600 text-white hover:bg-gray-700 bg-gray-800" onClick={() => addArrayItem('userTypes')}>
                       + Add User Type
                     </Button>
                   )}
                 </div>
                 <div>
-                  <label className="text-sm font-medium mb-2 block">What main problem are they trying to solve?</label>
+                  <label className="text-sm font-medium mb-2 block text-white">What main problem are they trying to solve?</label>
                   <Textarea
                     value={wizardData.mainProblem}
                     onChange={(e) => updateField('mainProblem', e.target.value)}
                     placeholder="Describe the problem..."
-                    className="bg-gray-900 border-gray-700"
+                    className="bg-gray-900 border-gray-700 text-white placeholder-gray-400"
                   />
                 </div>
               </>
@@ -450,16 +450,16 @@ export default function MVPWizard() {
             {currentStep === 2 && (
               <>
                 <div>
-                  <label className="text-sm font-medium mb-2 block">First-week outcome (main achievement)</label>
+                  <label className="text-sm font-medium mb-2 block text-white">First-week outcome (main achievement)</label>
                   <Textarea
                     value={wizardData.firstWeekOutcome}
                     onChange={(e) => updateField('firstWeekOutcome', e.target.value)}
                     placeholder="What should users accomplish in their first week?"
-                    className="bg-gray-900 border-gray-700"
+                    className="bg-gray-900 border-gray-700 text-white placeholder-gray-400"
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium mb-2 block">List 3-5 key jobs users will do</label>
+                  <label className="text-sm font-medium mb-2 block text-white">List 3-5 key jobs users will do</label>
                   <p className="text-xs text-gray-400 mb-2">e.g., "Create a project", "Invite teammates", "Track tasks"</p>
                   {wizardData.jobs.map((job, idx) => (
                     <div key={idx} className="flex gap-2 mb-2">
@@ -467,7 +467,7 @@ export default function MVPWizard() {
                         value={job}
                         onChange={(e) => updateArrayField('jobs', idx, e.target.value)}
                         placeholder={`Job ${idx + 1}`}
-                        className="bg-gray-900 border-gray-700"
+                        className="bg-gray-900 border-gray-700 text-white placeholder-gray-400"
                       />
                       {idx > 0 && (
                         <Button variant="ghost" onClick={() => removeArrayItem('jobs', idx)}>×</Button>
@@ -475,7 +475,7 @@ export default function MVPWizard() {
                     </div>
                   ))}
                   {wizardData.jobs.length < 5 && (
-                    <Button variant="outline" size="sm" onClick={() => addArrayItem('jobs')}>
+                    <Button variant="outline" size="sm" className="border-gray-600 text-white hover:bg-gray-700 bg-gray-800" onClick={() => addArrayItem('jobs')}>
                       + Add Job
                     </Button>
                   )}
@@ -494,14 +494,14 @@ export default function MVPWizard() {
                         value={feature}
                         onChange={(e) => updateArrayField('mustHave', idx, e.target.value)}
                         placeholder={`Must-have feature ${idx + 1}`}
-                        className="bg-gray-900 border-gray-700"
+                        className="bg-gray-900 border-gray-700 text-white placeholder-gray-400"
                       />
                       {idx > 0 && (
                         <Button variant="ghost" onClick={() => removeArrayItem('mustHave', idx)}>×</Button>
                       )}
                     </div>
                   ))}
-                  <Button variant="outline" size="sm" onClick={() => addArrayItem('mustHave')}>
+                  <Button variant="outline" size="sm" className="border-gray-600 text-white hover:bg-gray-700 bg-gray-800" onClick={() => addArrayItem('mustHave')}>
                     + Add Must-Have
                   </Button>
                 </div>
@@ -513,14 +513,14 @@ export default function MVPWizard() {
                         value={feature}
                         onChange={(e) => updateArrayField('shouldHave', idx, e.target.value)}
                         placeholder={`Should-have feature ${idx + 1}`}
-                        className="bg-gray-900 border-gray-700"
+                        className="bg-gray-900 border-gray-700 text-white placeholder-gray-400"
                       />
                       {idx > 0 && (
                         <Button variant="ghost" onClick={() => removeArrayItem('shouldHave', idx)}>×</Button>
                       )}
                     </div>
                   ))}
-                  <Button variant="outline" size="sm" onClick={() => addArrayItem('shouldHave')}>
+                  <Button variant="outline" size="sm" className="border-gray-600 text-white hover:bg-gray-700 bg-gray-800" onClick={() => addArrayItem('shouldHave')}>
                     + Add Should-Have
                   </Button>
                 </div>
@@ -532,14 +532,14 @@ export default function MVPWizard() {
                         value={feature}
                         onChange={(e) => updateArrayField('couldHave', idx, e.target.value)}
                         placeholder={`Could-have feature ${idx + 1}`}
-                        className="bg-gray-900 border-gray-700"
+                        className="bg-gray-900 border-gray-700 text-white placeholder-gray-400"
                       />
                       {idx > 0 && (
                         <Button variant="ghost" onClick={() => removeArrayItem('couldHave', idx)}>×</Button>
                       )}
                     </div>
                   ))}
-                  <Button variant="outline" size="sm" onClick={() => addArrayItem('couldHave')}>
+                  <Button variant="outline" size="sm" className="border-gray-600 text-white hover:bg-gray-700 bg-gray-800" onClick={() => addArrayItem('couldHave')}>
                     + Add Could-Have
                   </Button>
                 </div>
@@ -550,39 +550,39 @@ export default function MVPWizard() {
             {currentStep === 4 && (
               <>
                 <div>
-                  <label className="text-sm font-medium mb-2 block">Sign-up and first-use experience</label>
+                  <label className="text-sm font-medium mb-2 block text-white">Sign-up and first-use experience</label>
                   <Textarea
                     value={wizardData.signupJourney}
                     onChange={(e) => updateField('signupJourney', e.target.value)}
                     placeholder="How do users reach their 'aha moment'?"
-                    className="bg-gray-900 border-gray-700 min-h-[100px]"
+                    className="bg-gray-900 border-gray-700 text-white placeholder-gray-400 min-h-[100px]"
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium mb-2 block">Core daily workflow</label>
+                  <label className="text-sm font-medium mb-2 block text-white">Core daily workflow</label>
                   <Textarea
                     value={wizardData.dailyWorkflow}
                     onChange={(e) => updateField('dailyWorkflow', e.target.value)}
                     placeholder="What steps does a typical user take in a session?"
-                    className="bg-gray-900 border-gray-700 min-h-[100px]"
+                    className="bg-gray-900 border-gray-700 text-white placeholder-gray-400 min-h-[100px]"
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium mb-2 block">Admin or back-office flows (optional)</label>
+                  <label className="text-sm font-medium mb-2 block text-white">Admin or back-office flows (optional)</label>
                   {wizardData.adminFlows.map((flow, idx) => (
                     <div key={idx} className="flex gap-2 mb-2">
                       <Input
                         value={flow}
                         onChange={(e) => updateArrayField('adminFlows', idx, e.target.value)}
                         placeholder={`Admin flow ${idx + 1}`}
-                        className="bg-gray-900 border-gray-700"
+                        className="bg-gray-900 border-gray-700 text-white placeholder-gray-400"
                       />
                       {idx > 0 && (
                         <Button variant="ghost" onClick={() => removeArrayItem('adminFlows', idx)}>×</Button>
                       )}
                     </div>
                   ))}
-                  <Button variant="outline" size="sm" onClick={() => addArrayItem('adminFlows')}>
+                  <Button variant="outline" size="sm" className="border-gray-600 text-white hover:bg-gray-700 bg-gray-800" onClick={() => addArrayItem('adminFlows')}>
                     + Add Admin Flow
                   </Button>
                 </div>
@@ -593,49 +593,49 @@ export default function MVPWizard() {
             {currentStep === 5 && (
               <>
                 <div>
-                  <label className="text-sm font-medium mb-2 block">Authentication requirements</label>
+                  <label className="text-sm font-medium mb-2 block text-white">Authentication requirements</label>
                   <Input
                     value={wizardData.authRequirements}
                     onChange={(e) => updateField('authRequirements', e.target.value)}
                     placeholder="e.g., Social login, magic links, SSO"
-                    className="bg-gray-900 border-gray-700"
+                    className="bg-gray-900 border-gray-700 text-white placeholder-gray-400"
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium mb-2 block">Roles and permissions</label>
+                  <label className="text-sm font-medium mb-2 block text-white">Roles and permissions</label>
                   <Input
                     value={wizardData.rolesPermissions}
                     onChange={(e) => updateField('rolesPermissions', e.target.value)}
                     placeholder="e.g., Owner, admin, member, viewer"
-                    className="bg-gray-900 border-gray-700"
+                    className="bg-gray-900 border-gray-700 text-white placeholder-gray-400"
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium mb-2 block">External integrations</label>
+                  <label className="text-sm font-medium mb-2 block text-white">External integrations</label>
                   {wizardData.integrations.map((integration, idx) => (
                     <div key={idx} className="flex gap-2 mb-2">
                       <Input
                         value={integration}
                         onChange={(e) => updateArrayField('integrations', idx, e.target.value)}
                         placeholder="e.g., Stripe, Twilio, Slack"
-                        className="bg-gray-900 border-gray-700"
+                        className="bg-gray-900 border-gray-700 text-white placeholder-gray-400"
                       />
                       {idx > 0 && (
                         <Button variant="ghost" onClick={() => removeArrayItem('integrations', idx)}>×</Button>
                       )}
                     </div>
                   ))}
-                  <Button variant="outline" size="sm" onClick={() => addArrayItem('integrations')}>
+                  <Button variant="outline" size="sm" className="border-gray-600 text-white hover:bg-gray-700 bg-gray-800" onClick={() => addArrayItem('integrations')}>
                     + Add Integration
                   </Button>
                 </div>
                 <div>
-                  <label className="text-sm font-medium mb-2 block">Compliance and data requirements (optional)</label>
+                  <label className="text-sm font-medium mb-2 block text-white">Compliance and data requirements (optional)</label>
                   <Textarea
                     value={wizardData.compliance}
                     onChange={(e) => updateField('compliance', e.target.value)}
                     placeholder="e.g., Audit logs, data retention, regional storage"
-                    className="bg-gray-900 border-gray-700"
+                    className="bg-gray-900 border-gray-700 text-white placeholder-gray-400"
                   />
                 </div>
               </>
@@ -645,30 +645,30 @@ export default function MVPWizard() {
             {currentStep === 6 && (
               <>
                 <div>
-                  <label className="text-sm font-medium mb-2 block">Design and brand preferences</label>
+                  <label className="text-sm font-medium mb-2 block text-white">Design and brand preferences</label>
                   <Textarea
                     value={wizardData.designPreferences}
                     onChange={(e) => updateField('designPreferences', e.target.value)}
                     placeholder="e.g., Dark mode, minimalist, specific colors"
-                    className="bg-gray-900 border-gray-700"
+                    className="bg-gray-900 border-gray-700 text-white placeholder-gray-400"
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium mb-2 block">Timeline constraints</label>
+                  <label className="text-sm font-medium mb-2 block text-white">Timeline constraints</label>
                   <Input
                     value={wizardData.timeline}
                     onChange={(e) => updateField('timeline', e.target.value)}
                     placeholder="e.g., Launch in 2 weeks, 30 days, 90 days"
-                    className="bg-gray-900 border-gray-700"
+                    className="bg-gray-900 border-gray-700 text-white placeholder-gray-400"
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium mb-2 block">Hard constraints / must nots</label>
+                  <label className="text-sm font-medium mb-2 block text-white">Hard constraints / must nots</label>
                   <Textarea
                     value={wizardData.mustNots}
                     onChange={(e) => updateField('mustNots', e.target.value)}
                     placeholder="Things the app should NOT do or include"
-                    className="bg-gray-900 border-gray-700"
+                    className="bg-gray-900 border-gray-700 text-white placeholder-gray-400"
                   />
                 </div>
               </>
@@ -722,6 +722,7 @@ export default function MVPWizard() {
         <div className="flex items-center justify-between">
           <Button
             variant="outline"
+            className="border-gray-600 text-white hover:bg-gray-700 bg-gray-800"
             onClick={handleBack}
             disabled={currentStep === 0}
           >
