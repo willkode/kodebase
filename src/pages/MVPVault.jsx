@@ -272,34 +272,34 @@ export default function MVPVault() {
       <Dialog open={createDialogOpen} onOpenChange={setCreateDialogOpen}>
         <DialogContent className="bg-gray-800 border-gray-700 text-white">
           <DialogHeader>
-            <DialogTitle>Create New MVP</DialogTitle>
+            <DialogTitle className="text-white">Create New MVP</DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
             <div>
-              <label className="text-sm font-medium mb-2 block">MVP Name</label>
+              <label className="text-sm font-medium mb-2 block text-white">MVP Name</label>
               <Input
                 value={newMvpName}
                 onChange={(e) => setNewMvpName(e.target.value)}
                 placeholder="My Awesome App"
-                className="bg-gray-900 border-gray-700"
+                className="bg-gray-900 border-gray-700 text-white placeholder-gray-400"
               />
             </div>
             <div>
-              <label className="text-sm font-medium mb-2 block">Description (Optional)</label>
+              <label className="text-sm font-medium mb-2 block text-white">Description (Optional)</label>
               <Input
                 value={newMvpDescription}
                 onChange={(e) => setNewMvpDescription(e.target.value)}
                 placeholder="What this MVP is about..."
-                className="bg-gray-900 border-gray-700"
+                className="bg-gray-900 border-gray-700 text-white placeholder-gray-400"
               />
             </div>
             <div className="flex gap-2 justify-end pt-4">
-              <Button variant="outline" onClick={() => setCreateDialogOpen(false)}>
+              <Button variant="outline" className="border-gray-600 text-white hover:bg-gray-700" onClick={() => setCreateDialogOpen(false)}>
                 Cancel
               </Button>
               <Button 
                 onClick={handleCreateMvp}
-                className="bg-purple-600 hover:bg-purple-700"
+                className="bg-purple-600 hover:bg-purple-700 text-white"
               >
                 Create MVP
               </Button>
