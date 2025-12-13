@@ -344,30 +344,47 @@ export default function MVPWizard() {
   const progress = ((currentStep + 1) / STEPS.length) * 100;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 to-gray-800 text-white p-6">
-      <div className="max-w-4xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold mb-2 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-            MVP Wizard
-          </h1>
-          <p className="text-gray-400">Let's map out your MVP in 8 steps</p>
-        </div>
-
-        {/* Progress */}
-        <div className="mb-8">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-gray-400">Step {currentStep + 1} of {STEPS.length}</span>
-            <span className="text-sm font-medium">{STEPS[currentStep]}</span>
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden border-b border-gray-800">
+        <div className="absolute inset-0 bg-gradient-to-b from-purple-900/20 to-transparent" />
+        <div className="container mx-auto px-6 py-16 relative">
+          <div className="max-w-4xl mx-auto text-center">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-purple-600/20 border border-purple-500/30 rounded-full text-sm mb-6">
+              <Sparkles className="w-4 h-4 text-purple-400" />
+              MVP Builder
+            </div>
+            
+            <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+              MVP Wizard
+            </h1>
+            
+            <p className="text-lg text-gray-300 mb-8">
+              Let's map out your MVP in 8 guided steps
+            </p>
+            
+            {/* Progress */}
+            <div className="max-w-2xl mx-auto">
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-sm text-gray-400">Step {currentStep + 1} of {STEPS.length}</span>
+                <span className="text-sm font-medium text-white">{STEPS[currentStep]}</span>
+              </div>
+              <Progress value={progress} className="h-2" />
+            </div>
           </div>
-          <Progress value={progress} className="h-2" />
         </div>
+      </section>
 
-        {/* Step Content */}
-        <Card className="bg-gray-800/50 border-gray-700 mb-6">
-          <CardHeader>
-            <CardTitle className="text-2xl text-white">{STEPS[currentStep]}</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-6">
+      {/* Main Content */}
+      <div className="container mx-auto px-6 py-12">
+        <div className="max-w-4xl mx-auto">
+
+          {/* Step Content */}
+          <Card className="bg-gray-800/50 border-gray-700 mb-8">
+            <CardHeader>
+              <CardTitle className="text-2xl text-white">{STEPS[currentStep]}</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
             {/* Step 1: Vision */}
             {currentStep === 0 && (
               <>
@@ -715,36 +732,37 @@ export default function MVPWizard() {
                 </div>
               </div>
             )}
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
 
-        {/* Navigation */}
-        <div className="flex items-center justify-between">
-          <Button
-            variant="outline"
-            className="border-gray-600 text-white hover:bg-gray-700 bg-gray-800"
-            onClick={handleBack}
-            disabled={currentStep === 0}
-          >
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back
-          </Button>
-
-          {currentStep < STEPS.length - 1 ? (
-            <Button onClick={handleNext} className="bg-blue-600 hover:bg-blue-700">
-              Next
-              <ArrowRight className="w-4 h-4 ml-2" />
-            </Button>
-          ) : (
+          {/* Navigation */}
+          <div className="flex items-center justify-between">
             <Button
-              onClick={handleComplete}
-              disabled={creating || !wizardData.projectName.trim()}
-              className="bg-purple-600 hover:bg-purple-700"
+              variant="outline"
+              className="border-gray-600 text-white hover:bg-gray-700 bg-gray-800"
+              onClick={handleBack}
+              disabled={currentStep === 0}
             >
-              <Check className="w-4 h-4 mr-2" />
-              {creating ? 'Creating...' : 'Create MVP'}
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back
             </Button>
-          )}
+
+            {currentStep < STEPS.length - 1 ? (
+              <Button onClick={handleNext} className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
+                Next
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            ) : (
+              <Button
+                onClick={handleComplete}
+                disabled={creating || !wizardData.projectName.trim()}
+                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+              >
+                <Check className="w-4 h-4 mr-2" />
+                {creating ? 'Creating...' : 'Create MVP'}
+              </Button>
+            )}
+          </div>
         </div>
       </div>
     </div>
