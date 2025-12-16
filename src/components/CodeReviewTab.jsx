@@ -590,6 +590,8 @@ export function CodeReviewTab({ projectId, workspaceId }) {
           </div>
         </DialogContent>
       </Dialog>
+      </>
+      )}
     </div>
   );
 }
