@@ -147,23 +147,7 @@ export default function Projects() {
                     </SelectContent>
                   </Select>
                 </div>
-                <div>
-                  <label className="text-sm font-medium mb-2 block">Target Platform</label>
-                  <Select value={formData.target_platform} onValueChange={(value) => setFormData({ ...formData, target_platform: value })}>
-                    <SelectTrigger className="bg-gray-900 border-gray-700">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent className="bg-gray-800 border-gray-700">
-                      <SelectItem value="base44">Base44</SelectItem>
-                      <SelectItem value="react">React</SelectItem>
-                      <SelectItem value="nextjs">Next.js</SelectItem>
-                      <SelectItem value="vue">Vue</SelectItem>
-                      <SelectItem value="react-native">React Native</SelectItem>
-                      <SelectItem value="flutter">Flutter</SelectItem>
-                      <SelectItem value="other">Other</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
+
                 <div>
                   <label className="text-sm font-medium mb-2 block">Status</label>
                   <Select value={formData.status} onValueChange={(value) => setFormData({ ...formData, status: value })}>
@@ -180,7 +164,7 @@ export default function Projects() {
                 </div>
                 <div className="flex justify-end gap-2">
                   {/* No white background buttons - use dark styling */}
-                  <Button type="button" variant="outline" className="border-gray-600 text-white hover:bg-gray-700" onClick={() => setDialogOpen(false)}>
+                  <Button type="button" variant="outline" className="border-gray-700 text-gray-300 hover:bg-white/5 bg-transparent" onClick={() => setDialogOpen(false)}>
                     Cancel
                   </Button>
                   <Button type="submit" className="bg-blue-600 hover:bg-blue-700">
