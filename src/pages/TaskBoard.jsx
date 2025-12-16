@@ -82,6 +82,16 @@ export default function TaskBoard() {
     toast.success(`Task moved to ${statusColumns.find(s => s.value === newStatus)?.label}`);
   };
 
+  const handleDragEnd = (result) => {
+    const { destination, source, draggableId } = result;
+    
+    if (!destination) return;
+    if (destination.droppableId === source.droppableId) return;
+    
+    const newStatus = destination.droppableId;
+    handleStatusChange(draggableId, newStatus);
+  };
+
   // Stats
   const totalTasks = tasks.length;
   const completedTasks = tasks.filter(t => t.status === 'done').length;
