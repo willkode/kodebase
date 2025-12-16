@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { motion, AnimatePresence } from "framer-motion";
 import toast from "react-hot-toast";
+import MVPChartView from "@/components/MVPChartView";
 
 const itemTypes = [
   { value: 'problem', label: 'Problem', icon: AlertTriangle, color: 'text-red-400', bgColor: 'bg-red-500/20', borderColor: 'border-red-500/30', gradient: 'from-red-500 to-rose-500' },
