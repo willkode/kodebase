@@ -158,11 +158,11 @@ export default function Settings() {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent className="bg-[#161b22] border-gray-700">
-                        <SelectItem value="gpt-4">GPT-4</SelectItem>
-                        <SelectItem value="gpt-3.5-turbo">GPT-3.5 Turbo</SelectItem>
-                        <SelectItem value="claude-3-opus">Claude 3 Opus</SelectItem>
-                        <SelectItem value="claude-3-sonnet">Claude 3 Sonnet</SelectItem>
-                        <SelectItem value="generic">Generic</SelectItem>
+                        <SelectItem value="gpt-4" className="text-white">GPT-4</SelectItem>
+                        <SelectItem value="gpt-3.5-turbo" className="text-white">GPT-3.5 Turbo</SelectItem>
+                        <SelectItem value="claude-3-opus" className="text-white">Claude 3 Opus</SelectItem>
+                        <SelectItem value="claude-3-sonnet" className="text-white">Claude 3 Sonnet</SelectItem>
+                        <SelectItem value="generic" className="text-white">Generic</SelectItem>
                       </SelectContent>
                     </Select>
                     <p className="text-sm text-gray-400">Default AI model for prompt generation</p>
