@@ -90,7 +90,7 @@ export function PromptHistoryPanel({ taskId }) {
                     : 'bg-gray-800/50 border-gray-700 hover:border-gray-600'
                 }`}
               >
-                <div className="text-sm font-medium line-clamp-2 mb-1">
+                <div className="text-sm font-medium line-clamp-2 mb-1 text-white">
                   {item.title}
                 </div>
                 <div className="text-xs text-gray-400 space-y-0.5">
@@ -130,24 +130,24 @@ export function PromptHistoryPanel({ taskId }) {
               <CardContent className="p-4">
                 <div className="flex items-start justify-between mb-3">
                   <div className="flex-1">
-                    <h3 className="font-semibold mb-1">{active.title}</h3>
-                    <div className="flex flex-wrap gap-2 text-xs text-gray-400">
+                    <h3 className="font-semibold mb-1 text-white">{active.title}</h3>
+                    <div className="flex flex-wrap gap-2 text-xs text-gray-300">
                       {active.model_used && (
-                        <span className="px-2 py-0.5 bg-gray-700 rounded">
+                        <span className="px-2 py-0.5 bg-gray-700 rounded text-gray-200">
                           Model: {active.model_used}
                         </span>
                       )}
                       {active.agent_name && (
-                        <span className="px-2 py-0.5 bg-gray-700 rounded">
+                        <span className="px-2 py-0.5 bg-gray-700 rounded text-gray-200">
                           Agent: {active.agent_name}
                         </span>
                       )}
-                      <span className="px-2 py-0.5 bg-gray-700 rounded">
+                      <span className="px-2 py-0.5 bg-gray-700 rounded text-gray-200">
                         {new Date(active.created_date).toLocaleString()}
                       </span>
                     </div>
                     {active.notes && (
-                      <div className="text-sm text-gray-400 mt-2 italic">
+                      <div className="text-sm text-gray-300 mt-2 italic">
                         Note: {active.notes}
                       </div>
                     )}
@@ -178,7 +178,7 @@ export function PromptHistoryPanel({ taskId }) {
                 <Textarea
                   readOnly
                   value={active.prompt_body}
-                  className="w-full h-full bg-gray-900 border-gray-700 font-mono text-xs resize-none"
+                  className="w-full h-full bg-gray-900 border-gray-700 font-mono text-xs resize-none text-gray-200"
                 />
               </CardContent>
             </Card>
