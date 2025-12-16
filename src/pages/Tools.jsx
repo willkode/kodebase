@@ -46,7 +46,7 @@ const tools = [
     gradient: "from-red-500 to-orange-500",
     bgGradient: "from-red-600/20 to-orange-600/20",
     borderColor: "border-red-500/30",
-    link: createPageUrl("CodeQualityReviewerLP"),
+    link: createPageUrl("CodeReview"),
     features: [
       "Security vulnerability detection",
       "Performance bottleneck analysis",
