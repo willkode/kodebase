@@ -101,10 +101,10 @@ export function CodeReviewTab({ projectId }) {
   return (
     <div className="space-y-6">
       {/* Header & Controls */}
-      <Card className="bg-gray-800/50 border-gray-700">
+      <Card className="bg-[#161b22] border-gray-800">
         <CardHeader>
           <div className="flex items-center justify-between">
-            <CardTitle className="flex items-center gap-2">
+            <CardTitle className="flex items-center gap-2 text-white">
               <Bug className="w-5 h-5 text-purple-400" />
               AI Code Review
             </CardTitle>
@@ -112,7 +112,7 @@ export function CodeReviewTab({ projectId }) {
               size="sm"
               onClick={() => setShowAddRepo(true)}
               variant="outline"
-              className="border-gray-700"
+              className="border-gray-700 text-white hover:bg-white/5 bg-transparent"
             >
               <Plus className="w-4 h-4 mr-2" />
               Add Repository
@@ -129,12 +129,12 @@ export function CodeReviewTab({ projectId }) {
                     value={activeRepoId || ''}
                     onValueChange={setSelectedRepoId}
                   >
-                    <SelectTrigger className="bg-gray-900 border-gray-700">
+                    <SelectTrigger className="bg-[#0d1117] border-gray-700 text-white">
                       <SelectValue placeholder="Select repository..." />
                     </SelectTrigger>
-                    <SelectContent className="bg-gray-800 border-gray-700">
+                    <SelectContent className="bg-[#161b22] border-gray-700">
                       {repos.map(repo => (
-                        <SelectItem key={repo.id} value={repo.id}>
+                        <SelectItem key={repo.id} value={repo.id} className="text-white">
                           {repo.github_owner && repo.github_repo
                             ? `${repo.github_owner}/${repo.github_repo}`
                             : repo.repo_url}
@@ -226,25 +226,25 @@ export function CodeReviewTab({ projectId }) {
 
       {/* Add Repo Dialog */}
       <Dialog open={showAddRepo} onOpenChange={setShowAddRepo}>
-        <DialogContent className="bg-gray-800 border-gray-700 text-white">
+        <DialogContent className="bg-[#0d1117] border-gray-800 text-white">
           <DialogHeader>
-            <DialogTitle>Add Code Repository</DialogTitle>
+            <DialogTitle className="text-white">Add Code Repository</DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
             <div>
-              <label className="text-sm font-medium mb-2 block">Repository URL</label>
+              <label className="text-sm font-medium mb-2 block text-gray-300">Repository URL</label>
               <Input
                 value={repoUrl}
                 onChange={(e) => setRepoUrl(e.target.value)}
                 placeholder="https://github.com/username/repo"
-                className="bg-gray-900 border-gray-700"
+                className="bg-[#161b22] border-gray-700 text-white placeholder-gray-500"
               />
               <p className="text-xs text-gray-400 mt-2">
                 Currently supports GitHub repositories. GitLab and Bitbucket coming soon.
               </p>
             </div>
             <div className="flex gap-2 justify-end pt-4">
-              <Button variant="outline" onClick={() => setShowAddRepo(false)}>
+              <Button variant="outline" onClick={() => setShowAddRepo(false)} className="border-gray-700 text-gray-300 hover:bg-white/5 bg-transparent">
                 Cancel
               </Button>
               <Button
