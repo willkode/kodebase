@@ -143,7 +143,7 @@ export default function Settings() {
                 <CardTitle>Prompt Templates</CardTitle>
                 <div className="flex gap-2">
                   <Link to={createPageUrl('PromptAnalytics')}>
-                    <Button variant="outline">
+                    <Button variant="outline" className="border-gray-600 text-white hover:bg-gray-700">
                       <BarChart3 className="w-4 h-4 mr-2" />
                       View Analytics
                     </Button>
@@ -223,7 +223,8 @@ export default function Settings() {
                         </p>
                       </div>
                       <div className="flex justify-end gap-2">
-                        <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
+                        {/* No white background buttons - use dark styling for outline variant */}
+                        <Button type="button" variant="outline" className="border-gray-600 text-white hover:bg-gray-700" onClick={() => setDialogOpen(false)}>
                           Cancel
                         </Button>
                         <Button type="submit" className="bg-purple-600 hover:bg-purple-700">

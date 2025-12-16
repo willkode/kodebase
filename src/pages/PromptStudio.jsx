@@ -176,11 +176,12 @@ export default function PromptStudio() {
                 <CardHeader>
                   <div className="flex items-center justify-between">
                     <CardTitle className="text-lg">Generated Prompt</CardTitle>
+                    {/* No white background buttons - use dark styling */}
                     <Button
                       size="sm"
                       variant="outline"
                       onClick={handleCopyPrompt}
-                      className="gap-2"
+                      className="gap-2 border-gray-600 text-white hover:bg-gray-700"
                     >
                       {copied ? (
                         <>

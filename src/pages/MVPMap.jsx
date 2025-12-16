@@ -126,7 +126,8 @@ export default function MVPMap() {
             </div>
             <div className="flex gap-3 items-center flex-wrap">
               <Link to={createPageUrl('TaskBoard') + `?projectId=${projectId}`}>
-                <Button variant="outline">
+                {/* No white background buttons - use dark styling */}
+                <Button variant="outline" className="border-gray-600 text-white hover:bg-gray-700">
                   <CheckSquare className="w-4 h-4 mr-2" />
                   View Tasks
                 </Button>
@@ -151,11 +152,12 @@ export default function MVPMap() {
                   <span className="text-gray-300">Could have</span>
                 </label>
               </div>
+              {/* No white background buttons - styled with blue accent */}
               <Button
                 onClick={handlePreviewTasks}
                 disabled={isPreviewLoading}
                 variant="outline"
-                className="border-blue-600 text-blue-400 hover:bg-blue-600/10"
+                className="border-blue-600 text-blue-400 hover:bg-blue-600/20 bg-transparent"
               >
                 {isPreviewLoading ? 'Loading...' : 'Preview Tasks'}
               </Button>

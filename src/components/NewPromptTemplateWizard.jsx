@@ -442,7 +442,8 @@ export function NewPromptTemplateWizard({ workspaceId, onClose, onCreated }) {
         <div className="px-6 py-4 border-t border-gray-700 flex justify-between items-center">
           <div>
             {step > 1 && step < 5 && (
-              <Button variant="outline" onClick={() => setStep(step - 1)}>
+              /* No white background buttons - use dark styling */
+              <Button variant="outline" className="border-gray-600 text-white hover:bg-gray-700" onClick={() => setStep(step - 1)}>
                 <ChevronLeft className="w-4 h-4 mr-1" />
                 Back
               </Button>
