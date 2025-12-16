@@ -3,11 +3,13 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Map, CheckSquare, Sparkles, ArrowLeft, BarChart3, Bug, ArrowRight, RefreshCw, Calendar, Target, Layers, Clock } from "lucide-react";
+import { Map, CheckSquare, Sparkles, ArrowLeft, BarChart3, Bug, ArrowRight, RefreshCw, Calendar, Target, Layers, Clock, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { TaskGenerationPreviewModal } from "@/components/TaskGenerationPreviewModal";
 import { CodeReviewTab } from "@/components/CodeReviewTab";
+import { ProjectNotesPanel } from "@/components/ProjectNotesPanel";
+import { ProjectChangeLogPanel } from "@/components/ProjectChangeLogPanel";
 import { motion } from "framer-motion";
 import toast from "react-hot-toast";
 
@@ -274,6 +276,17 @@ export default function ProjectOverview() {
               <Bug className="w-4 h-4" />
               Code Review
             </button>
+            <button
+              onClick={() => setActiveSection('notes')}
+              className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 ${
+                activeSection === 'notes'
+                  ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg'
+                  : 'text-gray-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <FileText className="w-4 h-4" />
+              Notes & Log
+            </button>
           </div>
         </div>
 
@@ -468,7 +481,28 @@ export default function ProjectOverview() {
             <CodeReviewTab projectId={projectId} workspaceId={project?.workspace_id} />
           </motion.div>
         )}
-      </div>
-    </div>
-  );
-}
+
+        {activeSection === 'notes' && project && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="bg-[#161b22] border-gray-800">
+                <CardContent className="p-6">
+                  <ProjectNotesPanel project={project} />
+                </CardContent>
+              </Card>
+              <Card className="bg-[#161b22] border-gray-800">
+                <CardContent className="p-6">
+                  <ProjectChangeLogPanel projectId={projectId} />
+                </CardContent>
+              </Card>
+            </div>
+          </motion.div>
+        )}
+        </div>
+        </div>
+        );
+        }
