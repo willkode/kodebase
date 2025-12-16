@@ -19,7 +19,7 @@ import {
   Layers
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { SEO } from "@/components/SEO";
+import SEO from "@/components/SEO";
 
 const tools = [
   {
