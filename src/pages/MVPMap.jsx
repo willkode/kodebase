@@ -154,6 +154,17 @@ export default function MVPMap() {
 
               {/* Right: Actions */}
               <div className="flex flex-wrap items-center gap-3">
+                {/* MVP Wizard Button */}
+                <Link to={createPageUrl('MVPWizard') + `?projectId=${projectId}`}>
+                  <Button
+                    variant="outline"
+                    className="border-purple-500/50 text-purple-400 hover:bg-purple-500/10 bg-transparent rounded-xl px-5"
+                  >
+                    <Wand2 className="w-4 h-4 mr-2" />
+                    AI Wizard
+                  </Button>
+                </Link>
+
                 {/* Include Options */}
                 <div className="flex items-center gap-4 px-4 py-2.5 bg-[#161b22] border border-gray-800 rounded-xl">
                   <label className="flex items-center gap-2 cursor-pointer">
