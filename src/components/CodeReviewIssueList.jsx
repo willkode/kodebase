@@ -47,100 +47,109 @@ export function CodeReviewIssueList({ projectId, repoId }) {
 
   return (
     <>
-      <Card className="bg-gray-800/50 border-gray-700">
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <CardTitle className="flex items-center gap-2">
-              <AlertCircle className="w-5 h-5 text-purple-400" />
-              Issues Found ({issues.length})
-            </CardTitle>
-            <div className="flex items-center gap-2">
-              <Filter className="w-4 h-4 text-gray-400" />
+      <div className="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden">
+        {/* Header */}
+        <div className="p-6 border-b border-gray-800">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-purple-500/20 rounded-lg">
+                <AlertCircle className="w-5 h-5 text-purple-400" />
+              </div>
+              <h3 className="text-lg font-semibold text-white">Issues Found ({issues.length})</h3>
+            </div>
+            <div className="flex items-center gap-3 flex-wrap">
+              <Filter className="w-4 h-4 text-gray-500" />
               <Select value={severityFilter} onValueChange={setSeverityFilter}>
-                <SelectTrigger className="bg-gray-900 border-gray-700 w-32">
+                <SelectTrigger className="bg-[#0d1117] border-gray-700 w-36 h-10 rounded-lg text-white">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-gray-800 border-gray-700">
-                  <SelectItem value="all">All Severity</SelectItem>
-                  <SelectItem value="critical">Critical</SelectItem>
-                  <SelectItem value="major">Major</SelectItem>
-                  <SelectItem value="minor">Minor</SelectItem>
+                <SelectContent className="bg-[#161b22] border-gray-700">
+                  <SelectItem value="all" className="text-white">All Severity</SelectItem>
+                  <SelectItem value="critical" className="text-white">Critical</SelectItem>
+                  <SelectItem value="major" className="text-white">Major</SelectItem>
+                  <SelectItem value="minor" className="text-white">Minor</SelectItem>
                 </SelectContent>
               </Select>
               <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-                <SelectTrigger className="bg-gray-900 border-gray-700 w-32">
+                <SelectTrigger className="bg-[#0d1117] border-gray-700 w-36 h-10 rounded-lg text-white">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-gray-800 border-gray-700">
-                  <SelectItem value="all">All Categories</SelectItem>
-                  <SelectItem value="security">Security</SelectItem>
-                  <SelectItem value="performance">Performance</SelectItem>
-                  <SelectItem value="architecture">Architecture</SelectItem>
-                  <SelectItem value="style">Style</SelectItem>
-                  <SelectItem value="testing">Testing</SelectItem>
-                  <SelectItem value="ux">UX</SelectItem>
-                  <SelectItem value="other">Other</SelectItem>
+                <SelectContent className="bg-[#161b22] border-gray-700">
+                  <SelectItem value="all" className="text-white">All Categories</SelectItem>
+                  <SelectItem value="security" className="text-white">Security</SelectItem>
+                  <SelectItem value="performance" className="text-white">Performance</SelectItem>
+                  <SelectItem value="architecture" className="text-white">Architecture</SelectItem>
+                  <SelectItem value="style" className="text-white">Style</SelectItem>
+                  <SelectItem value="testing" className="text-white">Testing</SelectItem>
+                  <SelectItem value="ux" className="text-white">UX</SelectItem>
+                  <SelectItem value="other" className="text-white">Other</SelectItem>
                 </SelectContent>
               </Select>
               <Select value={statusFilter} onValueChange={setStatusFilter}>
-                <SelectTrigger className="bg-gray-900 border-gray-700 w-32">
+                <SelectTrigger className="bg-[#0d1117] border-gray-700 w-32 h-10 rounded-lg text-white">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-gray-800 border-gray-700">
-                  <SelectItem value="all">All Status</SelectItem>
-                  <SelectItem value="open">Open</SelectItem>
-                  <SelectItem value="in_progress">In Progress</SelectItem>
-                  <SelectItem value="resolved">Resolved</SelectItem>
-                  <SelectItem value="ignored">Ignored</SelectItem>
+                <SelectContent className="bg-[#161b22] border-gray-700">
+                  <SelectItem value="all" className="text-white">All Status</SelectItem>
+                  <SelectItem value="open" className="text-white">Open</SelectItem>
+                  <SelectItem value="in_progress" className="text-white">In Progress</SelectItem>
+                  <SelectItem value="resolved" className="text-white">Resolved</SelectItem>
+                  <SelectItem value="ignored" className="text-white">Ignored</SelectItem>
                 </SelectContent>
               </Select>
             </div>
           </div>
-        </CardHeader>
-        <CardContent>
+        </div>
+
+        {/* Content */}
+        <div className="p-6">
           {isLoading ? (
-            <div className="text-center py-8 text-gray-400">
-              Loading issues...
+            <div className="text-center py-12">
+              <div className="w-8 h-8 border-2 border-purple-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+              <p className="text-gray-400">Loading issues...</p>
             </div>
           ) : issues.length === 0 ? (
-            <div className="text-center py-8 text-gray-400">
-              <AlertCircle className="w-12 h-12 mx-auto mb-3 opacity-50" />
-              <p className="text-sm">No issues found with current filters</p>
+            <div className="text-center py-12">
+              <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-green-500/10 flex items-center justify-center">
+                <AlertCircle className="w-8 h-8 text-green-400" />
+              </div>
+              <p className="text-gray-300 mb-2">No issues found</p>
+              <p className="text-sm text-gray-500">Great job! Your code is looking clean.</p>
             </div>
           ) : (
-            <div className="space-y-2">
+            <div className="space-y-3">
               {issues.map(issue => (
                 <button
                   key={issue.id}
                   onClick={() => setSelectedIssueId(issue.id)}
-                  className="w-full text-left p-4 bg-gray-900/50 rounded-lg border border-gray-700 hover:border-purple-500 transition-all group"
+                  className="w-full text-left p-5 bg-[#0d1117] rounded-xl border border-gray-800 hover:border-purple-500/50 transition-all group"
                 >
                   <div className="flex items-start justify-between gap-4">
-                    <div className="flex-1 space-y-2">
+                    <div className="flex-1 space-y-3">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className={`text-xs px-2 py-0.5 rounded border ${severityColors[issue.severity]}`}>
+                        <span className={`text-xs px-2.5 py-1 rounded-lg border font-medium ${severityColors[issue.severity]}`}>
                           {issue.severity}
                         </span>
-                        <span className="text-xs px-2 py-0.5 bg-gray-700 rounded">
+                        <span className="text-xs px-2.5 py-1 bg-gray-800 text-gray-300 rounded-lg border border-gray-700">
                           {categoryIcons[issue.category]} {issue.category}
                         </span>
                         {issue.task_id && (
-                          <span className="text-xs px-2 py-0.5 bg-green-600/20 text-green-400 rounded">
+                          <span className="text-xs px-2.5 py-1 bg-green-500/20 text-green-400 rounded-lg border border-green-500/30">
                             ✓ Task created
                           </span>
                         )}
                       </div>
-                      <h4 className="font-medium">{issue.title}</h4>
-                      <p className="text-xs text-gray-400">{issue.file_path}</p>
+                      <h4 className="font-medium text-white">{issue.title}</h4>
+                      <p className="text-sm text-gray-400">{issue.file_path}</p>
                     </div>
-                    <ChevronRight className="w-5 h-5 text-gray-500 group-hover:text-purple-400 transition-colors mt-1" />
+                    <ChevronRight className="w-5 h-5 text-gray-600 group-hover:text-purple-400 transition-colors mt-1" />
                   </div>
                 </button>
               ))}
             </div>
           )}
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
       {/* Issue Detail Drawer */}
       <CodeReviewIssueDetail

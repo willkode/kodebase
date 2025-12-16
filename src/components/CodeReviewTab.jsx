@@ -101,35 +101,42 @@ export function CodeReviewTab({ projectId }) {
   return (
     <div className="space-y-6">
       {/* Header & Controls */}
-      <Card className="bg-[#161b22] border-gray-800">
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <CardTitle className="flex items-center gap-2 text-white">
-              <Bug className="w-5 h-5 text-purple-400" />
-              AI Code Review
-            </CardTitle>
+      <div className="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden">
+        {/* Gradient top bar */}
+        <div className="h-1 bg-gradient-to-r from-purple-500 to-pink-500" />
+        
+        <div className="p-6">
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl">
+                <Bug className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <h2 className="text-xl font-semibold text-white">AI Code Review</h2>
+                <p className="text-sm text-gray-400">Analyze your codebase for issues</p>
+              </div>
+            </div>
             <Button
               size="sm"
               onClick={() => setShowAddRepo(true)}
               variant="outline"
-              className="border-gray-700 text-white hover:bg-white/5 bg-transparent"
+              className="border-gray-700 text-white hover:bg-white/5 bg-transparent rounded-xl"
             >
               <Plus className="w-4 h-4 mr-2" />
               Add Repository
             </Button>
           </div>
-        </CardHeader>
-        <CardContent className="space-y-4">
+
           {repos.length > 0 ? (
             <>
-              <div className="flex gap-4">
+              <div className="flex gap-4 items-end">
                 <div className="flex-1">
                   <label className="text-sm text-gray-400 mb-2 block">Repository</label>
                   <Select
                     value={activeRepoId || ''}
                     onValueChange={setSelectedRepoId}
                   >
-                    <SelectTrigger className="bg-[#0d1117] border-gray-700 text-white">
+                    <SelectTrigger className="bg-[#0d1117] border-gray-700 text-white h-12 rounded-xl">
                       <SelectValue placeholder="Select repository..." />
                     </SelectTrigger>
                     <SelectContent className="bg-[#161b22] border-gray-700">
@@ -143,81 +150,76 @@ export function CodeReviewTab({ projectId }) {
                     </SelectContent>
                   </Select>
                 </div>
-                <div className="flex items-end">
-                  <Button
-                    onClick={handleStartReview}
-                    disabled={startReviewMutation.isPending || latestRun?.status === 'running' || latestRun?.status === 'queued'}
-                    className="bg-purple-600 hover:bg-purple-700"
-                  >
-                    <Play className="w-4 h-4 mr-2" />
-                    {latestRun?.status === 'running' || latestRun?.status === 'queued' ? 'Review in progress...' : 'Run Code Review'}
-                  </Button>
-                </div>
+                <Button
+                  onClick={handleStartReview}
+                  disabled={startReviewMutation.isPending || latestRun?.status === 'running' || latestRun?.status === 'queued'}
+                  className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 h-12 px-6 rounded-xl shadow-lg shadow-purple-500/20"
+                >
+                  <Play className="w-4 h-4 mr-2" />
+                  {latestRun?.status === 'running' || latestRun?.status === 'queued' ? 'Review in progress...' : 'Run Code Review'}
+                </Button>
               </div>
 
               {latestRun && (
-                <div className="pt-4 border-t border-gray-700">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-2">
+                <div className="mt-6 pt-6 border-t border-gray-800">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-3">
                       <span className="text-sm text-gray-400">Last Review:</span>
-                      <span className={`text-xs px-2 py-1 rounded ${statusConfig[latestRun.status]?.bg} ${statusConfig[latestRun.status]?.color}`}>
+                      <span className={`text-xs px-3 py-1.5 rounded-lg font-medium ${statusConfig[latestRun.status]?.bg} ${statusConfig[latestRun.status]?.color}`}>
                         {statusConfig[latestRun.status]?.label}
                       </span>
-                      <span className="text-xs text-gray-500">
+                      <span className="text-sm text-gray-500">
                         {new Date(latestRun.created_date).toLocaleString()}
                       </span>
                     </div>
                     {latestRun.model_used && (
-                      <span className="text-xs text-gray-500">
-                        Model: {latestRun.model_used}
+                      <span className="text-sm text-gray-500">
+                        Model: <span className="text-gray-300">{latestRun.model_used}</span>
                       </span>
                     )}
                   </div>
                   
                   {latestRun.summary && (
-                    <p className="text-sm text-gray-400 mb-4">{latestRun.summary}</p>
+                    <p className="text-sm text-gray-300 mb-6 p-4 bg-[#0d1117] rounded-xl border border-gray-800">{latestRun.summary}</p>
                   )}
 
                   {latestRun.status === 'completed' && (
                     <div className="grid grid-cols-3 gap-4">
-                      <Card className="bg-red-600/10 border-red-500/30">
-                        <CardContent className="p-4 text-center">
-                          <AlertCircle className="w-6 h-6 text-red-400 mx-auto mb-2" />
-                          <div className="text-2xl font-bold text-red-400">{issueCounts.critical}</div>
-                          <div className="text-xs text-gray-400">Critical</div>
-                        </CardContent>
-                      </Card>
-                      <Card className="bg-yellow-600/10 border-yellow-500/30">
-                        <CardContent className="p-4 text-center">
-                          <AlertCircle className="w-6 h-6 text-yellow-400 mx-auto mb-2" />
-                          <div className="text-2xl font-bold text-yellow-400">{issueCounts.major}</div>
-                          <div className="text-xs text-gray-400">Major</div>
-                        </CardContent>
-                      </Card>
-                      <Card className="bg-blue-600/10 border-blue-500/30">
-                        <CardContent className="p-4 text-center">
-                          <AlertCircle className="w-6 h-6 text-blue-400 mx-auto mb-2" />
-                          <div className="text-2xl font-bold text-blue-400">{issueCounts.minor}</div>
-                          <div className="text-xs text-gray-400">Minor</div>
-                        </CardContent>
-                      </Card>
+                      <div className="p-5 bg-[#0d1117] rounded-xl border border-red-500/30 text-center">
+                        <AlertCircle className="w-8 h-8 text-red-400 mx-auto mb-3" />
+                        <div className="text-3xl font-bold text-white mb-1">{issueCounts.critical}</div>
+                        <div className="text-sm text-red-400">Critical</div>
+                      </div>
+                      <div className="p-5 bg-[#0d1117] rounded-xl border border-yellow-500/30 text-center">
+                        <AlertCircle className="w-8 h-8 text-yellow-400 mx-auto mb-3" />
+                        <div className="text-3xl font-bold text-white mb-1">{issueCounts.major}</div>
+                        <div className="text-sm text-yellow-400">Major</div>
+                      </div>
+                      <div className="p-5 bg-[#0d1117] rounded-xl border border-blue-500/30 text-center">
+                        <AlertCircle className="w-8 h-8 text-blue-400 mx-auto mb-3" />
+                        <div className="text-3xl font-bold text-white mb-1">{issueCounts.minor}</div>
+                        <div className="text-sm text-blue-400">Minor</div>
+                      </div>
                     </div>
                   )}
                 </div>
               )}
             </>
           ) : (
-            <div className="text-center py-8 text-gray-400">
-              <Code2 className="w-12 h-12 mx-auto mb-3 opacity-50" />
-              <p className="text-sm mb-4">No repositories configured yet</p>
-              <Button onClick={() => setShowAddRepo(true)} className="bg-purple-600 hover:bg-purple-700">
+            <div className="text-center py-12">
+              <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center">
+                <Code2 className="w-8 h-8 text-purple-400" />
+              </div>
+              <p className="text-gray-300 mb-2">No repositories configured yet</p>
+              <p className="text-sm text-gray-500 mb-6">Connect a GitHub repository to start analyzing your code</p>
+              <Button onClick={() => setShowAddRepo(true)} className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 rounded-xl px-6">
                 <Plus className="w-4 h-4 mr-2" />
                 Add Your First Repository
               </Button>
             </div>
           )}
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
       {/* Issue List */}
       {latestRun?.status === 'completed' && activeRepoId && (
