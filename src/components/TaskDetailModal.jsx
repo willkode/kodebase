@@ -168,57 +168,6 @@ export function TaskDetailModal({ taskId, isOpen, onClose, onStatusChange, onOpe
                 </div>
               )}
 
-              {activeTab === 'prompt' && (
-                <div className="space-y-4">
-                  <div>
-                    <label className="text-sm font-medium text-gray-300 mb-2 block">Select Template</label>
-                    <Select value={selectedTemplateId || ''} onValueChange={setSelectedTemplateId}>
-                      <SelectTrigger className="bg-[#161b22] border-gray-700 rounded-xl h-11 text-white">
-                        <SelectValue placeholder="Choose a template..." />
-                      </SelectTrigger>
-                      <SelectContent className="bg-[#161b22] border-gray-700">
-                        {templates.map((tpl) => (
-                          <SelectItem key={tpl.id} value={tpl.id} className="text-white">
-                            {tpl.name}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  <Button
-                    onClick={handleGeneratePrompt}
-                    disabled={isGenerating || !selectedTemplateId}
-                    className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 rounded-xl h-11"
-                  >
-                    <Sparkles className="w-4 h-4 mr-2" />
-                    {isGenerating ? 'Generating...' : 'Generate Prompt'}
-                  </Button>
-
-                  {generatedPrompt && (
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <label className="text-sm font-medium text-gray-300">Generated Prompt</label>
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          onClick={handleCopy}
-                          className="text-gray-400 hover:text-white"
-                        >
-                          {copied ? <Check className="w-4 h-4 mr-1" /> : <Copy className="w-4 h-4 mr-1" />}
-                          {copied ? 'Copied' : 'Copy'}
-                        </Button>
-                      </div>
-                      <Textarea
-                        readOnly
-                        value={generatedPrompt}
-                        className="bg-[#161b22] border-gray-700 rounded-xl font-mono text-xs h-64 text-gray-300"
-                      />
-                    </div>
-                  )}
-                </div>
-              )}
-
               {activeTab === 'history' && (
                 <PromptHistoryPanel taskId={taskId} />
               )}
