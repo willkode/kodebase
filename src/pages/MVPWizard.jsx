@@ -1,57 +1,52 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
-import { useQuery, useMutation } from "@tanstack/react-query";
-import { useNavigate } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { ArrowRight, ArrowLeft, Check, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowLeft, Check, Sparkles, Wand2, Users, Target, Layers, GitBranch, Wrench, Shield, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Progress } from "@/components/ui/progress";
+import { motion, AnimatePresence } from "framer-motion";
 import toast from "react-hot-toast";
 
 const STEPS = [
-  'Vision', 'Audience', 'Jobs', 'Features', 'Journeys', 'Technical', 'Constraints', 'Review'
+  { key: 'vision', label: 'Vision', icon: Eye, gradient: 'from-blue-500 to-cyan-500' },
+  { key: 'audience', label: 'Audience', icon: Users, gradient: 'from-amber-500 to-orange-500' },
+  { key: 'jobs', label: 'Jobs', icon: Target, gradient: 'from-green-500 to-emerald-500' },
+  { key: 'features', label: 'Features', icon: Layers, gradient: 'from-purple-500 to-pink-500' },
+  { key: 'journeys', label: 'Journeys', icon: GitBranch, gradient: 'from-cyan-500 to-teal-500' },
+  { key: 'technical', label: 'Technical', icon: Wrench, gradient: 'from-red-500 to-rose-500' },
+  { key: 'constraints', label: 'Constraints', icon: Shield, gradient: 'from-indigo-500 to-purple-500' },
+  { key: 'review', label: 'Review', icon: Sparkles, gradient: 'from-purple-500 to-pink-500' }
 ];
 
 export default function MVPWizard() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const projectId = searchParams.get('projectId');
   const [currentStep, setCurrentStep] = useState(0);
   const [creating, setCreating] = useState(false);
   
   const [wizardData, setWizardData] = useState({
-    // Step 1: Vision
     projectName: '',
     oneLiner: '',
     vision: '',
-    
-    // Step 2: Audience
     primaryAudience: '',
     userTypes: [''],
     mainProblem: '',
-    
-    // Step 3: Jobs
     firstWeekOutcome: '',
     jobs: [''],
-    
-    // Step 4: Features
     mustHave: [''],
     shouldHave: [''],
     couldHave: [''],
-    
-    // Step 5: Journeys
     signupJourney: '',
     dailyWorkflow: '',
     adminFlows: [''],
-    
-    // Step 6: Technical
     authRequirements: '',
     rolesPermissions: '',
     integrations: [''],
     compliance: '',
-    
-    // Step 7: Constraints
     designPreferences: '',
     timeline: '',
     mustNots: ''
@@ -96,20 +91,19 @@ export default function MVPWizard() {
   const handleComplete = async () => {
     setCreating(true);
     try {
-      // Create project
       const project = await base44.entities.Project.create({
         workspace_id: user.workspace_id,
         name: wizardData.projectName,
         description: wizardData.oneLiner,
         app_type: 'web',
         target_platform: 'base44',
-        status: 'planning'
+        status: 'planning',
+        kind: 'mvp',
+        stage: 'idea'
       });
 
-      // Create MVP map items
       const mvpItems = [];
 
-      // Vision items
       mvpItems.push({
         project_id: project.id,
         type: 'problem',
@@ -128,7 +122,6 @@ export default function MVPWizard() {
         order_index: 1
       });
 
-      // Audience items
       mvpItems.push({
         project_id: project.id,
         type: 'audience',
@@ -158,7 +151,6 @@ export default function MVPWizard() {
         order_index: 10
       });
 
-      // Jobs / outcomes
       mvpItems.push({
         project_id: project.id,
         type: 'user_flow',
@@ -179,7 +171,6 @@ export default function MVPWizard() {
         });
       });
 
-      // Features
       wizardData.mustHave.filter(f => f.trim()).forEach((feature, idx) => {
         mvpItems.push({
           project_id: project.id,
@@ -213,7 +204,6 @@ export default function MVPWizard() {
         });
       });
 
-      // Journeys
       if (wizardData.signupJourney.trim()) {
         mvpItems.push({
           project_id: project.id,
@@ -247,7 +237,6 @@ export default function MVPWizard() {
         });
       });
 
-      // Technical requirements
       if (wizardData.authRequirements.trim()) {
         mvpItems.push({
           project_id: project.id,
@@ -292,7 +281,6 @@ export default function MVPWizard() {
         });
       }
 
-      // Constraints
       if (wizardData.designPreferences.trim()) {
         mvpItems.push({
           project_id: project.id,
@@ -326,10 +314,7 @@ export default function MVPWizard() {
         });
       }
 
-      // Bulk create MVP items
       await base44.entities.MVPMapItem.bulkCreate(mvpItems);
-
-      // Generate initial tasks
       await base44.functions.invoke('generateTasks', { project_id: project.id });
 
       toast.success('MVP created successfully!');
@@ -341,412 +326,413 @@ export default function MVPWizard() {
     }
   };
 
+  const currentStepData = STEPS[currentStep];
   const progress = ((currentStep + 1) / STEPS.length) * 100;
 
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 to-gray-800 text-white p-6">
-      <div className="max-w-4xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold mb-2 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-            MVP Wizard
-          </h1>
-          <p className="text-gray-400">Let's map out your MVP in 8 steps</p>
-        </div>
-
-        {/* Progress */}
-        <div className="mb-8">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-gray-400">Step {currentStep + 1} of {STEPS.length}</span>
-            <span className="text-sm font-medium">{STEPS[currentStep]}</span>
-          </div>
-          <Progress value={progress} className="h-2" />
-        </div>
-
-        {/* Step Content */}
-        <Card className="bg-gray-800/50 border-gray-700 mb-6">
-          <CardHeader>
-            <CardTitle className="text-2xl">{STEPS[currentStep]}</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            {/* Step 1: Vision */}
-            {currentStep === 0 && (
-              <>
-                <div>
-                  <label className="text-sm font-medium mb-2 block">What is the working name of your app?</label>
-                  <Input
-                    value={wizardData.projectName}
-                    onChange={(e) => updateField('projectName', e.target.value)}
-                    placeholder="e.g., TaskMaster Pro"
-                    className="bg-gray-900 border-gray-700"
-                  />
-                </div>
-                <div>
-                  <label className="text-sm font-medium mb-2 block">In one sentence, describe what your app does</label>
-                  <Input
-                    value={wizardData.oneLiner}
-                    onChange={(e) => updateField('oneLiner', e.target.value)}
-                    placeholder="e.g., Helps teams manage projects and track progress in real-time"
-                    className="bg-gray-900 border-gray-700"
-                  />
-                </div>
-                <div>
-                  <label className="text-sm font-medium mb-2 block">Describe the vision (3-5 sentences)</label>
-                  <Textarea
-                    value={wizardData.vision}
-                    onChange={(e) => updateField('vision', e.target.value)}
-                    placeholder="What does success look like?"
-                    className="bg-gray-900 border-gray-700 min-h-[120px]"
-                  />
-                </div>
-              </>
-            )}
-
-            {/* Step 2: Audience */}
-            {currentStep === 1 && (
-              <>
-                <div>
-                  <label className="text-sm font-medium mb-2 block">Who is your primary audience?</label>
-                  <Input
-                    value={wizardData.primaryAudience}
-                    onChange={(e) => updateField('primaryAudience', e.target.value)}
-                    placeholder="e.g., Solo founders, marketing teams, contractors"
-                    className="bg-gray-900 border-gray-700"
-                  />
-                </div>
-                <div>
-                  <label className="text-sm font-medium mb-2 block">List up to 3 user types or roles</label>
-                  {wizardData.userTypes.map((type, idx) => (
-                    <div key={idx} className="flex gap-2 mb-2">
-                      <Input
-                        value={type}
-                        onChange={(e) => updateArrayField('userTypes', idx, e.target.value)}
-                        placeholder={`User type ${idx + 1}`}
-                        className="bg-gray-900 border-gray-700"
-                      />
-                      {idx > 0 && (
-                        <Button variant="ghost" onClick={() => removeArrayItem('userTypes', idx)}>×</Button>
-                      )}
-                    </div>
-                  ))}
-                  {wizardData.userTypes.length < 3 && (
-                    <Button variant="outline" size="sm" onClick={() => addArrayItem('userTypes')} className="border-gray-600 text-white hover:bg-gray-700">
-                      + Add User Type
-                    </Button>
-                  )}
-                </div>
-                <div>
-                  <label className="text-sm font-medium mb-2 block">What main problem are they trying to solve?</label>
-                  <Textarea
-                    value={wizardData.mainProblem}
-                    onChange={(e) => updateField('mainProblem', e.target.value)}
-                    placeholder="Describe the problem..."
-                    className="bg-gray-900 border-gray-700"
-                  />
-                </div>
-              </>
-            )}
-
-            {/* Step 3: Jobs */}
-            {currentStep === 2 && (
-              <>
-                <div>
-                  <label className="text-sm font-medium mb-2 block">First-week outcome (main achievement)</label>
-                  <Textarea
-                    value={wizardData.firstWeekOutcome}
-                    onChange={(e) => updateField('firstWeekOutcome', e.target.value)}
-                    placeholder="What should users accomplish in their first week?"
-                    className="bg-gray-900 border-gray-700"
-                  />
-                </div>
-                <div>
-                  <label className="text-sm font-medium mb-2 block">List 3-5 key jobs users will do</label>
-                  <p className="text-xs text-gray-400 mb-2">e.g., "Create a project", "Invite teammates", "Track tasks"</p>
-                  {wizardData.jobs.map((job, idx) => (
-                    <div key={idx} className="flex gap-2 mb-2">
-                      <Input
-                        value={job}
-                        onChange={(e) => updateArrayField('jobs', idx, e.target.value)}
-                        placeholder={`Job ${idx + 1}`}
-                        className="bg-gray-900 border-gray-700"
-                      />
-                      {idx > 0 && (
-                        <Button variant="ghost" onClick={() => removeArrayItem('jobs', idx)}>×</Button>
-                      )}
-                    </div>
-                  ))}
-                  {wizardData.jobs.length < 5 && (
-                    <Button variant="outline" size="sm" onClick={() => addArrayItem('jobs')} className="border-gray-600 text-white hover:bg-gray-700">
-                      + Add Job
-                    </Button>
-                  )}
-                </div>
-              </>
-            )}
-
-            {/* Step 4: Features */}
-            {currentStep === 3 && (
-              <>
-                <div>
-                  <label className="text-sm font-medium mb-2 block text-red-400">Must-have features (required for launch)</label>
-                  {wizardData.mustHave.map((feature, idx) => (
-                    <div key={idx} className="flex gap-2 mb-2">
-                      <Input
-                        value={feature}
-                        onChange={(e) => updateArrayField('mustHave', idx, e.target.value)}
-                        placeholder={`Must-have feature ${idx + 1}`}
-                        className="bg-gray-900 border-gray-700"
-                      />
-                      {idx > 0 && (
-                        <Button variant="ghost" onClick={() => removeArrayItem('mustHave', idx)}>×</Button>
-                      )}
-                    </div>
-                  ))}
-                  <Button variant="outline" size="sm" onClick={() => addArrayItem('mustHave')} className="border-gray-600 text-white hover:bg-gray-700">
-                    + Add Must-Have
-                  </Button>
-                </div>
-                <div>
-                  <label className="text-sm font-medium mb-2 block text-yellow-400">Should-have features (important but not critical)</label>
-                  {wizardData.shouldHave.map((feature, idx) => (
-                    <div key={idx} className="flex gap-2 mb-2">
-                      <Input
-                        value={feature}
-                        onChange={(e) => updateArrayField('shouldHave', idx, e.target.value)}
-                        placeholder={`Should-have feature ${idx + 1}`}
-                        className="bg-gray-900 border-gray-700"
-                      />
-                      {idx > 0 && (
-                        <Button variant="ghost" onClick={() => removeArrayItem('shouldHave', idx)}>×</Button>
-                      )}
-                    </div>
-                  ))}
-                  <Button variant="outline" size="sm" onClick={() => addArrayItem('shouldHave')} className="border-gray-600 text-white hover:bg-gray-700">
-                    + Add Should-Have
-                  </Button>
-                </div>
-                <div>
-                  <label className="text-sm font-medium mb-2 block text-green-400">Could-have features (nice for later)</label>
-                  {wizardData.couldHave.map((feature, idx) => (
-                    <div key={idx} className="flex gap-2 mb-2">
-                      <Input
-                        value={feature}
-                        onChange={(e) => updateArrayField('couldHave', idx, e.target.value)}
-                        placeholder={`Could-have feature ${idx + 1}`}
-                        className="bg-gray-900 border-gray-700"
-                      />
-                      {idx > 0 && (
-                        <Button variant="ghost" onClick={() => removeArrayItem('couldHave', idx)}>×</Button>
-                      )}
-                    </div>
-                  ))}
-                  <Button variant="outline" size="sm" onClick={() => addArrayItem('couldHave')} className="border-gray-600 text-white hover:bg-gray-700">
-                    + Add Could-Have
-                  </Button>
-                </div>
-              </>
-            )}
-
-            {/* Step 5: Journeys */}
-            {currentStep === 4 && (
-              <>
-                <div>
-                  <label className="text-sm font-medium mb-2 block">Sign-up and first-use experience</label>
-                  <Textarea
-                    value={wizardData.signupJourney}
-                    onChange={(e) => updateField('signupJourney', e.target.value)}
-                    placeholder="How do users reach their 'aha moment'?"
-                    className="bg-gray-900 border-gray-700 min-h-[100px]"
-                  />
-                </div>
-                <div>
-                  <label className="text-sm font-medium mb-2 block">Core daily workflow</label>
-                  <Textarea
-                    value={wizardData.dailyWorkflow}
-                    onChange={(e) => updateField('dailyWorkflow', e.target.value)}
-                    placeholder="What steps does a typical user take in a session?"
-                    className="bg-gray-900 border-gray-700 min-h-[100px]"
-                  />
-                </div>
-                <div>
-                  <label className="text-sm font-medium mb-2 block">Admin or back-office flows (optional)</label>
-                  {wizardData.adminFlows.map((flow, idx) => (
-                    <div key={idx} className="flex gap-2 mb-2">
-                      <Input
-                        value={flow}
-                        onChange={(e) => updateArrayField('adminFlows', idx, e.target.value)}
-                        placeholder={`Admin flow ${idx + 1}`}
-                        className="bg-gray-900 border-gray-700"
-                      />
-                      {idx > 0 && (
-                        <Button variant="ghost" onClick={() => removeArrayItem('adminFlows', idx)}>×</Button>
-                      )}
-                    </div>
-                  ))}
-                  <Button variant="outline" size="sm" onClick={() => addArrayItem('adminFlows')} className="border-gray-600 text-white hover:bg-gray-700">
-                    + Add Admin Flow
-                  </Button>
-                </div>
-              </>
-            )}
-
-            {/* Step 6: Technical */}
-            {currentStep === 5 && (
-              <>
-                <div>
-                  <label className="text-sm font-medium mb-2 block">Authentication requirements</label>
-                  <Input
-                    value={wizardData.authRequirements}
-                    onChange={(e) => updateField('authRequirements', e.target.value)}
-                    placeholder="e.g., Social login, magic links, SSO"
-                    className="bg-gray-900 border-gray-700"
-                  />
-                </div>
-                <div>
-                  <label className="text-sm font-medium mb-2 block">Roles and permissions</label>
-                  <Input
-                    value={wizardData.rolesPermissions}
-                    onChange={(e) => updateField('rolesPermissions', e.target.value)}
-                    placeholder="e.g., Owner, admin, member, viewer"
-                    className="bg-gray-900 border-gray-700"
-                  />
-                </div>
-                <div>
-                  <label className="text-sm font-medium mb-2 block">External integrations</label>
-                  {wizardData.integrations.map((integration, idx) => (
-                    <div key={idx} className="flex gap-2 mb-2">
-                      <Input
-                        value={integration}
-                        onChange={(e) => updateArrayField('integrations', idx, e.target.value)}
-                        placeholder="e.g., Stripe, Twilio, Slack"
-                        className="bg-gray-900 border-gray-700"
-                      />
-                      {idx > 0 && (
-                        <Button variant="ghost" onClick={() => removeArrayItem('integrations', idx)}>×</Button>
-                      )}
-                    </div>
-                  ))}
-                  <Button variant="outline" size="sm" onClick={() => addArrayItem('integrations')} className="border-gray-600 text-white hover:bg-gray-700">
-                    + Add Integration
-                  </Button>
-                </div>
-                <div>
-                  <label className="text-sm font-medium mb-2 block">Compliance and data requirements (optional)</label>
-                  <Textarea
-                    value={wizardData.compliance}
-                    onChange={(e) => updateField('compliance', e.target.value)}
-                    placeholder="e.g., Audit logs, data retention, regional storage"
-                    className="bg-gray-900 border-gray-700"
-                  />
-                </div>
-              </>
-            )}
-
-            {/* Step 7: Constraints */}
-            {currentStep === 6 && (
-              <>
-                <div>
-                  <label className="text-sm font-medium mb-2 block">Design and brand preferences</label>
-                  <Textarea
-                    value={wizardData.designPreferences}
-                    onChange={(e) => updateField('designPreferences', e.target.value)}
-                    placeholder="e.g., Dark mode, minimalist, specific colors"
-                    className="bg-gray-900 border-gray-700"
-                  />
-                </div>
-                <div>
-                  <label className="text-sm font-medium mb-2 block">Timeline constraints</label>
-                  <Input
-                    value={wizardData.timeline}
-                    onChange={(e) => updateField('timeline', e.target.value)}
-                    placeholder="e.g., Launch in 2 weeks, 30 days, 90 days"
-                    className="bg-gray-900 border-gray-700"
-                  />
-                </div>
-                <div>
-                  <label className="text-sm font-medium mb-2 block">Hard constraints / must nots</label>
-                  <Textarea
-                    value={wizardData.mustNots}
-                    onChange={(e) => updateField('mustNots', e.target.value)}
-                    placeholder="Things the app should NOT do or include"
-                    className="bg-gray-900 border-gray-700"
-                  />
-                </div>
-              </>
-            )}
-
-            {/* Step 8: Review */}
-            {currentStep === 7 && (
-              <div className="space-y-4">
-                <div className="p-4 bg-blue-600/10 border border-blue-500/30 rounded-lg">
-                  <h3 className="font-semibold mb-2">Project Summary</h3>
-                  <p className="text-sm text-gray-300 mb-1"><strong>Name:</strong> {wizardData.projectName}</p>
-                  <p className="text-sm text-gray-300"><strong>Description:</strong> {wizardData.oneLiner}</p>
-                </div>
-                
-                <div className="grid grid-cols-3 gap-4">
-                  <div className="p-4 bg-gray-900/50 rounded-lg border border-gray-700">
-                    <div className="text-2xl font-bold text-red-400">
-                      {wizardData.mustHave.filter(f => f.trim()).length}
-                    </div>
-                    <div className="text-sm text-gray-400">Must-Have Features</div>
-                  </div>
-                  <div className="p-4 bg-gray-900/50 rounded-lg border border-gray-700">
-                    <div className="text-2xl font-bold text-yellow-400">
-                      {wizardData.shouldHave.filter(f => f.trim()).length}
-                    </div>
-                    <div className="text-sm text-gray-400">Should-Have Features</div>
-                  </div>
-                  <div className="p-4 bg-gray-900/50 rounded-lg border border-gray-700">
-                    <div className="text-2xl font-bold text-green-400">
-                      {wizardData.jobs.filter(j => j.trim()).length}
-                    </div>
-                    <div className="text-sm text-gray-400">Key Jobs</div>
-                  </div>
-                </div>
-
-                <div className="p-4 bg-purple-600/10 border border-purple-500/30 rounded-lg">
-                  <h4 className="font-semibold mb-2 flex items-center gap-2">
-                    <Sparkles className="w-4 h-4" />
-                    Ready to Generate
-                  </h4>
-                  <p className="text-sm text-gray-300">
-                    We'll create your project with all MVP items and generate initial tasks for must-have features.
-                  </p>
-                </div>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
-        {/* Navigation */}
-        {/* No white background buttons - use dark styling for outline variant */}
-        <div className="flex items-center justify-between">
-          <Button
-            variant="outline"
-            onClick={handleBack}
-            disabled={currentStep === 0}
-            className="border-gray-600 text-white hover:bg-gray-700 disabled:opacity-50"
-          >
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back
-          </Button>
-
-          {currentStep < STEPS.length - 1 ? (
-            <Button onClick={handleNext} className="bg-blue-600 hover:bg-blue-700">
-              Next
-              <ArrowRight className="w-4 h-4 ml-2" />
-            </Button>
-          ) : (
-            <Button
-              onClick={handleComplete}
-              disabled={creating || !wizardData.projectName.trim()}
-              className="bg-purple-600 hover:bg-purple-700"
+  const renderArrayInputs = (field, placeholder, maxItems = 5) => (
+    <div className="space-y-3">
+      {wizardData[field].map((item, idx) => (
+        <div key={idx} className="flex gap-3">
+          <Input
+            value={item}
+            onChange={(e) => updateArrayField(field, idx, e.target.value)}
+            placeholder={`${placeholder} ${idx + 1}`}
+            className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 h-12 rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+          />
+          {idx > 0 && (
+            <Button 
+              variant="ghost" 
+              onClick={() => removeArrayItem(field, idx)}
+              className="h-12 w-12 text-gray-500 hover:text-red-400 hover:bg-red-500/10"
             >
-              <Check className="w-4 h-4 mr-2" />
-              {creating ? 'Creating...' : 'Create MVP'}
+              ×
             </Button>
           )}
         </div>
+      ))}
+      {wizardData[field].length < maxItems && (
+        <Button 
+          variant="outline" 
+          size="sm" 
+          onClick={() => addArrayItem(field)} 
+          className="border-gray-700 text-gray-300 hover:bg-white/5 hover:border-gray-600 bg-transparent rounded-lg"
+        >
+          + Add More
+        </Button>
+      )}
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-[#0a0e17] text-white">
+      {/* Hero Header */}
+      <div className="relative overflow-hidden border-b border-gray-800/50">
+        <div className="absolute inset-0">
+          <div className={`absolute top-0 left-1/4 w-96 h-96 bg-gradient-to-br ${currentStepData.gradient} opacity-10 rounded-full blur-3xl`} />
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-pink-600/10 rounded-full blur-3xl" />
+        </div>
+        
+        <div className="relative max-w-4xl mx-auto px-6 py-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="flex items-center gap-4 mb-6">
+              <div className={`p-3 bg-gradient-to-br ${currentStepData.gradient} rounded-xl`}>
+                <Wand2 className="w-7 h-7 text-white" />
+              </div>
+              <div>
+                <h1 className="text-3xl font-bold text-white">MVP Wizard</h1>
+                <p className="text-gray-400">Map out your MVP in 8 guided steps</p>
+              </div>
+            </div>
+
+            {/* Step Progress */}
+            <div className="flex items-center gap-2 overflow-x-auto pb-2">
+              {STEPS.map((step, idx) => {
+                const Icon = step.icon;
+                const isActive = idx === currentStep;
+                const isCompleted = idx < currentStep;
+                
+                return (
+                  <button
+                    key={step.key}
+                    onClick={() => setCurrentStep(idx)}
+                    className={`flex items-center gap-2 px-4 py-2 rounded-xl transition-all whitespace-nowrap ${
+                      isActive 
+                        ? `bg-gradient-to-r ${step.gradient} text-white` 
+                        : isCompleted
+                          ? 'bg-green-500/20 text-green-400 border border-green-500/30'
+                          : 'bg-[#161b22] text-gray-400 border border-gray-800 hover:border-gray-700'
+                    }`}
+                  >
+                    <Icon className="w-4 h-4" />
+                    <span className="text-sm font-medium">{step.label}</span>
+                    {isCompleted && <Check className="w-4 h-4" />}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Progress Bar */}
+            <div className="mt-4">
+              <div className="flex items-center justify-between text-xs mb-2">
+                <span className="text-gray-500">Step {currentStep + 1} of {STEPS.length}</span>
+                <span className="text-gray-400">{Math.round(progress)}% Complete</span>
+              </div>
+              <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                <motion.div 
+                  className={`h-full bg-gradient-to-r ${currentStepData.gradient}`}
+                  initial={{ width: 0 }}
+                  animate={{ width: `${progress}%` }}
+                  transition={{ duration: 0.3 }}
+                />
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+
+      <div className="max-w-4xl mx-auto px-6 py-8">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentStep}
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+            transition={{ duration: 0.3 }}
+          >
+            {/* Step Content Card */}
+            <div className="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden mb-8">
+              {/* Step Header */}
+              <div className={`h-1 bg-gradient-to-r ${currentStepData.gradient}`} />
+              <div className="p-8">
+                <div className="flex items-center gap-3 mb-8">
+                  <div className={`p-2 rounded-lg bg-gradient-to-br ${currentStepData.gradient}`}>
+                    <currentStepData.icon className="w-5 h-5 text-white" />
+                  </div>
+                  <h2 className="text-2xl font-bold text-white">{currentStepData.label}</h2>
+                </div>
+
+                <div className="space-y-6">
+                  {/* Step 1: Vision */}
+                  {currentStep === 0 && (
+                    <>
+                      <div>
+                        <label className="text-sm font-medium mb-3 block text-gray-300">What is the working name of your app?</label>
+                        <Input
+                          value={wizardData.projectName}
+                          onChange={(e) => updateField('projectName', e.target.value)}
+                          placeholder="e.g., TaskMaster Pro"
+                          className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 h-12 rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-sm font-medium mb-3 block text-gray-300">In one sentence, describe what your app does</label>
+                        <Input
+                          value={wizardData.oneLiner}
+                          onChange={(e) => updateField('oneLiner', e.target.value)}
+                          placeholder="e.g., Helps teams manage projects and track progress in real-time"
+                          className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 h-12 rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-sm font-medium mb-3 block text-gray-300">Describe the vision (3-5 sentences)</label>
+                        <Textarea
+                          value={wizardData.vision}
+                          onChange={(e) => updateField('vision', e.target.value)}
+                          placeholder="What does success look like? Paint the picture of your product's future..."
+                          className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 min-h-[140px] rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+                        />
+                      </div>
+                    </>
+                  )}
+
+                  {/* Step 2: Audience */}
+                  {currentStep === 1 && (
+                    <>
+                      <div>
+                        <label className="text-sm font-medium mb-3 block text-gray-300">Who is your primary audience?</label>
+                        <Input
+                          value={wizardData.primaryAudience}
+                          onChange={(e) => updateField('primaryAudience', e.target.value)}
+                          placeholder="e.g., Solo founders, marketing teams, contractors"
+                          className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 h-12 rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-sm font-medium mb-3 block text-gray-300">List up to 3 user types or roles</label>
+                        {renderArrayInputs('userTypes', 'User type', 3)}
+                      </div>
+                      <div>
+                        <label className="text-sm font-medium mb-3 block text-gray-300">What main problem are they trying to solve?</label>
+                        <Textarea
+                          value={wizardData.mainProblem}
+                          onChange={(e) => updateField('mainProblem', e.target.value)}
+                          placeholder="Describe the core pain point your product addresses..."
+                          className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 min-h-[100px] rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+                        />
+                      </div>
+                    </>
+                  )}
+
+                  {/* Step 3: Jobs */}
+                  {currentStep === 2 && (
+                    <>
+                      <div>
+                        <label className="text-sm font-medium mb-3 block text-gray-300">First-week outcome (main achievement)</label>
+                        <Textarea
+                          value={wizardData.firstWeekOutcome}
+                          onChange={(e) => updateField('firstWeekOutcome', e.target.value)}
+                          placeholder="What should users accomplish in their first week?"
+                          className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 min-h-[100px] rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-sm font-medium mb-3 block text-gray-300">List 3-5 key jobs users will do</label>
+                        <p className="text-xs text-gray-500 mb-3">e.g., "Create a project", "Invite teammates", "Track tasks"</p>
+                        {renderArrayInputs('jobs', 'Job', 5)}
+                      </div>
+                    </>
+                  )}
+
+                  {/* Step 4: Features */}
+                  {currentStep === 3 && (
+                    <>
+                      <div>
+                        <label className="text-sm font-medium mb-3 block text-red-400">Must-have features (required for launch)</label>
+                        {renderArrayInputs('mustHave', 'Must-have feature', 10)}
+                      </div>
+                      <div>
+                        <label className="text-sm font-medium mb-3 block text-yellow-400">Should-have features (important but not critical)</label>
+                        {renderArrayInputs('shouldHave', 'Should-have feature', 10)}
+                      </div>
+                      <div>
+                        <label className="text-sm font-medium mb-3 block text-green-400">Could-have features (nice for later)</label>
+                        {renderArrayInputs('couldHave', 'Could-have feature', 10)}
+                      </div>
+                    </>
+                  )}
+
+                  {/* Step 5: Journeys */}
+                  {currentStep === 4 && (
+                    <>
+                      <div>
+                        <label className="text-sm font-medium mb-3 block text-gray-300">Sign-up and first-use experience</label>
+                        <Textarea
+                          value={wizardData.signupJourney}
+                          onChange={(e) => updateField('signupJourney', e.target.value)}
+                          placeholder="How do users reach their 'aha moment'?"
+                          className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 min-h-[100px] rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-sm font-medium mb-3 block text-gray-300">Core daily workflow</label>
+                        <Textarea
+                          value={wizardData.dailyWorkflow}
+                          onChange={(e) => updateField('dailyWorkflow', e.target.value)}
+                          placeholder="What steps does a typical user take in a session?"
+                          className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 min-h-[100px] rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-sm font-medium mb-3 block text-gray-300">Admin or back-office flows (optional)</label>
+                        {renderArrayInputs('adminFlows', 'Admin flow', 5)}
+                      </div>
+                    </>
+                  )}
+
+                  {/* Step 6: Technical */}
+                  {currentStep === 5 && (
+                    <>
+                      <div>
+                        <label className="text-sm font-medium mb-3 block text-gray-300">Authentication requirements</label>
+                        <Input
+                          value={wizardData.authRequirements}
+                          onChange={(e) => updateField('authRequirements', e.target.value)}
+                          placeholder="e.g., Social login, magic links, SSO"
+                          className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 h-12 rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-sm font-medium mb-3 block text-gray-300">Roles and permissions</label>
+                        <Input
+                          value={wizardData.rolesPermissions}
+                          onChange={(e) => updateField('rolesPermissions', e.target.value)}
+                          placeholder="e.g., Owner, admin, member, viewer"
+                          className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 h-12 rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-sm font-medium mb-3 block text-gray-300">External integrations</label>
+                        {renderArrayInputs('integrations', 'Integration (e.g., Stripe, Twilio)', 5)}
+                      </div>
+                      <div>
+                        <label className="text-sm font-medium mb-3 block text-gray-300">Compliance and data requirements (optional)</label>
+                        <Textarea
+                          value={wizardData.compliance}
+                          onChange={(e) => updateField('compliance', e.target.value)}
+                          placeholder="e.g., Audit logs, data retention, regional storage"
+                          className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 min-h-[80px] rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+                        />
+                      </div>
+                    </>
+                  )}
+
+                  {/* Step 7: Constraints */}
+                  {currentStep === 6 && (
+                    <>
+                      <div>
+                        <label className="text-sm font-medium mb-3 block text-gray-300">Design and brand preferences</label>
+                        <Textarea
+                          value={wizardData.designPreferences}
+                          onChange={(e) => updateField('designPreferences', e.target.value)}
+                          placeholder="e.g., Dark mode, minimalist, specific colors or styles"
+                          className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 min-h-[80px] rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-sm font-medium mb-3 block text-gray-300">Timeline constraints</label>
+                        <Input
+                          value={wizardData.timeline}
+                          onChange={(e) => updateField('timeline', e.target.value)}
+                          placeholder="e.g., Launch in 2 weeks, 30 days, 90 days"
+                          className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 h-12 rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-sm font-medium mb-3 block text-gray-300">Hard constraints / must nots</label>
+                        <Textarea
+                          value={wizardData.mustNots}
+                          onChange={(e) => updateField('mustNots', e.target.value)}
+                          placeholder="Things the app should NOT do or include"
+                          className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 min-h-[80px] rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+                        />
+                      </div>
+                    </>
+                  )}
+
+                  {/* Step 8: Review */}
+                  {currentStep === 7 && (
+                    <div className="space-y-6">
+                      <div className="p-6 bg-gradient-to-r from-blue-500/10 to-cyan-500/10 border border-blue-500/30 rounded-xl">
+                        <h3 className="font-semibold text-white mb-3">Project Summary</h3>
+                        <div className="space-y-2">
+                          <p className="text-gray-300"><span className="text-gray-500">Name:</span> {wizardData.projectName || 'Not set'}</p>
+                          <p className="text-gray-300"><span className="text-gray-500">Description:</span> {wizardData.oneLiner || 'Not set'}</p>
+                        </div>
+                      </div>
+                      
+                      <div className="grid grid-cols-3 gap-4">
+                        <div className="p-5 bg-[#0d1117] rounded-xl border border-gray-800">
+                          <div className="text-3xl font-bold text-red-400">
+                            {wizardData.mustHave.filter(f => f.trim()).length}
+                          </div>
+                          <div className="text-sm text-gray-500">Must-Have Features</div>
+                        </div>
+                        <div className="p-5 bg-[#0d1117] rounded-xl border border-gray-800">
+                          <div className="text-3xl font-bold text-yellow-400">
+                            {wizardData.shouldHave.filter(f => f.trim()).length}
+                          </div>
+                          <div className="text-sm text-gray-500">Should-Have Features</div>
+                        </div>
+                        <div className="p-5 bg-[#0d1117] rounded-xl border border-gray-800">
+                          <div className="text-3xl font-bold text-green-400">
+                            {wizardData.jobs.filter(j => j.trim()).length}
+                          </div>
+                          <div className="text-sm text-gray-500">Key Jobs</div>
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/30 rounded-xl">
+                        <h4 className="font-semibold mb-2 flex items-center gap-2 text-white">
+                          <Sparkles className="w-5 h-5 text-purple-400" />
+                          Ready to Generate
+                        </h4>
+                        <p className="text-gray-400">
+                          We'll create your project with all MVP items and generate initial tasks for must-have features.
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Navigation */}
+            <div className="flex items-center justify-between">
+              <Button
+                variant="outline"
+                onClick={handleBack}
+                disabled={currentStep === 0}
+                className="border-gray-700 text-gray-300 hover:bg-white/5 hover:text-white hover:border-gray-600 bg-transparent px-6 py-5 rounded-xl disabled:opacity-40"
+              >
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back
+              </Button>
+
+              {currentStep < STEPS.length - 1 ? (
+                <Button 
+                  onClick={handleNext} 
+                  className={`bg-gradient-to-r ${currentStepData.gradient} hover:opacity-90 text-white px-6 py-5 rounded-xl shadow-lg`}
+                >
+                  Next
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              ) : (
+                <Button
+                  onClick={handleComplete}
+                  disabled={creating || !wizardData.projectName.trim()}
+                  className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-5 rounded-xl shadow-lg shadow-purple-500/20 disabled:opacity-50"
+                >
+                  <Sparkles className="w-4 h-4 mr-2" />
+                  {creating ? 'Creating...' : 'Create MVP'}
+                </Button>
+              )}
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </div>
   );
