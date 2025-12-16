@@ -380,7 +380,8 @@ export default function MVPMap() {
           )}
         </AnimatePresence>
 
-        {/* Item Categories */}
+        {/* Item Categories - List View */}
+        {viewMode === 'list' && (
         <div className="space-y-4">
           {groupedItems.map((group, idx) => {
             const isExpanded = expandedType === group.value;
