@@ -111,7 +111,9 @@ export function CodeReviewTab({ projectId, workspaceId }) {
 
   const repos = summary?.repos || [];
   const latestRun = summary?.latest_run;
+  const urlScanRun = summary?.url_scan_run;
   const issueCounts = summary?.issue_counts || { critical: 0, major: 0, minor: 0, total: 0 };
+  const urlScanIssueCounts = summary?.url_scan_issue_counts || { critical: 0, major: 0, minor: 0, total: 0 };
   const categoryCounts = summary?.category_counts || {};
 
   const activeRepoId = selectedRepoId || repos[0]?.id;
