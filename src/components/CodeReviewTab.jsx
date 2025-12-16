@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Play, Plus, AlertCircle, CheckCircle2, Clock, Code2, Bug, Zap, Shield, Package, Settings, GitBranch, Globe, Loader2 } from "lucide-react";
+import { Play, Plus, AlertCircle, CheckCircle2, Clock, Code2, Bug, Zap, Shield, Package, Settings, GitBranch, Globe, Loader2, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { CodeReviewIssueList } from "@/components/CodeReviewIssueList";
 import { CodeReviewSettings } from "@/components/CodeReviewSettings";
 import { CICDIntegrationPanel } from "@/components/CICDIntegrationPanel";
+import { CodeReviewDashboard } from "@/components/CodeReviewDashboard";
 import toast from "react-hot-toast";
 
 export function CodeReviewTab({ projectId, workspaceId }) {
@@ -21,6 +22,7 @@ export function CodeReviewTab({ projectId, workspaceId }) {
   const [newUrl, setNewUrl] = useState('');
   const [selectedRepoId, setSelectedRepoId] = useState(null);
   const [scanningUrlId, setScanningUrlId] = useState(null);
+  const [activeTab, setActiveTab] = useState('review');
   const queryClient = useQueryClient();
 
   const { data: summary, isLoading } = useQuery({
@@ -160,6 +162,38 @@ export function CodeReviewTab({ projectId, workspaceId }) {
 
   return (
     <div className="space-y-6">
+      {/* Tab Navigation */}
+      <div className="flex gap-1 p-1 bg-[#161b22] rounded-xl w-fit border border-gray-800">
+        <button
+          onClick={() => setActiveTab('review')}
+          className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 ${
+            activeTab === 'review'
+              ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg'
+              : 'text-gray-400 hover:text-white hover:bg-white/5'
+          }`}
+        >
+          <Bug className="w-4 h-4" />
+          Code Review
+        </button>
+        <button
+          onClick={() => setActiveTab('dashboard')}
+          className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 ${
+            activeTab === 'dashboard'
+              ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg'
+              : 'text-gray-400 hover:text-white hover:bg-white/5'
+          }`}
+        >
+          <BarChart3 className="w-4 h-4" />
+          Dashboard
+        </button>
+      </div>
+
+      {activeTab === 'dashboard' && (
+        <CodeReviewDashboard projectId={projectId} />
+      )}
+
+      {activeTab === 'review' && (
+      <>
       {/* Header & Controls */}
       <div className="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden">
         {/* Gradient top bar */}
