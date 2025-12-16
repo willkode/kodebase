@@ -465,7 +465,7 @@ export default function ProjectOverview() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
           >
-            <CodeReviewTab projectId={projectId} />
+            <CodeReviewTab projectId={projectId} workspaceId={project?.workspace_id} />
           </motion.div>
         )}
       </div>
