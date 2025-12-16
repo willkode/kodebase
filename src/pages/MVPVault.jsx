@@ -57,9 +57,31 @@ export default function MVPVault() {
       return;
     }
 
+    // Check if user has workspace_id, if not create one
+    let workspaceId = user?.workspace_id;
+    
+    if (!workspaceId) {
+      try {
+        // Create a default workspace for the user
+        const workspace = await base44.entities.Workspace.create({
+          name: 'My Workspace',
+          owner_id: user.id,
+        });
+        workspaceId = workspace.id;
+        
+        // Update user with workspace_id
+        await base44.auth.updateMe({ workspace_id: workspaceId });
+        queryClient.invalidateQueries(['user']);
+      } catch (error) {
+        console.error('Failed to create workspace:', error);
+        toast.error('Failed to create workspace');
+        return;
+      }
+    }
+
     try {
       const newProject = await base44.entities.Project.create({
-        workspace_id: user.workspace_id,
+        workspace_id: workspaceId,
         name: newMvpName,
         description: newMvpDescription || null,
         status: 'planning',
@@ -75,6 +97,7 @@ export default function MVPVault() {
       setNewMvpDescription('');
       queryClient.invalidateQueries(['mvp-vault']);
     } catch (error) {
+      console.error('Failed to create MVP:', error);
       toast.error('Failed to create MVP');
     }
   };
