@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSearchParams, Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Plus, Trash2, ArrowLeft, Sparkles, ChevronDown, ChevronRight, Layers, Target, Users, AlertTriangle, Wrench, Gift, Map } from "lucide-react";
+import { Plus, Trash2, ArrowLeft, Sparkles, ChevronDown, ChevronRight, Layers, Target, Users, AlertTriangle, Wrench, Gift, Map, Wand2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
