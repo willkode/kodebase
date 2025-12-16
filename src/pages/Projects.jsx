@@ -110,30 +110,30 @@ export default function Projects() {
             </DialogTrigger>
             <DialogContent className="bg-gray-800 border-gray-700 text-white">
               <DialogHeader>
-                <DialogTitle className="text-white">{editingProject ? 'Edit Project' : 'Create New Project'}</DialogTitle>
+                <DialogTitle>{editingProject ? 'Edit Project' : 'Create New Project'}</DialogTitle>
               </DialogHeader>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="text-sm font-medium mb-2 block text-white">Project Name</label>
+                  <label className="text-sm font-medium mb-2 block">Project Name</label>
                   <Input
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="My Awesome App"
                     required
-                    className="bg-gray-900 border-gray-700 text-white placeholder-gray-400"
+                    className="bg-gray-900 border-gray-700"
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium mb-2 block text-white">Description</label>
+                  <label className="text-sm font-medium mb-2 block">Description</label>
                   <Textarea
                     value={formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                     placeholder="What does this project do?"
-                    className="bg-gray-900 border-gray-700 text-white placeholder-gray-400"
+                    className="bg-gray-900 border-gray-700"
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium mb-2 block text-white">App Type</label>
+                  <label className="text-sm font-medium mb-2 block">App Type</label>
                   <Select value={formData.app_type} onValueChange={(value) => setFormData({ ...formData, app_type: value })}>
                     <SelectTrigger className="bg-gray-900 border-gray-700">
                       <SelectValue />
@@ -148,7 +148,7 @@ export default function Projects() {
                   </Select>
                 </div>
                 <div>
-                  <label className="text-sm font-medium mb-2 block text-white">Target Platform</label>
+                  <label className="text-sm font-medium mb-2 block">Target Platform</label>
                   <Select value={formData.target_platform} onValueChange={(value) => setFormData({ ...formData, target_platform: value })}>
                     <SelectTrigger className="bg-gray-900 border-gray-700">
                       <SelectValue />
@@ -165,7 +165,7 @@ export default function Projects() {
                   </Select>
                 </div>
                 <div>
-                  <label className="text-sm font-medium mb-2 block text-white">Status</label>
+                  <label className="text-sm font-medium mb-2 block">Status</label>
                   <Select value={formData.status} onValueChange={(value) => setFormData({ ...formData, status: value })}>
                     <SelectTrigger className="bg-gray-900 border-gray-700">
                       <SelectValue />
@@ -179,7 +179,7 @@ export default function Projects() {
                   </Select>
                 </div>
                 <div className="flex justify-end gap-2">
-                  <Button type="button" variant="outline" className="border-gray-600 text-white hover:bg-gray-700 bg-gray-800" onClick={() => setDialogOpen(false)}>
+                  <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
                     Cancel
                   </Button>
                   <Button type="submit" className="bg-blue-600 hover:bg-blue-700">
@@ -230,7 +230,7 @@ export default function Projects() {
                   </span>
                 </div>
                 <Link to={createPageUrl('ProjectOverview') + `?id=${project.id}`}>
-                  <Button variant="outline" size="sm" className="w-full border-gray-600 text-white hover:bg-gray-700 bg-gray-800">
+                  <Button variant="outline" size="sm" className="w-full">
                     View Details
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>

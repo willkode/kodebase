@@ -157,7 +157,7 @@ export default function AdminSEO() {
                   variant="outline"
                   size="sm"
                   onClick={() => openCreateModal(page)}
-                  className="border-yellow-500/50 text-yellow-400 hover:bg-yellow-500/10 bg-gray-900"
+                  className="border-yellow-500/50 text-yellow-400 hover:bg-yellow-500/10 bg-transparent"
                 >
                   <Plus className="w-4 h-4 mr-1" />
                   {page.name}
@@ -326,7 +326,7 @@ export default function AdminSEO() {
               </div>
 
               <div className="flex justify-end gap-3 pt-4">
-                <Button type="button" variant="outline" onClick={closeModal} className="border-gray-600 text-white hover:bg-gray-700 bg-gray-800">
+                <Button type="button" variant="outline" onClick={closeModal} className="border-gray-700">
                   Cancel
                 </Button>
                 <Button type="submit" className="bg-red-600 hover:bg-red-700">

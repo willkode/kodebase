@@ -314,7 +314,7 @@ export default function AdminEvents() {
               </div>
 
               <div className="flex justify-end gap-3 pt-4">
-                <Button type="button" variant="outline" onClick={closeModal} className="border-gray-600 text-white hover:bg-gray-700 bg-gray-800">
+                <Button type="button" variant="outline" onClick={closeModal} className="border-gray-700 text-gray-300 hover:bg-gray-800">
                   Cancel
                 </Button>
                 <Button type="submit" className="bg-red-600 hover:bg-red-700 text-white">

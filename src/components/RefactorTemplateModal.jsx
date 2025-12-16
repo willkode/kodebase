@@ -339,7 +339,7 @@ export function RefactorTemplateModal({ templateId, onClose, onUpdated }) {
 
         {/* Footer */}
         <div className="px-6 py-4 border-t border-gray-700 flex justify-end">
-          <Button variant="outline" className="border-gray-600 text-white hover:bg-gray-700 bg-gray-800" onClick={onClose}>
+          <Button variant="outline" onClick={onClose}>
             Close
           </Button>
         </div>
