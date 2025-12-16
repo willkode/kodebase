@@ -68,45 +68,45 @@ export default function CodeQualityReviewerLP() {
             <h2 className="text-4xl font-bold mb-6 text-center text-white">
               Real code reviews, not just "looks good"
             </h2>
-            <Card className="bg-gray-800/50 border-gray-700">
+            <Card className="bg-gray-800/80 border-gray-700">
               <CardContent className="p-8">
                 <p className="text-lg text-gray-300 mb-6">
                   Code Quality Reviewer scans your repository and gives you a focused breakdown of what actually needs attention:
                 </p>
                 <div className="grid md:grid-cols-2 gap-4">
-                  <div className="flex items-start gap-3 p-4 bg-red-900/10 border border-red-500/30 rounded-lg">
+                  <div className="flex items-start gap-3 p-4 bg-red-900/20 border border-red-500/30 rounded-lg">
                     <Shield className="w-5 h-5 text-red-400 mt-1 flex-shrink-0" />
                     <div>
-                      <p className="font-medium mb-1">Security risks</p>
-                      <p className="text-sm text-gray-400">Unsafe patterns and vulnerabilities</p>
+                      <p className="font-medium mb-1 text-white">Security risks</p>
+                      <p className="text-sm text-gray-300">Unsafe patterns and vulnerabilities</p>
                     </div>
                   </div>
-                  <div className="flex items-start gap-3 p-4 bg-orange-900/10 border border-orange-500/30 rounded-lg">
+                  <div className="flex items-start gap-3 p-4 bg-orange-900/20 border border-orange-500/30 rounded-lg">
                     <Zap className="w-5 h-5 text-orange-400 mt-1 flex-shrink-0" />
                     <div>
-                      <p className="font-medium mb-1">Performance bottlenecks</p>
-                      <p className="text-sm text-gray-400">Inefficiencies and slow patterns</p>
+                      <p className="font-medium mb-1 text-white">Performance bottlenecks</p>
+                      <p className="text-sm text-gray-300">Inefficiencies and slow patterns</p>
                     </div>
                   </div>
-                  <div className="flex items-start gap-3 p-4 bg-blue-900/10 border border-blue-500/30 rounded-lg">
+                  <div className="flex items-start gap-3 p-4 bg-blue-900/20 border border-blue-500/30 rounded-lg">
                     <Target className="w-5 h-5 text-blue-400 mt-1 flex-shrink-0" />
                     <div>
-                      <p className="font-medium mb-1">Architecture smells</p>
-                      <p className="text-sm text-gray-400">Tight coupling and design issues</p>
+                      <p className="font-medium mb-1 text-white">Architecture smells</p>
+                      <p className="text-sm text-gray-300">Tight coupling and design issues</p>
                     </div>
                   </div>
-                  <div className="flex items-start gap-3 p-4 bg-green-900/10 border border-green-500/30 rounded-lg">
+                  <div className="flex items-start gap-3 p-4 bg-green-900/20 border border-green-500/30 rounded-lg">
                     <CheckSquare className="w-5 h-5 text-green-400 mt-1 flex-shrink-0" />
                     <div>
-                      <p className="font-medium mb-1">Testing gaps</p>
-                      <p className="text-sm text-gray-400">Missing coverage and fragile paths</p>
+                      <p className="font-medium mb-1 text-white">Testing gaps</p>
+                      <p className="text-sm text-gray-300">Missing coverage and fragile paths</p>
                     </div>
                   </div>
-                  <div className="flex items-start gap-3 p-4 bg-purple-900/10 border border-purple-500/30 rounded-lg">
+                  <div className="flex items-start gap-3 p-4 bg-purple-900/20 border border-purple-500/30 rounded-lg">
                     <Code className="w-5 h-5 text-purple-400 mt-1 flex-shrink-0" />
                     <div>
-                      <p className="font-medium mb-1">Style problems</p>
-                      <p className="text-sm text-gray-400">Readability and consistency issues</p>
+                      <p className="font-medium mb-1 text-white">Style problems</p>
+                      <p className="text-sm text-gray-300">Readability and consistency issues</p>
                     </div>
                   </div>
                 </div>
@@ -384,39 +384,39 @@ export default function CodeQualityReviewerLP() {
                 Code quality that plugs into your build, not just your guilt
               </h2>
             </div>
-            <Card className="bg-gray-800/50 border-gray-700">
+            <Card className="bg-gray-800/80 border-gray-700">
               <CardContent className="p-8">
                 <p className="text-lg text-gray-300 mb-6">
                   Code Quality Reviewer is not a standalone "scan and forget" tool. It lives inside MVP Studio, so you can:
                 </p>
                 <div className="grid md:grid-cols-2 gap-4 mb-6">
-                  <div className="p-4 bg-blue-900/10 border border-blue-500/30 rounded-lg">
+                  <div className="p-4 bg-blue-900/20 border border-blue-500/30 rounded-lg">
                     <div className="flex items-center gap-2 mb-2">
                       <Target className="w-5 h-5 text-blue-400" />
-                      <p className="font-medium">Repo ↔ MVP linking</p>
+                      <p className="font-medium text-white">Repo ↔ MVP linking</p>
                     </div>
-                    <p className="text-sm text-gray-400">Attach each repo to a specific MVP</p>
+                    <p className="text-sm text-gray-300">Attach each repo to a specific MVP</p>
                   </div>
-                  <div className="p-4 bg-purple-900/10 border border-purple-500/30 rounded-lg">
+                  <div className="p-4 bg-purple-900/20 border border-purple-500/30 rounded-lg">
                     <div className="flex items-center gap-2 mb-2">
                       <Code className="w-5 h-5 text-purple-400" />
-                      <p className="font-medium">Unified workspace</p>
+                      <p className="font-medium text-white">Unified workspace</p>
                     </div>
-                    <p className="text-sm text-gray-400">See quality alongside maps, tasks, prompts</p>
+                    <p className="text-sm text-gray-300">See quality alongside maps, tasks, prompts</p>
                   </div>
-                  <div className="p-4 bg-green-900/10 border border-green-500/30 rounded-lg">
+                  <div className="p-4 bg-green-900/20 border border-green-500/30 rounded-lg">
                     <div className="flex items-center gap-2 mb-2">
                       <CheckSquare className="w-5 h-5 text-green-400" />
-                      <p className="font-medium">Direct conversion</p>
+                      <p className="font-medium text-white">Direct conversion</p>
                     </div>
-                    <p className="text-sm text-gray-400">Turn findings into tasks and AI workflows</p>
+                    <p className="text-sm text-gray-300">Turn findings into tasks and AI workflows</p>
                   </div>
-                  <div className="p-4 bg-orange-900/10 border border-orange-500/30 rounded-lg">
+                  <div className="p-4 bg-orange-900/20 border border-orange-500/30 rounded-lg">
                     <div className="flex items-center gap-2 mb-2">
                       <TrendingUp className="w-5 h-5 text-orange-400" />
-                      <p className="font-medium">Clear paper trail</p>
+                      <p className="font-medium text-white">Clear paper trail</p>
                     </div>
-                    <p className="text-sm text-gray-400">Track from "works on my machine" to production</p>
+                    <p className="text-sm text-gray-300">Track from "works on my machine" to production</p>
                   </div>
                 </div>
                 <p className="text-center text-gray-300 pt-6 border-t border-gray-700">
@@ -437,7 +437,7 @@ export default function CodeQualityReviewerLP() {
                 A simple loop you can run every sprint
               </h2>
             </div>
-            <Card className="bg-gradient-to-br from-gray-800/80 to-gray-900/80 border-gray-700">
+            <Card className="bg-gray-800/80 border-gray-700">
               <CardContent className="p-8">
                 <div className="space-y-4">
                   {[
@@ -447,18 +447,18 @@ export default function CodeQualityReviewerLP() {
                     "For each important issue: Generate a Fix Prompt and patch it with your code agent, OR convert it into a tracked task if it needs planning or review.",
                     "Re-run Code Quality Reviewer after merging to confirm improvements."
                   ].map((step, idx) => (
-                    <div key={idx} className="flex items-start gap-4 p-4 bg-gray-900/50 rounded-lg">
+                    <div key={idx} className="flex items-start gap-4 p-4 bg-gray-900/80 rounded-lg">
                       <div className="flex-shrink-0 w-8 h-8 rounded-full bg-red-600/20 border border-red-500/30 flex items-center justify-center font-bold text-red-400 text-sm">
                         {idx + 1}
                       </div>
-                      <p className="text-gray-300 pt-1">{step}</p>
+                      <p className="text-gray-200 pt-1">{step}</p>
                     </div>
                   ))}
                 </div>
-                <div className="mt-8 p-4 bg-red-900/10 border border-red-500/30 rounded-lg">
+                <div className="mt-8 p-4 bg-red-900/20 border border-red-500/30 rounded-lg">
                   <div className="flex items-start gap-3">
                     <Sparkles className="w-5 h-5 text-red-400 mt-0.5 flex-shrink-0" />
-                    <p className="text-sm text-gray-300">
+                    <p className="text-sm text-gray-200">
                       <strong className="text-white">Pro tip:</strong> Run code reviews after major feature merges or before deployments to catch issues early.
                     </p>
                   </div>
