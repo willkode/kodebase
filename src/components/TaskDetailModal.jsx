@@ -75,17 +75,6 @@ export function TaskDetailModal({ taskId, isOpen, onClose, onStatusChange, onOpe
                 Details
               </button>
               <button
-                onClick={() => setActiveTab('prompt')}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 ${
-                  activeTab === 'prompt'
-                    ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white'
-                    : 'text-gray-400 hover:text-white hover:bg-white/5'
-                }`}
-              >
-                <Sparkles className="w-4 h-4" />
-                Prompt
-              </button>
-              <button
                 onClick={() => setActiveTab('history')}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 ${
                   activeTab === 'history'
