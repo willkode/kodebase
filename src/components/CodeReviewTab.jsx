@@ -575,23 +575,23 @@ export function CodeReviewTab({ projectId, workspaceId }) {
                 className="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 rounded-xl"
               >
                 {addUrlMutation.isPending ? (
-                  <>
+                  <span className="flex items-center">
                     <Loader2 className="w-4 h-4 mr-2 animate-spin" />
                     Adding...
-                  </>
+                  </span>
                 ) : (
-                  <>
+                  <span className="flex items-center">
                     <Plus className="w-4 h-4 mr-2" />
                     Add URL
-                  </>
+                  </span>
                 )}
               </Button>
             </div>
           </div>
         </DialogContent>
       </Dialog>
-      </>
-      )}
+    </>
+    )}
     </div>
   );
 }
