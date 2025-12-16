@@ -92,67 +92,67 @@ export default function MVPStudioLP() {
                 It sits above your stack (Base44, GitHub, CI, etc.) and gives you a single place to:
               </p>
               <div className="grid md:grid-cols-2 gap-4 mb-8">
-                <Card className="bg-gray-800/50 border-gray-700">
+                <Card className="bg-gray-800/80 border-gray-700">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-3">
                       <div className="p-2 bg-blue-600/20 rounded-lg flex-shrink-0">
                         <Target className="w-5 h-5 text-blue-400" />
                       </div>
                       <div>
-                        <h3 className="font-semibold mb-2">Capture multiple MVPs</h3>
-                        <p className="text-sm text-gray-400">Keep all products in a single vault</p>
+                        <h3 className="font-semibold mb-2 text-white">Capture multiple MVPs</h3>
+                        <p className="text-sm text-gray-300">Keep all products in a single vault</p>
                       </div>
                     </div>
                   </CardContent>
                 </Card>
-                <Card className="bg-gray-800/50 border-gray-700">
+                <Card className="bg-gray-800/80 border-gray-700">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-3">
                       <div className="p-2 bg-purple-600/20 rounded-lg flex-shrink-0">
                         <Map className="w-5 h-5 text-purple-400" />
                       </div>
                       <div>
-                        <h3 className="font-semibold mb-2">Map flows & features</h3>
-                        <p className="text-sm text-gray-400">Describe in plain language</p>
+                        <h3 className="font-semibold mb-2 text-white">Map flows & features</h3>
+                        <p className="text-sm text-gray-300">Describe in plain language</p>
                       </div>
                     </div>
                   </CardContent>
                 </Card>
-                <Card className="bg-gray-800/50 border-gray-700">
+                <Card className="bg-gray-800/80 border-gray-700">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-3">
                       <div className="p-2 bg-green-600/20 rounded-lg flex-shrink-0">
                         <CheckSquare className="w-5 h-5 text-green-400" />
                       </div>
                       <div>
-                        <h3 className="font-semibold mb-2">Turn maps into tasks</h3>
-                        <p className="text-sm text-gray-400">AI-powered task generation</p>
+                        <h3 className="font-semibold mb-2 text-white">Turn maps into tasks</h3>
+                        <p className="text-sm text-gray-300">AI-powered task generation</p>
                       </div>
                     </div>
                   </CardContent>
                 </Card>
-                <Card className="bg-gray-800/50 border-gray-700">
+                <Card className="bg-gray-800/80 border-gray-700">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-3">
                       <div className="p-2 bg-red-600/20 rounded-lg flex-shrink-0">
                         <Bug className="w-5 h-5 text-red-400" />
                       </div>
                       <div>
-                        <h3 className="font-semibold mb-2">Review your codebase</h3>
-                        <p className="text-sm text-gray-400">Find issues and code smells</p>
+                        <h3 className="font-semibold mb-2 text-white">Review your codebase</h3>
+                        <p className="text-sm text-gray-300">Find issues and code smells</p>
                       </div>
                     </div>
                   </CardContent>
                 </Card>
-                <Card className="bg-gray-800/50 border-gray-700">
+                <Card className="bg-gray-800/80 border-gray-700">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-3">
                       <div className="p-2 bg-yellow-600/20 rounded-lg flex-shrink-0">
                         <Code className="w-5 h-5 text-yellow-400" />
                       </div>
                       <div>
-                        <h3 className="font-semibold mb-2">Generate dev prompts</h3>
-                        <p className="text-sm text-gray-400">Ready for your code agent</p>
+                        <h3 className="font-semibold mb-2 text-white">Generate dev prompts</h3>
+                        <p className="text-sm text-gray-300">Ready for your code agent</p>
                       </div>
                     </div>
                   </CardContent>
@@ -175,44 +175,44 @@ export default function MVPStudioLP() {
                 One place for every idea worth shipping.
               </h2>
             </div>
-            <Card className="bg-gray-800/50 border-gray-700 mb-6">
+            <Card className="bg-gray-800/80 border-gray-700 mb-6">
               <CardContent className="p-8">
                 <p className="text-lg text-gray-300 mb-6">
                   Keep all your products and experiments in a clean MVP Vault:
                 </p>
                 <div className="space-y-4">
-                  <div className="flex items-start gap-3 p-4 bg-gray-900/50 rounded-lg">
+                  <div className="flex items-start gap-3 p-4 bg-gray-900/80 rounded-lg">
                     <CheckSquare className="w-5 h-5 text-blue-400 mt-1 flex-shrink-0" />
                     <div>
-                      <p className="font-medium mb-1">Stage-based organization</p>
-                      <p className="text-sm text-gray-400">
+                      <p className="font-medium mb-1 text-white">Stage-based organization</p>
+                      <p className="text-sm text-gray-300">
                         Track every MVP with labels: Idea, Mapped, Tasks Generated, In Progress, Launched, Archived
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-start gap-3 p-4 bg-gray-900/50 rounded-lg">
+                  <div className="flex items-start gap-3 p-4 bg-gray-900/80 rounded-lg">
                     <CheckSquare className="w-5 h-5 text-purple-400 mt-1 flex-shrink-0" />
                     <div>
-                      <p className="font-medium mb-1">Smart filtering</p>
-                      <p className="text-sm text-gray-400">
+                      <p className="font-medium mb-1 text-white">Smart filtering</p>
+                      <p className="text-sm text-gray-300">
                         Filter by stage to focus on what needs your attention right now
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-start gap-3 p-4 bg-gray-900/50 rounded-lg">
+                  <div className="flex items-start gap-3 p-4 bg-gray-900/80 rounded-lg">
                     <CheckSquare className="w-5 h-5 text-green-400 mt-1 flex-shrink-0" />
                     <div>
-                      <p className="font-medium mb-1">Duplicate as templates</p>
-                      <p className="text-sm text-gray-400">
+                      <p className="font-medium mb-1 text-white">Duplicate as templates</p>
+                      <p className="text-sm text-gray-300">
                         Clone successful MVPs to jumpstart your next product
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-start gap-3 p-4 bg-gray-900/50 rounded-lg">
+                  <div className="flex items-start gap-3 p-4 bg-gray-900/80 rounded-lg">
                     <CheckSquare className="w-5 h-5 text-yellow-400 mt-1 flex-shrink-0" />
                     <div>
-                      <p className="font-medium mb-1">High-level stats</p>
-                      <p className="text-sm text-gray-400">
+                      <p className="font-medium mb-1 text-white">High-level stats</p>
+                      <p className="text-sm text-gray-300">
                         Track map completeness, task volume, and code review issues at a glance
                       </p>
                     </div>
@@ -301,43 +301,43 @@ export default function MVPStudioLP() {
                 A task system designed for builders, not project managers.
               </h2>
             </div>
-            <Card className="bg-gray-800/50 border-gray-700">
+            <Card className="bg-gray-800/80 border-gray-700">
               <CardContent className="p-8">
                 <p className="text-lg text-gray-300 mb-6">
                   Every task in MVP Studio is created with implementation in mind:
                 </p>
                 <div className="grid md:grid-cols-2 gap-4 mb-6">
-                  <div className="p-4 bg-gray-900/50 rounded-lg">
-                    <p className="font-medium mb-2">Small & concrete</p>
-                    <p className="text-sm text-gray-400">Scoped for a dev or AI agent</p>
+                  <div className="p-4 bg-gray-900/80 rounded-lg">
+                    <p className="font-medium mb-2 text-white">Small & concrete</p>
+                    <p className="text-sm text-gray-300">Scoped for a dev or AI agent</p>
                   </div>
-                  <div className="p-4 bg-gray-900/50 rounded-lg">
-                    <p className="font-medium mb-2">Context-linked</p>
-                    <p className="text-sm text-gray-400">Back to original MVP map item</p>
+                  <div className="p-4 bg-gray-900/80 rounded-lg">
+                    <p className="font-medium mb-2 text-white">Context-linked</p>
+                    <p className="text-sm text-gray-300">Back to original MVP map item</p>
                   </div>
-                  <div className="p-4 bg-gray-900/50 rounded-lg">
-                    <p className="font-medium mb-2">Real workflow</p>
-                    <p className="text-sm text-gray-400">Todo → In Progress → Blocked → Done</p>
+                  <div className="p-4 bg-gray-900/80 rounded-lg">
+                    <p className="font-medium mb-2 text-white">Real workflow</p>
+                    <p className="text-sm text-gray-300">Todo → In Progress → Blocked → Done</p>
                   </div>
-                  <div className="p-4 bg-gray-900/50 rounded-lg">
-                    <p className="font-medium mb-2">Full tracking</p>
-                    <p className="text-sm text-gray-400">MVP and workspace level progress</p>
+                  <div className="p-4 bg-gray-900/80 rounded-lg">
+                    <p className="font-medium mb-2 text-white">Full tracking</p>
+                    <p className="text-sm text-gray-300">MVP and workspace level progress</p>
                   </div>
                 </div>
                 <div className="border-t border-gray-700 pt-6 mt-6">
-                  <p className="text-sm text-gray-400 mb-4">From here, you can:</p>
+                  <p className="text-sm text-gray-300 mb-4">From here, you can:</p>
                   <div className="space-y-2">
                     <div className="flex items-center gap-2">
                       <ArrowRight className="w-4 h-4 text-purple-400" />
-                      <span className="text-sm">Generate a Dev Prompt per task</span>
+                      <span className="text-sm text-gray-200">Generate a Dev Prompt per task</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <ArrowRight className="w-4 h-4 text-purple-400" />
-                      <span className="text-sm">Link code review issues to tasks</span>
+                      <span className="text-sm text-gray-200">Link code review issues to tasks</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <ArrowRight className="w-4 h-4 text-purple-400" />
-                      <span className="text-sm">Track progress at MVP and workspace level</span>
+                      <span className="text-sm text-gray-200">Track progress at MVP and workspace level</span>
                     </div>
                   </div>
                 </div>
@@ -415,52 +415,52 @@ export default function MVPStudioLP() {
                 Point it at a repo. Get a real review, not just vibes.
               </h2>
             </div>
-            <Card className="bg-gray-800/50 border-gray-700">
+            <Card className="bg-gray-800/80 border-gray-700">
               <CardContent className="p-8">
                 <p className="text-lg text-gray-300 mb-6">
                   Connect a GitHub repo to an MVP and let MVP Studio run AI-powered code reviews:
                 </p>
                 <div className="space-y-4 mb-6">
-                  <div className="flex items-start gap-3 p-4 bg-red-900/10 border border-red-500/30 rounded-lg">
+                  <div className="flex items-start gap-3 p-4 bg-red-900/20 border border-red-500/30 rounded-lg">
                     <Bug className="w-5 h-5 text-red-400 mt-1 flex-shrink-0" />
                     <div>
-                      <p className="font-medium mb-1">Analyze entire codebase</p>
-                      <p className="text-sm text-gray-400">
+                      <p className="font-medium mb-1 text-white">Analyze entire codebase</p>
+                      <p className="text-sm text-gray-300">
                         Get a summarized report of architecture, security, performance, and testing issues
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-start gap-3 p-4 bg-orange-900/10 border border-orange-500/30 rounded-lg">
+                  <div className="flex items-start gap-3 p-4 bg-orange-900/20 border border-orange-500/30 rounded-lg">
                     <CheckSquare className="w-5 h-5 text-orange-400 mt-1 flex-shrink-0" />
                     <div>
-                      <p className="font-medium mb-1">Severity grouping</p>
-                      <p className="text-sm text-gray-400">
+                      <p className="font-medium mb-1 text-white">Severity grouping</p>
+                      <p className="text-sm text-gray-300">
                         Issues grouped by Critical, Major, and Minor severity levels
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-start gap-3 p-4 bg-blue-900/10 border border-blue-500/30 rounded-lg">
+                  <div className="flex items-start gap-3 p-4 bg-blue-900/20 border border-blue-500/30 rounded-lg">
                     <Code className="w-5 h-5 text-blue-400 mt-1 flex-shrink-0" />
                     <div>
-                      <p className="font-medium mb-1">Detailed issue reports</p>
-                      <p className="text-sm text-gray-400">
+                      <p className="font-medium mb-1 text-white">Detailed issue reports</p>
+                      <p className="text-sm text-gray-300">
                         Each issue includes file path, line range, description, recommended fix, and code snippet
                       </p>
                     </div>
                   </div>
                 </div>
                 <div className="border-t border-gray-700 pt-6 mt-6">
-                  <p className="text-sm text-gray-400 mb-4">From there, you can:</p>
+                  <p className="text-sm text-gray-300 mb-4">From there, you can:</p>
                   <div className="grid md:grid-cols-2 gap-4">
-                    <div className="p-4 bg-purple-900/10 border border-purple-500/30 rounded-lg">
+                    <div className="p-4 bg-purple-900/20 border border-purple-500/30 rounded-lg">
                       <Sparkles className="w-5 h-5 text-purple-400 mb-2" />
-                      <p className="font-medium mb-1">Generate Fix Prompt</p>
-                      <p className="text-xs text-gray-400">One-click prompt for your code agent</p>
+                      <p className="font-medium mb-1 text-white">Generate Fix Prompt</p>
+                      <p className="text-xs text-gray-300">One-click prompt for your code agent</p>
                     </div>
-                    <div className="p-4 bg-green-900/10 border border-green-500/30 rounded-lg">
+                    <div className="p-4 bg-green-900/20 border border-green-500/30 rounded-lg">
                       <CheckSquare className="w-5 h-5 text-green-400 mb-2" />
-                      <p className="font-medium mb-1">Convert to Task</p>
-                      <p className="text-xs text-gray-400">Track it through your normal workflow</p>
+                      <p className="font-medium mb-1 text-white">Convert to Task</p>
+                      <p className="text-xs text-gray-300">Track it through your normal workflow</p>
                     </div>
                   </div>
                 </div>
