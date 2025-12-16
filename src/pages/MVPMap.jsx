@@ -263,6 +263,21 @@ export default function MVPMap() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 py-8">
+        {/* Chart View */}
+        {viewMode === 'chart' && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="bg-[#161b22] border border-gray-800 rounded-2xl mb-8"
+          >
+            <MVPChartView 
+              mvpItems={mvpItems} 
+              tasks={tasks} 
+              projectName={project?.name} 
+            />
+          </motion.div>
+        )}
+
         {/* Preview Panel */}
         <AnimatePresence>
           {preview && (
