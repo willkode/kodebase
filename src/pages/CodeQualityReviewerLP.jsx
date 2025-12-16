@@ -62,10 +62,10 @@ export default function CodeQualityReviewerLP() {
       </section>
 
       {/* What it does */}
-      <section className="py-20 bg-gray-900/50">
+      <section className="py-20 bg-[#0a0e17]">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-4xl font-bold mb-6 text-center">
+            <h2 className="text-4xl font-bold mb-6 text-center text-white">
               Real code reviews, not just "looks good"
             </h2>
             <Card className="bg-gray-800/50 border-gray-700">
@@ -120,11 +120,11 @@ export default function CodeQualityReviewerLP() {
       </section>
 
       {/* How it works */}
-      <section className="py-20">
+      <section className="py-20 bg-[#0d1117]">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4">
+              <h2 className="text-4xl font-bold mb-4 text-white">
                 From repo URL to prioritized issue list
               </h2>
             </div>
@@ -184,11 +184,11 @@ export default function CodeQualityReviewerLP() {
       </section>
 
       {/* Key Features */}
-      <section className="py-20 bg-gray-900/50">
+      <section className="py-20 bg-[#0a0e17]">
         <div className="container mx-auto px-6">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4">
+              <h2 className="text-4xl font-bold mb-4 text-white">
                 Everything you expect from a senior code review, on demand
               </h2>
             </div>
@@ -368,11 +368,11 @@ export default function CodeQualityReviewerLP() {
       </section>
 
       {/* Integrated into MVP Studio */}
-      <section className="py-20">
+      <section className="py-20 bg-[#0d1117]">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4">
+              <h2 className="text-4xl font-bold mb-4 text-white">
                 Code quality that plugs into your build, not just your guilt
               </h2>
             </div>
@@ -421,11 +421,11 @@ export default function CodeQualityReviewerLP() {
       </section>
 
       {/* Example Flow */}
-      <section className="py-20 bg-gray-900/50">
+      <section className="py-20 bg-[#0a0e17]">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4">
+              <h2 className="text-4xl font-bold mb-4 text-white">
                 A simple loop you can run every sprint
               </h2>
             </div>
@@ -462,11 +462,11 @@ export default function CodeQualityReviewerLP() {
       </section>
 
       {/* Who it's for */}
-      <section className="py-20">
+      <section className="py-20 bg-[#0d1117]">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4">
+              <h2 className="text-4xl font-bold mb-4 text-white">
                 Built for teams that care about shipping and quality
               </h2>
             </div>
