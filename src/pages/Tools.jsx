@@ -1,220 +1,316 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { motion } from "framer-motion";
 import {
   Sparkles,
   Code,
-  BarChart3,
   ArrowRight,
-  Check,
+  CheckCircle2,
   Zap,
   Map,
-  Layout,
-  Rocket
+  Rocket,
+  Bug,
+  Target,
+  Users,
+  Play,
+  Shield,
+  BarChart3,
+  Layers
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { SEO } from "@/components/SEO";
 
 const tools = [
   {
     name: "MVP Studio",
-    description: "Your AI-powered control center for mapping ideas, generating tasks, and shipping MVPs faster",
+    tagline: "Ship MVPs like a pro",
+    description: "Your AI-powered control center for mapping ideas, generating tasks, reviewing code, and creating perfect dev prompts.",
     icon: Rocket,
-    gradient: "from-purple-600 to-pink-600",
+    gradient: "from-purple-500 to-pink-500",
+    bgGradient: "from-purple-600/20 to-pink-600/20",
+    borderColor: "border-purple-500/30",
     link: createPageUrl("MVPStudioLP"),
-    features: ["MVP mapping & planning", "AI task generation", "Dev prompt studio"],
+    features: [
+      "Visual MVP mapping & planning",
+      "AI-powered task generation",
+      "Dev prompt studio with templates",
+      "GitHub code review integration"
+    ],
   },
   {
     name: "Code Quality Reviewer",
-    description: "AI-powered code reviews that turn repos into clear, actionable work",
-    icon: Code,
-    gradient: "from-red-600 to-orange-600",
+    tagline: "Find bugs before users do",
+    description: "Connect your GitHub repo and get instant AI-powered code reviews. Security, performance, architecture — all analyzed in seconds.",
+    icon: Bug,
+    gradient: "from-red-500 to-orange-500",
+    bgGradient: "from-red-600/20 to-orange-600/20",
+    borderColor: "border-red-500/30",
     link: createPageUrl("CodeQualityReviewerLP"),
-    features: ["Security & performance analysis", "Issue tracking", "Fix prompts"],
+    features: [
+      "Security vulnerability detection",
+      "Performance bottleneck analysis",
+      "Architecture recommendations",
+      "One-click AI fix prompts"
+    ],
   }
 ];
 
-const benefits = [
-  {
-    icon: Zap,
-    title: "Ship Faster",
-    description: "Reduce development time by up to 70% with AI-powered tools"
-  },
-  {
-    icon: Map,
-    title: "Stay Focused",
-    description: "Spend less time on setup and more time building features"
-  },
-  {
-    icon: BarChart3,
-    title: "Scale Confidently",
-    description: "Built-in best practices ensure your code is production-ready"
-  },
-  {
-    icon: Layout,
-    title: "All-in-One Platform",
-    description: "Everything you need in one integrated ecosystem"
-  }
+const workflow = [
+  { step: "1", title: "Plan", desc: "Map your MVP visually", icon: Map },
+  { step: "2", title: "Generate", desc: "AI creates your tasks", icon: Sparkles },
+  { step: "3", title: "Build", desc: "Use dev prompts to code", icon: Code },
+  { step: "4", title: "Review", desc: "AI analyzes your code", icon: Shield },
+  { step: "5", title: "Ship", desc: "Launch with confidence", icon: Rocket }
+];
+
+const stats = [
+  { value: "10x", label: "Faster planning" },
+  { value: "< 60s", label: "Code review time" },
+  { value: "50+", label: "Issue categories" },
+  { value: "1-click", label: "Fix prompts" }
 ];
 
 export default function Tools() {
-  const navigate = useNavigate();
-
   React.useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white">
+    <div className="min-h-screen bg-[#0a0e17] text-white">
+      <SEO pageName="Tools" />
+      
       {/* Hero Section */}
-      <div className="relative overflow-hidden border-b border-gray-800">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-[128px] animate-pulse"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-[128px] animate-pulse delay-1000"></div>
+      <section className="relative overflow-hidden pt-20 pb-32">
+        {/* Background effects */}
+        <div className="absolute inset-0">
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-pink-600/20 rounded-full blur-3xl" />
         </div>
-
-        <div className="max-w-7xl mx-auto px-6 py-20 relative z-10">
-          <motion.div
+        
+        <div className="container mx-auto px-6 relative">
+          <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-center max-w-4xl mx-auto">
-
-            <Badge className="bg-purple-600/20 text-purple-400 border-purple-500/30 mb-6 text-sm px-4 py-1">
-              <Sparkles className="w-4 h-4 mr-2" />
-              Developer Tools
-            </Badge>
-
-            <h1 className="text-6xl font-bold text-white mb-6 leading-tight">
-              Everything You Need to <br />
-              <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent"> Build Faster</span>
+            transition={{ duration: 0.6 }}
+            className="max-w-4xl mx-auto text-center"
+          >
+            {/* Badge */}
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-600/20 to-pink-600/20 border border-purple-500/30 rounded-full text-sm mb-8">
+              <Sparkles className="w-4 h-4 text-purple-400" />
+              <span className="text-gray-200">AI-Powered Developer Tools</span>
+            </div>
+            
+            {/* Main headline */}
+            <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+              <span className="text-white">Build better,</span>
+              <br />
+              <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-red-400 bg-clip-text text-transparent">
+                ship faster
+              </span>
             </h1>
-
-            <p className="text-xl text-gray-400 mb-8 leading-relaxed">
-              From planning to deployment, our suite of AI-powered tools helps you ship quality software in record time.
+            
+            <p className="text-xl text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed">
+              From idea to launch, our AI-powered toolkit helps you plan, build, 
+              and ship quality software in record time.
             </p>
+            
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+              <a href="https://pro.kodebase.us/login" target="_blank" rel="noopener noreferrer">
+                <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-6 text-lg rounded-xl shadow-lg shadow-purple-500/25">
+                  <Rocket className="w-5 h-5 mr-2" />
+                  Get Started Free
+                </Button>
+              </a>
+              <Link to={createPageUrl('MVPStudioLP')}>
+                <Button variant="outline" className="border-gray-600 text-white hover:bg-white/10 px-8 py-6 text-lg rounded-xl bg-transparent">
+                  <Play className="w-5 h-5 mr-2" />
+                  See How It Works
+                </Button>
+              </Link>
+            </div>
 
-            <a href="https://pro.kodebase.us/login" target="_blank" rel="noopener noreferrer">
-              <Button
-                size="lg"
-                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-6 text-lg shadow-lg">
-                Get Started for Free
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
-            </a>
+            {/* Stats */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-2xl mx-auto">
+              {stats.map((stat, idx) => (
+                <div key={idx} className="text-center">
+                  <div className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    {stat.value}
+                  </div>
+                  <div className="text-sm text-gray-400 mt-1">{stat.label}</div>
+                </div>
+              ))}
+            </div>
           </motion.div>
         </div>
-      </div>
+      </section>
 
-      {/* Tools Grid */}
-      <div className="max-w-7xl mx-auto px-6 py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
-          {tools.map((tool, index) => {
-            const Icon = tool.icon;
-            return (
+      {/* Tools Section */}
+      <section className="py-24 bg-[#0d1117]">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-white mb-4">
+              Your complete AI toolkit
+            </h2>
+            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+              Two powerful tools designed to work together, helping you go from idea to shipped product.
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+            {tools.map((tool, idx) => (
               <motion.div
                 key={tool.name}
                 initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}>
-
-                <Card className="bg-gray-800/50 border-gray-700 hover:border-indigo-500/50 transition-all duration-300 h-full">
-                  <CardContent className="p-0">
-                    <div className={`relative p-8 bg-gradient-to-br ${tool.gradient} overflow-hidden`}>
-                      <div className="absolute inset-0 bg-black/20"></div>
-                      <div className="relative z-10">
-                        <div className="flex items-center gap-3 mb-3">
-                          <div className="p-2 bg-white/20 rounded-lg backdrop-blur-sm">
-                            <Icon className="w-8 h-8 text-white" />
-                          </div>
-                          <h2 className="text-2xl font-bold text-white">{tool.name}</h2>
-                          {tool.badge && (
-                            <Badge className="ml-2 px-3 py-1 text-xs font-medium bg-gradient-to-r from-teal-400 to-cyan-500 text-white shadow-md">
-                              {tool.badge}
-                            </Badge>
-                          )}
-                        </div>
-                        <p className="text-white/90 leading-relaxed">{tool.description}</p>
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: idx * 0.1 }}
+                viewport={{ once: true }}
+              >
+                <div className={`group relative bg-[#161b22] border ${tool.borderColor} rounded-2xl overflow-hidden hover:border-opacity-100 transition-all duration-300`}>
+                  {/* Header */}
+                  <div className={`p-8 bg-gradient-to-br ${tool.bgGradient}`}>
+                    <div className="flex items-center gap-4 mb-4">
+                      <div className={`p-3 rounded-xl bg-gradient-to-br ${tool.gradient}`}>
+                        <tool.icon className="w-7 h-7 text-white" />
+                      </div>
+                      <div>
+                        <h3 className="text-2xl font-bold text-white">{tool.name}</h3>
+                        <p className="text-sm text-gray-300">{tool.tagline}</p>
                       </div>
                     </div>
-
-                    <div className="p-6">
-                      <ul className="space-y-3 mb-6">
-                        {tool.features.map((feature, i) => (
-                          <li key={i} className="flex items-center gap-2 text-gray-300 text-sm">
-                            <Check className="w-4 h-4 text-green-400 flex-shrink-0" />
-                            <span>{feature}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      <Button
-                        onClick={() => navigate(tool.link)}
-                        className="w-full bg-gray-800 hover:bg-gray-700 text-white border-gray-700">
-                        {`Explore ${tool.name}`}
+                    <p className="text-gray-200 leading-relaxed">{tool.description}</p>
+                  </div>
+                  
+                  {/* Features */}
+                  <div className="p-8">
+                    <ul className="space-y-3 mb-6">
+                      {tool.features.map((feature, i) => (
+                        <li key={i} className="flex items-center gap-3 text-gray-300">
+                          <CheckCircle2 className="w-5 h-5 text-green-400 flex-shrink-0" />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    
+                    <Link to={tool.link}>
+                      <Button className="w-full bg-transparent border border-white text-white hover:bg-white/10 py-6 rounded-xl">
+                        Learn More
                         <ArrowRight className="w-4 h-4 ml-2" />
                       </Button>
-                    </div>
-                  </CardContent>
-                </Card>
+                    </Link>
+                  </div>
+                </div>
               </motion.div>
-            );
-          })}
+            ))}
+          </div>
         </div>
+      </section>
 
-        {/* Benefits Section */}
-        <div className="mb-20">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-white mb-4">Why Developers Love KodeBase</h2>
-            <p className="text-xl text-gray-400">Built by developers, for developers</p>
+      {/* Workflow Section */}
+      <section className="py-24 bg-[#0a0e17]">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-white mb-4">
+              From idea to launch in 5 steps
+            </h2>
+            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+              A structured workflow that keeps you moving forward.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {benefits.map((benefit, index) => {
-              const Icon = benefit.icon;
-              return (
+          <div className="max-w-5xl mx-auto">
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+              {workflow.map((item, idx) => (
                 <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1 }}>
-
-                  <Card className="bg-gray-800/50 border-gray-700 h-full">
-                    <CardContent className="p-6">
-                      <div className="w-12 h-12 bg-indigo-600/20 rounded-lg flex items-center justify-center mb-4">
-                        <Icon className="w-6 h-6 text-indigo-400" />
-                      </div>
-                      <h3 className="text-lg font-semibold text-white mb-2">{benefit.title}</h3>
-                      <p className="text-sm text-gray-400">{benefit.description}</p>
-                    </CardContent>
-                  </Card>
+                  key={idx}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: idx * 0.1 }}
+                  viewport={{ once: true }}
+                  className="relative"
+                >
+                  <div className="bg-[#161b22] border border-gray-800 rounded-xl p-5 text-center hover:border-purple-500/50 transition-colors h-full">
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center mx-auto mb-3 text-sm font-bold">
+                      {item.step}
+                    </div>
+                    <item.icon className="w-5 h-5 text-gray-400 mx-auto mb-2" />
+                    <h4 className="font-semibold text-white text-sm mb-1">{item.title}</h4>
+                    <p className="text-xs text-gray-500">{item.desc}</p>
+                  </div>
+                  {idx < 4 && (
+                    <ArrowRight className="hidden md:block absolute top-1/2 -right-3 w-5 h-5 text-gray-700 transform -translate-y-1/2 z-10" />
+                  )}
                 </motion.div>
-              );
-            })}
+              ))}
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* CTA Section */}
-        <div className="text-center">
-          <Card className="bg-gradient-to-r from-indigo-600/20 to-purple-600/20 border-indigo-500/30">
-            <CardContent className="p-12">
-              <h2 className="text-3xl font-bold text-white mb-4">Ready to Build Something Amazing?</h2>
-              <p className="text-gray-300 mb-8 max-w-2xl mx-auto">
-                Join thousands of developers who are shipping faster with KodeBase tools.
-              </p>
-              <a href="https://pro.kodebase.us/login" target="_blank" rel="noopener noreferrer">
-                <Button
-                  size="lg"
-                  className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-6 text-lg shadow-lg">
-                  Start Building Today
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Button>
-              </a>
-            </CardContent>
-          </Card>
+      {/* Who It's For */}
+      <section className="py-24 bg-[#0d1117]">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-white mb-4">
+              Built for builders who ship
+            </h2>
+            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+              Whether you're solo or part of a team, KodeBase tools adapt to your workflow.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+            {[
+              { icon: Users, title: "Solo Founders", desc: "Manage multiple products without the overhead" },
+              { icon: Code, title: "Developers", desc: "Get context-rich prompts for faster coding" },
+              { icon: Target, title: "Small Teams", desc: "Shared source of truth for everyone" },
+              { icon: Layers, title: "Agencies", desc: "Scale your delivery across clients" }
+            ].map((persona, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: idx * 0.1 }}
+                viewport={{ once: true }}
+                className="bg-[#161b22] border border-gray-800 rounded-2xl p-6 text-center hover:border-purple-500/50 transition-colors"
+              >
+                <div className="w-14 h-14 rounded-full bg-gradient-to-br from-purple-600/20 to-pink-600/20 flex items-center justify-center mx-auto mb-4">
+                  <persona.icon className="w-6 h-6 text-purple-400" />
+                </div>
+                <h3 className="font-semibold text-white mb-2">{persona.title}</h3>
+                <p className="text-sm text-gray-400">{persona.desc}</p>
+              </motion.div>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-24 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-purple-900/30 to-pink-900/30" />
+        <div className="absolute inset-0">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-600/20 rounded-full blur-3xl" />
+        </div>
+        
+        <div className="container mx-auto px-6 relative">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+              Ready to build something amazing?
+            </h2>
+            <p className="text-xl text-gray-300 mb-10">
+              Join builders who've traded chaos for clarity. Start planning, 
+              building, and shipping today.
+            </p>
+            <a href="https://pro.kodebase.us/login" target="_blank" rel="noopener noreferrer">
+              <Button className="bg-transparent border border-white text-white hover:bg-white/10 px-10 py-6 text-lg rounded-xl font-semibold">
+                <Rocket className="w-5 h-5 mr-2" />
+                Get Started Free
+              </Button>
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
