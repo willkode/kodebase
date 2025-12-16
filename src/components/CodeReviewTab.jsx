@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Play, Plus, AlertCircle, CheckCircle2, Clock, Code2, Bug, Zap, Shield, Package, Settings, GitBranch } from "lucide-react";
+import { Play, Plus, AlertCircle, CheckCircle2, Clock, Code2, Bug, Zap, Shield, Package, Settings, GitBranch, Globe, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -16,7 +16,9 @@ export function CodeReviewTab({ projectId, workspaceId }) {
   const [showAddRepo, setShowAddRepo] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [showCICD, setShowCICD] = useState(false);
+  const [showUrlScan, setShowUrlScan] = useState(false);
   const [repoUrl, setRepoUrl] = useState('');
+  const [scanUrl, setScanUrl] = useState('');
   const [selectedRepoId, setSelectedRepoId] = useState(null);
   const queryClient = useQueryClient();
 
@@ -68,6 +70,25 @@ export function CodeReviewTab({ projectId, workspaceId }) {
     },
     onError: (error) => {
       toast.error(error.response?.data?.error || 'Failed to start review');
+    }
+  });
+
+  const scanUrlMutation = useMutation({
+    mutationFn: async (url) => {
+      const response = await base44.functions.invoke('scanUrlForReview', {
+        project_id: projectId,
+        url: url
+      });
+      return response.data;
+    },
+    onSuccess: () => {
+      toast.success('URL scan completed');
+      setShowUrlScan(false);
+      setScanUrl('');
+      queryClient.invalidateQueries(['code-review-summary']);
+    },
+    onError: (error) => {
+      toast.error(error.response?.data?.error || 'Failed to scan URL');
     }
   });
 
@@ -126,6 +147,7 @@ export function CodeReviewTab({ projectId, workspaceId }) {
                 onClick={() => setShowSettings(true)}
                 variant="ghost"
                 className="text-gray-400 hover:text-white hover:bg-white/5"
+                title="Custom Rules"
               >
                 <Settings className="w-4 h-4" />
               </Button>
@@ -134,8 +156,18 @@ export function CodeReviewTab({ projectId, workspaceId }) {
                 onClick={() => setShowCICD(true)}
                 variant="ghost"
                 className="text-gray-400 hover:text-white hover:bg-white/5"
+                title="CI/CD Integration"
               >
                 <GitBranch className="w-4 h-4" />
+              </Button>
+              <Button
+                size="sm"
+                onClick={() => setShowUrlScan(true)}
+                variant="outline"
+                className="border-cyan-500/50 text-cyan-400 hover:bg-cyan-500/10 bg-transparent rounded-xl"
+              >
+                <Globe className="w-4 h-4 mr-2" />
+                Scan URL
               </Button>
               <Button
                 size="sm"
@@ -297,6 +329,60 @@ export function CodeReviewTab({ projectId, workspaceId }) {
         isOpen={showCICD}
         onClose={() => setShowCICD(false)}
       />
+
+      {/* Scan URL Dialog */}
+      <Dialog open={showUrlScan} onOpenChange={setShowUrlScan}>
+        <DialogContent className="bg-[#0d1117] border-gray-800 text-white">
+          <DialogHeader>
+            <DialogTitle className="text-white flex items-center gap-3">
+              <div className="p-2 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-lg">
+                <Globe className="w-5 h-5 text-white" />
+              </div>
+              Scan URL for Code Review
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 mt-4">
+            <div>
+              <label className="text-sm font-medium mb-2 block text-gray-300">Website URL</label>
+              <Input
+                value={scanUrl}
+                onChange={(e) => setScanUrl(e.target.value)}
+                placeholder="https://example.com"
+                className="bg-[#161b22] border-gray-700 text-white placeholder-gray-500 h-12 rounded-xl"
+              />
+              <p className="text-xs text-gray-400 mt-2">
+                Analyze a live website for frontend code issues, accessibility, performance, and security.
+              </p>
+            </div>
+            <div className="flex gap-3 justify-end pt-4">
+              <Button 
+                variant="outline" 
+                onClick={() => setShowUrlScan(false)} 
+                className="border-gray-700 text-gray-300 hover:bg-white/5 bg-transparent rounded-xl"
+              >
+                Cancel
+              </Button>
+              <Button
+                onClick={() => scanUrlMutation.mutate(scanUrl)}
+                disabled={scanUrlMutation.isPending || !scanUrl.trim()}
+                className="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 rounded-xl"
+              >
+                {scanUrlMutation.isPending ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Scanning...
+                  </>
+                ) : (
+                  <>
+                    <Globe className="w-4 h-4 mr-2" />
+                    Scan URL
+                  </>
+                )}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

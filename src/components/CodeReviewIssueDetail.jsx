@@ -22,12 +22,8 @@ export function CodeReviewIssueDetail({ issueId, isOpen, onClose }) {
   const { data: issue, isLoading } = useQuery({
     queryKey: ['code-review-issue', issueId],
     queryFn: async () => {
-      const response = await base44.functions.invoke('listCodeReviewIssues', {
-        project_id: '__any__',
-        review_run_id: '__any__'
-      });
-      const issues = response.data.issues;
-      return issues.find(i => i.id === issueId);
+      const issues = await base44.entities.CodeReviewIssue.filter({ id: issueId });
+      return issues[0] || null;
     },
     enabled: !!issueId && isOpen
   });
