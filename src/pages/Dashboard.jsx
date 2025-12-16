@@ -94,6 +94,13 @@ export default function Dashboard() {
                   {user?.membership === 'lifetime' ? 'Lifetime' : 'Pro'} Member
                 </span>
               )}
+              {user?.role === 'admin' && (
+                <Link to={createPageUrl('Admin')}>
+                  <Button variant="outline" size="sm" className="border-red-500/50 text-red-400 hover:bg-red-500/10 bg-transparent">
+                    <Shield className="w-4 h-4" />
+                  </Button>
+                </Link>
+              )}
               <Link to={createPageUrl('Settings')}>
                 <Button variant="outline" size="sm" className="border-gray-700 text-gray-300 hover:bg-white/5 bg-transparent">
                   <Settings className="w-4 h-4" />
