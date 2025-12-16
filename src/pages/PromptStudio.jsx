@@ -112,15 +112,15 @@ export default function PromptStudio() {
   };
 
   const handleGeneratePrompt = async () => {
-    if (!selectedTaskId) {
-      toast.error('Please select a task');
+    if (selectedTaskIds.length === 0) {
+      toast.error('Please select at least one task');
       return;
     }
 
     setGenerating(true);
     try {
-      const response = await base44.functions.invoke('createDevPromptForTask', {
-        task_id: selectedTaskId
+      const response = await base44.functions.invoke('createDevPromptForTasks', {
+        task_ids: selectedTaskIds
       });
       setGeneratedPrompt(response.data.prompt.prompt_body);
       toast.success('Prompt generated!');
