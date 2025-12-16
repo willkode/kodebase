@@ -181,7 +181,7 @@ export function NewPromptTemplateWizard({ workspaceId, onClose, onCreated }) {
                   </SelectTrigger>
                   <SelectContent className="bg-gray-800 border-gray-700">
                     {PROMPT_TEMPLATE_PRESETS.map(preset => (
-                      <SelectItem key={preset.id} value={preset.id}>
+                      <SelectItem key={preset.id} value={preset.id} className="text-white">
                         {preset.label}
                       </SelectItem>
                     ))}
@@ -211,12 +211,12 @@ export function NewPromptTemplateWizard({ workspaceId, onClose, onCreated }) {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent className="bg-gray-800 border-gray-700">
-                      <SelectItem value="scaffold_app">Scaffold App</SelectItem>
-                      <SelectItem value="build_page">Build Page</SelectItem>
-                      <SelectItem value="db_schema">Database Schema</SelectItem>
-                      <SelectItem value="rls">Row Level Security</SelectItem>
-                      <SelectItem value="tests">Tests</SelectItem>
-                      <SelectItem value="custom">Custom</SelectItem>
+                      <SelectItem value="scaffold_app" className="text-white">Scaffold App</SelectItem>
+                      <SelectItem value="build_page" className="text-white">Build Page</SelectItem>
+                      <SelectItem value="db_schema" className="text-white">Database Schema</SelectItem>
+                      <SelectItem value="rls" className="text-white">Row Level Security</SelectItem>
+                      <SelectItem value="tests" className="text-white">Tests</SelectItem>
+                      <SelectItem value="custom" className="text-white">Custom</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -230,10 +230,10 @@ export function NewPromptTemplateWizard({ workspaceId, onClose, onCreated }) {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent className="bg-gray-800 border-gray-700">
-                      <SelectItem value="base44">Base44</SelectItem>
-                      <SelectItem value="claude">Claude</SelectItem>
-                      <SelectItem value="chatgpt">ChatGPT</SelectItem>
-                      <SelectItem value="generic">Generic</SelectItem>
+                      <SelectItem value="base44" className="text-white">Base44</SelectItem>
+                      <SelectItem value="claude" className="text-white">Claude</SelectItem>
+                      <SelectItem value="chatgpt" className="text-white">ChatGPT</SelectItem>
+                      <SelectItem value="generic" className="text-white">Generic</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -332,10 +332,10 @@ export function NewPromptTemplateWizard({ workspaceId, onClose, onCreated }) {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="bg-gray-800 border-gray-700">
-                    <SelectItem value="free_text">Free Text</SelectItem>
-                    <SelectItem value="bullets">Bullets / Structured Sections</SelectItem>
-                    <SelectItem value="json">Strict JSON</SelectItem>
-                    <SelectItem value="markdown_sections">Markdown Sections</SelectItem>
+                    <SelectItem value="free_text" className="text-white">Free Text</SelectItem>
+                    <SelectItem value="bullets" className="text-white">Bullets / Structured Sections</SelectItem>
+                    <SelectItem value="json" className="text-white">Strict JSON</SelectItem>
+                    <SelectItem value="markdown_sections" className="text-white">Markdown Sections</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
