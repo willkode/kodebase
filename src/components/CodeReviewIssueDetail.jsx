@@ -1,18 +1,22 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { X, Code, Sparkles, ListTodo, ExternalLink } from "lucide-react";
+import { X, Code, Sparkles, ListTodo, ExternalLink, Wand2, FileText, Copy, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
+import { RefactoringPanel, DocumentationPanel } from "@/components/RefactoringPanel";
 import toast from "react-hot-toast";
 
 export function CodeReviewIssueDetail({ issueId, isOpen, onClose }) {
   const [generatedPrompt, setGeneratedPrompt] = useState(null);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [showRefactoring, setShowRefactoring] = useState(false);
+  const [showDocumentation, setShowDocumentation] = useState(false);
+  const [copied, setCopied] = useState(false);
   const queryClient = useQueryClient();
 
   const { data: issue, isLoading } = useQuery({
@@ -96,6 +100,8 @@ Provide the corrected code with clear comments explaining the changes.`;
     if (!generatedPrompt) return;
     try {
       await navigator.clipboard.writeText(generatedPrompt);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
       toast.success('Copied to clipboard');
     } catch {
       toast.error('Failed to copy');
@@ -111,11 +117,14 @@ Provide the corrected code with clear comments explaining the changes.`;
   };
 
   return (
+    <>
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="bg-gray-800 border-gray-700 text-white max-w-4xl max-h-[90vh] overflow-hidden flex flex-col">
+      <DialogContent className="bg-[#0d1117] border-gray-800 text-white max-w-4xl max-h-[90vh] overflow-hidden flex flex-col">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <Code className="w-5 h-5 text-purple-400" />
+          <DialogTitle className="flex items-center gap-3 text-white">
+            <div className="p-2 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg">
+              <Code className="w-5 h-5 text-white" />
+            </div>
             Issue Details
           </DialogTitle>
         </DialogHeader>
@@ -127,81 +136,70 @@ Provide the corrected code with clear comments explaining the changes.`;
         ) : (
           <div className="flex-1 overflow-auto space-y-4">
             {/* Header */}
-            <Card className="bg-gray-900/50 border-gray-700">
-              <CardContent className="p-4 space-y-3">
-                <div className="flex items-start justify-between">
-                  <div className="flex-1">
-                    <h3 className="text-lg font-semibold mb-2">{issue.title}</h3>
-                    <div className="flex flex-wrap gap-2">
-                      <span className={`text-xs px-2 py-1 rounded border ${severityColors[issue.severity]}`}>
-                        {issue.severity}
-                      </span>
-                      <span className="text-xs px-2 py-1 bg-gray-700 rounded">
-                        {issue.category}
-                      </span>
-                      <span className="text-xs px-2 py-1 bg-gray-700 rounded">
-                        {issue.file_path}
-                      </span>
-                      {issue.start_line && (
-                        <span className="text-xs px-2 py-1 bg-gray-700 rounded">
-                          Lines {issue.start_line}-{issue.end_line || issue.start_line}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+            <div className="p-5 bg-[#161b22] border border-gray-800 rounded-xl">
+              <h3 className="text-lg font-semibold text-white mb-3">{issue.title}</h3>
+              <div className="flex flex-wrap gap-2">
+                <span className={`text-xs px-2.5 py-1 rounded-lg border font-medium ${severityColors[issue.severity]}`}>
+                  {issue.severity}
+                </span>
+                <span className="text-xs px-2.5 py-1 bg-gray-800 text-gray-300 rounded-lg border border-gray-700">
+                  {issue.category}
+                </span>
+                <span className="text-xs px-2.5 py-1 bg-gray-800 text-gray-300 rounded-lg border border-gray-700">
+                  {issue.file_path}
+                </span>
+                {issue.start_line && (
+                  <span className="text-xs px-2.5 py-1 bg-gray-800 text-gray-300 rounded-lg border border-gray-700">
+                    Lines {issue.start_line}-{issue.end_line || issue.start_line}
+                  </span>
+                )}
+              </div>
+            </div>
 
             {/* Description */}
-            <Card className="bg-gray-900/50 border-gray-700">
-              <CardContent className="p-4 space-y-3">
-                <div>
-                  <h4 className="text-sm font-semibold text-gray-300 mb-2">Problem</h4>
-                  <p className="text-sm text-gray-400">{issue.description}</p>
-                </div>
-                <div>
-                  <h4 className="text-sm font-semibold text-gray-300 mb-2">Recommendation</h4>
-                  <p className="text-sm text-green-400">{issue.recommendation}</p>
-                </div>
-              </CardContent>
-            </Card>
+            <div className="p-5 bg-[#161b22] border border-gray-800 rounded-xl space-y-4">
+              <div>
+                <h4 className="text-sm font-semibold text-gray-300 mb-2">Problem</h4>
+                <p className="text-sm text-gray-100">{issue.description}</p>
+              </div>
+              <div>
+                <h4 className="text-sm font-semibold text-gray-300 mb-2">Recommendation</h4>
+                <p className="text-sm text-green-400">{issue.recommendation}</p>
+              </div>
+            </div>
 
             {/* Code Snippet */}
             {issue.code_snippet && (
-              <Card className="bg-gray-900/50 border-gray-700">
-                <CardContent className="p-4">
-                  <h4 className="text-sm font-semibold text-gray-300 mb-2">Code</h4>
-                  <pre className="text-xs bg-black/50 p-3 rounded overflow-x-auto">
-                    <code>{issue.code_snippet}</code>
-                  </pre>
-                </CardContent>
-              </Card>
+              <div className="p-5 bg-[#161b22] border border-gray-800 rounded-xl">
+                <h4 className="text-sm font-semibold text-gray-300 mb-3">Code</h4>
+                <pre className="text-xs text-gray-200 bg-[#0d1117] p-4 rounded-lg border border-gray-800 overflow-x-auto">
+                  <code>{issue.code_snippet}</code>
+                </pre>
+              </div>
             )}
 
-            {/* Actions */}
-            <div className="flex gap-3">
+            {/* Primary Actions */}
+            <div className="grid grid-cols-2 gap-3">
               <Button
                 onClick={handleGeneratePrompt}
                 disabled={isGenerating}
-                className="flex-1 bg-purple-600 hover:bg-purple-700"
+                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 h-12 rounded-xl"
               >
                 <Sparkles className="w-4 h-4 mr-2" />
                 {isGenerating ? 'Generating...' : 'Generate Fix Prompt'}
               </Button>
-              {!issue.task_id && (
+              {!issue.task_id ? (
                 <Button
                   onClick={() => convertToTaskMutation.mutate()}
                   disabled={convertToTaskMutation.isPending}
-                  className="flex-1 bg-green-600 hover:bg-green-700"
+                  className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 h-12 rounded-xl"
                 >
                   <ListTodo className="w-4 h-4 mr-2" />
                   {convertToTaskMutation.isPending ? 'Converting...' : 'Convert to Task'}
                 </Button>
-              )}
-              {issue.task_id && (
-                <Link to={createPageUrl('TaskBoard') + `?projectId=${issue.project_id}`} className="flex-1">
-                  <Button variant="outline" className="w-full border-green-500 text-green-400">
+              ) : (
+                <Link to={createPageUrl('TaskBoard') + `?projectId=${issue.project_id}`}>
+                  <Button variant="outline" className="w-full border-green-500/50 text-green-400 hover:bg-green-500/10 bg-transparent h-12 rounded-xl">
                     <ExternalLink className="w-4 h-4 mr-2" />
                     View Task
                   </Button>
@@ -209,27 +207,68 @@ Provide the corrected code with clear comments explaining the changes.`;
               )}
             </div>
 
+            {/* Secondary Actions */}
+            <div className="grid grid-cols-2 gap-3">
+              <Button
+                onClick={() => setShowRefactoring(true)}
+                variant="outline"
+                className="border-amber-500/50 text-amber-400 hover:bg-amber-500/10 bg-transparent h-11 rounded-xl"
+              >
+                <Wand2 className="w-4 h-4 mr-2" />
+                Refactoring Suggestions
+              </Button>
+              <Button
+                onClick={() => setShowDocumentation(true)}
+                variant="outline"
+                className="border-cyan-500/50 text-cyan-400 hover:bg-cyan-500/10 bg-transparent h-11 rounded-xl"
+              >
+                <FileText className="w-4 h-4 mr-2" />
+                Generate Documentation
+              </Button>
+            </div>
+
             {/* Generated Prompt */}
             {generatedPrompt && (
-              <Card className="bg-gray-900/50 border-gray-700">
-                <CardContent className="p-4 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <h4 className="text-sm font-semibold text-gray-300">Generated Fix Prompt</h4>
-                    <Button size="sm" onClick={handleCopyPrompt}>
-                      Copy Prompt
-                    </Button>
-                  </div>
-                  <Textarea
-                    readOnly
-                    value={generatedPrompt}
-                    className="bg-black/50 border-gray-700 font-mono text-xs h-64 resize-none"
-                  />
-                </CardContent>
-              </Card>
+              <div className="p-5 bg-[#161b22] border border-gray-800 rounded-xl space-y-3">
+                <div className="flex items-center justify-between">
+                  <h4 className="text-sm font-semibold text-white">Generated Fix Prompt</h4>
+                  <Button 
+                    size="sm" 
+                    onClick={handleCopyPrompt}
+                    variant="outline"
+                    className="border-gray-700 text-gray-300 hover:bg-white/5 bg-transparent"
+                  >
+                    {copied ? <Check className="w-4 h-4 mr-2 text-green-400" /> : <Copy className="w-4 h-4 mr-2" />}
+                    {copied ? 'Copied!' : 'Copy Prompt'}
+                  </Button>
+                </div>
+                <Textarea
+                  readOnly
+                  value={generatedPrompt}
+                  className="bg-[#0d1117] border-gray-800 text-gray-200 font-mono text-xs h-64 resize-none rounded-lg"
+                />
+              </div>
             )}
           </div>
         )}
       </DialogContent>
     </Dialog>
+
+    {/* Refactoring Panel */}
+    {issue && (
+      <>
+        <RefactoringPanel
+          issue={issue}
+          isOpen={showRefactoring}
+          onClose={() => setShowRefactoring(false)}
+        />
+        <DocumentationPanel
+          issue={issue}
+          isOpen={showDocumentation}
+          onClose={() => setShowDocumentation(false)}
+        />
+      </>
+    )}
+    </>
   );
 }
