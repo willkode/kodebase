@@ -4,6 +4,8 @@ import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from './utils';
 import { Search, Menu, X, ChevronDown } from 'lucide-react';
 import { Button } from "@/components/ui/button";
+import { base44 } from "@/api/base44Client";
+import { useQuery } from "@tanstack/react-query";
 
 const navLinks = [
   { name: 'Home', page: 'Home' },
@@ -18,6 +20,14 @@ const navLinks = [
 export default function Layout({ children }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  
+  const { data: user } = useQuery({
+    queryKey: ['user'],
+    queryFn: () => base44.auth.me(),
+    retry: false
+  });
+
+  const isLoggedIn = !!user;
   
   let location = null;
   try {
@@ -116,13 +126,22 @@ export default function Layout({ children }) {
 
               </div>
 
-              {/* Sign In Button */}
+              {/* Sign In / Dashboard Button */}
               <div className="hidden md:flex items-center">
-                <a href="https://pro.kodebase.us/login">
-                  <Button className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                {isLoggedIn ? (
+                  <Link to={createPageUrl('Dashboard')}>
+                    <Button className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                      Dashboard
+                    </Button>
+                  </Link>
+                ) : (
+                  <Button 
+                    onClick={() => base44.auth.redirectToLogin()}
+                    className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium"
+                  >
                     Sign In
                   </Button>
-                </a>
+                )}
               </div>
 
               {/* Mobile menu button */}
@@ -151,12 +170,21 @@ export default function Layout({ children }) {
                 </Link>
               ))}
               <div className="pt-4 border-t border-gray-800">
-                <a href="https://pro.kodebase.us/login" className="block">
-                  <Button className="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-lg font-medium">
-                    Sign In
-                  </Button>
-                </a>
-              </div>
+                    {isLoggedIn ? (
+                      <Link to={createPageUrl('Dashboard')} className="block" onClick={() => setMobileMenuOpen(false)}>
+                        <Button className="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-lg font-medium">
+                          Dashboard
+                        </Button>
+                      </Link>
+                    ) : (
+                      <Button 
+                        onClick={() => base44.auth.redirectToLogin()}
+                        className="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-lg font-medium"
+                      >
+                        Sign In
+                      </Button>
+                    )}
+                  </div>
             </div>
           </div>
         )}
