@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
 import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from './utils';
-import { Search, Menu, X, ChevronDown, User, Settings, LogOut } from 'lucide-react';
+import { Search, Menu, X, ChevronDown } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 
 const navLinks = [
@@ -15,21 +15,22 @@ const navLinks = [
   { name: 'Hire Me', page: 'HireMe', highlight: true },
 ];
 
-const socialLinks = [
-  { icon: 'twitch', url: '#' },
-  { icon: 'youtube', url: '#' },
-  { icon: 'twitter', url: '#' },
-  { icon: 'discord', url: '#' },
-];
-
 export default function Layout({ children }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const location = useLocation();
+  
+  let location = null;
+  try {
+    location = useLocation();
+  } catch (e) {
+    // Not inside router context
+  }
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [location.pathname]);
+    if (location) {
+      window.scrollTo(0, 0);
+    }
+  }, [location?.pathname]);
 
   return (
     <HelmetProvider>
