@@ -5,9 +5,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { Sparkles, Copy, Check, Circle, Clock, AlertTriangle, CheckSquare, Code, History } from "lucide-react";
+import { Circle, Clock, AlertTriangle, CheckSquare, Code, History } from "lucide-react";
 import { PromptHistoryPanel } from "@/components/PromptHistoryPanel";
-import toast from "react-hot-toast";
 
 const statusConfig = {
   todo: { label: 'To Do', icon: Circle, color: 'text-gray-400', bg: 'bg-gray-500/20' },
