@@ -1,11 +1,13 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Circle, Clock, AlertTriangle, CheckSquare, Code, History } from "lucide-react";
+import { Circle, Clock, AlertTriangle, CheckSquare, Code, History, FileText, Save } from "lucide-react";
 import { PromptHistoryPanel } from "@/components/PromptHistoryPanel";
+import toast from "react-hot-toast";
 
 const statusConfig = {
   todo: { label: 'To Do', icon: Circle, color: 'text-gray-400', bg: 'bg-gray-500/20' },
@@ -32,6 +34,8 @@ const complexityConfig = {
 
 export function TaskDetailModal({ taskId, isOpen, onClose, onStatusChange, onOpenDevPrompt }) {
   const [activeTab, setActiveTab] = useState('details');
+  const [taskNotes, setTaskNotes] = useState('');
+  const [notesChanged, setNotesChanged] = useState(false);
 
   const queryClient = useQueryClient();
 
@@ -43,6 +47,31 @@ export function TaskDetailModal({ taskId, isOpen, onClose, onStatusChange, onOpe
     },
     enabled: !!taskId && isOpen,
   });
+
+  useEffect(() => {
+    if (task) {
+      setTaskNotes(task.notes || '');
+      setNotesChanged(false);
+    }
+  }, [task]);
+
+  const saveNotesMutation = useMutation({
+    mutationFn: (notes) => base44.entities.Task.update(taskId, { notes }),
+    onSuccess: () => {
+      queryClient.invalidateQueries(['task-detail']);
+      queryClient.invalidateQueries(['tasks']);
+      setNotesChanged(false);
+      toast.success('Notes saved');
+    },
+    onError: () => {
+      toast.error('Failed to save notes');
+    }
+  });
+
+  const handleNotesChange = (e) => {
+    setTaskNotes(e.target.value);
+    setNotesChanged(e.target.value !== (task?.notes || ''));
+  };
 
   if (!isOpen) return null;
 
@@ -82,6 +111,17 @@ export function TaskDetailModal({ taskId, isOpen, onClose, onStatusChange, onOpe
               >
                 <History className="w-4 h-4" />
                 History
+              </button>
+              <button
+                onClick={() => setActiveTab('notes')}
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 ${
+                  activeTab === 'notes'
+                    ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white'
+                    : 'text-gray-400 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <FileText className="w-4 h-4" />
+                Notes
               </button>
             </div>
 
@@ -168,6 +208,35 @@ export function TaskDetailModal({ taskId, isOpen, onClose, onStatusChange, onOpe
 
               {activeTab === 'history' && (
                 <PromptHistoryPanel taskId={taskId} />
+              )}
+
+              {activeTab === 'notes' && (
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <label className="text-sm font-medium text-gray-400 flex items-center gap-2">
+                      <FileText className="w-4 h-4" />
+                      Task Notes
+                    </label>
+                    <Button
+                      onClick={() => saveNotesMutation.mutate(taskNotes)}
+                      disabled={!notesChanged || saveNotesMutation.isPending}
+                      size="sm"
+                      className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 disabled:opacity-50"
+                    >
+                      <Save className="w-4 h-4 mr-1" />
+                      {saveNotesMutation.isPending ? 'Saving...' : 'Save'}
+                    </Button>
+                  </div>
+                  <Textarea
+                    value={taskNotes}
+                    onChange={handleNotesChange}
+                    placeholder="Add notes, implementation details, links, or any relevant information..."
+                    className="min-h-[300px] bg-[#161b22] border-gray-700 text-white placeholder-gray-500 resize-none"
+                  />
+                  {notesChanged && (
+                    <p className="text-xs text-yellow-400">You have unsaved changes</p>
+                  )}
+                </div>
               )}
             </div>
           </>
