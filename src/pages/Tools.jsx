@@ -31,6 +31,7 @@ const tools = [
     bgGradient: "from-purple-600/20 to-pink-600/20",
     borderColor: "border-purple-500/30",
     link: createPageUrl("MVPStudioLP"),
+    appLink: createPageUrl("MVPVault"),
     features: [
       "Visual MVP mapping & planning",
       "AI-powered task generation",
