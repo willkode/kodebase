@@ -505,12 +505,12 @@ export default function MVPMap() {
                     )}
                   </AnimatePresence>
                 </Card>
-              </motion.div>
-              );
-              })}
-              </div>
-              )}
-              </div>
-              </div>
-              );
-              }
+            </motion.div>
+            );
+          })}
+        </div>
+        )}
+      </div>
+    </div>
+  );
+}
