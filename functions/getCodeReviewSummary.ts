@@ -23,12 +23,42 @@ Deno.serve(async (req) => {
       ? await base44.entities.CodeRepo.filter({ id: repo_id, project_id })
       : await base44.entities.CodeRepo.filter({ project_id });
 
+    // Get latest URL scan run for this project (even if no repos)
+    const urlScanRuns = await base44.entities.CodeReviewRun.filter(
+      { project_id, repo_id: 'url_scan' },
+      '-created_date',
+      1
+    );
+    const urlScanRunForEmpty = urlScanRuns[0] || null;
+
+    let url_scan_issue_counts_empty = { critical: 0, major: 0, minor: 0, total: 0 };
+    if (urlScanRunForEmpty) {
+      const urlScanIssues = await base44.entities.CodeReviewIssue.filter({
+        review_run_id: urlScanRunForEmpty.id
+      });
+      url_scan_issue_counts_empty = {
+        critical: urlScanIssues.filter(i => i.severity === 'critical').length,
+        major: urlScanIssues.filter(i => i.severity === 'major').length,
+        minor: urlScanIssues.filter(i => i.severity === 'minor').length,
+        total: urlScanIssues.length
+      };
+    }
+
     if (repos.length === 0) {
       return Response.json({
         project_id,
         repos: [],
         latest_run: null,
+        url_scan_run: urlScanRunForEmpty ? {
+          id: urlScanRunForEmpty.id,
+          status: urlScanRunForEmpty.status,
+          summary: urlScanRunForEmpty.summary,
+          total_issues: urlScanRunForEmpty.total_issues,
+          created_date: urlScanRunForEmpty.created_date,
+          completed_at: urlScanRunForEmpty.completed_at
+        } : null,
         issue_counts: { critical: 0, major: 0, minor: 0, total: 0 },
+        url_scan_issue_counts: url_scan_issue_counts_empty,
         category_counts: {}
       });
     }
