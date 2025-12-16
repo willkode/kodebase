@@ -85,7 +85,16 @@ Deno.serve(async (req) => {
           github_repo: r.github_repo
         })),
         latest_run: null,
+        url_scan_run: urlScanRunForEmpty ? {
+          id: urlScanRunForEmpty.id,
+          status: urlScanRunForEmpty.status,
+          summary: urlScanRunForEmpty.summary,
+          total_issues: urlScanRunForEmpty.total_issues,
+          created_date: urlScanRunForEmpty.created_date,
+          completed_at: urlScanRunForEmpty.completed_at
+        } : null,
         issue_counts: { critical: 0, major: 0, minor: 0, total: 0 },
+        url_scan_issue_counts: url_scan_issue_counts_empty,
         category_counts: {}
       });
     }
