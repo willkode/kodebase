@@ -1,13 +1,14 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { useSearchParams, Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { ArrowLeft, Sparkles, Copy, Check } from "lucide-react";
+import { ArrowLeft, Sparkles, Copy, Check, FileCode, Layers, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { motion } from "framer-motion";
 import toast from "react-hot-toast";
 
 export default function PromptStudio() {
@@ -20,8 +21,6 @@ export default function PromptStudio() {
   const [generatedPrompt, setGeneratedPrompt] = useState('');
   const [generating, setGenerating] = useState(false);
   const [copied, setCopied] = useState(false);
-
-  const queryClient = useQueryClient();
 
   const { data: user } = useQuery({
     queryKey: ['user'],
@@ -76,116 +75,171 @@ export default function PromptStudio() {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const statusColors = {
+    todo: 'bg-gray-500/20 text-gray-400 border-gray-500/30',
+    in_progress: 'bg-blue-500/20 text-blue-400 border-blue-500/30',
+    done: 'bg-green-500/20 text-green-400 border-green-500/30',
+    blocked: 'bg-red-500/20 text-red-400 border-red-500/30'
+  };
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 to-gray-800 text-white p-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-8">
-          <Link to={createPageUrl('ProjectOverview') + `?id=${projectId}`}>
-            <Button variant="ghost" className="mb-4">
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Project
-            </Button>
-          </Link>
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-4xl font-bold mb-2 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
-                Prompt Studio
-              </h1>
-              <p className="text-gray-400">{project?.name}</p>
+    <div className="min-h-screen bg-[#0a0e17] text-white">
+      {/* Background effects */}
+      <div className="fixed inset-0 pointer-events-none">
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-pink-600/10 rounded-full blur-3xl" />
+      </div>
+
+      <div className="relative p-6">
+        <div className="max-w-7xl mx-auto">
+          {/* Header */}
+          <div className="mb-8">
+            <Link to={createPageUrl('ProjectOverview') + `?id=${projectId}`}>
+              <Button variant="ghost" className="mb-4 text-gray-400 hover:text-white hover:bg-white/5">
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back to Project
+              </Button>
+            </Link>
+            <div className="flex items-center gap-4">
+              <div className="p-3 bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl">
+                <Sparkles className="w-8 h-8 text-white" />
+              </div>
+              <div>
+                <h1 className="text-4xl font-bold text-white">
+                  Prompt Studio
+                </h1>
+                <p className="text-gray-400 mt-1">{project?.name || 'Generate AI-ready prompts for your tasks'}</p>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Task Selector */}
-          <Card className="bg-gray-800/50 border-gray-700">
-            <CardHeader>
-              <CardTitle className="text-lg">Select Task</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              {tasks.length === 0 ? (
-                <p className="text-sm text-gray-400">No tasks available</p>
-              ) : (
-                tasks.map((task) => (
-                  <div
-                    key={task.id}
-                    onClick={() => setSelectedTaskId(task.id)}
-                    className={`p-3 rounded-lg cursor-pointer transition-all ${
-                      selectedTaskId === task.id
-                        ? 'bg-blue-600/20 border-2 border-blue-500'
-                        : 'bg-gray-900/50 border-2 border-transparent hover:border-gray-600'
-                    }`}
-                  >
-                    <div className="font-medium text-sm mb-1">{task.title}</div>
-                    <div className="flex gap-2 text-xs">
-                      <span className="px-2 py-0.5 bg-gray-700 rounded">{task.category}</span>
-                      <span className="px-2 py-0.5 bg-gray-700 rounded">{task.status}</span>
-                    </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            {/* Task Selector */}
+            <div className="lg:col-span-4">
+              <div className="bg-[#0d1117] border border-gray-800 rounded-2xl overflow-hidden">
+                <div className="p-4 border-b border-gray-800 bg-gradient-to-r from-blue-600/10 to-cyan-600/10">
+                  <div className="flex items-center gap-2">
+                    <Layers className="w-5 h-5 text-blue-400" />
+                    <h2 className="font-semibold text-white">Select Task</h2>
                   </div>
-                ))
-              )}
-            </CardContent>
-          </Card>
-
-          {/* Prompt Generator */}
-          <div className="lg:col-span-2 space-y-6">
-            {/* Template Selection & Generation */}
-            <Card className="bg-gray-800/50 border-gray-700">
-              <CardHeader>
-                <CardTitle className="text-lg">Generate Prompt</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {selectedTask && (
-                  <div className="p-3 bg-blue-600/10 border border-blue-500/30 rounded-lg">
-                    <div className="text-sm font-medium mb-1">Selected Task</div>
-                    <div className="text-gray-300">{selectedTask.title}</div>
-                    <div className="text-xs text-gray-400 mt-1">{selectedTask.description}</div>
-                  </div>
-                )}
-
-                <div>
-                  <label className="text-sm font-medium mb-2 block">Prompt Template</label>
-                  <Select value={selectedTemplateId} onValueChange={setSelectedTemplateId}>
-                    <SelectTrigger className="bg-gray-900 border-gray-700">
-                      <SelectValue placeholder="Choose a template..." />
-                    </SelectTrigger>
-                    <SelectContent className="bg-gray-800 border-gray-700">
-                      {templates.map((template) => (
-                        <SelectItem key={template.id} value={template.id}>
-                          {template.name} ({template.target_tool})
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  <p className="text-xs text-gray-500 mt-1">Choose a task to generate a prompt for</p>
                 </div>
+                <div className="p-4 max-h-[500px] overflow-y-auto space-y-2">
+                  {tasks.length === 0 ? (
+                    <div className="text-center py-8">
+                      <FileCode className="w-10 h-10 text-gray-600 mx-auto mb-3" />
+                      <p className="text-sm text-gray-500">No tasks available</p>
+                      <p className="text-xs text-gray-600 mt-1">Create tasks in your MVP Map first</p>
+                    </div>
+                  ) : (
+                    tasks.map((task) => (
+                      <motion.div
+                        key={task.id}
+                        whileHover={{ scale: 1.01 }}
+                        whileTap={{ scale: 0.99 }}
+                        onClick={() => setSelectedTaskId(task.id)}
+                        className={`p-3 rounded-xl cursor-pointer transition-all border ${
+                          selectedTaskId === task.id
+                            ? 'bg-purple-600/20 border-purple-500/50'
+                            : 'bg-[#161b22] border-gray-800 hover:border-gray-700'
+                        }`}
+                      >
+                        <div className="font-medium text-sm text-white mb-2">{task.title}</div>
+                        <div className="flex gap-2 flex-wrap">
+                          {task.category && (
+                            <span className="px-2 py-0.5 bg-gray-800 text-gray-400 rounded text-xs">
+                              {task.category}
+                            </span>
+                          )}
+                          <span className={`px-2 py-0.5 rounded text-xs border ${statusColors[task.status] || statusColors.todo}`}>
+                            {task.status?.replace('_', ' ')}
+                          </span>
+                        </div>
+                      </motion.div>
+                    ))
+                  )}
+                </div>
+              </div>
+            </div>
 
-                <Button
-                  onClick={handleGeneratePrompt}
-                  disabled={!selectedTaskId || !selectedTemplateId || generating}
-                  className="w-full bg-purple-600 hover:bg-purple-700"
+            {/* Prompt Generator */}
+            <div className="lg:col-span-8 space-y-6">
+              {/* Template Selection & Generation */}
+              <div className="bg-[#0d1117] border border-gray-800 rounded-2xl overflow-hidden">
+                <div className="p-4 border-b border-gray-800 bg-gradient-to-r from-purple-600/10 to-pink-600/10">
+                  <div className="flex items-center gap-2">
+                    <Zap className="w-5 h-5 text-purple-400" />
+                    <h2 className="font-semibold text-white">Generate Prompt</h2>
+                  </div>
+                </div>
+                <div className="p-6 space-y-4">
+                  {selectedTask && (
+                    <div className="p-4 bg-blue-600/10 border border-blue-500/30 rounded-xl">
+                      <div className="text-xs font-medium text-blue-400 mb-1">Selected Task</div>
+                      <div className="text-white font-medium">{selectedTask.title}</div>
+                      {selectedTask.description && (
+                        <div className="text-sm text-gray-400 mt-2 line-clamp-2">{selectedTask.description}</div>
+                      )}
+                    </div>
+                  )}
+
+                  <div>
+                    <label className="text-sm font-medium mb-2 block text-gray-300">Prompt Template</label>
+                    <Select value={selectedTemplateId} onValueChange={setSelectedTemplateId}>
+                      <SelectTrigger className="bg-[#161b22] border-gray-700 text-white h-12">
+                        <SelectValue placeholder="Choose a template..." />
+                      </SelectTrigger>
+                      <SelectContent className="bg-[#161b22] border-gray-700">
+                        {templates.length === 0 ? (
+                          <div className="p-3 text-sm text-gray-500 text-center">
+                            No templates yet. Create one in Settings.
+                          </div>
+                        ) : (
+                          templates.map((template) => (
+                            <SelectItem key={template.id} value={template.id} className="text-white">
+                              <div className="flex items-center gap-2">
+                                <span>{template.name}</span>
+                                <span className="text-xs text-gray-500">({template.target_tool})</span>
+                              </div>
+                            </SelectItem>
+                          ))
+                        )}
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <Button
+                    onClick={handleGeneratePrompt}
+                    disabled={!selectedTaskId || !selectedTemplateId || generating}
+                    className="w-full h-12 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-medium rounded-xl"
+                  >
+                    <Sparkles className="w-5 h-5 mr-2" />
+                    {generating ? 'Generating...' : 'Generate Prompt'}
+                  </Button>
+                </div>
+              </div>
+
+              {/* Generated Prompt */}
+              {generatedPrompt && (
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="bg-[#0d1117] border border-gray-800 rounded-2xl overflow-hidden"
                 >
-                  <Sparkles className="w-4 h-4 mr-2" />
-                  {generating ? 'Generating...' : 'Generate Prompt'}
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Generated Prompt */}
-            {generatedPrompt && (
-              <Card className="bg-gray-800/50 border-gray-700">
-                <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <CardTitle className="text-lg">Generated Prompt</CardTitle>
-                    {/* No white background buttons - use dark styling */}
+                  <div className="p-4 border-b border-gray-800 bg-gradient-to-r from-green-600/10 to-emerald-600/10 flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <FileCode className="w-5 h-5 text-green-400" />
+                      <h2 className="font-semibold text-white">Generated Prompt</h2>
+                    </div>
                     <Button
                       size="sm"
                       variant="outline"
                       onClick={handleCopyPrompt}
-                      className="gap-2 border-gray-600 text-white hover:bg-gray-700"
+                      className="gap-2 border-gray-600 text-white hover:bg-white/10 bg-transparent"
                     >
                       {copied ? (
                         <>
-                          <Check className="w-4 h-4" />
+                          <Check className="w-4 h-4 text-green-400" />
                           Copied!
                         </>
                       ) : (
@@ -196,16 +250,16 @@ export default function PromptStudio() {
                       )}
                     </Button>
                   </div>
-                </CardHeader>
-                <CardContent>
-                  <Textarea
-                    value={generatedPrompt}
-                    readOnly
-                    className="bg-gray-900 border-gray-700 min-h-[400px] font-mono text-sm"
-                  />
-                </CardContent>
-              </Card>
-            )}
+                  <div className="p-4">
+                    <Textarea
+                      value={generatedPrompt}
+                      readOnly
+                      className="bg-[#161b22] border-gray-700 min-h-[400px] font-mono text-sm text-gray-300 resize-none"
+                    />
+                  </div>
+                </motion.div>
+              )}
+            </div>
           </div>
         </div>
       </div>
