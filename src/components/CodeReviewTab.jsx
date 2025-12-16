@@ -1,17 +1,21 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Play, Plus, AlertCircle, CheckCircle2, Clock, Code2, Bug, Zap, Shield, Package } from "lucide-react";
+import { Play, Plus, AlertCircle, CheckCircle2, Clock, Code2, Bug, Zap, Shield, Package, Settings, GitBranch } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { CodeReviewIssueList } from "@/components/CodeReviewIssueList";
+import { CodeReviewSettings } from "@/components/CodeReviewSettings";
+import { CICDIntegrationPanel } from "@/components/CICDIntegrationPanel";
 import toast from "react-hot-toast";
 
-export function CodeReviewTab({ projectId }) {
+export function CodeReviewTab({ projectId, workspaceId }) {
   const [showAddRepo, setShowAddRepo] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
+  const [showCICD, setShowCICD] = useState(false);
   const [repoUrl, setRepoUrl] = useState('');
   const [selectedRepoId, setSelectedRepoId] = useState(null);
   const queryClient = useQueryClient();
@@ -116,15 +120,33 @@ export function CodeReviewTab({ projectId }) {
                 <p className="text-sm text-gray-400">Analyze your codebase for issues</p>
               </div>
             </div>
-            <Button
-              size="sm"
-              onClick={() => setShowAddRepo(true)}
-              variant="outline"
-              className="border-gray-700 text-white hover:bg-white/5 bg-transparent rounded-xl"
-            >
-              <Plus className="w-4 h-4 mr-2" />
-              Add Repository
-            </Button>
+            <div className="flex items-center gap-2">
+              <Button
+                size="sm"
+                onClick={() => setShowSettings(true)}
+                variant="ghost"
+                className="text-gray-400 hover:text-white hover:bg-white/5"
+              >
+                <Settings className="w-4 h-4" />
+              </Button>
+              <Button
+                size="sm"
+                onClick={() => setShowCICD(true)}
+                variant="ghost"
+                className="text-gray-400 hover:text-white hover:bg-white/5"
+              >
+                <GitBranch className="w-4 h-4" />
+              </Button>
+              <Button
+                size="sm"
+                onClick={() => setShowAddRepo(true)}
+                variant="outline"
+                className="border-gray-700 text-white hover:bg-white/5 bg-transparent rounded-xl"
+              >
+                <Plus className="w-4 h-4 mr-2" />
+                Add Repository
+              </Button>
+            </div>
           </div>
 
           {repos.length > 0 ? (
@@ -260,6 +282,21 @@ export function CodeReviewTab({ projectId }) {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* Custom Rules Settings */}
+      <CodeReviewSettings
+        workspaceId={workspaceId}
+        isOpen={showSettings}
+        onClose={() => setShowSettings(false)}
+      />
+
+      {/* CI/CD Integration Panel */}
+      <CICDIntegrationPanel
+        workspaceId={workspaceId}
+        repoId={activeRepoId}
+        isOpen={showCICD}
+        onClose={() => setShowCICD(false)}
+      />
     </div>
   );
 }
