@@ -48,6 +48,7 @@ import TemplateImprovement from './pages/TemplateImprovement';
 import MVPVault from './pages/MVPVault';
 import MVPStudioLP from './pages/MVPStudioLP';
 import CodeQualityReviewerLP from './pages/CodeQualityReviewerLP';
+import CodeReview from './pages/CodeReview';
 import __Layout from './Layout.jsx';
 
 
@@ -102,6 +103,7 @@ export const PAGES = {
     "MVPVault": MVPVault,
     "MVPStudioLP": MVPStudioLP,
     "CodeQualityReviewerLP": CodeQualityReviewerLP,
+    "CodeReview": CodeReview,
 }
 
 export const pagesConfig = {
