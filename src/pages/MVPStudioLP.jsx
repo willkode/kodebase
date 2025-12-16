@@ -128,6 +128,24 @@ export default function MVPStudioLP() {
               ))}
             </div>
           </motion.div>
+
+          {/* Dashboard Screenshot */}
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="mt-16 max-w-5xl mx-auto"
+          >
+            <div className="relative rounded-2xl overflow-hidden border border-gray-700/50 shadow-2xl shadow-purple-500/10">
+              <img 
+                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/b62fca27e_image.png"
+                alt="MVP Studio Dashboard"
+                className="w-full"
+              />
+              {/* Gradient overlay at bottom */}
+              <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#0a0e17] to-transparent" />
+            </div>
+          </motion.div>
         </div>
       </section>
 
