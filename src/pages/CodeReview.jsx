@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { StandaloneIssueList } from "@/components/StandaloneIssueList";
 import { CodeReviewSettings } from "@/components/CodeReviewSettings";
 import { CodeReviewDashboard } from "@/components/CodeReviewDashboard";
+import { ProAccessGate } from "@/components/ProAccessGate";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import toast from "react-hot-toast";
@@ -29,10 +30,17 @@ export default function CodeReview() {
   const queryClient = useQueryClient();
 
   // Get or create a default workspace for standalone code review
-  const { data: user } = useQuery({
+  const { data: user, isLoading: userLoading } = useQuery({
     queryKey: ['user'],
     queryFn: () => base44.auth.me()
   });
+
+  const hasProAccess = user?.membership === 'pro' || user?.membership === 'lifetime';
+
+  // Show access gate if not logged in or no pro access
+  if (!userLoading && (!user || !hasProAccess)) {
+    return <ProAccessGate isLoggedIn={!!user} toolName="Code Review" icon={Bug} />;
+  }
 
   const { data: workspaces = [] } = useQuery({
     queryKey: ['workspaces'],

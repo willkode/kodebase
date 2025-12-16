@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Plus, Search, Copy, Map, CheckSquare, Sparkles, Filter, ArrowRight, MoreHorizontal, Trash2, Calendar } from "lucide-react";
+import { Plus, Search, Copy, Map, CheckSquare, Sparkles, Filter, ArrowRight, MoreHorizontal, Trash2, Calendar, Rocket } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -12,6 +12,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { motion } from "framer-motion";
 import toast from "react-hot-toast";
+import { ProAccessGate } from "@/components/ProAccessGate";
 
 export default function MVPVault() {
   const [search, setSearch] = useState("");
@@ -32,10 +33,17 @@ export default function MVPVault() {
 
   const queryClient = useQueryClient();
 
-  const { data: user } = useQuery({
+  const { data: user, isLoading: userLoading } = useQuery({
     queryKey: ['user'],
     queryFn: () => base44.auth.me(),
   });
+
+  const hasProAccess = user?.membership === 'pro' || user?.membership === 'lifetime';
+
+  // Show access gate if not logged in or no pro access
+  if (!userLoading && (!user || !hasProAccess)) {
+    return <ProAccessGate isLoggedIn={!!user} toolName="MVP Studio" icon={Rocket} />;
+  }
 
   const { data: vaultData, isLoading } = useQuery({
     queryKey: ['mvp-vault', user?.workspace_id, search, stageFilter],
