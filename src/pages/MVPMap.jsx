@@ -162,6 +162,32 @@ export default function MVPMap() {
 
               {/* Right: Actions */}
               <div className="flex flex-wrap items-center gap-3">
+                {/* View Mode Toggle */}
+                <div className="flex items-center bg-[#161b22] border border-gray-800 rounded-xl p-1">
+                  <button
+                    onClick={() => setViewMode('list')}
+                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${
+                      viewMode === 'list' 
+                        ? 'bg-white/10 text-white' 
+                        : 'text-gray-400 hover:text-white'
+                    }`}
+                  >
+                    <LayoutGrid className="w-4 h-4" />
+                    List
+                  </button>
+                  <button
+                    onClick={() => setViewMode('chart')}
+                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${
+                      viewMode === 'chart' 
+                        ? 'bg-white/10 text-white' 
+                        : 'text-gray-400 hover:text-white'
+                    }`}
+                  >
+                    <GitBranch className="w-4 h-4" />
+                    Chart
+                  </button>
+                </div>
+
                 {/* MVP Wizard Button */}
                 <Link to={createPageUrl('MVPWizard') + `?projectId=${projectId}`}>
                   <Button
