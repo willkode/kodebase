@@ -3,10 +3,12 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams, Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { ArrowLeft, Sparkles, Copy, Check, FileCode, Layers, Search, Clock, Circle, CheckSquare, AlertTriangle, ChevronRight } from "lucide-react";
+import { ArrowLeft, Sparkles, Copy, Check, FileCode, Layers, Search, Clock, Circle, CheckSquare, AlertTriangle, ChevronRight, ChevronDown, Rocket, Wrench, Puzzle, Plug, Star, Flag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { motion, AnimatePresence } from "framer-motion";
 import toast from "react-hot-toast";
 
@@ -25,6 +27,15 @@ const categoryConfig = {
   integration: { label: 'Integration', color: 'text-orange-400', bg: 'bg-orange-500/20' },
   copy: { label: 'Copy', color: 'text-yellow-400', bg: 'bg-yellow-500/20' },
   qa: { label: 'QA', color: 'text-green-400', bg: 'bg-green-500/20' },
+};
+
+const phaseConfig = {
+  setup: { label: 'Setup', icon: Wrench, color: 'text-gray-400', bg: 'bg-gray-500/20', gradient: 'from-gray-500 to-gray-600', order: 1 },
+  core: { label: 'Core', icon: Puzzle, color: 'text-blue-400', bg: 'bg-blue-500/20', gradient: 'from-blue-500 to-cyan-500', order: 2 },
+  features: { label: 'Features', icon: Star, color: 'text-purple-400', bg: 'bg-purple-500/20', gradient: 'from-purple-500 to-pink-500', order: 3 },
+  integrations: { label: 'Integrations', icon: Plug, color: 'text-orange-400', bg: 'bg-orange-500/20', gradient: 'from-orange-500 to-amber-500', order: 4 },
+  polish: { label: 'Polish', icon: Sparkles, color: 'text-pink-400', bg: 'bg-pink-500/20', gradient: 'from-pink-500 to-rose-500', order: 5 },
+  launch: { label: 'Launch', icon: Rocket, color: 'text-green-400', bg: 'bg-green-500/20', gradient: 'from-green-500 to-emerald-500', order: 6 },
 };
 
 export default function PromptStudio() {
