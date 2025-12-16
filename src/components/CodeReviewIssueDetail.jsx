@@ -3,7 +3,6 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { X, Code, Sparkles, ListTodo, ExternalLink, Wand2, FileText, Copy, Check, User, Calendar, Clock, CheckCircle2, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
@@ -11,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { RefactoringPanel, DocumentationPanel } from "@/components/RefactoringPanel";
+import { IssuePriorityPanel } from "@/components/IssuePriorityPanel";
 import toast from "react-hot-toast";
 
 const statusConfig = {
@@ -264,6 +264,9 @@ Provide the corrected code with clear comments explaining the changes.`;
                 </pre>
               </div>
             )}
+
+            {/* AI Priority Panel */}
+            <IssuePriorityPanel issue={issue} />
 
             {/* Primary Actions */}
             <div className="grid grid-cols-2 gap-3">
