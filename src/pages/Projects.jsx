@@ -120,7 +120,7 @@ export default function Projects() {
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="My Awesome App"
                     required
-                    className="bg-gray-900 border-gray-700"
+                    className="bg-gray-900 border-gray-700 text-white"
                   />
                 </div>
                 <div>
@@ -129,21 +129,21 @@ export default function Projects() {
                     value={formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                     placeholder="What does this project do?"
-                    className="bg-gray-900 border-gray-700"
+                    className="bg-gray-900 border-gray-700 text-white"
                   />
                 </div>
                 <div>
                   <label className="text-sm font-medium mb-2 block">App Type</label>
                   <Select value={formData.app_type} onValueChange={(value) => setFormData({ ...formData, app_type: value })}>
-                    <SelectTrigger className="bg-gray-900 border-gray-700">
+                    <SelectTrigger className="bg-gray-900 border-gray-700 text-white">
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent className="bg-gray-800 border-gray-700">
-                      <SelectItem value="web">Web App</SelectItem>
-                      <SelectItem value="mobile">Mobile App</SelectItem>
-                      <SelectItem value="desktop">Desktop App</SelectItem>
-                      <SelectItem value="api">API</SelectItem>
-                      <SelectItem value="other">Other</SelectItem>
+                    <SelectContent className="bg-gray-800 border-gray-700 text-white">
+                      <SelectItem value="web" className="text-white">Web App</SelectItem>
+                      <SelectItem value="mobile" className="text-white">Mobile App</SelectItem>
+                      <SelectItem value="desktop" className="text-white">Desktop App</SelectItem>
+                      <SelectItem value="api" className="text-white">API</SelectItem>
+                      <SelectItem value="other" className="text-white">Other</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -151,14 +151,14 @@ export default function Projects() {
                 <div>
                   <label className="text-sm font-medium mb-2 block">Status</label>
                   <Select value={formData.status} onValueChange={(value) => setFormData({ ...formData, status: value })}>
-                    <SelectTrigger className="bg-gray-900 border-gray-700">
+                    <SelectTrigger className="bg-gray-900 border-gray-700 text-white">
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent className="bg-gray-800 border-gray-700">
-                      <SelectItem value="planning">Planning</SelectItem>
-                      <SelectItem value="in_progress">In Progress</SelectItem>
-                      <SelectItem value="completed">Completed</SelectItem>
-                      <SelectItem value="archived">Archived</SelectItem>
+                    <SelectContent className="bg-gray-800 border-gray-700 text-white">
+                      <SelectItem value="planning" className="text-white">Planning</SelectItem>
+                      <SelectItem value="in_progress" className="text-white">In Progress</SelectItem>
+                      <SelectItem value="completed" className="text-white">Completed</SelectItem>
+                      <SelectItem value="archived" className="text-white">Archived</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
