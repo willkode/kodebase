@@ -45,6 +45,13 @@ export function CodeReviewIssueList({ projectId, repoId }) {
     other: '📝'
   };
 
+  const statusConfig = {
+    open: { label: 'Open', color: 'text-gray-400 bg-gray-600/20 border-gray-500/30' },
+    in_progress: { label: 'In Progress', color: 'text-blue-400 bg-blue-600/20 border-blue-500/30' },
+    resolved: { label: 'Resolved', color: 'text-green-400 bg-green-600/20 border-green-500/30' },
+    wont_fix: { label: "Won't Fix", color: 'text-orange-400 bg-orange-600/20 border-orange-500/30' }
+  };
+
   return (
     <>
       <div className="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden">
@@ -94,7 +101,7 @@ export function CodeReviewIssueList({ projectId, repoId }) {
                   <SelectItem value="open" className="text-white">Open</SelectItem>
                   <SelectItem value="in_progress" className="text-white">In Progress</SelectItem>
                   <SelectItem value="resolved" className="text-white">Resolved</SelectItem>
-                  <SelectItem value="ignored" className="text-white">Ignored</SelectItem>
+                  <SelectItem value="wont_fix" className="text-white">Won't Fix</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -133,6 +140,19 @@ export function CodeReviewIssueList({ projectId, repoId }) {
                         <span className="text-xs px-2.5 py-1 bg-gray-800 text-gray-300 rounded-lg border border-gray-700">
                           {categoryIcons[issue.category]} {issue.category}
                         </span>
+                        <span className={`text-xs px-2.5 py-1 rounded-lg border font-medium ${statusConfig[issue.status]?.color || statusConfig.open.color}`}>
+                          {statusConfig[issue.status]?.label || 'Open'}
+                        </span>
+                        {issue.assigned_to && (
+                          <span className="text-xs px-2.5 py-1 bg-purple-500/20 text-purple-400 rounded-lg border border-purple-500/30">
+                            👤 {issue.assigned_to.split('@')[0]}
+                          </span>
+                        )}
+                        {issue.due_date && (
+                          <span className="text-xs px-2.5 py-1 bg-gray-800 text-gray-300 rounded-lg border border-gray-700">
+                            📅 {new Date(issue.due_date).toLocaleDateString()}
+                          </span>
+                        )}
                         {issue.task_id && (
                           <span className="text-xs px-2.5 py-1 bg-green-500/20 text-green-400 rounded-lg border border-green-500/30">
                             ✓ Task created
