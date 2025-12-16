@@ -34,10 +34,6 @@ const complexityConfig = {
 
 export function TaskDetailModal({ taskId, isOpen, onClose, onStatusChange, onOpenDevPrompt }) {
   const [activeTab, setActiveTab] = useState('details');
-  const [selectedTemplateId, setSelectedTemplateId] = useState(null);
-  const [generatedPrompt, setGeneratedPrompt] = useState('');
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [copied, setCopied] = useState(false);
 
   const queryClient = useQueryClient();
 
@@ -49,45 +45,6 @@ export function TaskDetailModal({ taskId, isOpen, onClose, onStatusChange, onOpe
     },
     enabled: !!taskId && isOpen,
   });
-
-  const { data: user } = useQuery({
-    queryKey: ['user'],
-    queryFn: () => base44.auth.me(),
-  });
-
-  const { data: templates = [] } = useQuery({
-    queryKey: ['templates', user?.workspace_id],
-    queryFn: () => base44.entities.PromptTemplate.filter({ workspace_id: user.workspace_id }),
-    enabled: !!user?.workspace_id,
-  });
-
-  const handleGeneratePrompt = async () => {
-    if (!selectedTemplateId) {
-      toast.error('Please select a template');
-      return;
-    }
-
-    setIsGenerating(true);
-    try {
-      const response = await base44.functions.invoke('generatePrompt', {
-        task_id: taskId,
-        prompt_template_id: selectedTemplateId,
-      });
-      setGeneratedPrompt(response.data.prompt_text);
-      toast.success('Prompt generated');
-    } catch (error) {
-      toast.error('Failed to generate prompt');
-    } finally {
-      setIsGenerating(false);
-    }
-  };
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(generatedPrompt);
-    setCopied(true);
-    toast.success('Copied!');
-    setTimeout(() => setCopied(false), 2000);
-  };
 
   if (!isOpen) return null;
 
