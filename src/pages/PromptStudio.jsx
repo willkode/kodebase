@@ -345,36 +345,53 @@ export default function PromptStudio() {
 
           {/* Prompt Generator */}
           <div className="lg:col-span-8 space-y-6">
-            {/* Selected Task Info */}
+            {/* Selected Tasks Info */}
             <AnimatePresence mode="wait">
-              {selectedTask && (
+              {selectedTasks.length > 0 && (
                 <motion.div
-                  key={selectedTask.id}
+                  key={selectedTaskIds.join('-')}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   className="bg-[#161b22] border border-gray-800 rounded-2xl p-5"
                 >
-                  <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-start justify-between gap-4 mb-4">
                     <div className="flex-1">
-                      <div className="text-xs font-medium text-purple-400 mb-1">Selected Task</div>
-                      <h3 className="text-lg font-semibold text-white">{selectedTask.title}</h3>
-                      {selectedTask.description && (
-                        <p className="text-sm text-gray-400 mt-2 line-clamp-2">{selectedTask.description}</p>
-                      )}
+                      <div className="text-xs font-medium text-purple-400 mb-1">
+                        {selectedTasks.length} Task{selectedTasks.length > 1 ? 's' : ''} Selected
+                      </div>
+                      <p className="text-sm text-gray-400">
+                        Generate a combined prompt for all selected tasks
+                      </p>
                     </div>
-                    <div className="flex items-center gap-2">
-                      {selectedTask.category && categoryConfig[selectedTask.category] && (
-                        <span className={`text-xs px-2 py-1 rounded-lg ${categoryConfig[selectedTask.category].bg} ${categoryConfig[selectedTask.category].color}`}>
-                          {categoryConfig[selectedTask.category].label}
-                        </span>
-                      )}
-                      {selectedTask.complexity && (
-                        <span className="text-xs px-2 py-1 rounded-lg bg-gray-700 text-gray-300">
-                          {selectedTask.complexity.toUpperCase()}
-                        </span>
-                      )}
-                    </div>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setSelectedTaskIds([])}
+                      className="text-gray-400 hover:text-white"
+                    >
+                      Clear
+                    </Button>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedTasks.map(task => {
+                      const phase = phaseConfig[task.phase || 'core'];
+                      return (
+                        <div 
+                          key={task.id}
+                          className={`flex items-center gap-2 px-3 py-1.5 rounded-lg ${phase.bg} border border-gray-700`}
+                        >
+                          <span className={`text-xs ${phase.color}`}>{phase.label}</span>
+                          <span className="text-xs text-white font-medium truncate max-w-[150px]">{task.title}</span>
+                          <button 
+                            onClick={() => toggleTaskSelection(task.id)}
+                            className="text-gray-400 hover:text-white ml-1"
+                          >
+                            ×
+                          </button>
+                        </div>
+                      );
+                    })}
                   </div>
                 </motion.div>
               )}
@@ -383,11 +400,11 @@ export default function PromptStudio() {
             {/* Generate Button */}
             <Button
               onClick={handleGeneratePrompt}
-              disabled={!selectedTaskId || generating}
+              disabled={selectedTaskIds.length === 0 || generating}
               className="w-full h-14 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-medium rounded-xl text-base shadow-lg shadow-purple-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Sparkles className="w-5 h-5 mr-2" />
-              {generating ? 'Generating...' : 'Generate Prompt'}
+              {generating ? 'Generating...' : `Generate Prompt${selectedTaskIds.length > 1 ? ` (${selectedTaskIds.length} tasks)` : ''}`}
             </Button>
 
             {/* Generated Prompt */}
