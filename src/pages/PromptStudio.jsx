@@ -3,10 +3,8 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams, Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { ArrowLeft, Sparkles, Copy, Check, FileCode, Layers, Zap, Search, Clock, Circle, CheckSquare, AlertTriangle, ChevronRight, History, Settings } from "lucide-react";
+import { ArrowLeft, Sparkles, Copy, Check, FileCode, Layers, Search, Clock, Circle, CheckSquare, AlertTriangle, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { motion, AnimatePresence } from "framer-motion";
@@ -35,7 +33,6 @@ export default function PromptStudio() {
   const preselectedTaskId = searchParams.get('taskId');
   
   const [selectedTaskId, setSelectedTaskId] = useState(preselectedTaskId || '');
-  const [selectedTemplateId, setSelectedTemplateId] = useState('');
   const [generatedPrompt, setGeneratedPrompt] = useState('');
   const [generating, setGenerating] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -59,14 +56,7 @@ export default function PromptStudio() {
     enabled: !!projectId,
   });
 
-  const { data: templates = [] } = useQuery({
-    queryKey: ['templates', user?.workspace_id],
-    queryFn: () => base44.entities.PromptTemplate.filter({ workspace_id: user.workspace_id }),
-    enabled: !!user?.workspace_id,
-  });
-
   const selectedTask = tasks.find(t => t.id === selectedTaskId);
-  const selectedTemplate = templates.find(t => t.id === selectedTemplateId);
 
   // Filter tasks
   const filteredTasks = tasks.filter(task => {
@@ -76,18 +66,17 @@ export default function PromptStudio() {
   });
 
   const handleGeneratePrompt = async () => {
-    if (!selectedTaskId || !selectedTemplateId) {
-      toast.error('Please select both a task and a template');
+    if (!selectedTaskId) {
+      toast.error('Please select a task');
       return;
     }
 
     setGenerating(true);
     try {
-      const response = await base44.functions.invoke('generatePrompt', {
-        task_id: selectedTaskId,
-        prompt_template_id: selectedTemplateId
+      const response = await base44.functions.invoke('createDevPromptForTask', {
+        task_id: selectedTaskId
       });
-      setGeneratedPrompt(response.data.prompt_text);
+      setGeneratedPrompt(response.data.prompt.prompt_body);
       toast.success('Prompt generated!');
     } catch (error) {
       toast.error('Failed to generate prompt');
@@ -150,10 +139,6 @@ export default function PromptStudio() {
                 <div className="flex items-center gap-3 px-4 py-2.5 bg-[#161b22] border border-gray-800 rounded-xl">
                   <div className="text-sm text-gray-400">Tasks</div>
                   <div className="text-lg font-bold text-white">{taskStats.total}</div>
-                </div>
-                <div className="flex items-center gap-3 px-4 py-2.5 bg-[#161b22] border border-gray-800 rounded-xl">
-                  <div className="text-sm text-gray-400">Templates</div>
-                  <div className="text-lg font-bold text-purple-400">{templates.length}</div>
                 </div>
               </div>
             </div>
@@ -299,69 +284,10 @@ export default function PromptStudio() {
               )}
             </AnimatePresence>
 
-            {/* Template Selection */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden"
-            >
-              <div className="p-4 border-b border-gray-800 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Zap className="w-5 h-5 text-purple-400" />
-                  <h2 className="font-semibold text-white">Choose Template</h2>
-                </div>
-                <Link to={createPageUrl('Settings')}>
-                  <Button variant="ghost" size="sm" className="text-gray-400 hover:text-white">
-                    <Settings className="w-4 h-4 mr-1" />
-                    Manage
-                  </Button>
-                </Link>
-              </div>
-              <div className="p-5">
-                {templates.length === 0 ? (
-                  <div className="text-center py-8">
-                    <div className="p-3 bg-purple-500/20 rounded-xl w-fit mx-auto mb-3">
-                      <FileCode className="w-8 h-8 text-purple-400" />
-                    </div>
-                    <p className="text-sm text-gray-300">No templates yet</p>
-                    <p className="text-xs text-gray-500 mt-1">Create templates in Settings to get started</p>
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {templates.map((template) => {
-                      const isSelected = selectedTemplateId === template.id;
-                      return (
-                        <button
-                          key={template.id}
-                          onClick={() => setSelectedTemplateId(template.id)}
-                          className={`p-4 rounded-xl text-left transition-all border ${
-                            isSelected
-                              ? 'bg-purple-500/20 border-purple-500/50'
-                              : 'bg-[#0d1117] border-gray-700 hover:border-gray-600'
-                          }`}
-                        >
-                          <div className="font-medium text-white text-sm">{template.name}</div>
-                          <div className="flex items-center gap-2 mt-2">
-                            <span className="text-xs px-2 py-0.5 rounded bg-gray-700 text-gray-300">
-                              {template.target_tool}
-                            </span>
-                            {template.use_case && (
-                              <span className="text-xs text-gray-500">{template.use_case}</span>
-                            )}
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            </motion.div>
-
             {/* Generate Button */}
             <Button
               onClick={handleGeneratePrompt}
-              disabled={!selectedTaskId || !selectedTemplateId || generating}
+              disabled={!selectedTaskId || generating}
               className="w-full h-14 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-medium rounded-xl text-base shadow-lg shadow-purple-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Sparkles className="w-5 h-5 mr-2" />
@@ -381,9 +307,6 @@ export default function PromptStudio() {
                     <div className="flex items-center gap-2">
                       <FileCode className="w-5 h-5 text-green-400" />
                       <h2 className="font-semibold text-white">Generated Prompt</h2>
-                      {selectedTemplate && (
-                        <span className="text-xs text-gray-500 ml-2">using {selectedTemplate.name}</span>
-                      )}
                     </div>
                     <Button
                       size="sm"
