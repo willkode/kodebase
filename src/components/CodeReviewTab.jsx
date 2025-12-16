@@ -216,6 +216,35 @@ export function CodeReviewTab({ projectId, workspaceId }) {
 
               {latestRun && (
                 <div className="mt-6 pt-6 border-t border-gray-800">
+                  {/* Progress Bar for Running/Queued Status */}
+                  {(latestRun.status === 'running' || latestRun.status === 'queued') && (
+                    <div className="mb-6 p-4 bg-[#0d1117] rounded-xl border border-purple-500/30">
+                      <div className="flex items-center justify-between mb-3">
+                        <div className="flex items-center gap-2">
+                          <Loader2 className="w-4 h-4 text-purple-400 animate-spin" />
+                          <span className="text-sm font-medium text-white">
+                            {latestRun.status === 'queued' ? 'Preparing review...' : 'Analyzing codebase...'}
+                          </span>
+                        </div>
+                        <span className="text-xs text-gray-400">
+                          {latestRun.status === 'queued' ? 'Step 1 of 4' : 'Step 2 of 4'}
+                        </span>
+                      </div>
+                      <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                        <div 
+                          className="h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full transition-all duration-500 animate-pulse"
+                          style={{ width: latestRun.status === 'queued' ? '25%' : '60%' }}
+                        />
+                      </div>
+                      <div className="flex justify-between mt-3 text-xs text-gray-500">
+                        <span className={latestRun.status === 'queued' || latestRun.status === 'running' ? 'text-purple-400' : ''}>Queue</span>
+                        <span className={latestRun.status === 'running' ? 'text-purple-400' : ''}>Fetch Code</span>
+                        <span>Analyze</span>
+                        <span>Complete</span>
+                      </div>
+                    </div>
+                  )}
+
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-3">
                       <span className="text-sm text-gray-400">Last Review:</span>
