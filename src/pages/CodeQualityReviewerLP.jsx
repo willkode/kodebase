@@ -3,555 +3,479 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { 
   Bug, 
-  CheckSquare, 
+  Shield, 
+  Zap, 
   Code, 
-  Shield,
-  Zap,
-  Target,
-  ArrowRight,
+  CheckSquare, 
   Sparkles,
+  ArrowRight,
+  Target,
+  Users,
+  Play,
+  GitBranch,
   FileCode,
   AlertTriangle,
   TrendingUp,
-  Users,
-  Rocket
+  Rocket,
+  Eye,
+  RefreshCw
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { motion } from "framer-motion";
 
 export default function CodeQualityReviewerLP() {
+  const issueTypes = [
+    {
+      icon: Shield,
+      title: "Security",
+      description: "SQL injection, XSS vulnerabilities, unsafe patterns",
+      color: "from-red-500 to-rose-500",
+      bgColor: "bg-red-500/10",
+      borderColor: "border-red-500/30"
+    },
+    {
+      icon: Zap,
+      title: "Performance",
+      description: "N+1 queries, memory leaks, slow algorithms",
+      color: "from-orange-500 to-amber-500",
+      bgColor: "bg-orange-500/10",
+      borderColor: "border-orange-500/30"
+    },
+    {
+      icon: Target,
+      title: "Architecture",
+      description: "Tight coupling, circular dependencies, code smells",
+      color: "from-blue-500 to-cyan-500",
+      bgColor: "bg-blue-500/10",
+      borderColor: "border-blue-500/30"
+    },
+    {
+      icon: CheckSquare,
+      title: "Testing",
+      description: "Missing coverage, fragile tests, untested paths",
+      color: "from-green-500 to-emerald-500",
+      bgColor: "bg-green-500/10",
+      borderColor: "border-green-500/30"
+    }
+  ];
+
+  const workflow = [
+    { step: "1", title: "Connect", desc: "Link your GitHub repo", icon: GitBranch },
+    { step: "2", title: "Scan", desc: "AI analyzes your code", icon: Eye },
+    { step: "3", title: "Review", desc: "See prioritized issues", icon: Bug },
+    { step: "4", title: "Fix", desc: "Get AI fix prompts", icon: Sparkles }
+  ];
+
+  const severityLevels = [
+    { level: "Critical", color: "bg-red-500", count: 2, desc: "Fix immediately" },
+    { level: "Major", color: "bg-orange-500", count: 5, desc: "Fix soon" },
+    { level: "Minor", color: "bg-yellow-500", count: 12, desc: "Nice to have" }
+  ];
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white">
+    <div className="min-h-screen bg-[#0a0e17] text-white">
       {/* Hero Section */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-red-900/20 to-transparent" />
-        <div className="container mx-auto px-6 py-20 relative">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-red-600/20 border border-red-500/30 rounded-full text-sm mb-8">
+      <section className="relative overflow-hidden pt-20 pb-32">
+        {/* Background effects */}
+        <div className="absolute inset-0">
+          <div className="absolute top-0 right-1/4 w-96 h-96 bg-red-600/20 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-orange-600/20 rounded-full blur-3xl" />
+        </div>
+        
+        <div className="container mx-auto px-6 relative">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="max-w-4xl mx-auto text-center"
+          >
+            {/* Badge */}
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-red-600/20 to-orange-600/20 border border-red-500/30 rounded-full text-sm mb-8">
               <Bug className="w-4 h-4 text-red-400" />
-              Part of MVP Studio
+              <span className="text-gray-200">AI-powered code analysis</span>
             </div>
             
-            <h1 className="text-5xl md:text-6xl font-bold mb-6">
-              Code Quality Reviewer
+            {/* Main headline */}
+            <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+              <span className="text-white">Find bugs</span>
+              <br />
+              <span className="bg-gradient-to-r from-red-400 via-orange-400 to-yellow-400 bg-clip-text text-transparent">
+                before users do
+              </span>
             </h1>
             
-            <p className="text-2xl text-red-400 font-semibold mb-6">
-              AI-powered code reviews that turn repos into clear, actionable work.
+            <p className="text-xl text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed">
+              Connect your GitHub repo and get instant AI-powered code reviews. 
+              Security, performance, architecture — all analyzed in seconds.
             </p>
             
-            <p className="text-xl text-gray-300 mb-8 leading-relaxed">
-              Point Code Quality Reviewer at your GitHub repo and get a structured report of issues, 
-              recommendations, and ready-to-use fix prompts that plug directly into your MVP Studio tasks.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
               <Link to={createPageUrl('MVPVault')}>
-                <Button className="bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-700 hover:to-orange-700 text-white px-8 py-6 text-lg">
+                <Button className="bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-700 hover:to-orange-700 text-white px-8 py-6 text-lg rounded-xl shadow-lg shadow-red-500/25">
                   <Bug className="w-5 h-5 mr-2" />
-                  Run a code review
+                  Review My Code
                 </Button>
               </Link>
-              <Button variant="outline" className="border-gray-600 text-white hover:bg-gray-800 px-8 py-6 text-lg">
-                <FileCode className="w-5 h-5 mr-2" />
-                View sample report
+              <Button variant="outline" className="border-gray-600 text-gray-200 hover:bg-gray-800 hover:text-white px-8 py-6 text-lg rounded-xl">
+                <Play className="w-5 h-5 mr-2" />
+                See It In Action
               </Button>
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* What it does */}
-      <section className="py-20 bg-[#0a0e17]">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-4xl font-bold mb-6 text-center text-white">
-              Real code reviews, not just "looks good"
-            </h2>
-            <Card className="bg-gray-800/80 border-gray-700">
-              <CardContent className="p-8">
-                <p className="text-lg text-gray-300 mb-6">
-                  Code Quality Reviewer scans your repository and gives you a focused breakdown of what actually needs attention:
-                </p>
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div className="flex items-start gap-3 p-4 bg-red-900/20 border border-red-500/30 rounded-lg">
-                    <Shield className="w-5 h-5 text-red-400 mt-1 flex-shrink-0" />
-                    <div>
-                      <p className="font-medium mb-1 text-white">Security risks</p>
-                      <p className="text-sm text-gray-300">Unsafe patterns and vulnerabilities</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3 p-4 bg-orange-900/20 border border-orange-500/30 rounded-lg">
-                    <Zap className="w-5 h-5 text-orange-400 mt-1 flex-shrink-0" />
-                    <div>
-                      <p className="font-medium mb-1 text-white">Performance bottlenecks</p>
-                      <p className="text-sm text-gray-300">Inefficiencies and slow patterns</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3 p-4 bg-blue-900/20 border border-blue-500/30 rounded-lg">
-                    <Target className="w-5 h-5 text-blue-400 mt-1 flex-shrink-0" />
-                    <div>
-                      <p className="font-medium mb-1 text-white">Architecture smells</p>
-                      <p className="text-sm text-gray-300">Tight coupling and design issues</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3 p-4 bg-green-900/20 border border-green-500/30 rounded-lg">
-                    <CheckSquare className="w-5 h-5 text-green-400 mt-1 flex-shrink-0" />
-                    <div>
-                      <p className="font-medium mb-1 text-white">Testing gaps</p>
-                      <p className="text-sm text-gray-300">Missing coverage and fragile paths</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3 p-4 bg-purple-900/20 border border-purple-500/30 rounded-lg">
-                    <Code className="w-5 h-5 text-purple-400 mt-1 flex-shrink-0" />
-                    <div>
-                      <p className="font-medium mb-1 text-white">Style problems</p>
-                      <p className="text-sm text-gray-300">Readability and consistency issues</p>
-                    </div>
-                  </div>
-                </div>
-                <p className="text-center text-gray-300 mt-6 pt-6 border-t border-gray-700">
-                  Each issue is ranked by severity and comes with a plain-language explanation and next steps.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section className="py-20 bg-[#0d1117]">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4 text-white">
-                From repo URL to prioritized issue list
-              </h2>
-            </div>
-            <div className="space-y-6">
+            {/* Quick stats */}
+            <div className="grid grid-cols-3 gap-8 max-w-lg mx-auto">
               {[
-                {
-                  number: "1",
-                  title: "Connect your repo",
-                  desc: "Paste a GitHub repo URL and link it to an MVP in MVP Studio. Choose a branch or let it default to main.",
-                  bgColor: "bg-blue-600/20",
-                  borderColor: "border-blue-500/30",
-                  textColor: "text-blue-400",
-                  icon: Code
-                },
-                {
-                  number: "2",
-                  title: "Run an AI code review",
-                  desc: "The AI scans the codebase, analyzes structure and patterns, and returns a structured report. You get a summarized view of overall health plus a detailed list of issues.",
-                  bgColor: "bg-purple-600/20",
-                  borderColor: "border-purple-500/30",
-                  textColor: "text-purple-400",
-                  icon: Sparkles
-                },
-                {
-                  number: "3",
-                  title: "Review issues in context",
-                  desc: "See file paths, line ranges, and short titles for each issue. Filter by severity, category, or status to focus on what matters.",
-                  bgColor: "bg-orange-600/20",
-                  borderColor: "border-orange-500/30",
-                  textColor: "text-orange-400",
-                  icon: FileCode
-                },
-                {
-                  number: "4",
-                  title: "Turn issues into action",
-                  desc: "Generate a 'Fix Prompt' for any issue to use with your code agent. Convert issues directly into MVP Studio tasks to track and close the loop.",
-                  bgColor: "bg-green-600/20",
-                  borderColor: "border-green-500/30",
-                  textColor: "text-green-400",
-                  icon: CheckSquare
-                }
-              ].map((step) => (
-                <Card key={step.number} className="bg-gray-800/80 border-gray-700 hover:border-gray-600 transition-colors">
-                  <CardContent className="p-6">
-                    <div className="flex items-start gap-4">
-                      <div className={`flex-shrink-0 w-12 h-12 rounded-full ${step.bgColor} ${step.borderColor} border flex items-center justify-center`}>
-                        <step.icon className={`w-6 h-6 ${step.textColor}`} />
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex items-center gap-3 mb-2">
-                          <div className={`px-2 py-0.5 ${step.bgColor} ${step.borderColor} border rounded text-xs font-bold ${step.textColor}`}>
-                            Step {step.number}
-                          </div>
-                          <h3 className="text-lg font-semibold text-white">{step.title}</h3>
-                        </div>
-                        <p className="text-sm text-gray-300">{step.desc}</p>
-                      </div>
+                { value: "50+", label: "Issue types" },
+                { value: "< 60s", label: "Review time" },
+                { value: "1-click", label: "Fix prompts" }
+              ].map((stat, idx) => (
+                <div key={idx} className="text-center">
+                  <div className="text-3xl font-bold bg-gradient-to-r from-red-400 to-orange-400 bg-clip-text text-transparent">
+                    {stat.value}
+                  </div>
+                  <div className="text-sm text-gray-400 mt-1">{stat.label}</div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* What We Find Section */}
+      <section className="py-24 bg-[#0d1117]">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-white mb-4">
+              Catch what others miss
+            </h2>
+            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+              Our AI scans your entire codebase for issues across multiple categories.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+            {issueTypes.map((type, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: idx * 0.1 }}
+                viewport={{ once: true }}
+                className={`group relative bg-[#161b22] border border-gray-800 rounded-2xl p-6 hover:border-gray-700 transition-all duration-300`}
+              >
+                <div className={`inline-flex p-3 rounded-xl bg-gradient-to-br ${type.color} mb-4`}>
+                  <type.icon className="w-6 h-6 text-white" />
+                </div>
+                <h3 className="text-lg font-semibold text-white mb-2">{type.title}</h3>
+                <p className="text-sm text-gray-400 leading-relaxed">{type.description}</p>
+                
+                <div className={`absolute inset-0 bg-gradient-to-br ${type.color} opacity-0 group-hover:opacity-5 rounded-2xl transition-opacity duration-300`} />
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section className="py-24 bg-[#0a0e17]">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-white mb-4">
+              From repo to report in 4 steps
+            </h2>
+            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+              Get actionable insights without the complexity.
+            </p>
+          </div>
+
+          <div className="max-w-4xl mx-auto">
+            <div className="grid md:grid-cols-4 gap-4">
+              {workflow.map((item, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: idx * 0.1 }}
+                  viewport={{ once: true }}
+                  className="relative"
+                >
+                  <div className="bg-[#161b22] border border-gray-800 rounded-xl p-6 text-center hover:border-red-500/50 transition-colors">
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-red-600 to-orange-600 flex items-center justify-center mx-auto mb-4 text-lg font-bold">
+                      {item.step}
                     </div>
-                  </CardContent>
-                </Card>
+                    <item.icon className="w-6 h-6 text-gray-400 mx-auto mb-3" />
+                    <h4 className="font-semibold text-white mb-1">{item.title}</h4>
+                    <p className="text-sm text-gray-500">{item.desc}</p>
+                  </div>
+                  {idx < 3 && (
+                    <ArrowRight className="hidden md:block absolute top-1/2 -right-3 w-5 h-5 text-gray-700 transform -translate-y-1/2" />
+                  )}
+                </motion.div>
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Key Features */}
-      <section className="py-20 bg-[#0a0e17]">
+      {/* Live Demo Section */}
+      <section className="py-24 bg-[#0d1117]">
         <div className="container mx-auto px-6">
-          <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4 text-white">
-                Everything you expect from a senior code review, on demand
-              </h2>
-            </div>
-            
-            <div className="grid md:grid-cols-2 gap-6">
-              {/* Issue-level detail */}
-              <Card className="bg-gradient-to-br from-red-900/20 to-orange-900/20 border-red-500/30">
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="p-2 bg-red-600/20 rounded-lg">
-                      <FileCode className="w-6 h-6 text-red-400" />
-                    </div>
-                    <h3 className="text-xl font-bold">Issue-level detail</h3>
-                  </div>
-                  <p className="text-sm text-gray-300 mb-4">Each issue includes:</p>
-                  <ul className="space-y-2 text-sm text-gray-400">
-                    <li className="flex items-start gap-2">
-                      <CheckSquare className="w-4 h-4 text-red-400 mt-0.5 flex-shrink-0" />
-                      <span>File path and optional line range</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckSquare className="w-4 h-4 text-red-400 mt-0.5 flex-shrink-0" />
-                      <span>Severity (Critical, Major, Minor)</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckSquare className="w-4 h-4 text-red-400 mt-0.5 flex-shrink-0" />
-                      <span>Category (Security, Performance, etc.)</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckSquare className="w-4 h-4 text-red-400 mt-0.5 flex-shrink-0" />
-                      <span>Clear description of the problem</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckSquare className="w-4 h-4 text-red-400 mt-0.5 flex-shrink-0" />
-                      <span>AI-generated recommendation</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckSquare className="w-4 h-4 text-red-400 mt-0.5 flex-shrink-0" />
-                      <span>Optional code snippet for context</span>
-                    </li>
-                  </ul>
-                </CardContent>
-              </Card>
-
-              {/* Severity-driven focus */}
-              <Card className="bg-gradient-to-br from-orange-900/20 to-yellow-900/20 border-orange-500/30">
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="p-2 bg-orange-600/20 rounded-lg">
-                      <AlertTriangle className="w-6 h-6 text-orange-400" />
-                    </div>
-                    <h3 className="text-xl font-bold">Severity-driven focus</h3>
-                  </div>
-                  <p className="text-sm text-gray-300 mb-4">Quickly see:</p>
-                  <ul className="space-y-2 text-sm text-gray-400">
-                    <li className="flex items-start gap-2">
-                      <div className="w-4 h-4 bg-red-600 rounded mt-0.5 flex-shrink-0" />
-                      <span>How many <strong className="text-red-400">critical</strong> issues you have</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <div className="w-4 h-4 bg-orange-600 rounded mt-0.5 flex-shrink-0" />
-                      <span>Where <strong className="text-orange-400">major</strong> risks live in the code</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <div className="w-4 h-4 bg-yellow-600 rounded mt-0.5 flex-shrink-0" />
-                      <span>Which <strong className="text-yellow-400">minor</strong> issues can be batched later</span>
-                    </li>
-                  </ul>
-                  <div className="mt-6 p-4 bg-gray-900/50 rounded-lg border border-gray-700">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-gray-400">Priority sorting</span>
-                      <span className="text-gray-300">Critical → Major → Minor</span>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Fix prompts */}
-              <Card className="bg-gradient-to-br from-purple-900/20 to-pink-900/20 border-purple-500/30">
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="p-2 bg-purple-600/20 rounded-lg">
-                      <Sparkles className="w-6 h-6 text-purple-400" />
-                    </div>
-                    <h3 className="text-xl font-bold">Fix prompts in one click</h3>
-                  </div>
-                  <p className="text-sm text-gray-300 mb-4">For any issue, generate a developer-level fix prompt that includes:</p>
-                  <ul className="space-y-2 text-sm text-gray-400 mb-4">
-                    <li className="flex items-start gap-2">
-                      <ArrowRight className="w-4 h-4 text-purple-400 mt-0.5 flex-shrink-0" />
-                      <span>The exact file and line range</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <ArrowRight className="w-4 h-4 text-purple-400 mt-0.5 flex-shrink-0" />
-                      <span>The code snippet (if available)</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <ArrowRight className="w-4 h-4 text-purple-400 mt-0.5 flex-shrink-0" />
-                      <span>Issue description and fix recommendation</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <ArrowRight className="w-4 h-4 text-purple-400 mt-0.5 flex-shrink-0" />
-                      <span>Project-wide constraints from MVP Studio</span>
-                    </li>
-                  </ul>
-                  <div className="p-3 bg-purple-600/10 border border-purple-500/30 rounded text-xs text-purple-200">
-                    Paste it into your code agent and let AI propose a patch with full context.
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Issue → Task conversion */}
-              <Card className="bg-gradient-to-br from-green-900/20 to-blue-900/20 border-green-500/30">
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="p-2 bg-green-600/20 rounded-lg">
-                      <CheckSquare className="w-6 h-6 text-green-400" />
-                    </div>
-                    <h3 className="text-xl font-bold">Issue → Task conversion</h3>
-                  </div>
-                  <p className="text-sm text-gray-300 mb-4">When you're ready to track and assign work:</p>
-                  <div className="space-y-3">
-                    <div className="p-3 bg-gray-900/50 rounded-lg">
-                      <div className="flex items-center gap-2 mb-1">
-                        <div className="w-2 h-2 bg-green-400 rounded-full" />
-                        <p className="text-sm font-medium">Convert any issue into a task</p>
-                      </div>
-                      <p className="text-xs text-gray-400 pl-4">Inside MVP Studio with one click</p>
-                    </div>
-                    <div className="p-3 bg-gray-900/50 rounded-lg">
-                      <div className="flex items-center gap-2 mb-1">
-                        <div className="w-2 h-2 bg-green-400 rounded-full" />
-                        <p className="text-sm font-medium">Auto-set task priority</p>
-                      </div>
-                      <p className="text-xs text-gray-400 pl-4">Based on issue severity level</p>
-                    </div>
-                    <div className="p-3 bg-gray-900/50 rounded-lg">
-                      <div className="flex items-center gap-2 mb-1">
-                        <div className="w-2 h-2 bg-green-400 rounded-full" />
-                        <p className="text-sm font-medium">Link issue to task</p>
-                      </div>
-                      <p className="text-xs text-gray-400 pl-4">Always know why the work exists</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-
-            {/* History card - full width */}
-            <Card className="bg-gradient-to-br from-blue-900/20 to-cyan-900/20 border-blue-500/30 mt-6">
-              <CardContent className="p-6">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="p-2 bg-blue-600/20 rounded-lg">
-                    <TrendingUp className="w-6 h-6 text-blue-400" />
-                  </div>
-                  <h3 className="text-xl font-bold">History and traceability</h3>
+          <div className="max-w-6xl mx-auto">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <div>
+                <div className="inline-flex items-center gap-2 text-red-400 text-sm font-medium mb-4">
+                  <Eye className="w-4 h-4" />
+                  ISSUE DASHBOARD
                 </div>
-                <p className="text-sm text-gray-300 mb-4">Keep a record of:</p>
-                <div className="grid md:grid-cols-3 gap-4">
-                  <div className="p-4 bg-gray-900/50 rounded-lg text-center">
-                    <p className="text-xs text-gray-400 mb-1">Code review runs</p>
-                    <p className="text-sm font-medium">Per repo and per MVP</p>
-                  </div>
-                  <div className="p-4 bg-gray-900/50 rounded-lg text-center">
-                    <p className="text-xs text-gray-400 mb-1">Issue lifecycle</p>
-                    <p className="text-sm font-medium">Found and resolved counts</p>
-                  </div>
-                  <div className="p-4 bg-gray-900/50 rounded-lg text-center">
-                    <p className="text-xs text-gray-400 mb-1">Work tracking</p>
-                    <p className="text-sm font-medium">Tasks and prompts generated</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Integrated into MVP Studio */}
-      <section className="py-20 bg-[#0d1117]">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4 text-white">
-                Code quality that plugs into your build, not just your guilt
-              </h2>
-            </div>
-            <Card className="bg-gray-800/80 border-gray-700">
-              <CardContent className="p-8">
-                <p className="text-lg text-gray-300 mb-6">
-                  Code Quality Reviewer is not a standalone "scan and forget" tool. It lives inside MVP Studio, so you can:
+                <h3 className="text-3xl font-bold text-white mb-4">
+                  See exactly what needs fixing
+                </h3>
+                <p className="text-gray-400 mb-6 leading-relaxed">
+                  Every issue comes with file location, severity level, detailed explanation, 
+                  and AI-generated fix suggestions.
                 </p>
-                <div className="grid md:grid-cols-2 gap-4 mb-6">
-                  <div className="p-4 bg-blue-900/20 border border-blue-500/30 rounded-lg">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Target className="w-5 h-5 text-blue-400" />
-                      <p className="font-medium text-white">Repo ↔ MVP linking</p>
-                    </div>
-                    <p className="text-sm text-gray-300">Attach each repo to a specific MVP</p>
-                  </div>
-                  <div className="p-4 bg-purple-900/20 border border-purple-500/30 rounded-lg">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Code className="w-5 h-5 text-purple-400" />
-                      <p className="font-medium text-white">Unified workspace</p>
-                    </div>
-                    <p className="text-sm text-gray-300">See quality alongside maps, tasks, prompts</p>
-                  </div>
-                  <div className="p-4 bg-green-900/20 border border-green-500/30 rounded-lg">
-                    <div className="flex items-center gap-2 mb-2">
-                      <CheckSquare className="w-5 h-5 text-green-400" />
-                      <p className="font-medium text-white">Direct conversion</p>
-                    </div>
-                    <p className="text-sm text-gray-300">Turn findings into tasks and AI workflows</p>
-                  </div>
-                  <div className="p-4 bg-orange-900/20 border border-orange-500/30 rounded-lg">
-                    <div className="flex items-center gap-2 mb-2">
-                      <TrendingUp className="w-5 h-5 text-orange-400" />
-                      <p className="font-medium text-white">Clear paper trail</p>
-                    </div>
-                    <p className="text-sm text-gray-300">Track from "works on my machine" to production</p>
-                  </div>
-                </div>
-                <p className="text-center text-gray-300 pt-6 border-t border-gray-700">
-                  You're not just inspecting code—you're improving the product in a structured loop.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Example Flow */}
-      <section className="py-20 bg-[#0a0e17]">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4 text-white">
-                A simple loop you can run every sprint
-              </h2>
-            </div>
-            <Card className="bg-gray-800/80 border-gray-700">
-              <CardContent className="p-8">
-                <div className="space-y-4">
-                  {[
-                    "Run Code Quality Reviewer on your main branch.",
-                    "Skim the high-level summary and severity counts.",
-                    "Open critical and major issues to understand impact.",
-                    "For each important issue: Generate a Fix Prompt and patch it with your code agent, OR convert it into a tracked task if it needs planning or review.",
-                    "Re-run Code Quality Reviewer after merging to confirm improvements."
-                  ].map((step, idx) => (
-                    <div key={idx} className="flex items-start gap-4 p-4 bg-gray-900/80 rounded-lg">
-                      <div className="flex-shrink-0 w-8 h-8 rounded-full bg-red-600/20 border border-red-500/30 flex items-center justify-center font-bold text-red-400 text-sm">
-                        {idx + 1}
+                
+                {/* Severity breakdown */}
+                <div className="space-y-3 mb-6">
+                  {severityLevels.map((sev, idx) => (
+                    <div key={idx} className="flex items-center gap-4">
+                      <div className={`w-3 h-3 ${sev.color} rounded-full`} />
+                      <span className="text-gray-300 font-medium w-20">{sev.level}</span>
+                      <div className="flex-1 h-2 bg-gray-800 rounded-full overflow-hidden">
+                        <div 
+                          className={`h-full ${sev.color}`} 
+                          style={{ width: `${(sev.count / 19) * 100}%` }}
+                        />
                       </div>
-                      <p className="text-gray-200 pt-1">{step}</p>
+                      <span className="text-gray-500 text-sm w-24">{sev.desc}</span>
                     </div>
                   ))}
                 </div>
-                <div className="mt-8 p-4 bg-red-900/20 border border-red-500/30 rounded-lg">
-                  <div className="flex items-start gap-3">
-                    <Sparkles className="w-5 h-5 text-red-400 mt-0.5 flex-shrink-0" />
-                    <p className="text-sm text-gray-200">
-                      <strong className="text-white">Pro tip:</strong> Run code reviews after major feature merges or before deployments to catch issues early.
-                    </p>
+              </div>
+              
+              {/* Mock issue list */}
+              <div className="bg-[#161b22] border border-gray-800 rounded-2xl p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-sm text-gray-400">19 issues found</span>
+                  <span className="text-xs text-gray-500">Last run: 2 min ago</span>
+                </div>
+                <div className="space-y-3">
+                  <div className="p-4 bg-red-900/10 border border-red-500/30 rounded-lg">
+                    <div className="flex items-start justify-between">
+                      <div className="flex items-start gap-3">
+                        <AlertTriangle className="w-4 h-4 text-red-400 mt-0.5" />
+                        <div>
+                          <p className="text-gray-200 font-medium text-sm">SQL injection vulnerability</p>
+                          <p className="text-gray-500 text-xs mt-1">auth/login.js:42</p>
+                        </div>
+                      </div>
+                      <span className="text-xs px-2 py-1 bg-red-500/20 text-red-400 rounded">Critical</span>
+                    </div>
+                  </div>
+                  <div className="p-4 bg-orange-900/10 border border-orange-500/30 rounded-lg">
+                    <div className="flex items-start justify-between">
+                      <div className="flex items-start gap-3">
+                        <Zap className="w-4 h-4 text-orange-400 mt-0.5" />
+                        <div>
+                          <p className="text-gray-200 font-medium text-sm">N+1 query in user list</p>
+                          <p className="text-gray-500 text-xs mt-1">api/users.js:128</p>
+                        </div>
+                      </div>
+                      <span className="text-xs px-2 py-1 bg-orange-500/20 text-orange-400 rounded">Major</span>
+                    </div>
+                  </div>
+                  <div className="p-4 bg-yellow-900/10 border border-yellow-500/30 rounded-lg">
+                    <div className="flex items-start justify-between">
+                      <div className="flex items-start gap-3">
+                        <Code className="w-4 h-4 text-yellow-400 mt-0.5" />
+                        <div>
+                          <p className="text-gray-200 font-medium text-sm">Unused import statement</p>
+                          <p className="text-gray-500 text-xs mt-1">utils/helpers.js:3</p>
+                        </div>
+                      </div>
+                      <span className="text-xs px-2 py-1 bg-yellow-500/20 text-yellow-400 rounded">Minor</span>
+                    </div>
                   </div>
                 </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Who it's for */}
-      <section className="py-20 bg-[#0d1117]">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4 text-white">
-                Built for teams that care about shipping and quality
-              </h2>
-            </div>
-            <div className="grid md:grid-cols-2 gap-6">
-              {[
-                {
-                  icon: Users,
-                  title: "Solo devs",
-                  desc: "Get a second pair of eyes on your code without hiring a senior reviewer",
-                  bgColor: "bg-blue-600/20",
-                  textColor: "text-blue-400"
-                },
-                {
-                  icon: Target,
-                  title: "Small teams",
-                  desc: "No dedicated senior reviewer on every project? Let AI fill the gap",
-                  bgColor: "bg-purple-600/20",
-                  textColor: "text-purple-400"
-                },
-                {
-                  icon: Rocket,
-                  title: "Base44 builders",
-                  desc: "Mix low-code with custom logic and keep quality consistently high",
-                  bgColor: "bg-green-600/20",
-                  textColor: "text-green-400"
-                },
-                {
-                  icon: Shield,
-                  title: "Founders",
-                  desc: "Get a clear picture of technical risk and debt before launch",
-                  bgColor: "bg-red-600/20",
-                  textColor: "text-red-400"
-                }
-              ].map((persona, idx) => (
-                <Card key={idx} className="bg-gray-800/80 border-gray-700 hover:border-gray-600 transition-colors">
-                  <CardContent className="p-6">
-                    <div className="flex items-start gap-4">
-                      <div className={`p-3 ${persona.bgColor} rounded-lg flex-shrink-0`}>
-                        <persona.icon className={`w-6 h-6 ${persona.textColor}`} />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold mb-2 text-white">{persona.title}</h3>
-                        <p className="text-sm text-gray-300">{persona.desc}</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CTA Footer */}
-      <section className="py-20 bg-gradient-to-br from-red-900/30 to-orange-900/30">
+      {/* Fix Prompts Section */}
+      <section className="py-24 bg-[#0a0e17]">
         <div className="container mx-auto px-6">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              Make code quality part of your build loop, not an afterthought
+          <div className="max-w-6xl mx-auto">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              {/* Mock fix prompt */}
+              <div className="order-2 lg:order-1 bg-[#161b22] border border-gray-800 rounded-2xl p-6">
+                <div className="flex items-center gap-2 mb-4">
+                  <Sparkles className="w-4 h-4 text-purple-400" />
+                  <span className="text-sm text-gray-400">Generated Fix Prompt</span>
+                </div>
+                <div className="bg-[#0d1117] rounded-lg p-4 font-mono text-sm">
+                  <p className="text-gray-300 mb-3">
+                    <span className="text-purple-400">// Issue:</span> SQL injection in auth/login.js:42
+                  </p>
+                  <p className="text-gray-300 mb-3">
+                    <span className="text-green-400">// Fix:</span> Replace string concatenation with parameterized queries
+                  </p>
+                  <p className="text-gray-400 text-xs">
+                    The current code uses direct string interpolation for user input. 
+                    Use prepared statements or an ORM to prevent SQL injection attacks...
+                  </p>
+                </div>
+                <div className="flex gap-3 mt-4">
+                  <Button className="flex-1 bg-purple-600 hover:bg-purple-700 text-sm">
+                    <Sparkles className="w-4 h-4 mr-2" />
+                    Copy Prompt
+                  </Button>
+                  <Button variant="outline" className="flex-1 border-gray-700 text-gray-300 hover:bg-gray-800 text-sm">
+                    <CheckSquare className="w-4 h-4 mr-2" />
+                    Create Task
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="order-1 lg:order-2">
+                <div className="inline-flex items-center gap-2 text-purple-400 text-sm font-medium mb-4">
+                  <Sparkles className="w-4 h-4" />
+                  AI FIX PROMPTS
+                </div>
+                <h3 className="text-3xl font-bold text-white mb-4">
+                  One click to fix any issue
+                </h3>
+                <p className="text-gray-400 mb-6 leading-relaxed">
+                  Don't just see problems — solve them. Every issue gets an AI-generated 
+                  fix prompt ready to paste into your code agent.
+                </p>
+                <ul className="space-y-3">
+                  {[
+                    "Context-aware recommendations",
+                    "Copy-paste ready prompts", 
+                    "Convert issues to tracked tasks",
+                    "Re-run to verify fixes"
+                  ].map((item, idx) => (
+                    <li key={idx} className="flex items-center gap-3 text-gray-300">
+                      <CheckSquare className="w-4 h-4 text-purple-400" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Integration Section */}
+      <section className="py-24 bg-[#0d1117]">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-white mb-4">
+              Part of MVP Studio
             </h2>
-            <p className="text-lg text-gray-300 mb-8">
-              With Code Quality Reviewer inside MVP Studio, your repo is never a black box.
-              You know what's broken, why it matters, and how to fix it—plus you can convert everything 
-              into tasks and prompts without leaving your workspace.
+            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+              Code Quality Reviewer isn't standalone — it's built into your MVP workflow.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link to={createPageUrl('MVPVault')}>
-                <Button className="bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-700 hover:to-orange-700 text-white px-10 py-6 text-lg">
-                  <Bug className="w-5 h-5 mr-2" />
-                  Run a code review on your repo
-                </Button>
-              </Link>
-              <Button variant="outline" className="border-gray-600 text-white hover:bg-gray-800 px-10 py-6 text-lg">
-                <FileCode className="w-5 h-5 mr-2" />
-                View sample report
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            {[
+              { 
+                icon: GitBranch, 
+                title: "Repo ↔ MVP Linking", 
+                desc: "Connect repos directly to your MVP projects" 
+              },
+              { 
+                icon: CheckSquare, 
+                title: "Issue → Task", 
+                desc: "Convert findings into tracked tasks instantly" 
+              },
+              { 
+                icon: RefreshCw, 
+                title: "Continuous Review", 
+                desc: "Re-run after fixes to verify improvements" 
+              }
+            ].map((feature, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: idx * 0.1 }}
+                viewport={{ once: true }}
+                className="bg-[#161b22] border border-gray-800 rounded-2xl p-6 text-center hover:border-red-500/50 transition-colors"
+              >
+                <div className="w-14 h-14 rounded-full bg-gradient-to-br from-red-600/20 to-orange-600/20 flex items-center justify-center mx-auto mb-4">
+                  <feature.icon className="w-6 h-6 text-red-400" />
+                </div>
+                <h3 className="font-semibold text-white mb-2">{feature.title}</h3>
+                <p className="text-sm text-gray-400">{feature.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Who It's For */}
+      <section className="py-24 bg-[#0a0e17]">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-white mb-4">
+              Built for teams who care about quality
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-4 gap-6 max-w-5xl mx-auto">
+            {[
+              { icon: Users, title: "Solo Devs", desc: "Get a senior reviewer without hiring one" },
+              { icon: Target, title: "Small Teams", desc: "Catch issues before code review" },
+              { icon: Code, title: "Base44 Builders", desc: "Mix low-code with quality assurance" },
+              { icon: Rocket, title: "Founders", desc: "Know your tech debt before launch" }
+            ].map((persona, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: idx * 0.1 }}
+                viewport={{ once: true }}
+                className="text-center"
+              >
+                <div className="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center mx-auto mb-3">
+                  <persona.icon className="w-5 h-5 text-gray-400" />
+                </div>
+                <h3 className="font-semibold text-white mb-1 text-sm">{persona.title}</h3>
+                <p className="text-xs text-gray-500">{persona.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-24 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-red-900/30 to-orange-900/30" />
+        <div className="absolute inset-0">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-red-600/20 rounded-full blur-3xl" />
+        </div>
+        
+        <div className="container mx-auto px-6 relative">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+              Ship with confidence
+            </h2>
+            <p className="text-xl text-gray-300 mb-10">
+              Stop wondering what's lurking in your codebase. 
+              Get a full AI review in under a minute.
+            </p>
+            <Link to={createPageUrl('MVPVault')}>
+              <Button className="bg-white text-gray-900 hover:bg-gray-100 px-10 py-6 text-lg rounded-xl font-semibold shadow-lg">
+                <Bug className="w-5 h-5 mr-2" />
+                Start Code Review
               </Button>
-            </div>
+            </Link>
           </div>
         </div>
       </section>
