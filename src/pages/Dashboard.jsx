@@ -3,9 +3,14 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Plus, Folder, CheckSquare, Sparkles, ArrowRight } from "lucide-react";
+import { 
+  Plus, Folder, CheckSquare, Sparkles, ArrowRight, Rocket, Bug, 
+  Map, BarChart3, Clock, Calendar, TrendingUp, Star, LogOut,
+  Settings, User, ChevronRight
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
+import { motion } from "framer-motion";
 
 export default function Dashboard() {
   const { data: user } = useQuery({
@@ -15,7 +20,7 @@ export default function Dashboard() {
 
   const { data: projects = [] } = useQuery({
     queryKey: ['projects', user?.workspace_id],
-    queryFn: () => base44.entities.Project.filter({ workspace_id: user.workspace_id }),
+    queryFn: () => base44.entities.Project.filter({ workspace_id: user.workspace_id }, '-created_date'),
     enabled: !!user?.workspace_id,
   });
 
@@ -28,160 +33,312 @@ export default function Dashboard() {
     enabled: !!user?.workspace_id,
   });
 
+  const hasProAccess = user?.membership === 'pro' || user?.membership === 'lifetime';
+  const activeTasks = tasks.filter(t => t.status === 'in_progress').length;
+  const completedTasks = tasks.filter(t => t.status === 'done').length;
+
+  const stageConfig = {
+    idea: { label: 'Idea', color: 'text-amber-400', bg: 'bg-amber-500/20', icon: '💡' },
+    mapped: { label: 'Mapped', color: 'text-blue-400', bg: 'bg-blue-500/20', icon: '🗺️' },
+    tasks_generated: { label: 'Tasks Ready', color: 'text-cyan-400', bg: 'bg-cyan-500/20', icon: '📋' },
+    in_progress: { label: 'In Progress', color: 'text-purple-400', bg: 'bg-purple-500/20', icon: '🚀' },
+    launched: { label: 'Launched', color: 'text-green-400', bg: 'bg-green-500/20', icon: '🎉' },
+    archived: { label: 'Archived', color: 'text-gray-400', bg: 'bg-gray-500/20', icon: '📦' },
+  };
+
+  const quickLinks = [
+    { name: 'MVP Vault', icon: Rocket, href: createPageUrl('MVPVault'), gradient: 'from-purple-500 to-pink-500', description: 'Manage your MVPs', pro: true },
+    { name: 'Code Review', icon: Bug, href: createPageUrl('CodeReview'), gradient: 'from-cyan-500 to-blue-500', description: 'AI code analysis', pro: true },
+    { name: 'MVP Wizard', icon: Sparkles, href: createPageUrl('MVPWizard'), gradient: 'from-amber-500 to-orange-500', description: 'Create new MVP' },
+    { name: 'All Tools', icon: Map, href: createPageUrl('Tools'), gradient: 'from-green-500 to-emerald-500', description: 'Browse all tools' },
+  ];
+
+  const handleLogout = () => {
+    base44.auth.logout();
+  };
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 to-gray-800 text-white p-6">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold mb-2 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-            VibeCoder Studio
-          </h1>
-          <p className="text-gray-400">Welcome back, {user?.full_name || user?.email}</p>
+    <div className="min-h-screen bg-[#0a0e17] text-white">
+      {/* Hero Header */}
+      <div className="relative overflow-hidden border-b border-gray-800/50">
+        <div className="absolute inset-0">
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-pink-600/10 rounded-full blur-3xl" />
         </div>
-
-        {/* Quick Actions */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-          <Link to={createPageUrl('Projects')}>
-            <Card className="bg-gray-800/50 border-gray-700 hover:border-blue-500 transition-all cursor-pointer">
-              <CardContent className="p-6">
-                <div className="flex items-center gap-4">
-                  <div className="p-3 bg-blue-600/20 rounded-lg">
-                    <Folder className="w-6 h-6 text-blue-400" />
-                  </div>
-                  <div>
-                    <div className="text-2xl font-bold">{projects.length}</div>
-                    <div className="text-sm text-gray-400">Projects</div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
-
-          <Card className="bg-gray-800/50 border-gray-700">
-            <CardContent className="p-6">
-              <div className="flex items-center gap-4">
-                <div className="p-3 bg-green-600/20 rounded-lg">
-                  <CheckSquare className="w-6 h-6 text-green-400" />
+        
+        <div className="relative max-w-7xl mx-auto px-6 py-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="flex flex-col md:flex-row md:items-center md:justify-between gap-6"
+          >
+            <div>
+              <div className="flex items-center gap-3 mb-2">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-xl font-bold">
+                  {user?.full_name?.charAt(0) || user?.email?.charAt(0) || 'U'}
                 </div>
                 <div>
-                  <div className="text-2xl font-bold">{tasks.length}</div>
-                  <div className="text-sm text-gray-400">Recent Tasks</div>
+                  <h1 className="text-2xl md:text-3xl font-bold text-white">
+                    Welcome back, {user?.full_name?.split(' ')[0] || 'Builder'}
+                  </h1>
+                  <p className="text-gray-400 text-sm">{user?.email}</p>
                 </div>
               </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              {hasProAccess && (
+                <span className="px-3 py-1.5 bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-500/30 rounded-full text-sm text-purple-300 flex items-center gap-1.5">
+                  <Star className="w-3.5 h-3.5" />
+                  {user?.membership === 'lifetime' ? 'Lifetime' : 'Pro'} Member
+                </span>
+              )}
+              <Link to={createPageUrl('Settings')}>
+                <Button variant="outline" size="sm" className="border-gray-700 text-gray-300 hover:bg-white/5 bg-transparent">
+                  <Settings className="w-4 h-4" />
+                </Button>
+              </Link>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={handleLogout}
+                className="border-gray-700 text-gray-300 hover:bg-white/5 bg-transparent"
+              >
+                <LogOut className="w-4 h-4" />
+              </Button>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-6 py-8">
+        {/* Stats Row */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+          className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8"
+        >
+          <Card className="bg-[#161b22] border-gray-800">
+            <CardContent className="p-5">
+              <div className="flex items-center justify-between mb-3">
+                <div className="p-2 bg-purple-500/20 rounded-lg">
+                  <Folder className="w-5 h-5 text-purple-400" />
+                </div>
+              </div>
+              <div className="text-3xl font-bold text-white">{projects.length}</div>
+              <div className="text-sm text-gray-400">Total Projects</div>
             </CardContent>
           </Card>
 
-          <Link to={createPageUrl('PromptStudio')}>
-            <Card className="bg-gray-800/50 border-gray-700 hover:border-purple-500 transition-all cursor-pointer">
-              <CardContent className="p-6">
-                <div className="flex items-center gap-4">
-                  <div className="p-3 bg-purple-600/20 rounded-lg">
-                    <Sparkles className="w-6 h-6 text-purple-400" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold">Prompt Studio</div>
-                    <div className="text-xs text-gray-400">Generate AI prompts</div>
-                  </div>
+          <Card className="bg-[#161b22] border-gray-800">
+            <CardContent className="p-5">
+              <div className="flex items-center justify-between mb-3">
+                <div className="p-2 bg-blue-500/20 rounded-lg">
+                  <Clock className="w-5 h-5 text-blue-400" />
                 </div>
-              </CardContent>
-            </Card>
-          </Link>
-        </div>
+              </div>
+              <div className="text-3xl font-bold text-white">{activeTasks}</div>
+              <div className="text-sm text-gray-400">Active Tasks</div>
+            </CardContent>
+          </Card>
 
-        {/* Projects */}
-        <div className="mb-8">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-2xl font-bold">Your Projects</h2>
-            <div className="flex gap-2">
-              <Link to={createPageUrl('MVPWizard')}>
-                <Button className="bg-purple-600 hover:bg-purple-700">
-                  <Sparkles className="w-4 h-4 mr-2" />
-                  MVP Wizard
-                </Button>
+          <Card className="bg-[#161b22] border-gray-800">
+            <CardContent className="p-5">
+              <div className="flex items-center justify-between mb-3">
+                <div className="p-2 bg-green-500/20 rounded-lg">
+                  <CheckSquare className="w-5 h-5 text-green-400" />
+                </div>
+              </div>
+              <div className="text-3xl font-bold text-white">{completedTasks}</div>
+              <div className="text-sm text-gray-400">Completed</div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-[#161b22] border-gray-800">
+            <CardContent className="p-5">
+              <div className="flex items-center justify-between mb-3">
+                <div className="p-2 bg-amber-500/20 rounded-lg">
+                  <TrendingUp className="w-5 h-5 text-amber-400" />
+                </div>
+              </div>
+              <div className="text-3xl font-bold text-white">
+                {projects.filter(p => p.stage === 'in_progress').length}
+              </div>
+              <div className="text-sm text-gray-400">In Progress</div>
+            </CardContent>
+          </Card>
+        </motion.div>
+
+        {/* Quick Links */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="mb-8"
+        >
+          <h2 className="text-lg font-semibold text-white mb-4">Quick Access</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {quickLinks.map((link, idx) => (
+              <Link key={idx} to={link.href}>
+                <Card className="bg-[#161b22] border-gray-800 hover:border-gray-700 transition-all group cursor-pointer h-full">
+                  <CardContent className="p-5">
+                    <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${link.gradient} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform`}>
+                      <link.icon className="w-5 h-5 text-white" />
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <h3 className="font-medium text-white">{link.name}</h3>
+                      {link.pro && !hasProAccess && (
+                        <span className="text-xs px-1.5 py-0.5 bg-purple-500/20 text-purple-400 rounded">PRO</span>
+                      )}
+                    </div>
+                    <p className="text-xs text-gray-500 mt-1">{link.description}</p>
+                  </CardContent>
+                </Card>
               </Link>
-              <Link to={createPageUrl('Projects')}>
-                <Button className="bg-blue-600 hover:bg-blue-700">
-                  <Plus className="w-4 h-4 mr-2" />
-                  New Project
-                </Button>
-              </Link>
-            </div>
+            ))}
           </div>
+        </motion.div>
 
-          {projects.length === 0 ? (
-            <Card className="bg-gray-800/50 border-gray-700 border-dashed">
-              <CardContent className="p-12 text-center">
-                <Folder className="w-16 h-16 text-gray-600 mx-auto mb-4" />
-                <h3 className="text-xl font-semibold mb-2">No projects yet</h3>
-                <p className="text-gray-400 mb-4">Create your first project to get started</p>
-                <Link to={createPageUrl('Projects')}>
-                  <Button className="bg-blue-600 hover:bg-blue-700">
-                    <Plus className="w-4 h-4 mr-2" />
-                    Create Project
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {projects.slice(0, 6).map((project) => (
-                <Link key={project.id} to={createPageUrl('ProjectOverview') + `?id=${project.id}`}>
-                  <Card className="bg-gray-800/50 border-gray-700 hover:border-blue-500 transition-all cursor-pointer h-full">
-                    <CardHeader>
-                      <CardTitle className="text-lg">{project.name}</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-sm text-gray-400 mb-4 line-clamp-2">
-                        {project.description || 'No description'}
-                      </p>
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs px-2 py-1 bg-blue-600/20 text-blue-400 rounded">
-                          {project.status}
-                        </span>
-                        <ArrowRight className="w-4 h-4 text-gray-500" />
-                      </div>
-                    </CardContent>
-                  </Card>
-                </Link>
-              ))}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Projects Section */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className="lg:col-span-2"
+          >
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-lg font-semibold text-white">Recent Projects</h2>
+              <Link to={createPageUrl('MVPVault')}>
+                <Button variant="ghost" size="sm" className="text-gray-400 hover:text-white">
+                  View All <ChevronRight className="w-4 h-4 ml-1" />
+                </Button>
+              </Link>
             </div>
-          )}
-        </div>
 
-        {/* Recent Tasks */}
-        <div>
-          <h2 className="text-2xl font-bold mb-4">Recent Tasks</h2>
-          {tasks.length === 0 ? (
-            <Card className="bg-gray-800/50 border-gray-700">
-              <CardContent className="p-8 text-center">
-                <p className="text-gray-400">No recent tasks</p>
-              </CardContent>
-            </Card>
-          ) : (
-            <div className="space-y-2">
-              {tasks.map((task) => (
-                <Card key={task.id} className="bg-gray-800/50 border-gray-700 hover:border-blue-500 transition-all">
-                  <CardContent className="p-4">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className={`w-2 h-2 rounded-full ${
+            {projects.length === 0 ? (
+              <Card className="bg-[#161b22] border-gray-800 border-dashed">
+                <CardContent className="p-12 text-center">
+                  <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center">
+                    <Rocket className="w-8 h-8 text-purple-400" />
+                  </div>
+                  <h3 className="text-xl font-semibold text-white mb-2">Start Your First Project</h3>
+                  <p className="text-gray-400 mb-6 max-w-sm mx-auto">Create your first MVP and start building your next big idea</p>
+                  <Link to={createPageUrl('MVPWizard')}>
+                    <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
+                      <Sparkles className="w-4 h-4 mr-2" />
+                      Create MVP
+                    </Button>
+                  </Link>
+                </CardContent>
+              </Card>
+            ) : (
+              <div className="space-y-3">
+                {projects.slice(0, 5).map((project, idx) => {
+                  const stage = stageConfig[project.stage] || stageConfig.idea;
+                  return (
+                    <Link key={project.id} to={createPageUrl('ProjectOverview') + `?id=${project.id}`}>
+                      <Card className="bg-[#161b22] border-gray-800 hover:border-purple-500/50 transition-all group cursor-pointer">
+                        <CardContent className="p-4">
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-4">
+                              <div className={`w-10 h-10 rounded-lg ${stage.bg} flex items-center justify-center text-lg`}>
+                                {stage.icon}
+                              </div>
+                              <div>
+                                <h3 className="font-medium text-white group-hover:text-purple-400 transition-colors">
+                                  {project.name}
+                                </h3>
+                                <p className="text-xs text-gray-500 line-clamp-1 max-w-md">
+                                  {project.description || 'No description'}
+                                </p>
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-3">
+                              <span className={`text-xs px-2.5 py-1 rounded-full ${stage.bg} ${stage.color}`}>
+                                {stage.label}
+                              </span>
+                              <ArrowRight className="w-4 h-4 text-gray-600 group-hover:text-purple-400 group-hover:translate-x-1 transition-all" />
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </motion.div>
+
+          {/* Recent Tasks Section */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+          >
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-lg font-semibold text-white">Recent Tasks</h2>
+            </div>
+
+            <Card className="bg-[#161b22] border-gray-800">
+              <CardContent className="p-4">
+                {tasks.length === 0 ? (
+                  <div className="text-center py-8">
+                    <CheckSquare className="w-10 h-10 text-gray-600 mx-auto mb-3" />
+                    <p className="text-gray-500 text-sm">No tasks yet</p>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {tasks.slice(0, 6).map((task) => (
+                      <div key={task.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 transition-colors">
+                        <div className={`w-2 h-2 rounded-full flex-shrink-0 ${
                           task.status === 'done' ? 'bg-green-400' :
                           task.status === 'in_progress' ? 'bg-blue-400' :
                           task.status === 'blocked' ? 'bg-red-400' :
-                          'bg-gray-400'
+                          'bg-gray-500'
                         }`} />
-                        <div>
-                          <div className="font-medium">{task.title}</div>
-                          <div className="text-xs text-gray-400">{task.category} · {task.complexity}</div>
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm text-white truncate">{task.title}</p>
+                          <p className="text-xs text-gray-500">{task.category}</p>
                         </div>
+                        <span className={`text-xs px-2 py-1 rounded ${
+                          task.status === 'done' ? 'bg-green-500/20 text-green-400' :
+                          task.status === 'in_progress' ? 'bg-blue-500/20 text-blue-400' :
+                          task.status === 'blocked' ? 'bg-red-500/20 text-red-400' :
+                          'bg-gray-700 text-gray-400'
+                        }`}>
+                          {task.status?.replace('_', ' ')}
+                        </span>
                       </div>
-                      <span className="text-xs px-2 py-1 bg-gray-700 rounded">{task.status}</span>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          )}
+                    ))}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+
+            {/* Upgrade Card for non-pro users */}
+            {!hasProAccess && (
+              <Card className="bg-gradient-to-br from-purple-900/50 to-pink-900/50 border-purple-500/30 mt-4">
+                <CardContent className="p-5">
+                  <div className="flex items-center gap-3 mb-3">
+                    <Star className="w-5 h-5 text-purple-400" />
+                    <h3 className="font-semibold text-white">Upgrade to Pro</h3>
+                  </div>
+                  <p className="text-sm text-gray-300 mb-4">
+                    Get access to MVP Studio, AI Code Review, and more powerful tools.
+                  </p>
+                  <a href="https://pro.kodebase.us/login">
+                    <Button className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
+                      <Sparkles className="w-4 h-4 mr-2" />
+                      Upgrade Now
+                    </Button>
+                  </a>
+                </CardContent>
+              </Card>
+            )}
+          </motion.div>
         </div>
       </div>
     </div>
