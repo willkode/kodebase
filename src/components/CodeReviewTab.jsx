@@ -290,19 +290,25 @@ export function CodeReviewTab({ projectId, workspaceId }) {
                 </div>
               )}
             </>
-          ) : (
+          ) : !urlScanRun ? (
             <div className="text-center py-12">
               <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center">
                 <Code2 className="w-8 h-8 text-purple-400" />
               </div>
               <p className="text-gray-300 mb-2">No repositories configured yet</p>
-              <p className="text-sm text-gray-500 mb-6">Connect a GitHub repository to start analyzing your code</p>
-              <Button onClick={() => setShowAddRepo(true)} className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 rounded-xl px-6">
-                <Plus className="w-4 h-4 mr-2" />
-                Add Your First Repository
-              </Button>
+              <p className="text-sm text-gray-500 mb-6">Connect a GitHub repository or scan a URL to start analyzing code</p>
+              <div className="flex gap-3 justify-center">
+                <Button onClick={() => setShowUrlScan(true)} variant="outline" className="border-cyan-500/50 text-cyan-400 hover:bg-cyan-500/10 bg-transparent rounded-xl px-6">
+                  <Globe className="w-4 h-4 mr-2" />
+                  Scan URL
+                </Button>
+                <Button onClick={() => setShowAddRepo(true)} className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 rounded-xl px-6">
+                  <Plus className="w-4 h-4 mr-2" />
+                  Add Repository
+                </Button>
+              </div>
             </div>
-          )}
+          ) : null}
         </div>
       </div>
 
