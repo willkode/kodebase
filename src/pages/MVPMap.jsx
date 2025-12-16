@@ -38,6 +38,7 @@ export default function MVPMap() {
   const [includeCould, setIncludeCould] = useState(false);
   const [preview, setPreview] = useState(null);
   const [isPreviewLoading, setIsPreviewLoading] = useState(false);
+  const [viewMode, setViewMode] = useState('list'); // 'list' or 'chart'
 
   const queryClient = useQueryClient();
 
