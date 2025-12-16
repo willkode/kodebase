@@ -43,12 +43,13 @@ export default function PromptStudio() {
   const projectId = searchParams.get('projectId');
   const preselectedTaskId = searchParams.get('taskId');
   
-  const [selectedTaskId, setSelectedTaskId] = useState(preselectedTaskId || '');
+  const [selectedTaskIds, setSelectedTaskIds] = useState(preselectedTaskId ? [preselectedTaskId] : []);
   const [generatedPrompt, setGeneratedPrompt] = useState('');
   const [generating, setGenerating] = useState(false);
   const [copied, setCopied] = useState(false);
   const [taskSearch, setTaskSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
+  const [expandedPhases, setExpandedPhases] = useState(['setup', 'core', 'features', 'integrations', 'polish', 'launch']);
 
   const { data: user } = useQuery({
     queryKey: ['user'],
