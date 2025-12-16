@@ -46,7 +46,8 @@ const tools = [
     gradient: "from-red-500 to-orange-500",
     bgGradient: "from-red-600/20 to-orange-600/20",
     borderColor: "border-red-500/30",
-    link: createPageUrl("CodeReview"),
+    link: createPageUrl("CodeQualityReviewerLP"),
+    appLink: createPageUrl("CodeReview"),
     features: [
       "Security vulnerability detection",
       "Performance bottleneck analysis",
@@ -193,12 +194,22 @@ export default function Tools() {
                       ))}
                     </ul>
                     
-                    <Link to={tool.link}>
-                      <Button className="w-full bg-transparent border border-white text-white hover:bg-white/10 py-6 rounded-xl">
-                        Learn More
-                        <ArrowRight className="w-4 h-4 ml-2" />
-                      </Button>
-                    </Link>
+                    <div className="flex gap-3">
+                      <Link to={tool.link} className="flex-1">
+                        <Button className="w-full bg-transparent border border-white text-white hover:bg-white/10 py-6 rounded-xl">
+                          Learn More
+                          <ArrowRight className="w-4 h-4 ml-2" />
+                        </Button>
+                      </Link>
+                      {tool.appLink && (
+                        <Link to={tool.appLink} className="flex-1">
+                          <Button className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white py-6 rounded-xl">
+                            Open Tool
+                            <Zap className="w-4 h-4 ml-2" />
+                          </Button>
+                        </Link>
+                      )}
+                    </div>
                   </div>
                 </div>
               </motion.div>
