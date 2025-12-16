@@ -3,13 +3,14 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSearchParams, Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { ArrowLeft, Filter, Sparkles, Code, CheckSquare, Clock, AlertTriangle, Circle, MoreHorizontal, Calendar, Tag } from "lucide-react";
+import { ArrowLeft, Filter, Sparkles, Code, CheckSquare, Clock, AlertTriangle, Circle, MoreHorizontal, GripVertical } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { TaskDevPromptModal } from "@/components/TaskDevPromptModal";
 import { TaskDetailModal } from "@/components/TaskDetailModal";
+import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import { motion } from "framer-motion";
 import toast from "react-hot-toast";
 
