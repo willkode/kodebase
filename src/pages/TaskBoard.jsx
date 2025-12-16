@@ -187,134 +187,161 @@ export default function TaskBoard() {
 
       <div className="max-w-7xl mx-auto px-6 py-8">
         {/* Kanban Board */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {statusColumns.map((column, colIdx) => {
-            const columnTasks = filteredTasks.filter(t => t.status === column.value);
-            const Icon = column.icon;
-            
-            return (
-              <motion.div 
-                key={column.value}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: colIdx * 0.1 }}
-                className="space-y-4"
-              >
-                {/* Column Header */}
-                <div className={`flex items-center justify-between p-3 rounded-xl ${column.bgColor} border ${column.borderColor}`}>
-                  <div className="flex items-center gap-2">
-                    <Icon className={`w-4 h-4 ${column.color}`} />
-                    <h3 className={`font-semibold ${column.color}`}>{column.label}</h3>
-                  </div>
-                  <span className={`text-sm font-medium px-2 py-0.5 rounded-lg ${column.bgColor} ${column.color}`}>
-                    {columnTasks.length}
-                  </span>
-                </div>
-                
-                {/* Tasks */}
-                <div className="space-y-3 min-h-[200px]">
-                  {columnTasks.map((task, idx) => (
-                    <motion.div
-                      key={task.id}
-                      initial={{ opacity: 0, scale: 0.95 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: idx * 0.05 }}
-                    >
-                      <Card 
-                        className="group bg-[#161b22] border-gray-800 hover:border-gray-700 transition-all cursor-pointer overflow-hidden"
-                        onClick={() => setSelectedTaskId(task.id)}
-                      >
-                        <div className={`h-1 bg-gradient-to-r ${column.gradient}`} />
-                        <CardContent className="p-4">
-                          <div className="flex items-start justify-between gap-2 mb-3">
-                            <h4 className="font-medium text-white line-clamp-2 text-sm leading-snug">
-                              {task.title}
-                            </h4>
-                            <DropdownMenu>
-                              <DropdownMenuTrigger asChild onClick={(e) => e.stopPropagation()}>
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  className="h-6 w-6 p-0 opacity-0 group-hover:opacity-100 text-gray-400 hover:text-white hover:bg-white/10"
-                                >
-                                  <MoreHorizontal className="w-4 h-4" />
-                                </Button>
-                              </DropdownMenuTrigger>
-                              <DropdownMenuContent align="end" className="bg-[#1c2128] border-gray-700">
-                                {statusColumns.filter(s => s.value !== task.status).map(status => (
-                                  <DropdownMenuItem 
-                                    key={status.value}
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      handleStatusChange(task.id, status.value);
-                                    }}
-                                    className="text-gray-300 hover:text-white focus:text-white"
-                                  >
-                                    <status.icon className={`w-4 h-4 mr-2 ${status.color}`} />
-                                    Move to {status.label}
-                                  </DropdownMenuItem>
-                                ))}
-                                <DropdownMenuItem 
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    setDevPromptTaskId(task.id);
-                                    setShowDevPrompt(true);
-                                  }}
-                                  className="text-purple-400 hover:text-purple-300 focus:text-purple-300"
-                                >
-                                  <Code className="w-4 h-4 mr-2" />
-                                  Generate Prompt
-                                </DropdownMenuItem>
-                              </DropdownMenuContent>
-                            </DropdownMenu>
-                          </div>
-                          
-                          {/* Tags */}
-                          <div className="flex flex-wrap items-center gap-2">
-                            {task.category && categoryConfig[task.category] && (
-                              <span className={`text-xs px-2 py-0.5 rounded-md ${categoryConfig[task.category].bg} ${categoryConfig[task.category].color}`}>
-                                {categoryConfig[task.category].label}
-                              </span>
-                            )}
-                            {task.complexity && complexityConfig[task.complexity] && (
-                              <span className={`text-xs px-2 py-0.5 rounded-md ${complexityConfig[task.complexity].bg} ${complexityConfig[task.complexity].color}`}>
-                                {complexityConfig[task.complexity].label}
-                              </span>
-                            )}
-                          </div>
-
-                          {/* Prompt Button */}
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setDevPromptTaskId(task.id);
-                              setShowDevPrompt(true);
-                            }}
-                            className="w-full mt-3 h-8 text-xs opacity-0 group-hover:opacity-100 transition-opacity text-purple-400 hover:text-purple-300 hover:bg-purple-500/10 border border-purple-500/30"
-                          >
-                            <Sparkles className="w-3 h-3 mr-1.5" />
-                            Dev Prompt
-                          </Button>
-                        </CardContent>
-                      </Card>
-                    </motion.div>
-                  ))}
-
-                  {columnTasks.length === 0 && (
-                    <div className="flex flex-col items-center justify-center py-8 text-center">
-                      <div className={`p-3 rounded-xl ${column.bgColor} mb-3`}>
-                        <Icon className={`w-6 h-6 ${column.color} opacity-50`} />
-                      </div>
-                      <p className="text-sm text-gray-500">No tasks</p>
+        <DragDropContext onDragEnd={handleDragEnd}>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {statusColumns.map((column, colIdx) => {
+              const columnTasks = filteredTasks.filter(t => t.status === column.value);
+              const Icon = column.icon;
+              
+              return (
+                <motion.div 
+                  key={column.value}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: colIdx * 0.1 }}
+                  className="space-y-4"
+                >
+                  {/* Column Header */}
+                  <div className={`flex items-center justify-between p-3 rounded-xl ${column.bgColor} border ${column.borderColor}`}>
+                    <div className="flex items-center gap-2">
+                      <Icon className={`w-4 h-4 ${column.color}`} />
+                      <h3 className={`font-semibold ${column.color}`}>{column.label}</h3>
                     </div>
-                  )}
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
+                    <span className={`text-sm font-medium px-2 py-0.5 rounded-lg ${column.bgColor} ${column.color}`}>
+                      {columnTasks.length}
+                    </span>
+                  </div>
+                  
+                  {/* Tasks */}
+                  <Droppable droppableId={column.value}>
+                    {(provided, snapshot) => (
+                      <div 
+                        ref={provided.innerRef}
+                        {...provided.droppableProps}
+                        className={`space-y-3 min-h-[200px] p-2 rounded-xl transition-colors ${
+                          snapshot.isDraggingOver ? 'bg-white/5 ring-2 ring-purple-500/30' : ''
+                        }`}
+                      >
+                        {columnTasks.map((task, idx) => (
+                          <Draggable key={task.id} draggableId={task.id} index={idx}>
+                            {(provided, snapshot) => (
+                              <div
+                                ref={provided.innerRef}
+                                {...provided.draggableProps}
+                                className={snapshot.isDragging ? 'opacity-90' : ''}
+                              >
+                                <Card 
+                                  className={`group bg-[#161b22] border-gray-800 hover:border-gray-700 transition-all cursor-pointer overflow-hidden ${
+                                    snapshot.isDragging ? 'shadow-xl shadow-purple-500/20 ring-2 ring-purple-500/50' : ''
+                                  }`}
+                                  onClick={() => setSelectedTaskId(task.id)}
+                                >
+                                  <div className={`h-1 bg-gradient-to-r ${column.gradient}`} />
+                                  <CardContent className="p-4">
+                                    <div className="flex items-start justify-between gap-2 mb-3">
+                                      <div className="flex items-start gap-2 flex-1">
+                                        <div 
+                                          {...provided.dragHandleProps}
+                                          className="mt-0.5 text-gray-600 hover:text-gray-400 cursor-grab active:cursor-grabbing"
+                                          onClick={(e) => e.stopPropagation()}
+                                        >
+                                          <GripVertical className="w-4 h-4" />
+                                        </div>
+                                        <h4 className="font-medium text-white line-clamp-2 text-sm leading-snug flex-1">
+                                          {task.title}
+                                        </h4>
+                                      </div>
+                                      <DropdownMenu>
+                                        <DropdownMenuTrigger asChild onClick={(e) => e.stopPropagation()}>
+                                          <Button
+                                            variant="ghost"
+                                            size="sm"
+                                            className="h-6 w-6 p-0 opacity-0 group-hover:opacity-100 text-gray-400 hover:text-white hover:bg-white/10"
+                                          >
+                                            <MoreHorizontal className="w-4 h-4" />
+                                          </Button>
+                                        </DropdownMenuTrigger>
+                                        <DropdownMenuContent align="end" className="bg-[#1c2128] border-gray-700">
+                                          {statusColumns.filter(s => s.value !== task.status).map(status => (
+                                            <DropdownMenuItem 
+                                              key={status.value}
+                                              onClick={(e) => {
+                                                e.stopPropagation();
+                                                handleStatusChange(task.id, status.value);
+                                              }}
+                                              className="text-gray-300 hover:text-white focus:text-white"
+                                            >
+                                              <status.icon className={`w-4 h-4 mr-2 ${status.color}`} />
+                                              Move to {status.label}
+                                            </DropdownMenuItem>
+                                          ))}
+                                          <DropdownMenuItem 
+                                            onClick={(e) => {
+                                              e.stopPropagation();
+                                              setDevPromptTaskId(task.id);
+                                              setShowDevPrompt(true);
+                                            }}
+                                            className="text-purple-400 hover:text-purple-300 focus:text-purple-300"
+                                          >
+                                            <Code className="w-4 h-4 mr-2" />
+                                            Generate Prompt
+                                          </DropdownMenuItem>
+                                        </DropdownMenuContent>
+                                      </DropdownMenu>
+                                    </div>
+                                    
+                                    {/* Tags */}
+                                    <div className="flex flex-wrap items-center gap-2 ml-6">
+                                      {task.category && categoryConfig[task.category] && (
+                                        <span className={`text-xs px-2 py-0.5 rounded-md ${categoryConfig[task.category].bg} ${categoryConfig[task.category].color}`}>
+                                          {categoryConfig[task.category].label}
+                                        </span>
+                                      )}
+                                      {task.complexity && complexityConfig[task.complexity] && (
+                                        <span className={`text-xs px-2 py-0.5 rounded-md ${complexityConfig[task.complexity].bg} ${complexityConfig[task.complexity].color}`}>
+                                          {complexityConfig[task.complexity].label}
+                                        </span>
+                                      )}
+                                    </div>
+
+                                    {/* Prompt Button */}
+                                    <Button
+                                      variant="ghost"
+                                      size="sm"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        setDevPromptTaskId(task.id);
+                                        setShowDevPrompt(true);
+                                      }}
+                                      className="w-full mt-3 h-8 text-xs opacity-0 group-hover:opacity-100 transition-opacity text-purple-400 hover:text-purple-300 hover:bg-purple-500/10 border border-purple-500/30"
+                                    >
+                                      <Sparkles className="w-3 h-3 mr-1.5" />
+                                      Dev Prompt
+                                    </Button>
+                                  </CardContent>
+                                </Card>
+                              </div>
+                            )}
+                          </Draggable>
+                        ))}
+                        {provided.placeholder}
+
+                        {columnTasks.length === 0 && !snapshot.isDraggingOver && (
+                          <div className="flex flex-col items-center justify-center py-8 text-center">
+                            <div className={`p-3 rounded-xl ${column.bgColor} mb-3`}>
+                              <Icon className={`w-6 h-6 ${column.color} opacity-50`} />
+                            </div>
+                            <p className="text-sm text-gray-500">No tasks</p>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </Droppable>
+                </motion.div>
+              );
+            })}
+          </div>
+        </DragDropContext>
       </div>
 
       {/* Task Detail Modal */}
