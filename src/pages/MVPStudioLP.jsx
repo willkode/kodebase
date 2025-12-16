@@ -12,709 +12,406 @@ import {
   Zap,
   Target,
   Users,
-  Play
+  Play,
+  Layers,
+  GitBranch,
+  FileCode,
+  Clock,
+  Shield
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { motion } from "framer-motion";
 
 export default function MVPStudioLP() {
+  const features = [
+    {
+      icon: Map,
+      title: "MVP Mapping",
+      description: "Describe your product in plain language. Map flows, features, and user journeys visually.",
+      color: "from-blue-500 to-cyan-500"
+    },
+    {
+      icon: CheckSquare,
+      title: "AI Task Generation",
+      description: "Convert your map into implementation-ready tasks. AI handles categorization and priorities.",
+      color: "from-purple-500 to-pink-500"
+    },
+    {
+      icon: Bug,
+      title: "Code Review",
+      description: "Connect your GitHub repo and get AI-powered code reviews with actionable fix prompts.",
+      color: "from-red-500 to-orange-500"
+    },
+    {
+      icon: Sparkles,
+      title: "Dev Prompts",
+      description: "Generate context-rich prompts for any task. One click to paste into your AI code agent.",
+      color: "from-green-500 to-emerald-500"
+    }
+  ];
+
+  const workflow = [
+    { step: "1", title: "Capture", desc: "Create your MVP in the vault", icon: Target },
+    { step: "2", title: "Map", desc: "Define flows and features", icon: Map },
+    { step: "3", title: "Generate", desc: "AI creates your tasks", icon: Sparkles },
+    { step: "4", title: "Review", desc: "Analyze your codebase", icon: Bug },
+    { step: "5", title: "Build", desc: "Use dev prompts to ship", icon: Code },
+    { step: "6", title: "Launch", desc: "Ship and iterate", icon: Rocket }
+  ];
+
+  const stats = [
+    { value: "10x", label: "Faster planning" },
+    { value: "50+", label: "Task categories" },
+    { value: "100%", label: "Context retention" }
+  ];
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white">
+    <div className="min-h-screen bg-[#0a0e17] text-white">
       {/* Hero Section */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-purple-900/20 to-transparent" />
-        <div className="container mx-auto px-6 py-20 relative">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-purple-600/20 border border-purple-500/30 rounded-full text-sm mb-8">
+      <section className="relative overflow-hidden pt-20 pb-32">
+        {/* Background effects */}
+        <div className="absolute inset-0">
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl" />
+        </div>
+        
+        <div className="container mx-auto px-6 relative">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="max-w-4xl mx-auto text-center"
+          >
+            {/* Badge */}
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-600/20 to-pink-600/20 border border-purple-500/30 rounded-full text-sm mb-8">
               <Sparkles className="w-4 h-4 text-purple-400" />
-              Formerly known as Cockpit
+              <span className="text-gray-200">Your AI-powered MVP control center</span>
             </div>
             
-            <h1 className="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
-              Ship MVPs like a pro, even if you're building alone.
+            {/* Main headline */}
+            <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+              <span className="text-white">Ship MVPs</span>
+              <br />
+              <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-red-400 bg-clip-text text-transparent">
+                like a pro
+              </span>
             </h1>
             
-            <p className="text-xl text-gray-300 mb-8 leading-relaxed">
-              MVP Studio is your AI-powered control center for mapping ideas, generating build-ready tasks, 
-              reviewing code, and spinning up dev prompts that play perfectly with Base44 and GitHub.
+            <p className="text-xl text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed">
+              Map your ideas, generate tasks with AI, review your code, and create 
+              perfect dev prompts — all in one workspace.
             </p>
             
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
               <Link to={createPageUrl('MVPVault')}>
-                <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-6 text-lg">
+                <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-6 text-lg rounded-xl shadow-lg shadow-purple-500/25">
                   <Rocket className="w-5 h-5 mr-2" />
-                  Start a new MVP
+                  Start Building
                 </Button>
               </Link>
-              <Button variant="outline" className="border-gray-600 text-white hover:bg-gray-800 px-8 py-6 text-lg">
+              <Button variant="outline" className="border-gray-600 text-gray-200 hover:bg-gray-800 hover:text-white px-8 py-6 text-lg rounded-xl">
                 <Play className="w-5 h-5 mr-2" />
-                Watch a 5-minute walkthrough
+                Watch Demo
               </Button>
             </div>
-            
-            <div className="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-lg p-6 text-left">
-              <p className="text-sm text-gray-400 mb-4">
-                Stop juggling docs, boards, and random prompts. MVP Studio turns your ideas into a living build plan:
-              </p>
-              <div className="grid md:grid-cols-2 gap-3">
-                <div className="flex items-start gap-2">
-                  <CheckSquare className="w-4 h-4 text-green-400 mt-1 flex-shrink-0" />
-                  <span className="text-sm">Map the product once</span>
+
+            {/* Stats */}
+            <div className="grid grid-cols-3 gap-8 max-w-lg mx-auto">
+              {stats.map((stat, idx) => (
+                <div key={idx} className="text-center">
+                  <div className="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    {stat.value}
+                  </div>
+                  <div className="text-sm text-gray-400 mt-1">{stat.label}</div>
                 </div>
-                <div className="flex items-start gap-2">
-                  <CheckSquare className="w-4 h-4 text-green-400 mt-1 flex-shrink-0" />
-                  <span className="text-sm">Auto-generate clean tasks</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <CheckSquare className="w-4 h-4 text-green-400 mt-1 flex-shrink-0" />
-                  <span className="text-sm">Run AI code reviews</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <CheckSquare className="w-4 h-4 text-green-400 mt-1 flex-shrink-0" />
-                  <span className="text-sm">Get ready-to-paste dev prompts</span>
-                </div>
-              </div>
+              ))}
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* What is MVP Studio */}
-      <section className="py-20 bg-[#0a0e17]">
+      {/* Features Grid */}
+      <section className="py-24 bg-[#0d1117]">
         <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-4xl font-bold mb-6 text-center text-white">
-              The studio for people who actually ship.
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-white mb-4">
+              Everything you need to ship faster
             </h2>
-            <div className="prose prose-invert max-w-none">
-              <p className="text-lg text-gray-300 mb-6">
-                MVP Studio is where you design, plan, and refine your product before, during, and after development.
-                It sits above your stack (Base44, GitHub, CI, etc.) and gives you a single place to:
-              </p>
-              <div className="grid md:grid-cols-2 gap-4 mb-8">
-                <Card className="bg-gray-800/80 border-gray-700">
-                  <CardContent className="p-6">
-                    <div className="flex items-start gap-3">
-                      <div className="p-2 bg-blue-600/20 rounded-lg flex-shrink-0">
-                        <Target className="w-5 h-5 text-blue-400" />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold mb-2 text-white">Capture multiple MVPs</h3>
-                        <p className="text-sm text-gray-300">Keep all products in a single vault</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-                <Card className="bg-gray-800/80 border-gray-700">
-                  <CardContent className="p-6">
-                    <div className="flex items-start gap-3">
-                      <div className="p-2 bg-purple-600/20 rounded-lg flex-shrink-0">
-                        <Map className="w-5 h-5 text-purple-400" />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold mb-2 text-white">Map flows & features</h3>
-                        <p className="text-sm text-gray-300">Describe in plain language</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-                <Card className="bg-gray-800/80 border-gray-700">
-                  <CardContent className="p-6">
-                    <div className="flex items-start gap-3">
-                      <div className="p-2 bg-green-600/20 rounded-lg flex-shrink-0">
-                        <CheckSquare className="w-5 h-5 text-green-400" />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold mb-2 text-white">Turn maps into tasks</h3>
-                        <p className="text-sm text-gray-300">AI-powered task generation</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-                <Card className="bg-gray-800/80 border-gray-700">
-                  <CardContent className="p-6">
-                    <div className="flex items-start gap-3">
-                      <div className="p-2 bg-red-600/20 rounded-lg flex-shrink-0">
-                        <Bug className="w-5 h-5 text-red-400" />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold mb-2 text-white">Review your codebase</h3>
-                        <p className="text-sm text-gray-300">Find issues and code smells</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-                <Card className="bg-gray-800/80 border-gray-700">
-                  <CardContent className="p-6">
-                    <div className="flex items-start gap-3">
-                      <div className="p-2 bg-yellow-600/20 rounded-lg flex-shrink-0">
-                        <Code className="w-5 h-5 text-yellow-400" />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold mb-2 text-white">Generate dev prompts</h3>
-                        <p className="text-sm text-gray-300">Ready for your code agent</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-              <p className="text-gray-300 text-center text-lg">
-                No more scattered Notion docs, lost GitHub issues, or "what was I supposed to build next?" moments.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Multi-MVP Vault */}
-      <section className="py-20 bg-[#0d1117]">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4 text-white">
-                One place for every idea worth shipping.
-              </h2>
-            </div>
-            <Card className="bg-gray-800/80 border-gray-700 mb-6">
-              <CardContent className="p-8">
-                <p className="text-lg text-gray-300 mb-6">
-                  Keep all your products and experiments in a clean MVP Vault:
-                </p>
-                <div className="space-y-4">
-                  <div className="flex items-start gap-3 p-4 bg-gray-900/80 rounded-lg">
-                    <CheckSquare className="w-5 h-5 text-blue-400 mt-1 flex-shrink-0" />
-                    <div>
-                      <p className="font-medium mb-1 text-white">Stage-based organization</p>
-                      <p className="text-sm text-gray-300">
-                        Track every MVP with labels: Idea, Mapped, Tasks Generated, In Progress, Launched, Archived
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3 p-4 bg-gray-900/80 rounded-lg">
-                    <CheckSquare className="w-5 h-5 text-purple-400 mt-1 flex-shrink-0" />
-                    <div>
-                      <p className="font-medium mb-1 text-white">Smart filtering</p>
-                      <p className="text-sm text-gray-300">
-                        Filter by stage to focus on what needs your attention right now
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3 p-4 bg-gray-900/80 rounded-lg">
-                    <CheckSquare className="w-5 h-5 text-green-400 mt-1 flex-shrink-0" />
-                    <div>
-                      <p className="font-medium mb-1 text-white">Duplicate as templates</p>
-                      <p className="text-sm text-gray-300">
-                        Clone successful MVPs to jumpstart your next product
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3 p-4 bg-gray-900/80 rounded-lg">
-                    <CheckSquare className="w-5 h-5 text-yellow-400 mt-1 flex-shrink-0" />
-                    <div>
-                      <p className="font-medium mb-1 text-white">High-level stats</p>
-                      <p className="text-sm text-gray-300">
-                        Track map completeness, task volume, and code review issues at a glance
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <p className="text-center text-gray-300 mt-6 pt-6 border-t border-gray-700">
-                  MVP Studio becomes your portfolio of builds, not just another backlog.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Map → Tasks Engine */}
-      <section className="py-20 bg-[#0a0e17]">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4 text-white">
-                Map the MVP once. Let AI do the grunt work.
-              </h2>
-            </div>
-            <div className="grid md:grid-cols-2 gap-8 mb-8">
-              <Card className="bg-gradient-to-br from-purple-900/20 to-pink-900/20 border-purple-500/30">
-                <CardContent className="p-6">
-                  <h3 className="text-xl font-bold mb-4">You describe:</h3>
-                  <ul className="space-y-3">
-                    <li className="flex items-center gap-2">
-                      <div className="w-2 h-2 bg-purple-400 rounded-full" />
-                      <span>User flows</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <div className="w-2 h-2 bg-purple-400 rounded-full" />
-                      <span>Core screens</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <div className="w-2 h-2 bg-purple-400 rounded-full" />
-                      <span>Critical jobs-to-be-done</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <div className="w-2 h-2 bg-purple-400 rounded-full" />
-                      <span>Integrations and constraints</span>
-                    </li>
-                  </ul>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-gradient-to-br from-green-900/20 to-blue-900/20 border-green-500/30">
-                <CardContent className="p-6">
-                  <h3 className="text-xl font-bold mb-4">AI generates:</h3>
-                  <ul className="space-y-3">
-                    <li className="flex items-center gap-2">
-                      <CheckSquare className="w-4 h-4 text-green-400" />
-                      <span>Implementation-ready tasks</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckSquare className="w-4 h-4 text-green-400" />
-                      <span>Proper categorization</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckSquare className="w-4 h-4 text-green-400" />
-                      <span>Smart priorities & order</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckSquare className="w-4 h-4 text-green-400" />
-                      <span>Review & approval flow</span>
-                    </li>
-                  </ul>
-                </CardContent>
-              </Card>
-            </div>
-            <p className="text-center text-lg text-gray-300">
-              You stay in control. AI just handles the heavy lifting.
+            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+              Stop juggling docs, boards, and random prompts. MVP Studio brings it all together.
             </p>
           </div>
-        </div>
-      </section>
 
-      {/* Task Workspace */}
-      <section className="py-20 bg-[#0d1117]">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4 text-white">
-                A task system designed for builders, not project managers.
-              </h2>
-            </div>
-            <Card className="bg-gray-800/80 border-gray-700">
-              <CardContent className="p-8">
-                <p className="text-lg text-gray-300 mb-6">
-                  Every task in MVP Studio is created with implementation in mind:
-                </p>
-                <div className="grid md:grid-cols-2 gap-4 mb-6">
-                  <div className="p-4 bg-gray-900/80 rounded-lg">
-                    <p className="font-medium mb-2 text-white">Small & concrete</p>
-                    <p className="text-sm text-gray-300">Scoped for a dev or AI agent</p>
-                  </div>
-                  <div className="p-4 bg-gray-900/80 rounded-lg">
-                    <p className="font-medium mb-2 text-white">Context-linked</p>
-                    <p className="text-sm text-gray-300">Back to original MVP map item</p>
-                  </div>
-                  <div className="p-4 bg-gray-900/80 rounded-lg">
-                    <p className="font-medium mb-2 text-white">Real workflow</p>
-                    <p className="text-sm text-gray-300">Todo → In Progress → Blocked → Done</p>
-                  </div>
-                  <div className="p-4 bg-gray-900/80 rounded-lg">
-                    <p className="font-medium mb-2 text-white">Full tracking</p>
-                    <p className="text-sm text-gray-300">MVP and workspace level progress</p>
-                  </div>
+          <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+            {features.map((feature, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: idx * 0.1 }}
+                viewport={{ once: true }}
+                className="group relative bg-[#161b22] border border-gray-800 rounded-2xl p-8 hover:border-gray-700 transition-all duration-300"
+              >
+                <div className={`inline-flex p-3 rounded-xl bg-gradient-to-br ${feature.color} mb-5`}>
+                  <feature.icon className="w-6 h-6 text-white" />
                 </div>
-                <div className="border-t border-gray-700 pt-6 mt-6">
-                  <p className="text-sm text-gray-300 mb-4">From here, you can:</p>
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2">
-                      <ArrowRight className="w-4 h-4 text-purple-400" />
-                      <span className="text-sm text-gray-200">Generate a Dev Prompt per task</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <ArrowRight className="w-4 h-4 text-purple-400" />
-                      <span className="text-sm text-gray-200">Link code review issues to tasks</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <ArrowRight className="w-4 h-4 text-purple-400" />
-                      <span className="text-sm text-gray-200">Track progress at MVP and workspace level</span>
-                    </div>
-                  </div>
-                </div>
-                <p className="text-center text-gray-300 mt-6 pt-6 border-t border-gray-700">
-                  Think of it as your "build lane," tightly connected to how you actually write code.
-                </p>
-              </CardContent>
-            </Card>
+                <h3 className="text-xl font-semibold text-white mb-3">{feature.title}</h3>
+                <p className="text-gray-400 leading-relaxed">{feature.description}</p>
+                
+                {/* Hover gradient */}
+                <div className={`absolute inset-0 bg-gradient-to-br ${feature.color} opacity-0 group-hover:opacity-5 rounded-2xl transition-opacity duration-300`} />
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Dev Prompt Studio */}
-      <section className="py-20 bg-[#0a0e17]">
+      {/* Workflow Section */}
+      <section className="py-24 bg-[#0a0e17]">
         <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4 text-white">
-                Developer-level prompts on tap.
-              </h2>
-            </div>
-            <Card className="bg-gradient-to-br from-purple-900/20 to-blue-900/20 border-purple-500/30">
-              <CardContent className="p-8">
-                <p className="text-lg text-gray-300 mb-6">
-                  Forget rewriting messy prompts every time you open an AI model.
-                  MVP Studio turns each task into a developer-level prompt that includes:
-                </p>
-                <div className="grid md:grid-cols-2 gap-3 mb-8">
-                  {[
-                    "Project name and summary",
-                    "Target audience and product goal",
-                    "Relevant map context",
-                    "Exact task title and description",
-                    "Constraints and tech stack details",
-                    "Full context for AI agents"
-                  ].map((item, idx) => (
-                    <div key={idx} className="flex items-start gap-2 p-3 bg-gray-900/50 rounded">
-                      <Zap className="w-4 h-4 text-yellow-400 mt-0.5 flex-shrink-0" />
-                      <span className="text-sm">{item}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className="bg-gray-900/70 border border-gray-700 rounded-lg p-6">
-                  <p className="text-sm text-gray-400 mb-4">With one click, paste into:</p>
-                  <div className="grid md:grid-cols-3 gap-4">
-                    <div className="text-center p-4 bg-gray-800/50 rounded-lg">
-                      <Code className="w-6 h-6 text-blue-400 mx-auto mb-2" />
-                      <p className="text-sm font-medium">Base44 agents</p>
-                    </div>
-                    <div className="text-center p-4 bg-gray-800/50 rounded-lg">
-                      <Code className="w-6 h-6 text-green-400 mx-auto mb-2" />
-                      <p className="text-sm font-medium">GitHub Copilot</p>
-                    </div>
-                    <div className="text-center p-4 bg-gray-800/50 rounded-lg">
-                      <Code className="w-6 h-6 text-purple-400 mx-auto mb-2" />
-                      <p className="text-sm font-medium">Claude / ChatGPT</p>
-                    </div>
-                  </div>
-                </div>
-                <p className="text-center text-gray-300 mt-6 pt-6 border-t border-gray-700">
-                  You don't just "prompt harder"—you prompt with real context baked in.
-                </p>
-              </CardContent>
-            </Card>
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-white mb-4">
+              From idea to launch in 6 steps
+            </h2>
+            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+              A structured workflow that keeps you moving forward.
+            </p>
           </div>
-        </div>
-      </section>
 
-      {/* AI-Powered Code Review */}
-      <section className="py-20 bg-[#0d1117]">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4 text-white">
-                Point it at a repo. Get a real review, not just vibes.
-              </h2>
-            </div>
-            <Card className="bg-gray-800/80 border-gray-700">
-              <CardContent className="p-8">
-                <p className="text-lg text-gray-300 mb-6">
-                  Connect a GitHub repo to an MVP and let MVP Studio run AI-powered code reviews:
-                </p>
-                <div className="space-y-4 mb-6">
-                  <div className="flex items-start gap-3 p-4 bg-red-900/20 border border-red-500/30 rounded-lg">
-                    <Bug className="w-5 h-5 text-red-400 mt-1 flex-shrink-0" />
-                    <div>
-                      <p className="font-medium mb-1 text-white">Analyze entire codebase</p>
-                      <p className="text-sm text-gray-300">
-                        Get a summarized report of architecture, security, performance, and testing issues
-                      </p>
+          <div className="max-w-5xl mx-auto">
+            <div className="grid md:grid-cols-6 gap-4">
+              {workflow.map((item, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: idx * 0.1 }}
+                  viewport={{ once: true }}
+                  className="relative"
+                >
+                  <div className="bg-[#161b22] border border-gray-800 rounded-xl p-5 text-center hover:border-purple-500/50 transition-colors">
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center mx-auto mb-3 text-sm font-bold">
+                      {item.step}
                     </div>
+                    <item.icon className="w-5 h-5 text-gray-400 mx-auto mb-2" />
+                    <h4 className="font-semibold text-white text-sm mb-1">{item.title}</h4>
+                    <p className="text-xs text-gray-500">{item.desc}</p>
                   </div>
-                  <div className="flex items-start gap-3 p-4 bg-orange-900/20 border border-orange-500/30 rounded-lg">
-                    <CheckSquare className="w-5 h-5 text-orange-400 mt-1 flex-shrink-0" />
-                    <div>
-                      <p className="font-medium mb-1 text-white">Severity grouping</p>
-                      <p className="text-sm text-gray-300">
-                        Issues grouped by Critical, Major, and Minor severity levels
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3 p-4 bg-blue-900/20 border border-blue-500/30 rounded-lg">
-                    <Code className="w-5 h-5 text-blue-400 mt-1 flex-shrink-0" />
-                    <div>
-                      <p className="font-medium mb-1 text-white">Detailed issue reports</p>
-                      <p className="text-sm text-gray-300">
-                        Each issue includes file path, line range, description, recommended fix, and code snippet
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="border-t border-gray-700 pt-6 mt-6">
-                  <p className="text-sm text-gray-300 mb-4">From there, you can:</p>
-                  <div className="grid md:grid-cols-2 gap-4">
-                    <div className="p-4 bg-purple-900/20 border border-purple-500/30 rounded-lg">
-                      <Sparkles className="w-5 h-5 text-purple-400 mb-2" />
-                      <p className="font-medium mb-1 text-white">Generate Fix Prompt</p>
-                      <p className="text-xs text-gray-300">One-click prompt for your code agent</p>
-                    </div>
-                    <div className="p-4 bg-green-900/20 border border-green-500/30 rounded-lg">
-                      <CheckSquare className="w-5 h-5 text-green-400 mb-2" />
-                      <p className="font-medium mb-1 text-white">Convert to Task</p>
-                      <p className="text-xs text-gray-300">Track it through your normal workflow</p>
-                    </div>
-                  </div>
-                </div>
-                <p className="text-center text-gray-300 mt-6 pt-6 border-t border-gray-700">
-                  Code review stops being a mysterious phase and becomes an ongoing, AI-assisted feedback loop.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Idea → Launch Flow */}
-      <section className="py-20 bg-[#0a0e17]">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4 text-white">
-                From "I've got an idea" to "We're live" in one workspace.
-              </h2>
-            </div>
-            <div className="space-y-4">
-              {[
-                {
-                  number: "1",
-                  title: "Capture the MVP",
-                  desc: "Create a new MVP in the vault. Add a short description, tags, and constraints.",
-                  bgColor: "bg-blue-600/20",
-                  borderColor: "border-blue-500/30",
-                  textColor: "text-blue-400"
-                },
-                {
-                  number: "2",
-                  title: "Map the experience",
-                  desc: "Add flows, screens, and business rules in plain language. Let AI help refine and fill in missing pieces.",
-                  bgColor: "bg-purple-600/20",
-                  borderColor: "border-purple-500/30",
-                  textColor: "text-purple-400"
-                },
-                {
-                  number: "3",
-                  title: "Generate tasks with AI",
-                  desc: "Convert the map into tasks in preview mode. Edit titles, descriptions, categories, and priorities. Approve when ready.",
-                  bgColor: "bg-green-600/20",
-                  borderColor: "border-green-500/30",
-                  textColor: "text-green-400"
-                },
-                {
-                  number: "4",
-                  title: "Attach your repo and run code review",
-                  desc: "Link a GitHub repo to the MVP. Run AI code reviews and inspect issues.",
-                  bgColor: "bg-red-600/20",
-                  borderColor: "border-red-500/30",
-                  textColor: "text-red-400"
-                },
-                {
-                  number: "5",
-                  title: "Turn issues into work",
-                  desc: "Convert issues into tasks. Generate Dev Prompts to fix them with your code agent.",
-                  bgColor: "bg-yellow-600/20",
-                  borderColor: "border-yellow-500/30",
-                  textColor: "text-yellow-400"
-                },
-                {
-                  number: "6",
-                  title: "Ship, iterate, and archive",
-                  desc: "Watch the MVP move through stages. Archive completed builds while keeping the full history.",
-                  bgColor: "bg-pink-600/20",
-                  borderColor: "border-pink-500/30",
-                  textColor: "text-pink-400"
-                }
-              ].map((step) => (
-                <Card key={step.number} className="bg-gray-800/80 border-gray-700 hover:border-gray-600 transition-colors">
-                  <CardContent className="p-6">
-                    <div className="flex items-start gap-4">
-                      <div className={`flex-shrink-0 w-10 h-10 rounded-full ${step.bgColor} ${step.borderColor} border flex items-center justify-center font-bold ${step.textColor}`}>
-                        {step.number}
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-semibold mb-2 text-white">{step.title}</h3>
-                        <p className="text-sm text-gray-300">{step.desc}</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
+                  {idx < 5 && (
+                    <ArrowRight className="hidden md:block absolute top-1/2 -right-3 w-5 h-5 text-gray-700 transform -translate-y-1/2" />
+                  )}
+                </motion.div>
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Built for Base44 */}
-      <section className="py-20 bg-[#0d1117]">
+      {/* Feature Deep Dive */}
+      <section className="py-24 bg-[#0d1117]">
         <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4 text-white">
-                Built for Base44 & modern AI builders
-              </h2>
-            </div>
-            <Card className="bg-gradient-to-br from-blue-900/20 to-purple-900/20 border-blue-500/30">
-              <CardContent className="p-8">
-                <p className="text-lg text-gray-300 mb-8 text-center">
-                  MVP Studio is designed for builders using tools like:
+          {/* MVP Vault */}
+          <div className="max-w-6xl mx-auto mb-24">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <div>
+                <div className="inline-flex items-center gap-2 text-purple-400 text-sm font-medium mb-4">
+                  <Layers className="w-4 h-4" />
+                  MVP VAULT
+                </div>
+                <h3 className="text-3xl font-bold text-white mb-4">
+                  Keep all your MVPs organized
+                </h3>
+                <p className="text-gray-400 mb-6 leading-relaxed">
+                  Track multiple products through their lifecycle. From idea to launch, 
+                  every MVP has its place in your vault.
                 </p>
-                <div className="grid md:grid-cols-3 gap-6 mb-8">
-                  <div className="text-center p-6 bg-gray-900/50 rounded-lg">
-                    <div className="w-12 h-12 bg-blue-600/20 rounded-lg flex items-center justify-center mx-auto mb-3">
-                      <Rocket className="w-6 h-6 text-blue-400" />
+                <ul className="space-y-3">
+                  {["Stage-based organization", "Smart filtering & search", "Duplicate as templates", "Progress tracking"].map((item, idx) => (
+                    <li key={idx} className="flex items-center gap-3 text-gray-300">
+                      <CheckSquare className="w-4 h-4 text-green-400" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="bg-[#161b22] border border-gray-800 rounded-2xl p-6">
+                <div className="space-y-3">
+                  {["💡 Idea", "🗺️ Mapped", "📋 Tasks Ready", "🚀 In Progress", "🎉 Launched"].map((stage, idx) => (
+                    <div key={idx} className="flex items-center justify-between p-3 bg-[#0d1117] rounded-lg">
+                      <span className="text-gray-300">{stage}</span>
+                      <span className="text-xs text-gray-500">{Math.floor(Math.random() * 5) + 1} MVPs</span>
                     </div>
-                    <p className="font-medium mb-2">Base44</p>
-                    <p className="text-xs text-gray-400">App scaffolding & no-code/low-code</p>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Task Generation */}
+          <div className="max-w-6xl mx-auto mb-24">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <div className="order-2 lg:order-1 bg-[#161b22] border border-gray-800 rounded-2xl p-6">
+                <div className="space-y-3">
+                  <div className="p-4 bg-gradient-to-r from-purple-900/20 to-pink-900/20 border border-purple-500/30 rounded-lg">
+                    <div className="text-sm text-purple-400 mb-1">You describe:</div>
+                    <div className="text-gray-300 text-sm">"Users can sign up, create projects, and invite team members"</div>
                   </div>
-                  <div className="text-center p-6 bg-gray-900/50 rounded-lg">
-                    <div className="w-12 h-12 bg-green-600/20 rounded-lg flex items-center justify-center mx-auto mb-3">
-                      <Code className="w-6 h-6 text-green-400" />
-                    </div>
-                    <p className="font-medium mb-2">GitHub</p>
-                    <p className="text-xs text-gray-400">Code hosting & collaboration</p>
+                  <div className="flex items-center justify-center py-2">
+                    <ArrowRight className="w-5 h-5 text-gray-600 rotate-90" />
                   </div>
-                  <div className="text-center p-6 bg-gray-900/50 rounded-lg">
-                    <div className="w-12 h-12 bg-purple-600/20 rounded-lg flex items-center justify-center mx-auto mb-3">
-                      <Sparkles className="w-6 h-6 text-purple-400" />
+                  <div className="p-4 bg-gradient-to-r from-green-900/20 to-emerald-900/20 border border-green-500/30 rounded-lg">
+                    <div className="text-sm text-green-400 mb-2">AI generates:</div>
+                    <div className="space-y-2">
+                      <div className="text-sm text-gray-300 flex items-center gap-2">
+                        <CheckSquare className="w-3 h-3 text-green-400" />
+                        Create signup form with email validation
+                      </div>
+                      <div className="text-sm text-gray-300 flex items-center gap-2">
+                        <CheckSquare className="w-3 h-3 text-green-400" />
+                        Build project creation wizard
+                      </div>
+                      <div className="text-sm text-gray-300 flex items-center gap-2">
+                        <CheckSquare className="w-3 h-3 text-green-400" />
+                        Implement team invitation system
+                      </div>
                     </div>
-                    <p className="font-medium mb-2">AI Assistants</p>
-                    <p className="text-xs text-gray-400">Claude, GPT, Copilot, etc.</p>
                   </div>
                 </div>
-                <div className="border-t border-gray-700 pt-8">
-                  <p className="text-center text-gray-300 mb-6">
-                    You still own the stack. MVP Studio just helps you:
-                  </p>
-                  <div className="grid md:grid-cols-3 gap-4">
-                    <div className="text-center p-4 bg-gray-800/50 rounded-lg">
-                      <p className="font-semibold text-blue-400 mb-1">Plan better</p>
-                      <p className="text-xs text-gray-400">Clear maps & structure</p>
+              </div>
+              <div className="order-1 lg:order-2">
+                <div className="inline-flex items-center gap-2 text-green-400 text-sm font-medium mb-4">
+                  <Sparkles className="w-4 h-4" />
+                  AI TASK GENERATION
+                </div>
+                <h3 className="text-3xl font-bold text-white mb-4">
+                  From description to tasks in seconds
+                </h3>
+                <p className="text-gray-400 mb-6 leading-relaxed">
+                  Describe what you want to build in plain English. AI breaks it down into 
+                  small, concrete, implementation-ready tasks.
+                </p>
+                <ul className="space-y-3">
+                  {["Smart categorization", "Priority suggestions", "Complexity estimates", "Preview before creating"].map((item, idx) => (
+                    <li key={idx} className="flex items-center gap-3 text-gray-300">
+                      <CheckSquare className="w-4 h-4 text-green-400" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          {/* Code Review */}
+          <div className="max-w-6xl mx-auto">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <div>
+                <div className="inline-flex items-center gap-2 text-red-400 text-sm font-medium mb-4">
+                  <Bug className="w-4 h-4" />
+                  CODE REVIEW
+                </div>
+                <h3 className="text-3xl font-bold text-white mb-4">
+                  AI-powered code analysis
+                </h3>
+                <p className="text-gray-400 mb-6 leading-relaxed">
+                  Connect your GitHub repo and get a comprehensive review. 
+                  Security, performance, architecture — all analyzed.
+                </p>
+                <ul className="space-y-3">
+                  {["Security vulnerability detection", "Performance bottleneck analysis", "Architecture recommendations", "One-click fix prompts"].map((item, idx) => (
+                    <li key={idx} className="flex items-center gap-3 text-gray-300">
+                      <CheckSquare className="w-4 h-4 text-red-400" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="bg-[#161b22] border border-gray-800 rounded-2xl p-6">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between p-3 bg-red-900/10 border border-red-500/30 rounded-lg">
+                    <div className="flex items-center gap-3">
+                      <div className="w-2 h-2 bg-red-500 rounded-full" />
+                      <span className="text-gray-300 text-sm">Critical: SQL injection risk</span>
                     </div>
-                    <div className="text-center p-4 bg-gray-800/50 rounded-lg">
-                      <p className="font-semibold text-purple-400 mb-1">Prompt better</p>
-                      <p className="text-xs text-gray-400">Context-rich AI inputs</p>
+                    <span className="text-xs text-red-400">auth.js:42</span>
+                  </div>
+                  <div className="flex items-center justify-between p-3 bg-orange-900/10 border border-orange-500/30 rounded-lg">
+                    <div className="flex items-center gap-3">
+                      <div className="w-2 h-2 bg-orange-500 rounded-full" />
+                      <span className="text-gray-300 text-sm">Major: N+1 query pattern</span>
                     </div>
-                    <div className="text-center p-4 bg-gray-800/50 rounded-lg">
-                      <p className="font-semibold text-green-400 mb-1">Ship more often</p>
-                      <p className="text-xs text-gray-400">Faster iteration cycles</p>
+                    <span className="text-xs text-orange-400">api.js:128</span>
+                  </div>
+                  <div className="flex items-center justify-between p-3 bg-yellow-900/10 border border-yellow-500/30 rounded-lg">
+                    <div className="flex items-center gap-3">
+                      <div className="w-2 h-2 bg-yellow-500 rounded-full" />
+                      <span className="text-gray-300 text-sm">Minor: Unused import</span>
                     </div>
+                    <span className="text-xs text-yellow-400">utils.js:3</span>
                   </div>
                 </div>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Who it's for */}
-      <section className="py-20 bg-[#0a0e17]">
+      <section className="py-24 bg-[#0a0e17]">
         <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4 text-white">
-                Perfect for solo founders, small teams, and vibe coders.
-              </h2>
-            </div>
-            <div className="grid md:grid-cols-2 gap-6">
-              {[
-                {
-                  icon: Users,
-                  title: "Solo founders",
-                  desc: "Keep multiple products moving without drowning in tools",
-                  bgColor: "bg-blue-600/20",
-                  textColor: "text-blue-400"
-                },
-                {
-                  icon: Target,
-                  title: "Small dev teams",
-                  desc: "Shared source of truth for MVPs, tasks, and code quality",
-                  bgColor: "bg-purple-600/20",
-                  textColor: "text-purple-400"
-                },
-                {
-                  icon: Rocket,
-                  title: "Base44 builders",
-                  desc: "Professional-grade planning around your no-code/low-code apps",
-                  bgColor: "bg-green-600/20",
-                  textColor: "text-green-400"
-                },
-                {
-                  icon: Code,
-                  title: "Technical operators",
-                  desc: "Understand what needs building without managing Jira",
-                  bgColor: "bg-yellow-600/20",
-                  textColor: "text-yellow-400"
-                }
-              ].map((persona, idx) => (
-                <Card key={idx} className="bg-gray-800/80 border-gray-700 hover:border-gray-600 transition-colors">
-                  <CardContent className="p-6">
-                    <div className="flex items-start gap-4">
-                      <div className={`p-3 ${persona.bgColor} rounded-lg flex-shrink-0`}>
-                        <persona.icon className={`w-6 h-6 ${persona.textColor}`} />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold mb-2 text-white">{persona.title}</h3>
-                        <p className="text-sm text-gray-300">{persona.desc}</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Simple Value Prop */}
-      <section className="py-20 bg-[#0d1117]">
-        <div className="container mx-auto px-6">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-4xl font-bold mb-6 text-white">
-              Less chaos, more shipping.
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-white mb-4">
+              Built for builders who ship
             </h2>
-            <p className="text-lg text-gray-300 mb-8">
-              MVP Studio exists so you can:
+            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+              Whether you're solo or part of a team, MVP Studio adapts to your workflow.
             </p>
-            <div className="grid md:grid-cols-2 gap-4 mb-8">
-              {[
-                "Stop re-explaining your product to every AI conversation",
-                "Stop manually stitching together ideas, tasks, and code issues",
-                "Stop losing momentum between 'cool idea' and 'live product'",
-                "See what you're building, how you're building it, what's broken, and what to do next"
-              ].map((point, idx) => (
-                <div key={idx} className="p-4 bg-gray-800/50 border border-gray-700 rounded-lg text-left">
-                  <div className="flex items-start gap-3">
-                    <CheckSquare className="w-5 h-5 text-green-400 mt-0.5 flex-shrink-0" />
-                    <p className="text-sm">{point}</p>
-                  </div>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            {[
+              { icon: Users, title: "Solo Founders", desc: "Manage multiple products without the overhead" },
+              { icon: Code, title: "Developers", desc: "Get context-rich prompts for faster coding" },
+              { icon: Rocket, title: "Small Teams", desc: "Shared source of truth for everyone" }
+            ].map((persona, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: idx * 0.1 }}
+                viewport={{ once: true }}
+                className="bg-[#161b22] border border-gray-800 rounded-2xl p-6 text-center hover:border-purple-500/50 transition-colors"
+              >
+                <div className="w-14 h-14 rounded-full bg-gradient-to-br from-purple-600/20 to-pink-600/20 flex items-center justify-center mx-auto mb-4">
+                  <persona.icon className="w-6 h-6 text-purple-400" />
                 </div>
-              ))}
-            </div>
+                <h3 className="font-semibold text-white mb-2">{persona.title}</h3>
+                <p className="text-sm text-gray-400">{persona.desc}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Footer */}
-      <section className="py-20 bg-gradient-to-br from-purple-900/30 to-pink-900/30">
-        <div className="container mx-auto px-6">
+      {/* CTA Section */}
+      <section className="py-24 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-purple-900/30 to-pink-900/30" />
+        <div className="absolute inset-0">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-600/20 rounded-full blur-3xl" />
+        </div>
+        
+        <div className="container mx-auto px-6 relative">
           <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              Ready to run your next MVP like a studio, not a scramble?
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+              Ready to ship your next MVP?
             </h2>
-            <p className="text-lg text-gray-300 mb-8">
-              Spin up your first MVP, map it, and generate tasks in minutes.
-              Then plug in your repo and let AI help with review and fixes.
+            <p className="text-xl text-gray-300 mb-10">
+              Join builders who've traded chaos for clarity. Start mapping, 
+              generating tasks, and shipping today.
             </p>
             <Link to={createPageUrl('MVPVault')}>
-              <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-10 py-6 text-lg">
+              <Button className="bg-white text-gray-900 hover:bg-gray-100 px-10 py-6 text-lg rounded-xl font-semibold shadow-lg">
                 <Rocket className="w-5 h-5 mr-2" />
                 Open MVP Studio
               </Button>
