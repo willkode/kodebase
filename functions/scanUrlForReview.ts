@@ -9,7 +9,7 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { project_id, url } = await req.json();
+    const { project_id, url, run_id } = await req.json();
 
     if (!url) {
       return Response.json({ error: 'URL is required' }, { status: 400 });
@@ -30,15 +30,27 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Project not found' }, { status: 404 });
     }
 
-    // Create a review run for URL scan
-    const reviewRun = await base44.entities.CodeReviewRun.create({
-      workspace_id: project.workspace_id,
-      project_id: project_id,
-      repo_id: 'url_scan',
-      status: 'running',
-      triggered_by: user.email,
-      model_used: 'claude-3.5-sonnet'
-    });
+    let reviewRun;
+    
+    // If run_id is provided, update existing run; otherwise create new
+    if (run_id) {
+      await base44.entities.CodeReviewRun.update(run_id, {
+        status: 'running',
+        triggered_by: user.email,
+        model_used: 'claude-3.5-sonnet'
+      });
+      const runs = await base44.entities.CodeReviewRun.filter({ id: run_id });
+      reviewRun = runs[0];
+    } else {
+      reviewRun = await base44.entities.CodeReviewRun.create({
+        workspace_id: project.workspace_id,
+        project_id: project_id,
+        repo_id: 'url_scan',
+        status: 'running',
+        triggered_by: user.email,
+        model_used: 'claude-3.5-sonnet'
+      });
+    }
 
     // Analyze the URL using AI
     const analysisPrompt = `You are a frontend code reviewer and web analyst. Analyze the following website URL and provide a comprehensive code review focusing on:
