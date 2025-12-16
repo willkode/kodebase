@@ -16,10 +16,11 @@ export function CodeReviewTab({ projectId, workspaceId }) {
   const [showAddRepo, setShowAddRepo] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [showCICD, setShowCICD] = useState(false);
-  const [showUrlScan, setShowUrlScan] = useState(false);
+  const [showAddUrl, setShowAddUrl] = useState(false);
   const [repoUrl, setRepoUrl] = useState('');
-  const [scanUrl, setScanUrl] = useState('');
+  const [newUrl, setNewUrl] = useState('');
   const [selectedRepoId, setSelectedRepoId] = useState(null);
+  const [scanningUrlId, setScanningUrlId] = useState(null);
   const queryClient = useQueryClient();
 
   const { data: summary, isLoading } = useQuery({
@@ -73,22 +74,54 @@ export function CodeReviewTab({ projectId, workspaceId }) {
     }
   });
 
-  const scanUrlMutation = useMutation({
+  const { data: scannedUrls = [] } = useQuery({
+    queryKey: ['scanned-urls', projectId],
+    queryFn: () => base44.entities.CodeReviewRun.filter({ project_id: projectId, repo_id: 'url_scan' }, '-created_date'),
+    enabled: !!projectId,
+    refetchInterval: scanningUrlId ? 3000 : false
+  });
+
+  const addUrlMutation = useMutation({
     mutationFn: async (url) => {
+      const response = await base44.entities.CodeReviewRun.create({
+        workspace_id: workspaceId,
+        project_id: projectId,
+        repo_id: 'url_scan',
+        status: 'queued',
+        summary: url
+      });
+      return response;
+    },
+    onSuccess: () => {
+      toast.success('URL added');
+      setShowAddUrl(false);
+      setNewUrl('');
+      queryClient.invalidateQueries(['scanned-urls']);
+    },
+    onError: () => {
+      toast.error('Failed to add URL');
+    }
+  });
+
+  const scanUrlMutation = useMutation({
+    mutationFn: async ({ runId, url }) => {
+      setScanningUrlId(runId);
       const response = await base44.functions.invoke('scanUrlForReview', {
         project_id: projectId,
-        url: url
+        url: url,
+        run_id: runId
       });
       return response.data;
     },
     onSuccess: () => {
       toast.success('URL scan completed');
-      setShowUrlScan(false);
-      setScanUrl('');
+      setScanningUrlId(null);
+      queryClient.invalidateQueries(['scanned-urls']);
       queryClient.invalidateQueries(['code-review-summary']);
     },
     onError: (error) => {
       toast.error(error.response?.data?.error || 'Failed to scan URL');
+      setScanningUrlId(null);
     }
   });
 
@@ -164,12 +197,12 @@ export function CodeReviewTab({ projectId, workspaceId }) {
               </Button>
               <Button
                 size="sm"
-                onClick={() => setShowUrlScan(true)}
+                onClick={() => setShowAddUrl(true)}
                 variant="outline"
                 className="border-cyan-500/50 text-cyan-400 hover:bg-cyan-500/10 bg-transparent rounded-xl"
               >
                 <Globe className="w-4 h-4 mr-2" />
-                Scan URL
+                Add URL
               </Button>
               <Button
                 size="sm"
@@ -290,17 +323,17 @@ export function CodeReviewTab({ projectId, workspaceId }) {
                 </div>
               )}
             </>
-          ) : !urlScanRun ? (
+          ) : scannedUrls.length === 0 ? (
             <div className="text-center py-12">
               <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center">
                 <Code2 className="w-8 h-8 text-purple-400" />
               </div>
               <p className="text-gray-300 mb-2">No repositories configured yet</p>
-              <p className="text-sm text-gray-500 mb-6">Connect a GitHub repository or scan a URL to start analyzing code</p>
+              <p className="text-sm text-gray-500 mb-6">Connect a GitHub repository or add a URL to start analyzing code</p>
               <div className="flex gap-3 justify-center">
-                <Button onClick={() => setShowUrlScan(true)} variant="outline" className="border-cyan-500/50 text-cyan-400 hover:bg-cyan-500/10 bg-transparent rounded-xl px-6">
+                <Button onClick={() => setShowAddUrl(true)} variant="outline" className="border-cyan-500/50 text-cyan-400 hover:bg-cyan-500/10 bg-transparent rounded-xl px-6">
                   <Globe className="w-4 h-4 mr-2" />
-                  Scan URL
+                  Add URL
                 </Button>
                 <Button onClick={() => setShowAddRepo(true)} className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 rounded-xl px-6">
                   <Plus className="w-4 h-4 mr-2" />
@@ -317,52 +350,105 @@ export function CodeReviewTab({ projectId, workspaceId }) {
         <CodeReviewIssueList projectId={projectId} repoId={activeRepoId} />
       )}
 
-      {/* URL Scan Results */}
-      {urlScanRun && (
+      {/* Scanned URLs List */}
+      {scannedUrls.length > 0 && (
         <div className="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden">
           <div className="h-1 bg-gradient-to-r from-cyan-500 to-blue-500" />
           <div className="p-6">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="p-2 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-xl">
-                <Globe className="w-5 h-5 text-white" />
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-xl">
+                  <Globe className="w-5 h-5 text-white" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-white">URL Scans</h3>
+                  <p className="text-sm text-gray-400">{scannedUrls.length} URL{scannedUrls.length > 1 ? 's' : ''} added</p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-lg font-semibold text-white">URL Scan Results</h3>
-                <p className="text-sm text-gray-400">
-                  {new Date(urlScanRun.created_date).toLocaleString()}
-                </p>
-              </div>
-              <span className={`ml-auto text-xs px-3 py-1.5 rounded-lg font-medium ${statusConfig[urlScanRun.status]?.bg} ${statusConfig[urlScanRun.status]?.color}`}>
-                {statusConfig[urlScanRun.status]?.label}
-              </span>
+              <Button
+                size="sm"
+                onClick={() => setShowAddUrl(true)}
+                variant="outline"
+                className="border-cyan-500/50 text-cyan-400 hover:bg-cyan-500/10 bg-transparent rounded-lg"
+              >
+                <Plus className="w-4 h-4 mr-1" />
+                Add URL
+              </Button>
             </div>
 
-            {urlScanRun.summary && (
-              <p className="text-sm text-gray-300 mb-4 p-4 bg-[#0d1117] rounded-xl border border-gray-800">
-                {urlScanRun.summary}
-              </p>
-            )}
-
-            {urlScanRun.status === 'completed' && (
-              <div className="grid grid-cols-3 gap-4 mb-4">
-                <div className="p-4 bg-[#0d1117] rounded-xl border border-red-500/30 text-center">
-                  <div className="text-2xl font-bold text-white">{urlScanIssueCounts.critical}</div>
-                  <div className="text-xs text-red-400">Critical</div>
-                </div>
-                <div className="p-4 bg-[#0d1117] rounded-xl border border-yellow-500/30 text-center">
-                  <div className="text-2xl font-bold text-white">{urlScanIssueCounts.major}</div>
-                  <div className="text-xs text-yellow-400">Major</div>
-                </div>
-                <div className="p-4 bg-[#0d1117] rounded-xl border border-blue-500/30 text-center">
-                  <div className="text-2xl font-bold text-white">{urlScanIssueCounts.minor}</div>
-                  <div className="text-xs text-blue-400">Minor</div>
-                </div>
-              </div>
-            )}
-
-            {urlScanRun.status === 'completed' && urlScanIssueCounts.total > 0 && (
-              <CodeReviewIssueList projectId={projectId} repoId="url_scan" />
-            )}
+            <div className="space-y-3">
+              {scannedUrls.map((urlRun) => {
+                const isScanning = scanningUrlId === urlRun.id || urlRun.status === 'running';
+                const isQueued = urlRun.status === 'queued' && scanningUrlId !== urlRun.id;
+                const isCompleted = urlRun.status === 'completed';
+                
+                return (
+                  <div key={urlRun.id} className="p-4 bg-[#0d1117] rounded-xl border border-gray-800">
+                    <div className="flex items-center justify-between gap-4">
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2">
+                          <Globe className="w-4 h-4 text-cyan-400 flex-shrink-0" />
+                          <span className="text-sm text-white truncate">{urlRun.summary}</span>
+                        </div>
+                        <div className="text-xs text-gray-500 mt-1">
+                          {new Date(urlRun.created_date).toLocaleString()}
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-center gap-2">
+                        {isCompleted && (
+                          <span className="text-xs px-2 py-1 rounded-lg bg-green-600/20 text-green-400">
+                            {urlRun.total_issues || 0} issues
+                          </span>
+                        )}
+                        
+                        {isQueued && (
+                          <Button
+                            size="sm"
+                            onClick={() => scanUrlMutation.mutate({ runId: urlRun.id, url: urlRun.summary })}
+                            disabled={scanUrlMutation.isPending}
+                            className="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 rounded-lg text-xs h-8"
+                          >
+                            <Play className="w-3 h-3 mr-1" />
+                            Scan
+                          </Button>
+                        )}
+                        
+                        {isScanning && (
+                          <span className="flex items-center gap-2 text-xs text-cyan-400">
+                            <Loader2 className="w-4 h-4 animate-spin" />
+                            Scanning...
+                          </span>
+                        )}
+                        
+                        {isCompleted && (
+                          <span className={`text-xs px-2 py-1 rounded-lg ${statusConfig.completed.bg} ${statusConfig.completed.color}`}>
+                            Completed
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    
+                    {/* Progress bar for scanning */}
+                    {isScanning && (
+                      <div className="mt-3">
+                        <div className="h-1.5 bg-gray-800 rounded-full overflow-hidden">
+                          <div 
+                            className="h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full animate-pulse"
+                            style={{ width: '60%' }}
+                          />
+                        </div>
+                        <div className="flex justify-between mt-1.5 text-xs text-gray-500">
+                          <span className="text-cyan-400">Fetching</span>
+                          <span className="text-cyan-400">Analyzing</span>
+                          <span>Complete</span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       )}
@@ -417,52 +503,52 @@ export function CodeReviewTab({ projectId, workspaceId }) {
         onClose={() => setShowCICD(false)}
       />
 
-      {/* Scan URL Dialog */}
-      <Dialog open={showUrlScan} onOpenChange={setShowUrlScan}>
+      {/* Add URL Dialog */}
+      <Dialog open={showAddUrl} onOpenChange={setShowAddUrl}>
         <DialogContent className="bg-[#0d1117] border-gray-800 text-white">
           <DialogHeader>
             <DialogTitle className="text-white flex items-center gap-3">
               <div className="p-2 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-lg">
                 <Globe className="w-5 h-5 text-white" />
               </div>
-              Scan URL for Code Review
+              Add URL to Scan
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-4 mt-4">
             <div>
               <label className="text-sm font-medium mb-2 block text-gray-300">Website URL</label>
               <Input
-                value={scanUrl}
-                onChange={(e) => setScanUrl(e.target.value)}
+                value={newUrl}
+                onChange={(e) => setNewUrl(e.target.value)}
                 placeholder="https://example.com"
                 className="bg-[#161b22] border-gray-700 text-white placeholder-gray-500 h-12 rounded-xl"
               />
               <p className="text-xs text-gray-400 mt-2">
-                Analyze a live website for frontend code issues, accessibility, performance, and security.
+                Add a URL to the list, then click "Scan" to analyze it for issues.
               </p>
             </div>
             <div className="flex gap-3 justify-end pt-4">
               <Button 
                 variant="outline" 
-                onClick={() => setShowUrlScan(false)} 
+                onClick={() => setShowAddUrl(false)} 
                 className="border-gray-700 text-gray-300 hover:bg-white/5 bg-transparent rounded-xl"
               >
                 Cancel
               </Button>
               <Button
-                onClick={() => scanUrlMutation.mutate(scanUrl)}
-                disabled={scanUrlMutation.isPending || !scanUrl.trim()}
+                onClick={() => addUrlMutation.mutate(newUrl)}
+                disabled={addUrlMutation.isPending || !newUrl.trim()}
                 className="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 rounded-xl"
               >
-                {scanUrlMutation.isPending ? (
+                {addUrlMutation.isPending ? (
                   <>
                     <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                    Scanning...
+                    Adding...
                   </>
                 ) : (
                   <>
-                    <Globe className="w-4 h-4 mr-2" />
-                    Scan URL
+                    <Plus className="w-4 h-4 mr-2" />
+                    Add URL
                   </>
                 )}
               </Button>
