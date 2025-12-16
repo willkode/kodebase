@@ -1,332 +1,189 @@
-import React, { useState, useRef, useEffect } from "react";
+import React from "react";
 import { motion } from "framer-motion";
-import { ZoomIn, ZoomOut, RotateCcw, Maximize2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Layers, Target, Users, AlertTriangle, Wrench, Gift, CheckCircle2, Clock, Circle } from "lucide-react";
 
-// Color palette for different page groups
-const colorPalette = [
-  { bg: 'bg-orange-500', border: 'border-orange-500', light: 'bg-orange-100', text: 'text-orange-600' },
-  { bg: 'bg-blue-500', border: 'border-blue-500', light: 'bg-blue-100', text: 'text-blue-600' },
-  { bg: 'bg-green-500', border: 'border-green-500', light: 'bg-green-100', text: 'text-green-600' },
-  { bg: 'bg-purple-500', border: 'border-purple-500', light: 'bg-purple-100', text: 'text-purple-600' },
-  { bg: 'bg-pink-500', border: 'border-pink-500', light: 'bg-pink-100', text: 'text-pink-600' },
-  { bg: 'bg-cyan-500', border: 'border-cyan-500', light: 'bg-cyan-100', text: 'text-cyan-600' },
-  { bg: 'bg-amber-500', border: 'border-amber-500', light: 'bg-amber-100', text: 'text-amber-600' },
-];
+const typeConfig = {
+  problem: { label: 'Problems', icon: AlertTriangle, color: 'border-red-500', bg: 'bg-red-500/20', text: 'text-red-400', gradient: 'from-red-500 to-rose-500' },
+  audience: { label: 'Audience', icon: Users, color: 'border-amber-500', bg: 'bg-amber-500/20', text: 'text-amber-400', gradient: 'from-amber-500 to-orange-500' },
+  feature: { label: 'Features', icon: Layers, color: 'border-blue-500', bg: 'bg-blue-500/20', text: 'text-blue-400', gradient: 'from-blue-500 to-cyan-500' },
+  user_flow: { label: 'User Flows', icon: Target, color: 'border-purple-500', bg: 'bg-purple-500/20', text: 'text-purple-400', gradient: 'from-purple-500 to-pink-500' },
+  technical_requirement: { label: 'Technical', icon: Wrench, color: 'border-green-500', bg: 'bg-green-500/20', text: 'text-green-400', gradient: 'from-green-500 to-emerald-500' },
+  nice_to_have: { label: 'Nice to Have', icon: Gift, color: 'border-gray-500', bg: 'bg-gray-500/20', text: 'text-gray-400', gradient: 'from-gray-500 to-gray-600' },
+};
 
-// Node component for sitemap items
-function SitemapNode({ item, colorIndex, isRoot, isChild, tasks }) {
-  const colors = colorPalette[colorIndex % colorPalette.length];
-  const linkedTasks = tasks?.filter(t => t.map_item_id === item.id) || [];
-  const completedTasks = linkedTasks.filter(t => t.status === 'done').length;
-  const hasProgress = linkedTasks.length > 0;
-  const progressPercent = hasProgress ? Math.round((completedTasks / linkedTasks.length) * 100) : 0;
-
-  if (isRoot) {
-    return (
-      <div className="flex flex-col items-center">
-        <div className={`px-6 py-3 ${colors.bg} rounded-lg shadow-lg min-w-[120px] text-center`}>
-          <span className="text-white font-semibold text-sm">{item.title}</span>
-          {hasProgress && (
-            <div className="mt-1.5 flex items-center justify-center gap-1.5">
-              <div className="w-12 h-1 bg-white/30 rounded-full overflow-hidden">
-                <div 
-                  className="h-full bg-white rounded-full"
-                  style={{ width: `${progressPercent}%` }}
-                />
-              </div>
-              <span className="text-[10px] text-white/80">{completedTasks}/{linkedTasks.length}</span>
-            </div>
-          )}
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className={`px-4 py-2 bg-white border-2 ${isChild ? 'border-gray-300' : colors.border} rounded-lg shadow-sm min-w-[100px] text-center hover:shadow-md transition-shadow`}>
-      <span className={`${isChild ? 'text-gray-700' : colors.text} font-medium text-xs`}>{item.title}</span>
-      {hasProgress && (
-        <div className="mt-1 flex items-center justify-center gap-1">
-          <div className="w-10 h-1 bg-gray-200 rounded-full overflow-hidden">
-            <div 
-              className={`h-full ${progressPercent === 100 ? 'bg-green-500' : 'bg-blue-500'} rounded-full`}
-              style={{ width: `${progressPercent}%` }}
-            />
-          </div>
-          <span className="text-[9px] text-gray-500">{completedTasks}/{linkedTasks.length}</span>
-        </div>
-      )}
-    </div>
-  );
-}
-
-// Column of children with connector lines
-function ChildColumn({ children, colorIndex, tasks }) {
-  const colors = colorPalette[colorIndex % colorPalette.length];
-  
-  return (
-    <div className="flex flex-col items-center">
-      {/* Vertical line from parent */}
-      <div className={`w-0.5 h-4 ${colors.bg}`} />
-      
-      {/* Children container */}
-      <div className="relative">
-        {/* Horizontal connector line */}
-        {children.length > 1 && (
-          <div className={`absolute top-0 left-1/2 -translate-x-1/2 h-0.5 ${colors.bg}`} 
-               style={{ width: `calc(100% - 40px)` }} />
-        )}
-        
-        <div className="flex gap-3">
-          {children.map((child, idx) => (
-            <div key={child.id} className="flex flex-col items-center">
-              {/* Vertical connector to each child */}
-              <div className={`w-0.5 h-4 ${colors.bg}`} />
-              <SitemapNode item={child} colorIndex={colorIndex} isChild={true} tasks={tasks} />
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
+const priorityColors = {
+  must_have: 'border-l-red-500',
+  should_have: 'border-l-yellow-500',
+  could_have: 'border-l-green-500',
+};
 
 export default function MVPChartView({ mvpItems, tasks, projectName }) {
-  const [zoom, setZoom] = useState(100);
-  const [pan, setPan] = useState({ x: 0, y: 0 });
-  const [isDragging, setIsDragging] = useState(false);
-  const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
-  const containerRef = useRef(null);
+  // Group items by type
+  const groupedItems = Object.keys(typeConfig).map(type => ({
+    type,
+    ...typeConfig[type],
+    items: mvpItems.filter(item => item.type === type)
+  })).filter(group => group.items.length > 0);
 
-  // Organize items into a hierarchical structure
-  // Features and user_flows become main pages, technical_requirements and nice_to_have become sub-items
-  const mainPages = mvpItems.filter(item => 
-    item.type === 'feature' || item.type === 'user_flow'
-  ).sort((a, b) => (a.order_index || 0) - (b.order_index || 0));
-
-  const supportItems = mvpItems.filter(item => 
-    item.type === 'technical_requirement' || item.type === 'nice_to_have'
-  );
-
-  // Group support items by their group field or distribute evenly
-  const groupedSupport = {};
-  supportItems.forEach(item => {
-    const group = item.group || 'Other';
-    if (!groupedSupport[group]) groupedSupport[group] = [];
-    groupedSupport[group].push(item);
-  });
-
-  const handleZoomIn = () => setZoom(prev => Math.min(prev + 20, 200));
-  const handleZoomOut = () => setZoom(prev => Math.max(prev - 20, 50));
-  const handleReset = () => {
-    setZoom(100);
-    setPan({ x: 0, y: 0 });
+  // Calculate progress for each item based on linked tasks
+  const getItemProgress = (itemId) => {
+    const linkedTasks = tasks.filter(t => t.map_item_id === itemId);
+    if (linkedTasks.length === 0) return { total: 0, done: 0, inProgress: 0, percent: 0 };
+    
+    const done = linkedTasks.filter(t => t.status === 'done').length;
+    const inProgress = linkedTasks.filter(t => t.status === 'in_progress').length;
+    const percent = Math.round((done / linkedTasks.length) * 100);
+    
+    return { total: linkedTasks.length, done, inProgress, percent };
   };
 
-  const handleMouseDown = (e) => {
-    if (e.target === containerRef.current || e.target.closest('.sitemap-content')) {
-      setIsDragging(true);
-      setDragStart({ x: e.clientX - pan.x, y: e.clientY - pan.y });
-    }
+  const getProgressColor = (percent) => {
+    if (percent === 100) return 'bg-green-500';
+    if (percent > 50) return 'bg-blue-500';
+    if (percent > 0) return 'bg-amber-500';
+    return 'bg-gray-600';
   };
 
-  const handleMouseMove = (e) => {
-    if (isDragging) {
-      setPan({
-        x: e.clientX - dragStart.x,
-        y: e.clientY - dragStart.y
-      });
-    }
+  const getProgressIcon = (percent) => {
+    if (percent === 100) return <CheckCircle2 className="w-3 h-3 text-green-400" />;
+    if (percent > 0) return <Clock className="w-3 h-3 text-amber-400" />;
+    return <Circle className="w-3 h-3 text-gray-500" />;
   };
-
-  const handleMouseUp = () => setIsDragging(false);
 
   return (
-    <div className="relative h-full w-full bg-gray-50 rounded-xl overflow-hidden">
-      {/* Toolbar */}
-      <div className="absolute top-4 right-4 z-10 flex items-center gap-2 bg-white rounded-lg shadow-md p-1">
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={handleZoomOut}
-          className="h-8 w-8 p-0 text-gray-600 hover:text-gray-900 hover:bg-gray-100"
+    <div className="p-6 overflow-auto">
+      {/* Central MVP Node */}
+      <div className="flex flex-col items-center mb-8">
+        <motion.div
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          className="px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 rounded-xl shadow-lg shadow-purple-500/30"
         >
-          <ZoomOut className="w-4 h-4" />
-        </Button>
-        <span className="text-xs font-medium text-gray-600 min-w-[40px] text-center">{zoom}%</span>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={handleZoomIn}
-          className="h-8 w-8 p-0 text-gray-600 hover:text-gray-900 hover:bg-gray-100"
-        >
-          <ZoomIn className="w-4 h-4" />
-        </Button>
-        <div className="w-px h-5 bg-gray-300" />
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={handleReset}
-          className="h-8 w-8 p-0 text-gray-600 hover:text-gray-900 hover:bg-gray-100"
-        >
-          <RotateCcw className="w-4 h-4" />
-        </Button>
+          <span className="text-white font-bold text-lg">{projectName || 'MVP'}</span>
+        </motion.div>
+        
+        {/* Connecting line */}
+        <div className="w-0.5 h-8 bg-gradient-to-b from-purple-500 to-gray-700" />
       </div>
 
-      {/* Sitemap Canvas */}
-      <div
-        ref={containerRef}
-        className="w-full h-full overflow-hidden cursor-grab active:cursor-grabbing"
-        onMouseDown={handleMouseDown}
-        onMouseMove={handleMouseMove}
-        onMouseUp={handleMouseUp}
-        onMouseLeave={handleMouseUp}
-      >
-        <div
-          className="sitemap-content min-w-max min-h-full p-12"
-          style={{
-            transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom / 100})`,
-            transformOrigin: 'center center',
-            transition: isDragging ? 'none' : 'transform 0.2s ease-out'
-          }}
-        >
-          {/* Root Node - Project Name */}
-          <div className="flex flex-col items-center mb-8">
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              className="px-8 py-4 bg-blue-600 rounded-xl shadow-lg"
-            >
-              <span className="text-white font-bold text-lg">{projectName || 'Home'}</span>
-            </motion.div>
-            
-            {/* Vertical connector */}
-            {mainPages.length > 0 && (
-              <div className="w-0.5 h-8 bg-gray-400" />
-            )}
-          </div>
+      {/* Type Groups */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+        {groupedItems.map((group, groupIdx) => {
+          const Icon = group.icon;
+          const groupProgress = group.items.reduce((acc, item) => {
+            const prog = getItemProgress(item.id);
+            return {
+              total: acc.total + prog.total,
+              done: acc.done + prog.done
+            };
+          }, { total: 0, done: 0 });
+          const groupPercent = groupProgress.total > 0 
+            ? Math.round((groupProgress.done / groupProgress.total) * 100) 
+            : 0;
 
-          {/* Main Pages Row */}
-          {mainPages.length > 0 && (
-            <div className="flex flex-col items-center">
-              {/* Horizontal connector line */}
-              <div className="relative w-full flex justify-center mb-4">
-                {mainPages.length > 1 && (
-                  <div 
-                    className="absolute top-0 h-0.5 bg-gray-400"
-                    style={{ 
-                      width: `${(mainPages.length - 1) * 180}px`,
-                      left: '50%',
-                      transform: 'translateX(-50%)'
-                    }}
-                  />
-                )}
-                
-                {/* Vertical connectors to each main page */}
-                <div className="flex gap-6" style={{ gap: '140px' }}>
-                  {mainPages.map((page, idx) => (
-                    <div key={page.id} className="flex flex-col items-center">
-                      <div className="w-0.5 h-4 bg-gray-400" />
+          return (
+            <motion.div
+              key={group.type}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: groupIdx * 0.1 }}
+              className={`relative bg-[#161b22] border-2 ${group.color} rounded-2xl overflow-hidden`}
+            >
+              {/* Group Header */}
+              <div className={`p-4 ${group.bg} border-b border-gray-800`}>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <Icon className={`w-5 h-5 ${group.text}`} />
+                    <span className="font-semibold text-white">{group.label}</span>
+                    <span className="text-sm text-gray-400">({group.items.length})</span>
+                  </div>
+                  {groupProgress.total > 0 && (
+                    <div className="flex items-center gap-2">
+                      <div className="w-16 h-1.5 bg-gray-700 rounded-full overflow-hidden">
+                        <div 
+                          className={`h-full ${getProgressColor(groupPercent)} transition-all`}
+                          style={{ width: `${groupPercent}%` }}
+                        />
+                      </div>
+                      <span className="text-xs text-gray-400">{groupPercent}%</span>
                     </div>
-                  ))}
+                  )}
                 </div>
               </div>
 
-              {/* Main page nodes with their children */}
-              <div className="flex gap-6" style={{ gap: '40px' }}>
-                {mainPages.map((page, idx) => {
-                  // Find related support items (by group matching or assign round-robin)
-                  const relatedItems = supportItems.filter(item => 
-                    item.group === page.title || item.group === page.id
-                  );
+              {/* Items */}
+              <div className="p-3 space-y-2 max-h-80 overflow-auto">
+                {group.items.map((item, itemIdx) => {
+                  const progress = getItemProgress(item.id);
                   
-                  // If no explicit grouping, distribute items
-                  const assignedItems = relatedItems.length > 0 
-                    ? relatedItems 
-                    : supportItems.filter((_, i) => i % mainPages.length === idx);
-
                   return (
                     <motion.div
-                      key={page.id}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: idx * 0.1 }}
-                      className="flex flex-col items-center"
+                      key={item.id}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: groupIdx * 0.1 + itemIdx * 0.05 }}
+                      className={`relative p-3 bg-[#0d1117] rounded-lg border border-gray-800 border-l-4 ${priorityColors[item.priority]} hover:border-gray-700 transition-colors`}
                     >
-                      {/* Main page node */}
-                      <SitemapNode item={page} colorIndex={idx} isRoot={true} tasks={tasks} />
-                      
-                      {/* Children */}
-                      {assignedItems.length > 0 && (
-                        <div className="mt-2">
-                          <div className={`w-0.5 h-4 mx-auto ${colorPalette[idx % colorPalette.length].bg}`} />
-                          <div className="flex flex-col gap-2">
-                            {assignedItems.slice(0, 6).map((child, childIdx) => (
-                              <motion.div
-                                key={child.id}
-                                initial={{ opacity: 0, x: -10 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ delay: idx * 0.1 + childIdx * 0.05 }}
-                                className="flex items-center"
-                              >
-                                {/* Horizontal connector */}
-                                <div className={`w-4 h-0.5 ${colorPalette[idx % colorPalette.length].bg}`} />
-                                <SitemapNode item={child} colorIndex={idx} isChild={true} tasks={tasks} />
-                              </motion.div>
-                            ))}
-                            {assignedItems.length > 6 && (
-                              <div className="flex items-center">
-                                <div className={`w-4 h-0.5 ${colorPalette[idx % colorPalette.length].bg}`} />
-                                <div className="px-3 py-1 bg-gray-100 border border-gray-300 rounded text-xs text-gray-500">
-                                  +{assignedItems.length - 6} more
-                                </div>
-                              </div>
-                            )}
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 mb-1">
+                            {getProgressIcon(progress.percent)}
+                            <span className="text-sm font-medium text-white truncate">{item.title}</span>
                           </div>
+                          {item.description && (
+                            <p className="text-xs text-gray-500 line-clamp-1 ml-5">{item.description}</p>
+                          )}
                         </div>
-                      )}
+                        
+                        {progress.total > 0 && (
+                          <div className="flex flex-col items-end gap-1">
+                            <span className={`text-xs font-medium ${progress.percent === 100 ? 'text-green-400' : 'text-gray-400'}`}>
+                              {progress.done}/{progress.total}
+                            </span>
+                            <div className="w-12 h-1 bg-gray-700 rounded-full overflow-hidden">
+                              <div 
+                                className={`h-full ${getProgressColor(progress.percent)}`}
+                                style={{ width: `${progress.percent}%` }}
+                              />
+                            </div>
+                          </div>
+                        )}
+                      </div>
                     </motion.div>
                   );
                 })}
               </div>
-            </div>
-          )}
+            </motion.div>
+          );
+        })}
+      </div>
 
-          {/* Empty state */}
-          {mainPages.length === 0 && (
-            <div className="flex flex-col items-center justify-center py-20">
-              <div className="text-gray-400 text-center">
-                <p className="text-lg font-medium mb-2">No pages mapped yet</p>
-                <p className="text-sm">Add features and user flows to see your sitemap</p>
-              </div>
-            </div>
-          )}
-
-          {/* Legend */}
-          <div className="mt-16 flex flex-wrap items-center justify-center gap-6 text-sm">
-            <div className="flex items-center gap-2">
-              <div className="w-4 h-4 bg-blue-600 rounded" />
-              <span className="text-gray-600">Home/Root</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="w-4 h-4 bg-orange-500 rounded" />
-              <span className="text-gray-600">Main Pages</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="w-4 h-4 bg-white border-2 border-gray-300 rounded" />
-              <span className="text-gray-600">Sub-pages/Features</span>
-            </div>
-            <div className="h-4 w-px bg-gray-300" />
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-1 bg-green-500 rounded-full" />
-              <span className="text-gray-600">Complete</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-1 bg-blue-500 rounded-full" />
-              <span className="text-gray-600">In Progress</span>
-            </div>
-          </div>
+      {/* Legend */}
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-sm">
+        <div className="flex items-center gap-2">
+          <div className="w-3 h-3 border-l-4 border-l-red-500 bg-[#0d1117] rounded" />
+          <span className="text-gray-400">Must Have</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <div className="w-3 h-3 border-l-4 border-l-yellow-500 bg-[#0d1117] rounded" />
+          <span className="text-gray-400">Should Have</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <div className="w-3 h-3 border-l-4 border-l-green-500 bg-[#0d1117] rounded" />
+          <span className="text-gray-400">Could Have</span>
+        </div>
+        <div className="h-4 w-px bg-gray-700" />
+        <div className="flex items-center gap-2">
+          <CheckCircle2 className="w-3 h-3 text-green-400" />
+          <span className="text-gray-400">Complete</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <Clock className="w-3 h-3 text-amber-400" />
+          <span className="text-gray-400">In Progress</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <Circle className="w-3 h-3 text-gray-500" />
+          <span className="text-gray-400">Not Started</span>
         </div>
       </div>
     </div>
