@@ -247,44 +247,94 @@ export default function PromptStudio() {
                     <p className="text-xs text-gray-500 mt-1">Create tasks in your MVP Map</p>
                   </div>
                 ) : (
-                  <div className="p-2 space-y-1">
-                    {filteredTasks.map((task, idx) => {
-                      const status = statusConfig[task.status] || statusConfig.todo;
-                      const StatusIcon = status.icon;
-                      const isSelected = selectedTaskId === task.id;
+                  <div className="p-2 space-y-2">
+                    {Object.entries(phaseConfig).map(([phaseKey, phaseInfo]) => {
+                      const phaseTasks = tasksByPhase[phaseKey] || [];
+                      if (phaseTasks.length === 0) return null;
                       
+                      const PhaseIcon = phaseInfo.icon;
+                      const isExpanded = expandedPhases.includes(phaseKey);
+                      const phaseTaskIds = phaseTasks.map(t => t.id);
+                      const selectedCount = phaseTaskIds.filter(id => selectedTaskIds.includes(id)).length;
+                      const allSelected = selectedCount === phaseTasks.length;
+                      const someSelected = selectedCount > 0 && selectedCount < phaseTasks.length;
+
                       return (
-                        <motion.button
-                          key={task.id}
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: idx * 0.03 }}
-                          onClick={() => setSelectedTaskId(task.id)}
-                          className={`w-full p-3 rounded-xl text-left transition-all group ${
-                            isSelected
-                              ? 'bg-purple-500/20 border border-purple-500/50'
-                              : 'bg-[#0d1117] border border-transparent hover:border-gray-700'
-                          }`}
-                        >
-                          <div className="flex items-start gap-3">
-                            <div className={`p-1.5 rounded-lg ${status.bg} mt-0.5`}>
-                              <StatusIcon className={`w-3 h-3 ${status.color}`} />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <div className="font-medium text-sm text-white line-clamp-2 leading-snug">
-                                {task.title}
+                        <div key={phaseKey} className="rounded-xl overflow-hidden border border-gray-800">
+                          {/* Phase Header */}
+                          <div className={`flex items-center gap-2 p-3 bg-gradient-to-r ${phaseInfo.gradient} bg-opacity-10`} style={{background: `linear-gradient(to right, rgba(0,0,0,0.3), rgba(0,0,0,0.1))`}}>
+                            <Checkbox
+                              checked={allSelected}
+                              className={`border-gray-500 data-[state=checked]:bg-purple-600 data-[state=checked]:border-purple-600 ${someSelected ? 'opacity-70' : ''}`}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                togglePhaseSelection(phaseKey);
+                              }}
+                            />
+                            <button
+                              onClick={() => togglePhaseExpand(phaseKey)}
+                              className="flex-1 flex items-center gap-2"
+                            >
+                              <div className={`p-1.5 rounded-lg ${phaseInfo.bg}`}>
+                                <PhaseIcon className={`w-3.5 h-3.5 ${phaseInfo.color}`} />
                               </div>
-                              <div className="flex items-center gap-2 mt-2">
-                                {task.category && categoryConfig[task.category] && (
-                                  <span className={`text-xs px-1.5 py-0.5 rounded ${categoryConfig[task.category].bg} ${categoryConfig[task.category].color}`}>
-                                    {categoryConfig[task.category].label}
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-                            <ChevronRight className={`w-4 h-4 text-gray-600 group-hover:text-gray-400 transition-colors ${isSelected ? 'text-purple-400' : ''}`} />
+                              <span className={`font-medium text-sm ${phaseInfo.color}`}>{phaseInfo.label}</span>
+                              <span className="text-xs text-gray-500">({phaseTasks.length})</span>
+                              {selectedCount > 0 && (
+                                <span className="text-xs px-1.5 py-0.5 rounded bg-purple-500/30 text-purple-300">
+                                  {selectedCount} selected
+                                </span>
+                              )}
+                              <ChevronDown className={`w-4 h-4 text-gray-500 ml-auto transition-transform ${isExpanded ? '' : '-rotate-90'}`} />
+                            </button>
                           </div>
-                        </motion.button>
+
+                          {/* Phase Tasks */}
+                          {isExpanded && (
+                            <div className="bg-[#0d1117] p-2 space-y-1">
+                              {phaseTasks.map((task) => {
+                                const status = statusConfig[task.status] || statusConfig.todo;
+                                const StatusIcon = status.icon;
+                                const isSelected = selectedTaskIds.includes(task.id);
+                                
+                                return (
+                                  <button
+                                    key={task.id}
+                                    onClick={() => toggleTaskSelection(task.id)}
+                                    className={`w-full p-3 rounded-lg text-left transition-all group ${
+                                      isSelected
+                                        ? 'bg-purple-500/20 border border-purple-500/50'
+                                        : 'bg-[#161b22] border border-transparent hover:border-gray-700'
+                                    }`}
+                                  >
+                                    <div className="flex items-start gap-3">
+                                      <Checkbox
+                                        checked={isSelected}
+                                        className="mt-0.5 border-gray-500 data-[state=checked]:bg-purple-600 data-[state=checked]:border-purple-600"
+                                        onClick={(e) => e.stopPropagation()}
+                                      />
+                                      <div className={`p-1 rounded ${status.bg}`}>
+                                        <StatusIcon className={`w-3 h-3 ${status.color}`} />
+                                      </div>
+                                      <div className="flex-1 min-w-0">
+                                        <div className="font-medium text-sm text-white line-clamp-2 leading-snug">
+                                          {task.title}
+                                        </div>
+                                        <div className="flex items-center gap-2 mt-1.5">
+                                          {task.category && categoryConfig[task.category] && (
+                                            <span className={`text-xs px-1.5 py-0.5 rounded ${categoryConfig[task.category].bg} ${categoryConfig[task.category].color}`}>
+                                              {categoryConfig[task.category].label}
+                                            </span>
+                                          )}
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
                       );
                     })}
                   </div>
