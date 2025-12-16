@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
-import { FileText, Video, Settings, Plus, Search, Calendar } from 'lucide-react';
+import { FileText, Video, Search, Calendar, Users, ChevronDown, ChevronUp } from 'lucide-react';
 import { Button } from "@/components/ui/button";
+import { UserManagement } from "@/components/admin/UserManagement";
 
 const menuItems = [
   { name: 'Blog Posts', icon: FileText, page: 'AdminBlogPosts' },
@@ -12,29 +13,61 @@ const menuItems = [
 ];
 
 export default function Admin() {
+  const [showUserManagement, setShowUserManagement] = useState(true);
+
   return (
     <div className="bg-[#0a0e17] min-h-screen py-12">
       <div className="container mx-auto px-6">
         <h1 className="text-3xl font-bold text-white mb-8">Admin Dashboard</h1>
         
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Quick Links */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           {menuItems.map((item) => (
             <Link 
               key={item.name}
               to={createPageUrl(item.page)}
-              className="bg-[#1a2332] border border-gray-800 rounded-xl p-6 hover:border-red-500/50 transition-colors group"
+              className="bg-[#161b22] border border-gray-800 rounded-xl p-4 hover:border-red-500/50 transition-colors group"
             >
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-red-500/20 rounded-lg flex items-center justify-center group-hover:bg-red-500/30 transition-colors">
-                  <item.icon className="w-6 h-6 text-red-400" />
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 bg-red-500/20 rounded-lg flex items-center justify-center group-hover:bg-red-500/30 transition-colors">
+                  <item.icon className="w-5 h-5 text-red-400" />
                 </div>
                 <div>
-                  <h3 className="text-white font-semibold text-lg">{item.name}</h3>
-                  <p className="text-gray-500 text-sm">Manage {item.name.toLowerCase()}</p>
+                  <h3 className="text-white font-semibold">{item.name}</h3>
+                  <p className="text-gray-500 text-xs">Manage {item.name.toLowerCase()}</p>
                 </div>
               </div>
             </Link>
           ))}
+        </div>
+
+        {/* User Management Section */}
+        <div className="bg-[#161b22] border border-gray-800 rounded-xl overflow-hidden">
+          <button
+            onClick={() => setShowUserManagement(!showUserManagement)}
+            className="w-full p-4 flex items-center justify-between hover:bg-white/5 transition-colors"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-red-500/20 rounded-lg flex items-center justify-center">
+                <Users className="w-5 h-5 text-red-400" />
+              </div>
+              <div className="text-left">
+                <h2 className="text-lg font-semibold text-white">User Management</h2>
+                <p className="text-sm text-gray-400">Manage users, subscriptions & view activity</p>
+              </div>
+            </div>
+            {showUserManagement ? (
+              <ChevronUp className="w-5 h-5 text-gray-400" />
+            ) : (
+              <ChevronDown className="w-5 h-5 text-gray-400" />
+            )}
+          </button>
+          
+          {showUserManagement && (
+            <div className="p-4 pt-0 border-t border-gray-800">
+              <UserManagement />
+            </div>
+          )}
         </div>
       </div>
     </div>
