@@ -429,7 +429,7 @@ export default function MVPWizard() {
                     </div>
                   ))}
                   {wizardData.userTypes.length < 3 && (
-                    <Button variant="outline" size="sm" onClick={() => addArrayItem('userTypes')}>
+                    <Button variant="outline" size="sm" onClick={() => addArrayItem('userTypes')} className="border-gray-600 text-white hover:bg-gray-700">
                       + Add User Type
                     </Button>
                   )}
@@ -475,7 +475,7 @@ export default function MVPWizard() {
                     </div>
                   ))}
                   {wizardData.jobs.length < 5 && (
-                    <Button variant="outline" size="sm" onClick={() => addArrayItem('jobs')}>
+                    <Button variant="outline" size="sm" onClick={() => addArrayItem('jobs')} className="border-gray-600 text-white hover:bg-gray-700">
                       + Add Job
                     </Button>
                   )}
@@ -501,7 +501,7 @@ export default function MVPWizard() {
                       )}
                     </div>
                   ))}
-                  <Button variant="outline" size="sm" onClick={() => addArrayItem('mustHave')}>
+                  <Button variant="outline" size="sm" onClick={() => addArrayItem('mustHave')} className="border-gray-600 text-white hover:bg-gray-700">
                     + Add Must-Have
                   </Button>
                 </div>
@@ -520,7 +520,7 @@ export default function MVPWizard() {
                       )}
                     </div>
                   ))}
-                  <Button variant="outline" size="sm" onClick={() => addArrayItem('shouldHave')}>
+                  <Button variant="outline" size="sm" onClick={() => addArrayItem('shouldHave')} className="border-gray-600 text-white hover:bg-gray-700">
                     + Add Should-Have
                   </Button>
                 </div>
@@ -539,7 +539,7 @@ export default function MVPWizard() {
                       )}
                     </div>
                   ))}
-                  <Button variant="outline" size="sm" onClick={() => addArrayItem('couldHave')}>
+                  <Button variant="outline" size="sm" onClick={() => addArrayItem('couldHave')} className="border-gray-600 text-white hover:bg-gray-700">
                     + Add Could-Have
                   </Button>
                 </div>
@@ -582,7 +582,7 @@ export default function MVPWizard() {
                       )}
                     </div>
                   ))}
-                  <Button variant="outline" size="sm" onClick={() => addArrayItem('adminFlows')}>
+                  <Button variant="outline" size="sm" onClick={() => addArrayItem('adminFlows')} className="border-gray-600 text-white hover:bg-gray-700">
                     + Add Admin Flow
                   </Button>
                 </div>
@@ -625,7 +625,7 @@ export default function MVPWizard() {
                       )}
                     </div>
                   ))}
-                  <Button variant="outline" size="sm" onClick={() => addArrayItem('integrations')}>
+                  <Button variant="outline" size="sm" onClick={() => addArrayItem('integrations')} className="border-gray-600 text-white hover:bg-gray-700">
                     + Add Integration
                   </Button>
                 </div>
@@ -719,11 +719,13 @@ export default function MVPWizard() {
         </Card>
 
         {/* Navigation */}
+        {/* No white background buttons - use dark styling for outline variant */}
         <div className="flex items-center justify-between">
           <Button
             variant="outline"
             onClick={handleBack}
             disabled={currentStep === 0}
+            className="border-gray-600 text-white hover:bg-gray-700 disabled:opacity-50"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back

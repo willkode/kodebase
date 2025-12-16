@@ -179,7 +179,8 @@ export default function Projects() {
                   </Select>
                 </div>
                 <div className="flex justify-end gap-2">
-                  <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
+                  {/* No white background buttons - use dark styling */}
+                  <Button type="button" variant="outline" className="border-gray-600 text-white hover:bg-gray-700" onClick={() => setDialogOpen(false)}>
                     Cancel
                   </Button>
                   <Button type="submit" className="bg-blue-600 hover:bg-blue-700">
@@ -230,7 +231,8 @@ export default function Projects() {
                   </span>
                 </div>
                 <Link to={createPageUrl('ProjectOverview') + `?id=${project.id}`}>
-                  <Button variant="outline" size="sm" className="w-full">
+                  {/* No white background buttons - use dark styling */}
+                  <Button variant="outline" size="sm" className="w-full border-gray-600 text-white hover:bg-gray-700">
                     View Details
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
