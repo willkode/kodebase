@@ -3,31 +3,46 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSearchParams, Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { ArrowLeft, Plus, Filter, Sparkles, Copy, Check, Code } from "lucide-react";
+import { ArrowLeft, Filter, Sparkles, Code, CheckSquare, Clock, AlertTriangle, Circle, MoreHorizontal, Calendar, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Textarea } from "@/components/ui/textarea";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { TaskDevPromptModal } from "@/components/TaskDevPromptModal";
-import { PromptHistoryPanel } from "@/components/PromptHistoryPanel";
+import { TaskDetailModal } from "@/components/TaskDetailModal";
+import { motion } from "framer-motion";
 import toast from "react-hot-toast";
 
 const statusColumns = [
-  { value: 'todo', label: 'To Do', color: 'bg-gray-600' },
-  { value: 'in_progress', label: 'In Progress', color: 'bg-blue-600' },
-  { value: 'blocked', label: 'Blocked', color: 'bg-red-600' },
-  { value: 'done', label: 'Done', color: 'bg-green-600' },
+  { value: 'todo', label: 'To Do', icon: Circle, color: 'text-gray-400', bgColor: 'bg-gray-500/20', borderColor: 'border-gray-500/30', gradient: 'from-gray-500 to-gray-600' },
+  { value: 'in_progress', label: 'In Progress', icon: Clock, color: 'text-blue-400', bgColor: 'bg-blue-500/20', borderColor: 'border-blue-500/30', gradient: 'from-blue-500 to-cyan-500' },
+  { value: 'blocked', label: 'Blocked', icon: AlertTriangle, color: 'text-red-400', bgColor: 'bg-red-500/20', borderColor: 'border-red-500/30', gradient: 'from-red-500 to-rose-500' },
+  { value: 'done', label: 'Done', icon: CheckSquare, color: 'text-green-400', bgColor: 'bg-green-500/20', borderColor: 'border-green-500/30', gradient: 'from-green-500 to-emerald-500' },
 ];
+
+const categoryConfig = {
+  spec: { label: 'Spec', color: 'text-purple-400', bg: 'bg-purple-500/20' },
+  ui: { label: 'UI', color: 'text-pink-400', bg: 'bg-pink-500/20' },
+  logic: { label: 'Logic', color: 'text-blue-400', bg: 'bg-blue-500/20' },
+  data: { label: 'Data', color: 'text-cyan-400', bg: 'bg-cyan-500/20' },
+  integration: { label: 'Integration', color: 'text-orange-400', bg: 'bg-orange-500/20' },
+  copy: { label: 'Copy', color: 'text-yellow-400', bg: 'bg-yellow-500/20' },
+  qa: { label: 'QA', color: 'text-green-400', bg: 'bg-green-500/20' },
+};
+
+const complexityConfig = {
+  s: { label: 'S', color: 'text-green-400', bg: 'bg-green-500/20' },
+  m: { label: 'M', color: 'text-yellow-400', bg: 'bg-yellow-500/20' },
+  l: { label: 'L', color: 'text-red-400', bg: 'bg-red-500/20' },
+};
 
 export default function TaskBoard() {
   const [searchParams] = useSearchParams();
   const projectId = searchParams.get('projectId');
   const [filterCategory, setFilterCategory] = useState('all');
-  const [selectedTask, setSelectedTask] = useState(null);
+  const [selectedTaskId, setSelectedTaskId] = useState(null);
   const [devPromptTaskId, setDevPromptTaskId] = useState(null);
   const [showDevPrompt, setShowDevPrompt] = useState(false);
-  const [activeTab, setActiveTab] = useState('details');
 
   const queryClient = useQueryClient();
 
@@ -43,22 +58,10 @@ export default function TaskBoard() {
     enabled: !!projectId,
   });
 
-  const { data: user } = useQuery({
-    queryKey: ['user'],
-    queryFn: () => base44.auth.me(),
-  });
-
-  const { data: templates = [] } = useQuery({
-    queryKey: ['templates', user?.workspace_id],
-    queryFn: () => base44.entities.PromptTemplate.filter({ workspace_id: user.workspace_id }),
-    enabled: !!user?.workspace_id,
-  });
-
   const updateMutation = useMutation({
     mutationFn: ({ id, data }) => base44.entities.Task.update(id, data),
     onSuccess: async () => {
       queryClient.invalidateQueries(['tasks']);
-      // Refresh project stage after task status change
       if (projectId) {
         try {
           await base44.functions.invoke('refreshMvpStage', { project_id: projectId });
@@ -75,410 +78,245 @@ export default function TaskBoard() {
 
   const handleStatusChange = (taskId, newStatus) => {
     updateMutation.mutate({ id: taskId, data: { status: newStatus } });
+    toast.success(`Task moved to ${statusColumns.find(s => s.value === newStatus)?.label}`);
   };
 
-  // Prompt generation state
-  const [selectedTemplateId, setSelectedTemplateId] = useState(null);
-  const [promptModel, setPromptModel] = useState('');
-  const [generatedPrompt, setGeneratedPrompt] = useState('');
-  const [currentPromptInstanceId, setCurrentPromptInstanceId] = useState(null);
-  const [currentVersion, setCurrentVersion] = useState(null);
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const [rating, setRating] = useState(null);
-  const [workedWell, setWorkedWell] = useState(null);
-  const [feedbackReason, setFeedbackReason] = useState('');
-  const [feedbackNotes, setFeedbackNotes] = useState('');
-  const [isSavingFeedback, setIsSavingFeedback] = useState(false);
-  const [feedbackSaved, setFeedbackSaved] = useState(false);
-
-  const handleGeneratePrompt = async (taskId) => {
-    if (!selectedTemplateId) {
-      toast.error('Please select a prompt template');
-      return;
-    }
-
-    setIsGenerating(true);
-    setGeneratedPrompt('');
-    setCurrentPromptInstanceId(null);
-    setCurrentVersion(null);
-    setRating(null);
-    setWorkedWell(null);
-    setFeedbackReason('');
-    setFeedbackNotes('');
-    setFeedbackSaved(false);
-    
-    try {
-      const response = await base44.functions.invoke('generatePrompt', {
-        task_id: taskId,
-        prompt_template_id: selectedTemplateId,
-        model: promptModel || undefined
-      });
-      
-      setGeneratedPrompt(response.data.prompt_text);
-      setCurrentPromptInstanceId(response.data.prompt_instance_id);
-      setCurrentVersion(response.data.version);
-      toast.success(`Prompt v${response.data.version} generated successfully`);
-    } catch (error) {
-      toast.error('Failed to generate prompt');
-    } finally {
-      setIsGenerating(false);
-    }
-  };
-
-  const handleSaveFeedback = async () => {
-    if (!currentPromptInstanceId) return;
-
-    setIsSavingFeedback(true);
-    setFeedbackSaved(false);
-
-    try {
-      await base44.functions.invoke('updatePromptFeedback', {
-        prompt_instance_id: currentPromptInstanceId,
-        rating: rating || undefined,
-        worked_well: workedWell,
-        reason: feedbackReason || undefined,
-        notes: feedbackNotes || undefined
-      });
-      
-      setFeedbackSaved(true);
-      toast.success('Feedback saved');
-    } catch (error) {
-      toast.error('Failed to save feedback');
-    } finally {
-      setIsSavingFeedback(false);
-    }
-  };
-
-  const handleCopyPrompt = () => {
-    if (generatedPrompt) {
-      navigator.clipboard.writeText(generatedPrompt);
-      setCopied(true);
-      toast.success('Copied to clipboard');
-      setTimeout(() => setCopied(false), 2000);
-    }
-  };
+  // Stats
+  const totalTasks = tasks.length;
+  const completedTasks = tasks.filter(t => t.status === 'done').length;
+  const progress = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 to-gray-800 text-white p-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-8">
+    <div className="min-h-screen bg-[#0a0e17] text-white">
+      {/* Hero Header */}
+      <div className="relative overflow-hidden border-b border-gray-800/50">
+        <div className="absolute inset-0">
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-green-600/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl" />
+        </div>
+        
+        <div className="relative max-w-7xl mx-auto px-6 py-8">
           <Link to={createPageUrl('ProjectOverview') + `?id=${projectId}`}>
-            <Button variant="ghost" className="mb-4">
+            <Button variant="ghost" className="mb-6 text-gray-400 hover:text-white hover:bg-white/5 -ml-2">
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Project
             </Button>
           </Link>
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-4xl font-bold mb-2">Task Board</h1>
-              <p className="text-gray-400">{project?.name}</p>
-            </div>
-            <div className="flex items-center gap-2">
-              <Filter className="w-4 h-4 text-gray-400" />
-              <Select value={filterCategory} onValueChange={setFilterCategory}>
-                <SelectTrigger className="bg-gray-800 border-gray-700 w-40">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent className="bg-gray-800 border-gray-700">
-                  <SelectItem value="all">All Categories</SelectItem>
-                  <SelectItem value="ui">UI</SelectItem>
-                  <SelectItem value="backend">Backend</SelectItem>
-                  <SelectItem value="data">Data</SelectItem>
-                  <SelectItem value="integration">Integration</SelectItem>
-                  <SelectItem value="copy">Copy</SelectItem>
-                  <SelectItem value="qa">QA</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-        </div>
 
-        {/* Kanban Board */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          {statusColumns.map((column) => {
-            const columnTasks = filteredTasks.filter(t => t.status === column.value);
-            
-            return (
-              <div key={column.value} className="space-y-3">
-                <div className="flex items-center gap-2 mb-3">
-                  <div className={`w-3 h-3 rounded-full ${column.color}`} />
-                  <h3 className="font-semibold">{column.label}</h3>
-                  <span className="text-xs text-gray-400">({columnTasks.length})</span>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+              {/* Left: Title */}
+              <div className="flex items-center gap-4">
+                <div className="p-3 bg-gradient-to-br from-green-500 to-emerald-500 rounded-xl">
+                  <CheckSquare className="w-7 h-7 text-white" />
                 </div>
-                
-                <div className="space-y-2">
-                  {columnTasks.map((task) => (
-                    <Dialog key={task.id}>
-                      <DialogTrigger asChild>
-                        <Card className="bg-gray-800/50 border-gray-700 hover:border-blue-500 transition-all cursor-pointer group">
-                          <CardContent className="p-4">
-                            <div className="flex items-start justify-between gap-2">
-                              <div className="flex-1">
-                                <h4 className="font-medium mb-2 line-clamp-2">{task.title}</h4>
-                                <div className="flex items-center gap-2 text-xs">
-                                  <span className="px-2 py-0.5 bg-gray-700 rounded">{task.category}</span>
-                                  <span className="px-2 py-0.5 bg-gray-700 rounded">{task.complexity}</span>
-                                </div>
-                              </div>
-                              <Button
-                                variant="ghost"
-                                size="icon"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  setDevPromptTaskId(task.id);
-                                  setShowDevPrompt(true);
-                                }}
-                                className="opacity-0 group-hover:opacity-100 transition-opacity text-gray-400 hover:text-purple-400 h-8 w-8"
-                                title="Generate dev prompt"
-                              >
-                                <Code className="w-4 h-4" />
-                              </Button>
-                            </div>
-                          </CardContent>
-                        </Card>
-                      </DialogTrigger>
-                      <DialogContent className="bg-gray-800 border-gray-700 text-white max-w-3xl max-h-[90vh] overflow-hidden flex flex-col">
-                        <DialogHeader>
-                          <DialogTitle>{task.title}</DialogTitle>
-                        </DialogHeader>
-                        
-                        {/* Tabs */}
-                        <div className="flex gap-4 border-b border-gray-700 pb-2">
-                          <button
-                            type="button"
-                            onClick={() => setActiveTab('details')}
-                            className={`text-sm font-medium pb-1 transition-colors ${
-                              activeTab === 'details'
-                                ? 'text-white border-b-2 border-purple-500'
-                                : 'text-gray-400 hover:text-white'
-                            }`}
-                          >
-                            Details
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setActiveTab('history')}
-                            className={`text-sm font-medium pb-1 transition-colors ${
-                              activeTab === 'history'
-                                ? 'text-white border-b-2 border-purple-500'
-                                : 'text-gray-400 hover:text-white'
-                            }`}
-                          >
-                            Prompt History
-                          </button>
-                        </div>
-
-                        <div className="flex-1 overflow-auto">
-                          {activeTab === 'details' && (
-                        <div className="space-y-4">
-                          <div>
-                            <label className="text-sm text-gray-400">Description</label>
-                            <p className="mt-1">{task.description || 'No description'}</p>
-                          </div>
-                          <div className="grid grid-cols-2 gap-4">
-                            <div>
-                              <label className="text-sm text-gray-400">Category</label>
-                              <p className="mt-1">{task.category}</p>
-                            </div>
-                            <div>
-                              <label className="text-sm text-gray-400">Complexity</label>
-                              <p className="mt-1">{task.complexity.toUpperCase()}</p>
-                            </div>
-                            <div>
-                              <label className="text-sm text-gray-400">Status</label>
-                              <Select
-                                value={task.status}
-                                onValueChange={(value) => handleStatusChange(task.id, value)}
-                              >
-                                <SelectTrigger className="bg-gray-900 border-gray-700 mt-1">
-                                  <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent className="bg-gray-800 border-gray-700">
-                                  <SelectItem value="todo">To Do</SelectItem>
-                                  <SelectItem value="in_progress">In Progress</SelectItem>
-                                  <SelectItem value="blocked">Blocked</SelectItem>
-                                  <SelectItem value="done">Done</SelectItem>
-                                </SelectContent>
-                              </Select>
-                            </div>
-                            {task.estimated_minutes && (
-                              <div>
-                                <label className="text-sm text-gray-400">Estimated Time</label>
-                                <p className="mt-1">{task.estimated_minutes} minutes</p>
-                              </div>
-                            )}
-                          </div>
-                          {/* Prompt Studio */}
-                          <div className="pt-4 border-t border-gray-700 space-y-3">
-                            <h4 className="text-sm font-semibold flex items-center gap-2">
-                              <Sparkles className="w-4 h-4 text-purple-400" />
-                              Prompt Studio
-                            </h4>
-                            
-                            <div className="space-y-2">
-                              <div>
-                                <label className="text-xs text-gray-400 mb-1 block">Template</label>
-                                <Select
-                                  value={selectedTemplateId || ''}
-                                  onValueChange={setSelectedTemplateId}
-                                >
-                                  <SelectTrigger className="bg-gray-900 border-gray-700">
-                                    <SelectValue placeholder="Select template..." />
-                                  </SelectTrigger>
-                                  <SelectContent className="bg-gray-800 border-gray-700">
-                                    {templates.map((tpl) => (
-                                      <SelectItem key={tpl.id} value={tpl.id}>
-                                        {tpl.name} {tpl.use_case && `– ${tpl.use_case}`}
-                                      </SelectItem>
-                                    ))}
-                                  </SelectContent>
-                                </Select>
-                              </div>
-
-                              <div>
-                                <label className="text-xs text-gray-400 mb-1 block">Model (optional)</label>
-                                <input
-                                  type="text"
-                                  className="w-full px-3 py-2 bg-gray-900 border border-gray-700 rounded-md text-sm text-white placeholder-gray-500"
-                                  placeholder="claude-3.5, gpt-4, etc."
-                                  value={promptModel}
-                                  onChange={(e) => setPromptModel(e.target.value)}
-                                />
-                              </div>
-
-                              <Button
-                                onClick={() => handleGeneratePrompt(task.id)}
-                                disabled={isGenerating || !selectedTemplateId}
-                                className="w-full bg-purple-600 hover:bg-purple-700"
-                              >
-                                <Sparkles className="w-4 h-4 mr-2" />
-                                {isGenerating ? 'Generating...' : 'Generate Prompt'}
-                              </Button>
-
-                              {generatedPrompt && (
-                                <div className="space-y-3">
-                                  <div className="flex items-center justify-between">
-                                    <label className="text-xs text-gray-400">
-                                      Generated Prompt {currentVersion && <span className="text-purple-400">(v{currentVersion})</span>}
-                                    </label>
-                                    <Button
-                                      size="sm"
-                                      variant="ghost"
-                                      onClick={handleCopyPrompt}
-                                      className="h-7 px-2 text-xs"
-                                    >
-                                      {copied ? (
-                                        <>
-                                          <Check className="w-3 h-3 mr-1" />
-                                          Copied
-                                        </>
-                                      ) : (
-                                        <>
-                                          <Copy className="w-3 h-3 mr-1" />
-                                          Copy
-                                        </>
-                                      )}
-                                    </Button>
-                                  </div>
-                                  <Textarea
-                                    readOnly
-                                    value={generatedPrompt}
-                                    className="bg-gray-900 border-gray-700 font-mono text-xs h-64 resize-none"
-                                  />
-
-                                  {/* Feedback Section */}
-                                  <div className="border-t border-gray-700 pt-3 space-y-2">
-                                    <div className="flex items-center justify-between">
-                                      <span className="text-xs font-semibold text-gray-300">Prompt Feedback</span>
-                                      {feedbackSaved && <span className="text-xs text-green-400">✓ Saved</span>}
-                                    </div>
-
-                                    <div className="flex items-center gap-2">
-                                      <span className="text-xs text-gray-400">Rating:</span>
-                                      {[1, 2, 3, 4, 5].map((n) => (
-                                        <button
-                                          key={n}
-                                          type="button"
-                                          onClick={() => setRating(n)}
-                                          className={`text-lg ${rating === n ? 'text-yellow-400' : 'text-gray-600'} hover:text-yellow-400`}
-                                        >
-                                          ★
-                                        </button>
-                                      ))}
-                                    </div>
-
-                                    <div className="flex items-center gap-2">
-                                      <span className="text-xs text-gray-400">Worked well?</span>
-                                      <button
-                                        type="button"
-                                        onClick={() => setWorkedWell(true)}
-                                        className={`px-3 py-1 text-xs rounded border ${
-                                          workedWell === true 
-                                            ? 'bg-green-600 border-green-500 text-white' 
-                                            : 'border-gray-700 text-gray-400 hover:border-green-600'
-                                        }`}
-                                      >
-                                        Yes
-                                      </button>
-                                      <button
-                                        type="button"
-                                        onClick={() => setWorkedWell(false)}
-                                        className={`px-3 py-1 text-xs rounded border ${
-                                          workedWell === false 
-                                            ? 'bg-red-600 border-red-500 text-white' 
-                                            : 'border-gray-700 text-gray-400 hover:border-red-600'
-                                        }`}
-                                      >
-                                        No
-                                      </button>
-                                    </div>
-
-                                    <input
-                                      type="text"
-                                      className="w-full px-3 py-2 bg-gray-900 border border-gray-700 rounded text-xs text-white placeholder-gray-500"
-                                      placeholder="Short reason (e.g., 'too vague', 'perfect')"
-                                      value={feedbackReason}
-                                      onChange={(e) => setFeedbackReason(e.target.value)}
-                                    />
-
-                                    <Textarea
-                                      className="bg-gray-900 border-gray-700 text-xs h-16"
-                                      placeholder="Notes on what worked or should change..."
-                                      value={feedbackNotes}
-                                      onChange={(e) => setFeedbackNotes(e.target.value)}
-                                    />
-
-                                    <Button
-                                      size="sm"
-                                      onClick={handleSaveFeedback}
-                                      disabled={isSavingFeedback}
-                                      className="w-full bg-blue-600 hover:bg-blue-700 text-xs"
-                                    >
-                                      {isSavingFeedback ? 'Saving...' : 'Save Feedback'}
-                                    </Button>
-                                  </div>
-                                </div>
-                              )}
-                            </div>
-                          </div>
-                        </div>
-                          )}
-
-                          {activeTab === 'history' && (
-                            <div className="py-4">
-                              <PromptHistoryPanel taskId={task.id} />
-                            </div>
-                          )}
-                        </div>
-                      </DialogContent>
-                    </Dialog>
-                  ))}
+                <div>
+                  <h1 className="text-3xl font-bold text-white">Task Board</h1>
+                  <p className="text-gray-400">{project?.name}</p>
                 </div>
               </div>
+
+              {/* Right: Stats & Filter */}
+              <div className="flex flex-wrap items-center gap-4">
+                {/* Progress */}
+                <div className="flex items-center gap-3 px-4 py-2.5 bg-[#161b22] border border-gray-800 rounded-xl">
+                  <div className="text-sm text-gray-400">Progress</div>
+                  <div className="w-24 h-2 bg-gray-800 rounded-full overflow-hidden">
+                    <div 
+                      className="h-full bg-gradient-to-r from-green-500 to-emerald-500 transition-all duration-500"
+                      style={{ width: `${progress}%` }}
+                    />
+                  </div>
+                  <div className="text-sm font-medium text-white">{progress}%</div>
+                </div>
+
+                {/* Filter */}
+                <div className="flex items-center gap-2">
+                  <Filter className="w-4 h-4 text-gray-500" />
+                  <Select value={filterCategory} onValueChange={setFilterCategory}>
+                    <SelectTrigger className="w-40 h-10 bg-[#161b22] border-gray-800 rounded-xl text-white">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent className="bg-[#161b22] border-gray-800">
+                      <SelectItem value="all" className="text-white">All Categories</SelectItem>
+                      {Object.entries(categoryConfig).map(([key, config]) => (
+                        <SelectItem key={key} value={key} className="text-white">
+                          {config.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+            </div>
+
+            {/* Stats Row */}
+            <div className="flex items-center gap-6 mt-6">
+              <div className="flex items-center gap-2 text-sm">
+                <span className="text-gray-500">Total:</span>
+                <span className="font-semibold text-white">{totalTasks}</span>
+              </div>
+              {statusColumns.map(col => {
+                const count = tasks.filter(t => t.status === col.value).length;
+                return (
+                  <div key={col.value} className="flex items-center gap-1.5 text-sm">
+                    <col.icon className={`w-4 h-4 ${col.color}`} />
+                    <span className="text-gray-400">{count}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.div>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-6 py-8">
+        {/* Kanban Board */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {statusColumns.map((column, colIdx) => {
+            const columnTasks = filteredTasks.filter(t => t.status === column.value);
+            const Icon = column.icon;
+            
+            return (
+              <motion.div 
+                key={column.value}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: colIdx * 0.1 }}
+                className="space-y-4"
+              >
+                {/* Column Header */}
+                <div className={`flex items-center justify-between p-3 rounded-xl ${column.bgColor} border ${column.borderColor}`}>
+                  <div className="flex items-center gap-2">
+                    <Icon className={`w-4 h-4 ${column.color}`} />
+                    <h3 className={`font-semibold ${column.color}`}>{column.label}</h3>
+                  </div>
+                  <span className={`text-sm font-medium px-2 py-0.5 rounded-lg ${column.bgColor} ${column.color}`}>
+                    {columnTasks.length}
+                  </span>
+                </div>
+                
+                {/* Tasks */}
+                <div className="space-y-3 min-h-[200px]">
+                  {columnTasks.map((task, idx) => (
+                    <motion.div
+                      key={task.id}
+                      initial={{ opacity: 0, scale: 0.95 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: idx * 0.05 }}
+                    >
+                      <Card 
+                        className="group bg-[#161b22] border-gray-800 hover:border-gray-700 transition-all cursor-pointer overflow-hidden"
+                        onClick={() => setSelectedTaskId(task.id)}
+                      >
+                        <div className={`h-1 bg-gradient-to-r ${column.gradient}`} />
+                        <CardContent className="p-4">
+                          <div className="flex items-start justify-between gap-2 mb-3">
+                            <h4 className="font-medium text-white line-clamp-2 text-sm leading-snug">
+                              {task.title}
+                            </h4>
+                            <DropdownMenu>
+                              <DropdownMenuTrigger asChild onClick={(e) => e.stopPropagation()}>
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  className="h-6 w-6 p-0 opacity-0 group-hover:opacity-100 text-gray-400 hover:text-white hover:bg-white/10"
+                                >
+                                  <MoreHorizontal className="w-4 h-4" />
+                                </Button>
+                              </DropdownMenuTrigger>
+                              <DropdownMenuContent align="end" className="bg-[#1c2128] border-gray-700">
+                                {statusColumns.filter(s => s.value !== task.status).map(status => (
+                                  <DropdownMenuItem 
+                                    key={status.value}
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      handleStatusChange(task.id, status.value);
+                                    }}
+                                    className="text-gray-300 hover:text-white focus:text-white"
+                                  >
+                                    <status.icon className={`w-4 h-4 mr-2 ${status.color}`} />
+                                    Move to {status.label}
+                                  </DropdownMenuItem>
+                                ))}
+                                <DropdownMenuItem 
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setDevPromptTaskId(task.id);
+                                    setShowDevPrompt(true);
+                                  }}
+                                  className="text-purple-400 hover:text-purple-300 focus:text-purple-300"
+                                >
+                                  <Code className="w-4 h-4 mr-2" />
+                                  Generate Prompt
+                                </DropdownMenuItem>
+                              </DropdownMenuContent>
+                            </DropdownMenu>
+                          </div>
+                          
+                          {/* Tags */}
+                          <div className="flex flex-wrap items-center gap-2">
+                            {task.category && categoryConfig[task.category] && (
+                              <span className={`text-xs px-2 py-0.5 rounded-md ${categoryConfig[task.category].bg} ${categoryConfig[task.category].color}`}>
+                                {categoryConfig[task.category].label}
+                              </span>
+                            )}
+                            {task.complexity && complexityConfig[task.complexity] && (
+                              <span className={`text-xs px-2 py-0.5 rounded-md ${complexityConfig[task.complexity].bg} ${complexityConfig[task.complexity].color}`}>
+                                {complexityConfig[task.complexity].label}
+                              </span>
+                            )}
+                          </div>
+
+                          {/* Prompt Button */}
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setDevPromptTaskId(task.id);
+                              setShowDevPrompt(true);
+                            }}
+                            className="w-full mt-3 h-8 text-xs opacity-0 group-hover:opacity-100 transition-opacity text-purple-400 hover:text-purple-300 hover:bg-purple-500/10 border border-purple-500/30"
+                          >
+                            <Sparkles className="w-3 h-3 mr-1.5" />
+                            Dev Prompt
+                          </Button>
+                        </CardContent>
+                      </Card>
+                    </motion.div>
+                  ))}
+
+                  {columnTasks.length === 0 && (
+                    <div className="flex flex-col items-center justify-center py-8 text-center">
+                      <div className={`p-3 rounded-xl ${column.bgColor} mb-3`}>
+                        <Icon className={`w-6 h-6 ${column.color} opacity-50`} />
+                      </div>
+                      <p className="text-sm text-gray-500">No tasks</p>
+                    </div>
+                  )}
+                </div>
+              </motion.div>
             );
           })}
         </div>
+      </div>
+
+      {/* Task Detail Modal */}
+      <TaskDetailModal
+        taskId={selectedTaskId}
+        isOpen={!!selectedTaskId}
+        onClose={() => setSelectedTaskId(null)}
+        onStatusChange={handleStatusChange}
+        onOpenDevPrompt={(taskId) => {
+          setDevPromptTaskId(taskId);
+          setShowDevPrompt(true);
+        }}
+      />
 
       {/* Dev Prompt Modal */}
       <TaskDevPromptModal
@@ -489,7 +327,6 @@ export default function TaskBoard() {
           setDevPromptTaskId(null);
         }}
       />
-      </div>
     </div>
   );
 }
