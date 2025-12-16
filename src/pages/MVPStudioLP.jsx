@@ -80,10 +80,10 @@ export default function MVPStudioLP() {
       </section>
 
       {/* What is MVP Studio */}
-      <section className="py-20 bg-gray-900/50">
+      <section className="py-20 bg-[#0a0e17]">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-4xl font-bold mb-6 text-center">
+            <h2 className="text-4xl font-bold mb-6 text-center text-white">
               The studio for people who actually ship.
             </h2>
             <div className="prose prose-invert max-w-none">
@@ -167,11 +167,11 @@ export default function MVPStudioLP() {
       </section>
 
       {/* Multi-MVP Vault */}
-      <section className="py-20">
+      <section className="py-20 bg-[#0d1117]">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4">
+              <h2 className="text-4xl font-bold mb-4 text-white">
                 One place for every idea worth shipping.
               </h2>
             </div>
@@ -228,11 +228,11 @@ export default function MVPStudioLP() {
       </section>
 
       {/* Map → Tasks Engine */}
-      <section className="py-20 bg-gray-900/50">
+      <section className="py-20 bg-[#0a0e17]">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4">
+              <h2 className="text-4xl font-bold mb-4 text-white">
                 Map the MVP once. Let AI do the grunt work.
               </h2>
             </div>
@@ -293,11 +293,11 @@ export default function MVPStudioLP() {
       </section>
 
       {/* Task Workspace */}
-      <section className="py-20">
+      <section className="py-20 bg-[#0d1117]">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4">
+              <h2 className="text-4xl font-bold mb-4 text-white">
                 A task system designed for builders, not project managers.
               </h2>
             </div>
@@ -351,11 +351,11 @@ export default function MVPStudioLP() {
       </section>
 
       {/* Dev Prompt Studio */}
-      <section className="py-20 bg-gray-900/50">
+      <section className="py-20 bg-[#0a0e17]">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4">
+              <h2 className="text-4xl font-bold mb-4 text-white">
                 Developer-level prompts on tap.
               </h2>
             </div>
@@ -407,11 +407,11 @@ export default function MVPStudioLP() {
       </section>
 
       {/* AI-Powered Code Review */}
-      <section className="py-20">
+      <section className="py-20 bg-[#0d1117]">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4">
+              <h2 className="text-4xl font-bold mb-4 text-white">
                 Point it at a repo. Get a real review, not just vibes.
               </h2>
             </div>
@@ -474,11 +474,11 @@ export default function MVPStudioLP() {
       </section>
 
       {/* Idea → Launch Flow */}
-      <section className="py-20 bg-gray-900/50">
+      <section className="py-20 bg-[#0a0e17]">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4">
+              <h2 className="text-4xl font-bold mb-4 text-white">
                 From "I've got an idea" to "We're live" in one workspace.
               </h2>
             </div>
@@ -541,11 +541,11 @@ export default function MVPStudioLP() {
       </section>
 
       {/* Built for Base44 */}
-      <section className="py-20">
+      <section className="py-20 bg-[#0d1117]">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4">
+              <h2 className="text-4xl font-bold mb-4 text-white">
                 Built for Base44 & modern AI builders
               </h2>
             </div>
@@ -603,11 +603,11 @@ export default function MVPStudioLP() {
       </section>
 
       {/* Who it's for */}
-      <section className="py-20 bg-gray-900/50">
+      <section className="py-20 bg-[#0a0e17]">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold mb-4">
+              <h2 className="text-4xl font-bold mb-4 text-white">
                 Perfect for solo founders, small teams, and vibe coders.
               </h2>
             </div>
@@ -658,10 +658,10 @@ export default function MVPStudioLP() {
       </section>
 
       {/* Simple Value Prop */}
-      <section className="py-20">
+      <section className="py-20 bg-[#0d1117]">
         <div className="container mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-4xl font-bold mb-6">
+            <h2 className="text-4xl font-bold mb-6 text-white">
               Less chaos, more shipping.
             </h2>
             <p className="text-lg text-gray-300 mb-8">
