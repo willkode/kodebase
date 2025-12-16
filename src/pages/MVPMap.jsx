@@ -3,22 +3,29 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSearchParams, Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Plus, Trash2, ArrowLeft, Sparkles, CheckSquare } from "lucide-react";
+import { Plus, Trash2, ArrowLeft, Sparkles, ChevronDown, ChevronRight, Layers, Target, Users, AlertTriangle, Wrench, Gift, Map } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { motion, AnimatePresence } from "framer-motion";
 import toast from "react-hot-toast";
 
 const itemTypes = [
-  { value: 'problem', label: 'Problem', color: 'bg-red-600/20 text-red-400' },
-  { value: 'audience', label: 'Audience', color: 'bg-yellow-600/20 text-yellow-400' },
-  { value: 'feature', label: 'Feature', color: 'bg-blue-600/20 text-blue-400' },
-  { value: 'user_flow', label: 'User Flow', color: 'bg-purple-600/20 text-purple-400' },
-  { value: 'technical_requirement', label: 'Technical Requirement', color: 'bg-green-600/20 text-green-400' },
-  { value: 'nice_to_have', label: 'Nice to Have', color: 'bg-gray-600/20 text-gray-400' },
+  { value: 'problem', label: 'Problem', icon: AlertTriangle, color: 'text-red-400', bgColor: 'bg-red-500/20', borderColor: 'border-red-500/30', gradient: 'from-red-500 to-rose-500' },
+  { value: 'audience', label: 'Audience', icon: Users, color: 'text-amber-400', bgColor: 'bg-amber-500/20', borderColor: 'border-amber-500/30', gradient: 'from-amber-500 to-orange-500' },
+  { value: 'feature', label: 'Feature', icon: Layers, color: 'text-blue-400', bgColor: 'bg-blue-500/20', borderColor: 'border-blue-500/30', gradient: 'from-blue-500 to-cyan-500' },
+  { value: 'user_flow', label: 'User Flow', icon: Target, color: 'text-purple-400', bgColor: 'bg-purple-500/20', borderColor: 'border-purple-500/30', gradient: 'from-purple-500 to-pink-500' },
+  { value: 'technical_requirement', label: 'Technical', icon: Wrench, color: 'text-green-400', bgColor: 'bg-green-500/20', borderColor: 'border-green-500/30', gradient: 'from-green-500 to-emerald-500' },
+  { value: 'nice_to_have', label: 'Nice to Have', icon: Gift, color: 'text-gray-400', bgColor: 'bg-gray-500/20', borderColor: 'border-gray-500/30', gradient: 'from-gray-500 to-gray-600' },
 ];
+
+const priorityConfig = {
+  must_have: { label: 'Must Have', color: 'text-red-400', bgColor: 'bg-red-500/20', borderColor: 'border-red-500/30' },
+  should_have: { label: 'Should Have', color: 'text-yellow-400', bgColor: 'bg-yellow-500/20', borderColor: 'border-yellow-500/30' },
+  could_have: { label: 'Could Have', color: 'text-green-400', bgColor: 'bg-green-500/20', borderColor: 'border-green-500/30' },
+};
 
 export default function MVPMap() {
   const [searchParams] = useSearchParams();
@@ -50,7 +57,7 @@ export default function MVPMap() {
     onSuccess: () => {
       queryClient.invalidateQueries(['mvp-items']);
       setNewItem({ type: expandedType, title: '', description: '', priority: 'must_have' });
-      toast.success('MVP item added');
+      toast.success('Item added');
     },
   });
 
@@ -58,7 +65,7 @@ export default function MVPMap() {
     mutationFn: (id) => base44.entities.MVPMapItem.delete(id),
     onSuccess: () => {
       queryClient.invalidateQueries(['mvp-items']);
-      toast.success('MVP item deleted');
+      toast.success('Item deleted');
     },
   });
 
@@ -94,9 +101,9 @@ export default function MVPMap() {
         include_could: includeCould
       });
       const count = response.data.created || 0;
-      toast.success(`Created ${count} new tasks from MVP map`);
+      toast.success(`Created ${count} new tasks`);
       queryClient.invalidateQueries(['tasks']);
-      setPreview(null); // Clear preview after generation
+      setPreview(null);
     } catch (error) {
       toast.error('Failed to generate tasks');
     } finally {
@@ -109,259 +116,337 @@ export default function MVPMap() {
     items: mvpItems.filter(item => item.type === type.value)
   }));
 
+  const totalItems = mvpItems.length;
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 to-gray-800 text-white p-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-8">
+    <div className="min-h-screen bg-[#0a0e17] text-white">
+      {/* Hero Header */}
+      <div className="relative overflow-hidden border-b border-gray-800/50">
+        <div className="absolute inset-0">
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl" />
+        </div>
+        
+        <div className="relative max-w-7xl mx-auto px-6 py-8">
           <Link to={createPageUrl('ProjectOverview') + `?id=${projectId}`}>
-            <Button variant="ghost" className="mb-4">
+            <Button variant="ghost" className="mb-6 text-gray-400 hover:text-white hover:bg-white/5 -ml-2">
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Project
             </Button>
           </Link>
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-4xl font-bold mb-2">MVP Map</h1>
-              <p className="text-gray-400">{project?.name}</p>
-            </div>
-            <div className="flex gap-3 items-center flex-wrap">
-              <Link to={createPageUrl('TaskBoard') + `?projectId=${projectId}`}>
-                {/* No white background buttons - use dark styling */}
-                <Button variant="outline" className="border-gray-600 text-white hover:bg-gray-700">
-                  <CheckSquare className="w-4 h-4 mr-2" />
-                  View Tasks
-                </Button>
-              </Link>
-              <div className="flex gap-3 items-center bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-2">
-                <label className="flex items-center gap-2 text-sm cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={includeShould}
-                    onChange={(e) => setIncludeShould(e.target.checked)}
-                    className="w-4 h-4 rounded border-gray-600 bg-gray-700 text-purple-600 focus:ring-purple-500"
-                  />
-                  <span className="text-gray-300">Should have</span>
-                </label>
-                <label className="flex items-center gap-2 text-sm cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={includeCould}
-                    onChange={(e) => setIncludeCould(e.target.checked)}
-                    className="w-4 h-4 rounded border-gray-600 bg-gray-700 text-purple-600 focus:ring-purple-500"
-                  />
-                  <span className="text-gray-300">Could have</span>
-                </label>
-              </div>
-              {/* No white background buttons - styled with blue accent */}
-              <Button
-                onClick={handlePreviewTasks}
-                disabled={isPreviewLoading}
-                variant="outline"
-                className="border-blue-600 text-blue-400 hover:bg-blue-600/20 bg-transparent"
-              >
-                {isPreviewLoading ? 'Loading...' : 'Preview Tasks'}
-              </Button>
-              <Button
-                onClick={handleGenerateTasks}
-                disabled={generatingTasks}
-                className="bg-purple-600 hover:bg-purple-700"
-              >
-                <Sparkles className="w-4 h-4 mr-2" />
-                {generatingTasks ? 'Generating...' : 'Confirm & Create'}
-              </Button>
-            </div>
-          </div>
-        </div>
 
-        {/* Preview Panel */}
-        {preview && (
-          <Card className="bg-gray-800/50 border-blue-600/50 mb-6">
-            <CardHeader>
-              <CardTitle className="text-lg">Task Generation Preview</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="flex gap-6 text-sm">
-                <div>
-                  <span className="text-gray-400">Eligible items:</span>{' '}
-                  <span className="font-semibold">{preview.summary.eligibleMapItems}</span>
-                  <span className="text-gray-500"> / {preview.summary.totalMapItems}</span>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+              {/* Left: Title */}
+              <div className="flex items-center gap-4">
+                <div className="p-3 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl">
+                  <Map className="w-7 h-7 text-white" />
                 </div>
                 <div>
-                  <span className="text-gray-400">Existing tasks:</span>{' '}
-                  <span className="font-semibold">{preview.summary.totalExistingTasks}</span>
-                </div>
-                <div>
-                  <span className="text-gray-400">New tasks to create:</span>{' '}
-                  <span className="font-semibold text-green-400">{preview.summary.totalNewTasks}</span>
+                  <h1 className="text-3xl font-bold text-white">MVP Map</h1>
+                  <p className="text-gray-400">{project?.name}</p>
                 </div>
               </div>
 
-              <div className="max-h-96 overflow-auto border border-gray-700 rounded-lg">
-                <table className="min-w-full text-xs">
-                  <thead className="bg-gray-900 sticky top-0">
-                    <tr>
-                      <th className="px-3 py-2 text-left font-semibold">MVP Item</th>
-                      <th className="px-3 py-2 text-left font-semibold">Type</th>
-                      <th className="px-3 py-2 text-left font-semibold">Priority</th>
-                      <th className="px-3 py-2 text-center font-semibold">Spec</th>
-                      <th className="px-3 py-2 text-center font-semibold">UI</th>
-                      <th className="px-3 py-2 text-center font-semibold">Logic</th>
-                      <th className="px-3 py-2 text-center font-semibold">Data</th>
-                      <th className="px-3 py-2 text-center font-semibold">QA</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {preview.items.map((item) => (
-                      <tr key={item.mvpItemId} className="border-t border-gray-700 hover:bg-gray-800/30">
-                        <td className="px-3 py-2">{item.title}</td>
-                        <td className="px-3 py-2">
-                          <span className={`px-2 py-0.5 rounded text-xs ${
-                            item.type === 'feature' ? 'bg-blue-600/20 text-blue-400' : 'bg-purple-600/20 text-purple-400'
-                          }`}>
-                            {item.type === 'feature' ? 'Feature' : 'User Flow'}
-                          </span>
-                        </td>
-                        <td className="px-3 py-2">
-                          <span className={`px-2 py-0.5 rounded text-xs ${
-                            item.priority === 'must_have' ? 'bg-red-600/20 text-red-400' :
-                            item.priority === 'should_have' ? 'bg-yellow-600/20 text-yellow-400' :
-                            'bg-green-600/20 text-green-400'
-                          }`}>
-                            {item.priority.replace('_', ' ')}
-                          </span>
-                        </td>
-                        {['spec', 'ui', 'logic', 'data', 'qa'].map((cat) => {
-                          const info = item.categories[cat];
-                          if (!info) {
-                            return <td key={cat} className="px-3 py-2 text-center text-gray-600">–</td>;
-                          }
-                          return (
-                            <td key={cat} className="px-3 py-2 text-center">
-                              {info.exists ? (
-                                <span className="text-gray-400" title="Task already exists">✓</span>
-                              ) : info.willCreate ? (
-                                <span className="text-green-400 font-semibold" title="Will create new task">+</span>
-                              ) : (
-                                <span className="text-gray-600">–</span>
-                              )}
-                            </td>
-                          );
-                        })}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              {/* Right: Actions */}
+              <div className="flex flex-wrap items-center gap-3">
+                {/* Include Options */}
+                <div className="flex items-center gap-4 px-4 py-2.5 bg-[#161b22] border border-gray-800 rounded-xl">
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={includeShould}
+                      onChange={(e) => setIncludeShould(e.target.checked)}
+                      className="w-4 h-4 rounded border-gray-600 bg-gray-700 text-purple-500 focus:ring-purple-500 focus:ring-offset-0"
+                    />
+                    <span className="text-sm text-gray-300">Should have</span>
+                  </label>
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={includeCould}
+                      onChange={(e) => setIncludeCould(e.target.checked)}
+                      className="w-4 h-4 rounded border-gray-600 bg-gray-700 text-purple-500 focus:ring-purple-500 focus:ring-offset-0"
+                    />
+                    <span className="text-sm text-gray-300">Could have</span>
+                  </label>
+                </div>
 
-              <div className="flex items-center justify-between pt-2">
-                <p className="text-xs text-gray-400">
-                  <span className="text-gray-400">✓ = existing</span>
-                  <span className="mx-2">•</span>
-                  <span className="text-green-400">+ = will create</span>
-                  <span className="mx-2">•</span>
-                  <span className="text-gray-600">– = not applicable</span>
-                </p>
                 <Button
-                  size="sm"
-                  variant="ghost"
-                  onClick={() => setPreview(null)}
-                  className="text-gray-400"
+                  onClick={handlePreviewTasks}
+                  disabled={isPreviewLoading || totalItems === 0}
+                  variant="outline"
+                  className="border-gray-700 text-white hover:bg-white/5 bg-transparent rounded-xl px-5"
                 >
-                  Close Preview
+                  {isPreviewLoading ? 'Loading...' : 'Preview Tasks'}
+                </Button>
+
+                <Button
+                  onClick={handleGenerateTasks}
+                  disabled={generatingTasks || totalItems === 0}
+                  className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white rounded-xl px-5 shadow-lg shadow-purple-500/20"
+                >
+                  <Sparkles className="w-4 h-4 mr-2" />
+                  {generatingTasks ? 'Generating...' : 'Generate Tasks'}
                 </Button>
               </div>
-            </CardContent>
-          </Card>
-        )}
+            </div>
 
-        <div className="space-y-6">
-          {groupedItems.map((group) => (
-            <Card key={group.value} className="bg-gray-800/50 border-gray-700">
-              <CardHeader
-                className="cursor-pointer hover:bg-gray-800/80 transition-colors"
-                onClick={() => setExpandedType(expandedType === group.value ? null : group.value)}
-              >
-                <CardTitle className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <span className={`px-3 py-1 rounded-full text-sm ${group.color}`}>
-                      {group.label}
-                    </span>
-                    <span className="text-sm text-gray-400">{group.items.length} items</span>
+            {/* Stats */}
+            <div className="flex items-center gap-6 mt-6">
+              <div className="flex items-center gap-2 text-sm">
+                <span className="text-gray-500">Total Items:</span>
+                <span className="font-semibold text-white">{totalItems}</span>
+              </div>
+              {itemTypes.map(type => {
+                const count = mvpItems.filter(i => i.type === type.value).length;
+                if (count === 0) return null;
+                return (
+                  <div key={type.value} className="flex items-center gap-1.5 text-sm">
+                    <type.icon className={`w-4 h-4 ${type.color}`} />
+                    <span className="text-gray-400">{count}</span>
                   </div>
-                </CardTitle>
-              </CardHeader>
-              
-              {expandedType === group.value && (
-                <CardContent className="space-y-4">
-                  {/* Add new item form */}
-                  <form onSubmit={handleAddItem} className="p-4 bg-gray-900/50 rounded-lg space-y-3">
-                    <Input
-                      placeholder="Item title"
-                      value={newItem.type === group.value ? newItem.title : ''}
-                      onChange={(e) => setNewItem({ ...newItem, type: group.value, title: e.target.value })}
-                      className="bg-gray-800 border-gray-700"
-                    />
-                    <Textarea
-                      placeholder="Description"
-                      value={newItem.type === group.value ? newItem.description : ''}
-                      onChange={(e) => setNewItem({ ...newItem, type: group.value, description: e.target.value })}
-                      className="bg-gray-800 border-gray-700"
-                    />
-                    <div className="flex gap-2">
-                      <Select
-                        value={newItem.type === group.value ? newItem.priority : 'must_have'}
-                        onValueChange={(value) => setNewItem({ ...newItem, priority: value })}
-                      >
-                        <SelectTrigger className="bg-gray-800 border-gray-700 w-40">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent className="bg-gray-800 border-gray-700">
-                          <SelectItem value="must_have">Must Have</SelectItem>
-                          <SelectItem value="should_have">Should Have</SelectItem>
-                          <SelectItem value="could_have">Could Have</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <Button type="submit" className="bg-blue-600 hover:bg-blue-700">
-                        <Plus className="w-4 h-4 mr-2" />
-                        Add Item
-                      </Button>
-                    </div>
-                  </form>
+                );
+              })}
+            </div>
+          </motion.div>
+        </div>
+      </div>
 
-                  {/* Existing items */}
-                  <div className="space-y-2">
-                    {group.items.map((item) => (
-                      <div key={item.id} className="p-4 bg-gray-900/30 rounded-lg border border-gray-700">
-                        <div className="flex items-start justify-between">
-                          <div className="flex-1">
-                            <div className="flex items-center gap-2 mb-2">
-                              <h3 className="font-semibold">{item.title}</h3>
-                              <span className={`text-xs px-2 py-0.5 rounded-full ${
-                                item.priority === 'must_have' ? 'bg-red-600/20 text-red-400' :
-                                item.priority === 'should_have' ? 'bg-yellow-600/20 text-yellow-400' :
-                                'bg-green-600/20 text-green-400'
+      <div className="max-w-7xl mx-auto px-6 py-8">
+        {/* Preview Panel */}
+        <AnimatePresence>
+          {preview && (
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+            >
+              <Card className="bg-[#161b22] border-purple-500/30 mb-8">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="text-lg font-semibold text-white flex items-center gap-2">
+                      <Sparkles className="w-5 h-5 text-purple-400" />
+                      Task Generation Preview
+                    </h3>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => setPreview(null)}
+                      className="text-gray-400 hover:text-white"
+                    >
+                      Close
+                    </Button>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-4 mb-6">
+                    <div className="p-4 bg-[#0d1117] rounded-xl border border-gray-800">
+                      <div className="text-2xl font-bold text-white">{preview.summary.eligibleMapItems}</div>
+                      <div className="text-sm text-gray-500">Eligible Items</div>
+                    </div>
+                    <div className="p-4 bg-[#0d1117] rounded-xl border border-gray-800">
+                      <div className="text-2xl font-bold text-gray-400">{preview.summary.totalExistingTasks}</div>
+                      <div className="text-sm text-gray-500">Existing Tasks</div>
+                    </div>
+                    <div className="p-4 bg-[#0d1117] rounded-xl border border-gray-800">
+                      <div className="text-2xl font-bold text-green-400">{preview.summary.totalNewTasks}</div>
+                      <div className="text-sm text-gray-500">New Tasks</div>
+                    </div>
+                  </div>
+
+                  <div className="max-h-80 overflow-auto rounded-xl border border-gray-800">
+                    <table className="min-w-full text-sm">
+                      <thead className="bg-[#0d1117] sticky top-0">
+                        <tr>
+                          <th className="px-4 py-3 text-left font-medium text-gray-400">Item</th>
+                          <th className="px-4 py-3 text-left font-medium text-gray-400">Type</th>
+                          <th className="px-4 py-3 text-left font-medium text-gray-400">Priority</th>
+                          <th className="px-4 py-3 text-center font-medium text-gray-400">Spec</th>
+                          <th className="px-4 py-3 text-center font-medium text-gray-400">UI</th>
+                          <th className="px-4 py-3 text-center font-medium text-gray-400">Logic</th>
+                          <th className="px-4 py-3 text-center font-medium text-gray-400">Data</th>
+                          <th className="px-4 py-3 text-center font-medium text-gray-400">QA</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {preview.items.map((item) => (
+                          <tr key={item.mvpItemId} className="border-t border-gray-800 hover:bg-white/5">
+                            <td className="px-4 py-3 text-white">{item.title}</td>
+                            <td className="px-4 py-3">
+                              <span className={`px-2 py-1 rounded text-xs ${
+                                item.type === 'feature' ? 'bg-blue-500/20 text-blue-400' : 'bg-purple-500/20 text-purple-400'
                               }`}>
-                                {item.priority.replace('_', ' ')}
+                                {item.type === 'feature' ? 'Feature' : 'Flow'}
                               </span>
-                            </div>
-                            <p className="text-sm text-gray-400">{item.description}</p>
-                          </div>
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            onClick={() => deleteMutation.mutate(item.id)}
-                            className="text-red-400 hover:text-red-300"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </Button>
-                        </div>
-                      </div>
-                    ))}
+                            </td>
+                            <td className="px-4 py-3">
+                              <span className={`px-2 py-1 rounded text-xs ${priorityConfig[item.priority]?.bgColor} ${priorityConfig[item.priority]?.color}`}>
+                                {priorityConfig[item.priority]?.label}
+                              </span>
+                            </td>
+                            {['spec', 'ui', 'logic', 'data', 'qa'].map((cat) => {
+                              const info = item.categories[cat];
+                              if (!info) return <td key={cat} className="px-4 py-3 text-center text-gray-600">–</td>;
+                              return (
+                                <td key={cat} className="px-4 py-3 text-center">
+                                  {info.exists ? (
+                                    <span className="text-gray-500">✓</span>
+                                  ) : info.willCreate ? (
+                                    <span className="text-green-400 font-bold">+</span>
+                                  ) : (
+                                    <span className="text-gray-600">–</span>
+                                  )}
+                                </td>
+                              );
+                            })}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="flex items-center gap-6 mt-4 text-xs text-gray-500">
+                    <span>✓ = existing</span>
+                    <span className="text-green-400">+ = will create</span>
+                    <span>– = n/a</span>
                   </div>
                 </CardContent>
-              )}
-            </Card>
-          ))}
+              </Card>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Item Categories */}
+        <div className="space-y-4">
+          {groupedItems.map((group, idx) => {
+            const isExpanded = expandedType === group.value;
+            const Icon = group.icon;
+            
+            return (
+              <motion.div
+                key={group.value}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: idx * 0.05 }}
+              >
+                <Card className={`bg-[#161b22] border-gray-800 overflow-hidden transition-all ${isExpanded ? 'border-gray-700' : ''}`}>
+                  {/* Header */}
+                  <button
+                    onClick={() => setExpandedType(isExpanded ? null : group.value)}
+                    className="w-full px-6 py-4 flex items-center justify-between hover:bg-white/5 transition-colors"
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className={`p-2.5 rounded-xl ${group.bgColor}`}>
+                        <Icon className={`w-5 h-5 ${group.color}`} />
+                      </div>
+                      <div className="text-left">
+                        <h3 className="font-semibold text-white">{group.label}</h3>
+                        <p className="text-sm text-gray-500">{group.items.length} items</p>
+                      </div>
+                    </div>
+                    {isExpanded ? (
+                      <ChevronDown className="w-5 h-5 text-gray-400" />
+                    ) : (
+                      <ChevronRight className="w-5 h-5 text-gray-400" />
+                    )}
+                  </button>
+                  
+                  {/* Content */}
+                  <AnimatePresence>
+                    {isExpanded && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        <CardContent className="px-6 pb-6 pt-0">
+                          {/* Add new item form */}
+                          <form onSubmit={handleAddItem} className="p-5 bg-[#0d1117] rounded-xl border border-gray-800 mb-4">
+                            <div className="space-y-4">
+                              <Input
+                                placeholder="Item title"
+                                value={newItem.type === group.value ? newItem.title : ''}
+                                onChange={(e) => setNewItem({ ...newItem, type: group.value, title: e.target.value })}
+                                className="bg-[#161b22] border-gray-700 text-white placeholder-gray-500 h-11 rounded-lg"
+                              />
+                              <Textarea
+                                placeholder="Description (optional)"
+                                value={newItem.type === group.value ? newItem.description : ''}
+                                onChange={(e) => setNewItem({ ...newItem, type: group.value, description: e.target.value })}
+                                className="bg-[#161b22] border-gray-700 text-white placeholder-gray-500 min-h-[80px] rounded-lg"
+                              />
+                              <div className="flex gap-3">
+                                <Select
+                                  value={newItem.type === group.value ? newItem.priority : 'must_have'}
+                                  onValueChange={(value) => setNewItem({ ...newItem, priority: value })}
+                                >
+                                  <SelectTrigger className="bg-[#161b22] border-gray-700 w-40 h-11 rounded-lg text-white">
+                                    <SelectValue />
+                                  </SelectTrigger>
+                                  <SelectContent className="bg-[#161b22] border-gray-700">
+                                    <SelectItem value="must_have" className="text-white">Must Have</SelectItem>
+                                    <SelectItem value="should_have" className="text-white">Should Have</SelectItem>
+                                    <SelectItem value="could_have" className="text-white">Could Have</SelectItem>
+                                  </SelectContent>
+                                </Select>
+                                <Button 
+                                  type="submit" 
+                                  disabled={createMutation.isPending}
+                                  className={`bg-gradient-to-r ${group.gradient} hover:opacity-90 rounded-lg px-5`}
+                                >
+                                  <Plus className="w-4 h-4 mr-2" />
+                                  Add Item
+                                </Button>
+                              </div>
+                            </div>
+                          </form>
+
+                          {/* Existing items */}
+                          {group.items.length > 0 && (
+                            <div className="space-y-2">
+                              {group.items.map((item) => (
+                                <div 
+                                  key={item.id} 
+                                  className="group p-4 bg-[#0d1117] rounded-xl border border-gray-800 hover:border-gray-700 transition-colors"
+                                >
+                                  <div className="flex items-start justify-between gap-4">
+                                    <div className="flex-1 min-w-0">
+                                      <div className="flex items-center gap-2 mb-1">
+                                        <h4 className="font-medium text-white truncate">{item.title}</h4>
+                                        <span className={`text-xs px-2 py-0.5 rounded-full border ${priorityConfig[item.priority]?.bgColor} ${priorityConfig[item.priority]?.color} ${priorityConfig[item.priority]?.borderColor}`}>
+                                          {priorityConfig[item.priority]?.label}
+                                        </span>
+                                      </div>
+                                      {item.description && (
+                                        <p className="text-sm text-gray-500 line-clamp-2">{item.description}</p>
+                                      )}
+                                    </div>
+                                    <Button
+                                      size="sm"
+                                      variant="ghost"
+                                      onClick={() => deleteMutation.mutate(item.id)}
+                                      className="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-red-400 hover:bg-red-500/10 transition-all"
+                                    >
+                                      <Trash2 className="w-4 h-4" />
+                                    </Button>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </CardContent>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </Card>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </div>
