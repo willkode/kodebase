@@ -54,6 +54,12 @@ export default function MVPMap() {
     enabled: !!projectId,
   });
 
+  const { data: tasks = [] } = useQuery({
+    queryKey: ['tasks', projectId],
+    queryFn: () => base44.entities.Task.filter({ project_id: projectId }),
+    enabled: !!projectId,
+  });
+
   const createMutation = useMutation({
     mutationFn: (data) => base44.entities.MVPMapItem.create({ ...data, project_id: projectId }),
     onSuccess: () => {
