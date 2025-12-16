@@ -488,48 +488,60 @@ export default function MVPStudioLP() {
                   number: "1",
                   title: "Capture the MVP",
                   desc: "Create a new MVP in the vault. Add a short description, tags, and constraints.",
-                  color: "blue"
+                  bgColor: "bg-blue-600/20",
+                  borderColor: "border-blue-500/30",
+                  textColor: "text-blue-400"
                 },
                 {
                   number: "2",
                   title: "Map the experience",
                   desc: "Add flows, screens, and business rules in plain language. Let AI help refine and fill in missing pieces.",
-                  color: "purple"
+                  bgColor: "bg-purple-600/20",
+                  borderColor: "border-purple-500/30",
+                  textColor: "text-purple-400"
                 },
                 {
                   number: "3",
                   title: "Generate tasks with AI",
                   desc: "Convert the map into tasks in preview mode. Edit titles, descriptions, categories, and priorities. Approve when ready.",
-                  color: "green"
+                  bgColor: "bg-green-600/20",
+                  borderColor: "border-green-500/30",
+                  textColor: "text-green-400"
                 },
                 {
                   number: "4",
                   title: "Attach your repo and run code review",
                   desc: "Link a GitHub repo to the MVP. Run AI code reviews and inspect issues.",
-                  color: "red"
+                  bgColor: "bg-red-600/20",
+                  borderColor: "border-red-500/30",
+                  textColor: "text-red-400"
                 },
                 {
                   number: "5",
                   title: "Turn issues into work",
                   desc: "Convert issues into tasks. Generate Dev Prompts to fix them with your code agent.",
-                  color: "yellow"
+                  bgColor: "bg-yellow-600/20",
+                  borderColor: "border-yellow-500/30",
+                  textColor: "text-yellow-400"
                 },
                 {
                   number: "6",
                   title: "Ship, iterate, and archive",
                   desc: "Watch the MVP move through stages. Archive completed builds while keeping the full history.",
-                  color: "pink"
+                  bgColor: "bg-pink-600/20",
+                  borderColor: "border-pink-500/30",
+                  textColor: "text-pink-400"
                 }
               ].map((step) => (
-                <Card key={step.number} className="bg-gray-800/50 border-gray-700 hover:border-gray-600 transition-colors">
+                <Card key={step.number} className="bg-gray-800/80 border-gray-700 hover:border-gray-600 transition-colors">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
-                      <div className={`flex-shrink-0 w-10 h-10 rounded-full bg-${step.color}-600/20 border border-${step.color}-500/30 flex items-center justify-center font-bold text-${step.color}-400`}>
+                      <div className={`flex-shrink-0 w-10 h-10 rounded-full ${step.bgColor} ${step.borderColor} border flex items-center justify-center font-bold ${step.textColor}`}>
                         {step.number}
                       </div>
                       <div>
-                        <h3 className="text-lg font-semibold mb-2">{step.title}</h3>
-                        <p className="text-sm text-gray-400">{step.desc}</p>
+                        <h3 className="text-lg font-semibold mb-2 text-white">{step.title}</h3>
+                        <p className="text-sm text-gray-300">{step.desc}</p>
                       </div>
                     </div>
                   </CardContent>
@@ -617,36 +629,40 @@ export default function MVPStudioLP() {
                   icon: Users,
                   title: "Solo founders",
                   desc: "Keep multiple products moving without drowning in tools",
-                  color: "blue"
+                  bgColor: "bg-blue-600/20",
+                  textColor: "text-blue-400"
                 },
                 {
                   icon: Target,
                   title: "Small dev teams",
                   desc: "Shared source of truth for MVPs, tasks, and code quality",
-                  color: "purple"
+                  bgColor: "bg-purple-600/20",
+                  textColor: "text-purple-400"
                 },
                 {
                   icon: Rocket,
                   title: "Base44 builders",
                   desc: "Professional-grade planning around your no-code/low-code apps",
-                  color: "green"
+                  bgColor: "bg-green-600/20",
+                  textColor: "text-green-400"
                 },
                 {
                   icon: Code,
                   title: "Technical operators",
                   desc: "Understand what needs building without managing Jira",
-                  color: "yellow"
+                  bgColor: "bg-yellow-600/20",
+                  textColor: "text-yellow-400"
                 }
               ].map((persona, idx) => (
-                <Card key={idx} className="bg-gray-800/50 border-gray-700 hover:border-gray-600 transition-colors">
+                <Card key={idx} className="bg-gray-800/80 border-gray-700 hover:border-gray-600 transition-colors">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
-                      <div className={`p-3 bg-${persona.color}-600/20 rounded-lg flex-shrink-0`}>
-                        <persona.icon className={`w-6 h-6 text-${persona.color}-400`} />
+                      <div className={`p-3 ${persona.bgColor} rounded-lg flex-shrink-0`}>
+                        <persona.icon className={`w-6 h-6 ${persona.textColor}`} />
                       </div>
                       <div>
-                        <h3 className="font-semibold mb-2">{persona.title}</h3>
-                        <p className="text-sm text-gray-400">{persona.desc}</p>
+                        <h3 className="font-semibold mb-2 text-white">{persona.title}</h3>
+                        <p className="text-sm text-gray-300">{persona.desc}</p>
                       </div>
                     </div>
                   </CardContent>

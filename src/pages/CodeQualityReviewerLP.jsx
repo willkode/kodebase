@@ -134,45 +134,53 @@ export default function CodeQualityReviewerLP() {
                   number: "1",
                   title: "Connect your repo",
                   desc: "Paste a GitHub repo URL and link it to an MVP in MVP Studio. Choose a branch or let it default to main.",
-                  color: "blue",
+                  bgColor: "bg-blue-600/20",
+                  borderColor: "border-blue-500/30",
+                  textColor: "text-blue-400",
                   icon: Code
                 },
                 {
                   number: "2",
                   title: "Run an AI code review",
                   desc: "The AI scans the codebase, analyzes structure and patterns, and returns a structured report. You get a summarized view of overall health plus a detailed list of issues.",
-                  color: "purple",
+                  bgColor: "bg-purple-600/20",
+                  borderColor: "border-purple-500/30",
+                  textColor: "text-purple-400",
                   icon: Sparkles
                 },
                 {
                   number: "3",
                   title: "Review issues in context",
                   desc: "See file paths, line ranges, and short titles for each issue. Filter by severity, category, or status to focus on what matters.",
-                  color: "orange",
+                  bgColor: "bg-orange-600/20",
+                  borderColor: "border-orange-500/30",
+                  textColor: "text-orange-400",
                   icon: FileCode
                 },
                 {
                   number: "4",
                   title: "Turn issues into action",
                   desc: "Generate a 'Fix Prompt' for any issue to use with your code agent. Convert issues directly into MVP Studio tasks to track and close the loop.",
-                  color: "green",
+                  bgColor: "bg-green-600/20",
+                  borderColor: "border-green-500/30",
+                  textColor: "text-green-400",
                   icon: CheckSquare
                 }
               ].map((step) => (
-                <Card key={step.number} className="bg-gray-800/50 border-gray-700 hover:border-gray-600 transition-colors">
+                <Card key={step.number} className="bg-gray-800/80 border-gray-700 hover:border-gray-600 transition-colors">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
-                      <div className={`flex-shrink-0 w-12 h-12 rounded-full bg-${step.color}-600/20 border border-${step.color}-500/30 flex items-center justify-center`}>
-                        <step.icon className={`w-6 h-6 text-${step.color}-400`} />
+                      <div className={`flex-shrink-0 w-12 h-12 rounded-full ${step.bgColor} ${step.borderColor} border flex items-center justify-center`}>
+                        <step.icon className={`w-6 h-6 ${step.textColor}`} />
                       </div>
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-2">
-                          <div className={`px-2 py-0.5 bg-${step.color}-600/20 border border-${step.color}-500/30 rounded text-xs font-bold text-${step.color}-400`}>
+                          <div className={`px-2 py-0.5 ${step.bgColor} ${step.borderColor} border rounded text-xs font-bold ${step.textColor}`}>
                             Step {step.number}
                           </div>
-                          <h3 className="text-lg font-semibold">{step.title}</h3>
+                          <h3 className="text-lg font-semibold text-white">{step.title}</h3>
                         </div>
-                        <p className="text-sm text-gray-400">{step.desc}</p>
+                        <p className="text-sm text-gray-300">{step.desc}</p>
                       </div>
                     </div>
                   </CardContent>
@@ -476,36 +484,40 @@ export default function CodeQualityReviewerLP() {
                   icon: Users,
                   title: "Solo devs",
                   desc: "Get a second pair of eyes on your code without hiring a senior reviewer",
-                  color: "blue"
+                  bgColor: "bg-blue-600/20",
+                  textColor: "text-blue-400"
                 },
                 {
                   icon: Target,
                   title: "Small teams",
                   desc: "No dedicated senior reviewer on every project? Let AI fill the gap",
-                  color: "purple"
+                  bgColor: "bg-purple-600/20",
+                  textColor: "text-purple-400"
                 },
                 {
                   icon: Rocket,
                   title: "Base44 builders",
                   desc: "Mix low-code with custom logic and keep quality consistently high",
-                  color: "green"
+                  bgColor: "bg-green-600/20",
+                  textColor: "text-green-400"
                 },
                 {
                   icon: Shield,
                   title: "Founders",
                   desc: "Get a clear picture of technical risk and debt before launch",
-                  color: "red"
+                  bgColor: "bg-red-600/20",
+                  textColor: "text-red-400"
                 }
               ].map((persona, idx) => (
-                <Card key={idx} className="bg-gray-800/50 border-gray-700 hover:border-gray-600 transition-colors">
+                <Card key={idx} className="bg-gray-800/80 border-gray-700 hover:border-gray-600 transition-colors">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
-                      <div className={`p-3 bg-${persona.color}-600/20 rounded-lg flex-shrink-0`}>
-                        <persona.icon className={`w-6 h-6 text-${persona.color}-400`} />
+                      <div className={`p-3 ${persona.bgColor} rounded-lg flex-shrink-0`}>
+                        <persona.icon className={`w-6 h-6 ${persona.textColor}`} />
                       </div>
                       <div>
-                        <h3 className="font-semibold mb-2">{persona.title}</h3>
-                        <p className="text-sm text-gray-400">{persona.desc}</p>
+                        <h3 className="font-semibold mb-2 text-white">{persona.title}</h3>
+                        <p className="text-sm text-gray-300">{persona.desc}</p>
                       </div>
                     </div>
                   </CardContent>
