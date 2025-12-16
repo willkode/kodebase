@@ -332,7 +332,7 @@ export default function CodeQualityReviewerLP() {
                     <Sparkles className="w-4 h-4 mr-2" />
                     Copy Prompt
                   </Button>
-                  <Button variant="outline" className="flex-1 border-gray-700 text-gray-300 hover:bg-gray-800 text-sm">
+                  <Button variant="outline" className="flex-1 border-gray-700 text-gray-300 hover:bg-gray-800 text-sm bg-transparent">
                     <CheckSquare className="w-4 h-4 mr-2" />
                     Create Task
                   </Button>
