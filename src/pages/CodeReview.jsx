@@ -18,9 +18,12 @@ import toast from "react-hot-toast";
 
 export default function CodeReview() {
   const [showAddUrl, setShowAddUrl] = useState(false);
+  const [showAddRepo, setShowAddRepo] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [newUrl, setNewUrl] = useState('');
+  const [repoUrl, setRepoUrl] = useState('');
   const [scanningUrlId, setScanningUrlId] = useState(null);
+  const [selectedRepoId, setSelectedRepoId] = useState(null);
   const [activeTab, setActiveTab] = useState('review');
   const [workspaceId, setWorkspaceId] = useState(null);
   const queryClient = useQueryClient();
@@ -63,6 +66,67 @@ export default function CodeReview() {
       createWorkspaceMutation.mutate();
     }
   }, [user, workspaces]);
+
+  // Fetch repos
+  const { data: repos = [] } = useQuery({
+    queryKey: ['standalone-repos', workspaceId],
+    queryFn: () => base44.entities.CodeRepo.filter({ workspace_id: workspaceId }, '-created_date'),
+    enabled: !!workspaceId
+  });
+
+  // Fetch latest review run for selected repo
+  const { data: latestRun } = useQuery({
+    queryKey: ['standalone-latest-run', selectedRepoId],
+    queryFn: async () => {
+      if (!selectedRepoId) return null;
+      const runs = await base44.entities.CodeReviewRun.filter({ repo_id: selectedRepoId }, '-created_date', 1);
+      return runs[0] || null;
+    },
+    enabled: !!selectedRepoId,
+    refetchInterval: (data) => {
+      if (data?.status === 'running' || data?.status === 'queued') return 3000;
+      return false;
+    }
+  });
+
+  // Set first repo as selected
+  useEffect(() => {
+    if (repos.length > 0 && !selectedRepoId) {
+      setSelectedRepoId(repos[0].id);
+    }
+  }, [repos, selectedRepoId]);
+
+  const addRepoMutation = useMutation({
+    mutationFn: async (data) => {
+      const response = await base44.functions.invoke('attachCodeRepo', data);
+      return response.data;
+    },
+    onSuccess: (data) => {
+      toast.success('Repository added');
+      setShowAddRepo(false);
+      setRepoUrl('');
+      setSelectedRepoId(data.repo?.id);
+      queryClient.invalidateQueries(['standalone-repos']);
+    },
+    onError: () => {
+      toast.error('Failed to add repository');
+    }
+  });
+
+  const startReviewMutation = useMutation({
+    mutationFn: async (repoId) => {
+      const response = await base44.functions.invoke('startCodeReview', { repo_id: repoId });
+      return response.data;
+    },
+    onSuccess: () => {
+      toast.success('Code review started');
+      queryClient.invalidateQueries(['standalone-latest-run']);
+      queryClient.invalidateQueries(['standalone-issues']);
+    },
+    onError: (error) => {
+      toast.error(error.response?.data?.error || 'Failed to start review');
+    }
+  });
 
   // Fetch scanned URLs
   const { data: scannedUrls = [], isLoading: urlsLoading } = useQuery({
@@ -233,6 +297,104 @@ export default function CodeReview() {
 
         {activeTab === 'review' && (
           <div className="space-y-6">
+            {/* GitHub Repo Section */}
+            <div className="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden">
+              <div className="h-1 bg-gradient-to-r from-purple-500 to-pink-500" />
+              <div className="p-6">
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2.5 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl">
+                      <GitBranch className="w-5 h-5 text-white" />
+                    </div>
+                    <div>
+                      <h2 className="text-xl font-semibold text-white">GitHub Repository</h2>
+                      <p className="text-sm text-gray-400">Connect a repo for full code analysis</p>
+                    </div>
+                  </div>
+                  <Button
+                    onClick={() => setShowAddRepo(true)}
+                    className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 rounded-xl"
+                  >
+                    <Plus className="w-4 h-4 mr-2" />
+                    Add Repository
+                  </Button>
+                </div>
+
+                {repos.length > 0 ? (
+                  <div className="space-y-4">
+                    <div className="flex gap-4 items-end">
+                      <div className="flex-1">
+                        <label className="text-sm text-gray-400 mb-2 block">Repository</label>
+                        <Select value={selectedRepoId || ''} onValueChange={setSelectedRepoId}>
+                          <SelectTrigger className="bg-[#0d1117] border-gray-700 text-white h-12 rounded-xl">
+                            <SelectValue placeholder="Select repository..." />
+                          </SelectTrigger>
+                          <SelectContent className="bg-[#161b22] border-gray-700">
+                            {repos.map(repo => (
+                              <SelectItem key={repo.id} value={repo.id} className="text-white">
+                                {repo.github_owner && repo.github_repo
+                                  ? `${repo.github_owner}/${repo.github_repo}`
+                                  : repo.repo_url}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <Button
+                        onClick={() => startReviewMutation.mutate(selectedRepoId)}
+                        disabled={startReviewMutation.isPending || latestRun?.status === 'running' || latestRun?.status === 'queued'}
+                        className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 h-12 px-6 rounded-xl"
+                      >
+                        <Play className="w-4 h-4 mr-2" />
+                        {latestRun?.status === 'running' || latestRun?.status === 'queued' ? 'Review in progress...' : 'Run Code Review'}
+                      </Button>
+                    </div>
+
+                    {latestRun && (
+                      <div className="mt-4 p-4 bg-[#0d1117] rounded-xl border border-gray-800">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-3">
+                            <span className="text-sm text-gray-400">Last Review:</span>
+                            <span className={`text-xs px-3 py-1.5 rounded-lg font-medium ${statusConfig[latestRun.status]?.bg} ${statusConfig[latestRun.status]?.color}`}>
+                              {statusConfig[latestRun.status]?.label}
+                            </span>
+                            <span className="text-sm text-gray-500">
+                              {new Date(latestRun.created_date).toLocaleString()}
+                            </span>
+                          </div>
+                          {latestRun.total_issues > 0 && (
+                            <span className="text-sm text-white font-medium">{latestRun.total_issues} issues found</span>
+                          )}
+                        </div>
+                        {(latestRun.status === 'running' || latestRun.status === 'queued') && (
+                          <div className="mt-3">
+                            <div className="h-1.5 bg-gray-800 rounded-full overflow-hidden">
+                              <div className="h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full animate-pulse" style={{ width: '60%' }} />
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="text-center py-8">
+                    <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center">
+                      <GitBranch className="w-7 h-7 text-purple-400" />
+                    </div>
+                    <p className="text-gray-300 mb-2">No repositories connected</p>
+                    <p className="text-sm text-gray-500 mb-4">Add a GitHub repo for comprehensive code analysis</p>
+                    <Button 
+                      onClick={() => setShowAddRepo(true)} 
+                      className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 rounded-xl"
+                    >
+                      <Plus className="w-4 h-4 mr-2" />
+                      Add Repository
+                    </Button>
+                  </div>
+                )}
+              </div>
+            </div>
+
             {/* Add URL Section */}
             <div className="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden">
               <div className="h-1 bg-gradient-to-r from-cyan-500 to-blue-500" />
@@ -410,6 +572,60 @@ export default function CodeReview() {
                   <span className="flex items-center">
                     <Plus className="w-4 h-4 mr-2" />
                     Add URL
+                  </span>
+                )}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Add Repo Dialog */}
+      <Dialog open={showAddRepo} onOpenChange={setShowAddRepo}>
+        <DialogContent className="bg-[#0d1117] border-gray-800 text-white">
+          <DialogHeader>
+            <DialogTitle className="text-white flex items-center gap-3">
+              <div className="p-2 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg">
+                <GitBranch className="w-5 h-5 text-white" />
+              </div>
+              Add Code Repository
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 mt-4">
+            <div>
+              <label className="text-sm font-medium mb-2 block text-gray-300">Repository URL</label>
+              <Input
+                value={repoUrl}
+                onChange={(e) => setRepoUrl(e.target.value)}
+                placeholder="https://github.com/username/repo"
+                className="bg-[#161b22] border-gray-700 text-white placeholder-gray-500 h-12 rounded-xl"
+              />
+              <p className="text-xs text-gray-400 mt-2">
+                Currently supports public GitHub repositories.
+              </p>
+            </div>
+            <div className="flex gap-3 justify-end pt-4">
+              <Button 
+                variant="outline" 
+                onClick={() => setShowAddRepo(false)} 
+                className="border-gray-700 text-gray-300 hover:bg-white/5 bg-transparent rounded-xl"
+              >
+                Cancel
+              </Button>
+              <Button
+                onClick={() => addRepoMutation.mutate({ project_id: 'standalone', repo_url: repoUrl, workspace_id: workspaceId })}
+                disabled={addRepoMutation.isPending || !repoUrl.trim()}
+                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 rounded-xl"
+              >
+                {addRepoMutation.isPending ? (
+                  <span className="flex items-center">
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Adding...
+                  </span>
+                ) : (
+                  <span className="flex items-center">
+                    <Plus className="w-4 h-4 mr-2" />
+                    Add Repository
                   </span>
                 )}
               </Button>
