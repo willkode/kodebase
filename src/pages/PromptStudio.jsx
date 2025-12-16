@@ -68,7 +68,7 @@ export default function PromptStudio() {
     enabled: !!projectId,
   });
 
-  const selectedTask = tasks.find(t => t.id === selectedTaskId);
+  const selectedTasks = tasks.filter(t => selectedTaskIds.includes(t.id));
 
   // Filter tasks
   const filteredTasks = tasks.filter(task => {
@@ -76,6 +76,40 @@ export default function PromptStudio() {
     const matchesStatus = statusFilter === 'all' || task.status === statusFilter;
     return matchesSearch && matchesStatus;
   });
+
+  // Group tasks by phase
+  const tasksByPhase = Object.keys(phaseConfig).reduce((acc, phase) => {
+    acc[phase] = filteredTasks.filter(t => (t.phase || 'core') === phase);
+    return acc;
+  }, {});
+
+  const toggleTaskSelection = (taskId) => {
+    setSelectedTaskIds(prev => 
+      prev.includes(taskId) 
+        ? prev.filter(id => id !== taskId)
+        : [...prev, taskId]
+    );
+  };
+
+  const togglePhaseSelection = (phase) => {
+    const phaseTasks = tasksByPhase[phase] || [];
+    const phaseTaskIds = phaseTasks.map(t => t.id);
+    const allSelected = phaseTaskIds.every(id => selectedTaskIds.includes(id));
+    
+    if (allSelected) {
+      setSelectedTaskIds(prev => prev.filter(id => !phaseTaskIds.includes(id)));
+    } else {
+      setSelectedTaskIds(prev => [...new Set([...prev, ...phaseTaskIds])]);
+    }
+  };
+
+  const togglePhaseExpand = (phase) => {
+    setExpandedPhases(prev => 
+      prev.includes(phase) 
+        ? prev.filter(p => p !== phase)
+        : [...prev, phase]
+    );
+  };
 
   const handleGeneratePrompt = async () => {
     if (!selectedTaskId) {
