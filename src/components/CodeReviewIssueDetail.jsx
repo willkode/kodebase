@@ -1,15 +1,24 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { X, Code, Sparkles, ListTodo, ExternalLink, Wand2, FileText, Copy, Check } from "lucide-react";
+import { X, Code, Sparkles, ListTodo, ExternalLink, Wand2, FileText, Copy, Check, User, Calendar, Clock, CheckCircle2, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { RefactoringPanel, DocumentationPanel } from "@/components/RefactoringPanel";
 import toast from "react-hot-toast";
+
+const statusConfig = {
+  open: { label: 'Open', color: 'text-gray-400', bg: 'bg-gray-600/20', border: 'border-gray-500/30', icon: Clock },
+  in_progress: { label: 'In Progress', color: 'text-blue-400', bg: 'bg-blue-600/20', border: 'border-blue-500/30', icon: Clock },
+  resolved: { label: 'Resolved', color: 'text-green-400', bg: 'bg-green-600/20', border: 'border-green-500/30', icon: CheckCircle2 },
+  wont_fix: { label: "Won't Fix", color: 'text-orange-400', bg: 'bg-orange-600/20', border: 'border-orange-500/30', icon: XCircle }
+};
 
 export function CodeReviewIssueDetail({ issueId, isOpen, onClose }) {
   const [generatedPrompt, setGeneratedPrompt] = useState(null);
@@ -45,6 +54,36 @@ export function CodeReviewIssueDetail({ issueId, isOpen, onClose }) {
       toast.error(error.response?.data?.error || 'Failed to convert issue');
     }
   });
+
+  const updateIssueMutation = useMutation({
+    mutationFn: async (updates) => {
+      await base44.entities.CodeReviewIssue.update(issueId, updates);
+    },
+    onSuccess: () => {
+      toast.success('Issue updated');
+      queryClient.invalidateQueries(['code-review-issue', issueId]);
+      queryClient.invalidateQueries(['code-review-issues']);
+    },
+    onError: () => {
+      toast.error('Failed to update issue');
+    }
+  });
+
+  const handleStatusChange = (newStatus) => {
+    const updates = { status: newStatus };
+    if (newStatus === 'resolved') {
+      updates.resolved_at = new Date().toISOString();
+    }
+    updateIssueMutation.mutate(updates);
+  };
+
+  const handleAssigneeChange = (email) => {
+    updateIssueMutation.mutate({ assigned_to: email || null });
+  };
+
+  const handleDueDateChange = (date) => {
+    updateIssueMutation.mutate({ due_date: date || null });
+  };
 
   const handleGeneratePrompt = async () => {
     if (!issue) return;
@@ -150,6 +189,58 @@ Provide the corrected code with clear comments explaining the changes.`;
                   </span>
                 )}
               </div>
+            </div>
+
+            {/* Status, Assignment & Due Date */}
+            <div className="p-5 bg-[#161b22] border border-gray-800 rounded-xl">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {/* Status */}
+                <div>
+                  <label className="text-xs text-gray-500 mb-2 block">Status</label>
+                  <Select value={issue.status || 'open'} onValueChange={handleStatusChange}>
+                    <SelectTrigger className={`bg-[#0d1117] border-gray-700 h-10 rounded-lg ${statusConfig[issue.status]?.color || 'text-gray-400'}`}>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent className="bg-[#161b22] border-gray-700">
+                      <SelectItem value="open" className="text-gray-300">Open</SelectItem>
+                      <SelectItem value="in_progress" className="text-blue-400">In Progress</SelectItem>
+                      <SelectItem value="resolved" className="text-green-400">Resolved</SelectItem>
+                      <SelectItem value="wont_fix" className="text-orange-400">Won't Fix</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {/* Assigned To */}
+                <div>
+                  <label className="text-xs text-gray-500 mb-2 block">Assigned To</label>
+                  <Input
+                    type="email"
+                    placeholder="email@example.com"
+                    value={issue.assigned_to || ''}
+                    onChange={(e) => handleAssigneeChange(e.target.value)}
+                    className="bg-[#0d1117] border-gray-700 h-10 rounded-lg text-white placeholder-gray-500"
+                  />
+                </div>
+
+                {/* Due Date */}
+                <div>
+                  <label className="text-xs text-gray-500 mb-2 block">Due Date</label>
+                  <Input
+                    type="date"
+                    value={issue.due_date || ''}
+                    onChange={(e) => handleDueDateChange(e.target.value)}
+                    className="bg-[#0d1117] border-gray-700 h-10 rounded-lg text-white"
+                  />
+                </div>
+              </div>
+
+              {issue.resolved_at && (
+                <div className="mt-3 pt-3 border-t border-gray-800">
+                  <span className="text-xs text-green-400">
+                    ✓ Resolved on {new Date(issue.resolved_at).toLocaleString()}
+                  </span>
+                </div>
+              )}
             </div>
 
             {/* Description */}
