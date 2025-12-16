@@ -141,7 +141,7 @@ export function MvpDetailHeader({ projectId, onGenerateTasksClick, onTasksGenera
           {/* Right: Actions */}
           <div className="flex flex-col gap-3">
             <Button
-              onClick={handleGenerateTasks}
+              onClick={onGenerateTasksClick}
               disabled={!canGenerateTasks}
               className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 disabled:from-gray-700 disabled:to-gray-700"
             >
