@@ -6,7 +6,7 @@ import { createPageUrl } from "@/utils";
 import { 
   Plus, Folder, CheckSquare, Sparkles, ArrowRight, Rocket, Bug, 
   Map, BarChart3, Clock, Calendar, TrendingUp, Star, LogOut,
-  Settings, User, ChevronRight
+  Settings, User, ChevronRight, Shield
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
