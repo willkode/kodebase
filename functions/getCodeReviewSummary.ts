@@ -78,6 +78,27 @@ Deno.serve(async (req) => {
       category_counts[issue.category] = (category_counts[issue.category] || 0) + 1;
     });
 
+    // Get latest URL scan run for this project
+    const urlScanRuns = await base44.entities.CodeReviewRun.filter(
+      { project_id, repo_id: 'url_scan' },
+      '-created_date',
+      1
+    );
+    const urlScanRun = urlScanRuns[0] || null;
+
+    let url_scan_issue_counts = { critical: 0, major: 0, minor: 0, total: 0 };
+    if (urlScanRun) {
+      const urlScanIssues = await base44.entities.CodeReviewIssue.filter({
+        review_run_id: urlScanRun.id
+      });
+      url_scan_issue_counts = {
+        critical: urlScanIssues.filter(i => i.severity === 'critical').length,
+        major: urlScanIssues.filter(i => i.severity === 'major').length,
+        minor: urlScanIssues.filter(i => i.severity === 'minor').length,
+        total: urlScanIssues.length
+      };
+    }
+
     return Response.json({
       project_id,
       repos: repos.map(r => ({
@@ -96,7 +117,16 @@ Deno.serve(async (req) => {
         created_date: latestRun.created_date,
         completed_at: latestRun.completed_at
       },
+      url_scan_run: urlScanRun ? {
+        id: urlScanRun.id,
+        status: urlScanRun.status,
+        summary: urlScanRun.summary,
+        total_issues: urlScanRun.total_issues,
+        created_date: urlScanRun.created_date,
+        completed_at: urlScanRun.completed_at
+      } : null,
       issue_counts,
+      url_scan_issue_counts,
       category_counts
     });
 
