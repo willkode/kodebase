@@ -311,6 +311,56 @@ export function CodeReviewTab({ projectId, workspaceId }) {
         <CodeReviewIssueList projectId={projectId} repoId={activeRepoId} />
       )}
 
+      {/* URL Scan Results */}
+      {urlScanRun && (
+        <div className="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden">
+          <div className="h-1 bg-gradient-to-r from-cyan-500 to-blue-500" />
+          <div className="p-6">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="p-2 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-xl">
+                <Globe className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold text-white">URL Scan Results</h3>
+                <p className="text-sm text-gray-400">
+                  {new Date(urlScanRun.created_date).toLocaleString()}
+                </p>
+              </div>
+              <span className={`ml-auto text-xs px-3 py-1.5 rounded-lg font-medium ${statusConfig[urlScanRun.status]?.bg} ${statusConfig[urlScanRun.status]?.color}`}>
+                {statusConfig[urlScanRun.status]?.label}
+              </span>
+            </div>
+
+            {urlScanRun.summary && (
+              <p className="text-sm text-gray-300 mb-4 p-4 bg-[#0d1117] rounded-xl border border-gray-800">
+                {urlScanRun.summary}
+              </p>
+            )}
+
+            {urlScanRun.status === 'completed' && (
+              <div className="grid grid-cols-3 gap-4 mb-4">
+                <div className="p-4 bg-[#0d1117] rounded-xl border border-red-500/30 text-center">
+                  <div className="text-2xl font-bold text-white">{urlScanIssueCounts.critical}</div>
+                  <div className="text-xs text-red-400">Critical</div>
+                </div>
+                <div className="p-4 bg-[#0d1117] rounded-xl border border-yellow-500/30 text-center">
+                  <div className="text-2xl font-bold text-white">{urlScanIssueCounts.major}</div>
+                  <div className="text-xs text-yellow-400">Major</div>
+                </div>
+                <div className="p-4 bg-[#0d1117] rounded-xl border border-blue-500/30 text-center">
+                  <div className="text-2xl font-bold text-white">{urlScanIssueCounts.minor}</div>
+                  <div className="text-xs text-blue-400">Minor</div>
+                </div>
+              </div>
+            )}
+
+            {urlScanRun.status === 'completed' && urlScanIssueCounts.total > 0 && (
+              <CodeReviewIssueList projectId={projectId} repoId="url_scan" />
+            )}
+          </div>
+        </div>
+      )}
+
       {/* Add Repo Dialog */}
       <Dialog open={showAddRepo} onOpenChange={setShowAddRepo}>
         <DialogContent className="bg-[#0d1117] border-gray-800 text-white">
