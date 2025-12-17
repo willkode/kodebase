@@ -10,6 +10,7 @@ import { TaskGenerationPreviewModal } from "@/components/TaskGenerationPreviewMo
 import { CodeReviewTab } from "@/components/CodeReviewTab";
 import { ProjectNotesPanel } from "@/components/ProjectNotesPanel";
 import { ProjectChangeLogPanel } from "@/components/ProjectChangeLogPanel";
+import { AIInsightsPanel } from "@/components/AIInsightsPanel";
 import { motion } from "framer-motion";
 import toast from "react-hot-toast";
 
@@ -334,7 +335,7 @@ export default function ProjectOverview() {
             </div>
 
             {/* Stats Section */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
               {/* MVP Map Stats */}
               <Card className="bg-[#161b22] border-gray-800">
                 <CardContent className="p-6">
@@ -469,6 +470,9 @@ export default function ProjectOverview() {
                 </CardContent>
               </Card>
             </div>
+
+            {/* AI Insights Section */}
+            <AIInsightsPanel project={project} mvpItems={mvpItems} tasks={tasks} />
           </motion.div>
         )}
 
