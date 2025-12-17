@@ -3,10 +3,11 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { ArrowRight, ArrowLeft, Check, Sparkles, Wand2, Users, Target, Layers, GitBranch, Wrench, Shield, Eye } from "lucide-react";
+import { ArrowRight, ArrowLeft, Check, Sparkles, Wand2, Users, Target, Layers, GitBranch, Wrench, Shield, Eye, FileText, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { motion, AnimatePresence } from "framer-motion";
 import toast from "react-hot-toast";
 
@@ -27,6 +28,9 @@ export default function MVPWizard() {
   const projectId = searchParams.get('projectId');
   const [currentStep, setCurrentStep] = useState(0);
   const [creating, setCreating] = useState(false);
+  const [showPRDModal, setShowPRDModal] = useState(false);
+  const [prdText, setPrdText] = useState('');
+  const [parsingPRD, setParsingPRD] = useState(false);
   
   const [wizardData, setWizardData] = useState({
     projectName: '',
@@ -85,6 +89,85 @@ export default function MVPWizard() {
   const handleBack = () => {
     if (currentStep > 0) {
       setCurrentStep(currentStep - 1);
+    }
+  };
+
+  const handleImportPRD = async () => {
+    if (!prdText.trim()) {
+      toast.error('Please paste your PRD content');
+      return;
+    }
+
+    setParsingPRD(true);
+    try {
+      const result = await base44.integrations.Core.InvokeLLM({
+        prompt: `Parse the following Product Requirements Document (PRD) and extract structured information for an MVP wizard.
+
+PRD Content:
+${prdText}
+
+Extract the following information from the PRD. If something is not mentioned, leave it empty or use reasonable defaults based on context.`,
+        response_json_schema: {
+          type: "object",
+          properties: {
+            projectName: { type: "string", description: "App/product name" },
+            oneLiner: { type: "string", description: "One sentence description" },
+            vision: { type: "string", description: "Vision statement, 3-5 sentences" },
+            primaryAudience: { type: "string", description: "Primary target audience" },
+            userTypes: { type: "array", items: { type: "string" }, description: "User types/roles" },
+            mainProblem: { type: "string", description: "Main problem being solved" },
+            firstWeekOutcome: { type: "string", description: "First week user outcome" },
+            jobs: { type: "array", items: { type: "string" }, description: "Key user jobs/tasks" },
+            mustHave: { type: "array", items: { type: "string" }, description: "Must-have features" },
+            shouldHave: { type: "array", items: { type: "string" }, description: "Should-have features" },
+            couldHave: { type: "array", items: { type: "string" }, description: "Nice-to-have features" },
+            signupJourney: { type: "string", description: "Sign-up and first use flow" },
+            dailyWorkflow: { type: "string", description: "Core daily workflow" },
+            adminFlows: { type: "array", items: { type: "string" }, description: "Admin workflows" },
+            authRequirements: { type: "string", description: "Auth requirements" },
+            rolesPermissions: { type: "string", description: "Roles and permissions" },
+            integrations: { type: "array", items: { type: "string" }, description: "External integrations" },
+            compliance: { type: "string", description: "Compliance requirements" },
+            designPreferences: { type: "string", description: "Design preferences" },
+            timeline: { type: "string", description: "Timeline constraints" },
+            mustNots: { type: "string", description: "Hard constraints / must nots" }
+          }
+        }
+      });
+
+      // Merge parsed data with current wizard data, ensuring arrays have at least one empty item
+      setWizardData({
+        projectName: result.projectName || wizardData.projectName,
+        oneLiner: result.oneLiner || wizardData.oneLiner,
+        vision: result.vision || wizardData.vision,
+        primaryAudience: result.primaryAudience || wizardData.primaryAudience,
+        userTypes: result.userTypes?.length > 0 ? result.userTypes : [''],
+        mainProblem: result.mainProblem || wizardData.mainProblem,
+        firstWeekOutcome: result.firstWeekOutcome || wizardData.firstWeekOutcome,
+        jobs: result.jobs?.length > 0 ? result.jobs : [''],
+        mustHave: result.mustHave?.length > 0 ? result.mustHave : [''],
+        shouldHave: result.shouldHave?.length > 0 ? result.shouldHave : [''],
+        couldHave: result.couldHave?.length > 0 ? result.couldHave : [''],
+        signupJourney: result.signupJourney || wizardData.signupJourney,
+        dailyWorkflow: result.dailyWorkflow || wizardData.dailyWorkflow,
+        adminFlows: result.adminFlows?.length > 0 ? result.adminFlows : [''],
+        authRequirements: result.authRequirements || wizardData.authRequirements,
+        rolesPermissions: result.rolesPermissions || wizardData.rolesPermissions,
+        integrations: result.integrations?.length > 0 ? result.integrations : [''],
+        compliance: result.compliance || wizardData.compliance,
+        designPreferences: result.designPreferences || wizardData.designPreferences,
+        timeline: result.timeline || wizardData.timeline,
+        mustNots: result.mustNots || wizardData.mustNots
+      });
+
+      toast.success('PRD imported successfully!');
+      setShowPRDModal(false);
+      setPrdText('');
+    } catch (error) {
+      console.error('Error parsing PRD:', error);
+      toast.error('Failed to parse PRD');
+    } finally {
+      setParsingPRD(false);
     }
   };
 
@@ -378,14 +461,24 @@ export default function MVPWizard() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <div className="flex items-center gap-4 mb-6">
-              <div className={`p-3 bg-gradient-to-br ${currentStepData.gradient} rounded-xl`}>
-                <Wand2 className="w-7 h-7 text-white" />
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center gap-4">
+                <div className={`p-3 bg-gradient-to-br ${currentStepData.gradient} rounded-xl`}>
+                  <Wand2 className="w-7 h-7 text-white" />
+                </div>
+                <div>
+                  <h1 className="text-3xl font-bold text-white">MVP Wizard</h1>
+                  <p className="text-gray-400">Map out your MVP in 8 guided steps</p>
+                </div>
               </div>
-              <div>
-                <h1 className="text-3xl font-bold text-white">MVP Wizard</h1>
-                <p className="text-gray-400">Map out your MVP in 8 guided steps</p>
-              </div>
+              <Button
+                onClick={() => setShowPRDModal(true)}
+                variant="outline"
+                className="border-cyan-500/50 text-cyan-400 hover:bg-cyan-500/10 bg-transparent rounded-xl"
+              >
+                <FileText className="w-4 h-4 mr-2" />
+                Import from PRD
+              </Button>
             </div>
 
             {/* Step Progress */}
@@ -734,6 +827,67 @@ export default function MVPWizard() {
           </motion.div>
         </AnimatePresence>
       </div>
+
+      {/* Import PRD Modal */}
+      <Dialog open={showPRDModal} onOpenChange={setShowPRDModal}>
+        <DialogContent className="bg-[#0d1117] border-gray-800 text-white sm:max-w-2xl">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-semibold text-white flex items-center gap-3">
+              <div className="p-2 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-lg">
+                <FileText className="w-5 h-5 text-white" />
+              </div>
+              Import from PRD
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 mt-4">
+            <p className="text-sm text-gray-400">
+              Paste your Product Requirements Document (PRD) below. The AI will extract relevant information to pre-fill the wizard fields.
+            </p>
+            <Textarea
+              value={prdText}
+              onChange={(e) => setPrdText(e.target.value)}
+              placeholder="Paste your PRD content here...
+
+Example:
+Product Name: TaskMaster Pro
+Description: A project management tool for small teams
+Target Audience: Startup founders and small business owners
+Core Features:
+- Task creation and assignment
+- Team collaboration
+- Progress tracking
+..."
+              className="bg-[#161b22] border-gray-700 text-white placeholder-gray-500 min-h-[300px] rounded-xl focus:border-cyan-500 focus:ring-cyan-500/20"
+            />
+            <div className="flex gap-3 justify-end pt-2">
+              <Button
+                variant="outline"
+                onClick={() => setShowPRDModal(false)}
+                className="border-gray-700 text-gray-300 hover:bg-white/5 bg-transparent rounded-xl"
+              >
+                Cancel
+              </Button>
+              <Button
+                onClick={handleImportPRD}
+                disabled={parsingPRD || !prdText.trim()}
+                className="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white rounded-xl"
+              >
+                {parsingPRD ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Parsing...
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="w-4 h-4 mr-2" />
+                    Import PRD
+                  </>
+                )}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
