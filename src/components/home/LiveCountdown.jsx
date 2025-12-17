@@ -27,12 +27,15 @@ export default function LiveCountdown() {
   const getTargetDate = () => {
     if (!nextEvent?.date || !nextEvent?.time) return null;
     
-    const dateStr = nextEvent.date;
+    const dateStr = nextEvent.date; // e.g., "2025-12-19"
     const timeStr = nextEvent.time; // e.g., "1:00 PM CST"
     
     // Parse time
     const timeMatch = timeStr.match(/(\d+):(\d+)\s*(AM|PM)/i);
-    if (!timeMatch) return new Date(dateStr + 'T12:00:00');
+    if (!timeMatch) {
+      // Default to noon if time parsing fails
+      return new Date(dateStr + 'T12:00:00-06:00');
+    }
     
     let hours = parseInt(timeMatch[1]);
     const minutes = parseInt(timeMatch[2]);
@@ -41,10 +44,13 @@ export default function LiveCountdown() {
     if (isPM && hours !== 12) hours += 12;
     if (!isPM && hours === 12) hours = 0;
     
-    // CST is UTC-6
-    const targetDate = new Date(dateStr + 'T00:00:00');
-    targetDate.setHours(hours + 6, minutes, 0, 0); // Adjust for CST to local
-    return targetDate;
+    // Format hours and minutes with leading zeros
+    const hoursStr = String(hours).padStart(2, '0');
+    const minsStr = String(minutes).padStart(2, '0');
+    
+    // Create date string with CST timezone offset (-06:00)
+    const isoString = `${dateStr}T${hoursStr}:${minsStr}:00-06:00`;
+    return new Date(isoString);
   };
 
   const [targetDate, setTargetDate] = useState(null);
