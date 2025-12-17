@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Layers, Target, Users, AlertTriangle, Wrench, Gift, CheckCircle2, Clock, Circle } from "lucide-react";
+import TaskQuickEditModal from "@/components/TaskQuickEditModal";
 
 const typeConfig = {
   problem: { label: 'Problems', icon: AlertTriangle, color: 'border-red-500', bg: 'bg-red-500/20', text: 'text-red-400', gradient: 'from-red-500 to-rose-500' },
@@ -18,6 +19,8 @@ const priorityColors = {
 };
 
 export default function MVPChartView({ mvpItems, tasks, projectName }) {
+  const [selectedTask, setSelectedTask] = useState(null);
+
   // Group items by type
   const groupedItems = Object.keys(typeConfig).map(type => ({
     type,
@@ -115,6 +118,7 @@ export default function MVPChartView({ mvpItems, tasks, projectName }) {
               <div className="p-3 space-y-2 max-h-80 overflow-auto">
                 {group.items.map((item, itemIdx) => {
                   const progress = getItemProgress(item.id);
+                  const linkedTasks = tasks.filter(t => t.map_item_id === item.id);
                   
                   return (
                     <motion.div
@@ -149,6 +153,29 @@ export default function MVPChartView({ mvpItems, tasks, projectName }) {
                           </div>
                         )}
                       </div>
+
+                      {/* Task Links */}
+                      {linkedTasks.length > 0 && (
+                        <div className="mt-2 ml-5 flex flex-wrap gap-1.5">
+                          {linkedTasks.map(task => (
+                            <button
+                              key={task.id}
+                              onClick={() => setSelectedTask(task)}
+                              className={`text-xs px-2 py-1 rounded-md border transition-all cursor-pointer hover:scale-105 ${
+                                task.status === 'done' 
+                                  ? 'bg-green-500/20 border-green-500/30 text-green-400' 
+                                  : task.status === 'in_progress'
+                                    ? 'bg-blue-500/20 border-blue-500/30 text-blue-400'
+                                    : task.status === 'blocked'
+                                      ? 'bg-red-500/20 border-red-500/30 text-red-400'
+                                      : 'bg-gray-700/50 border-gray-600 text-gray-300'
+                              }`}
+                            >
+                              {task.category || 'task'}
+                            </button>
+                          ))}
+                        </div>
+                      )}
                     </motion.div>
                   );
                 })}
@@ -186,6 +213,13 @@ export default function MVPChartView({ mvpItems, tasks, projectName }) {
           <span className="text-gray-400">Not Started</span>
         </div>
       </div>
+
+      {/* Task Edit Modal */}
+      <TaskQuickEditModal
+        task={selectedTask}
+        isOpen={!!selectedTask}
+        onClose={() => setSelectedTask(null)}
+      />
     </div>
   );
 }
