@@ -21,10 +21,20 @@ export default function Settings() {
   });
   const [notifications, setNotifications] = useState({
     event_reminders: true,
-    day_before: true,
-    hour_before: true,
+    reminder_times: {
+      day_before: true,
+      hour_before: true,
+      minutes_before_15: false,
+      minutes_before_5: true
+    },
+    channels: {
+      email: true,
+      push: false
+    },
     marketing_emails: false
   });
+  const [pushSupported, setPushSupported] = useState(false);
+  const [pushPermission, setPushPermission] = useState('default');
   const queryClient = useQueryClient();
 
   const { data: user, isLoading: userLoading } = useQuery({
@@ -35,15 +45,45 @@ export default function Settings() {
     }
   });
 
+  // Check push notification support
+  React.useEffect(() => {
+    if ('Notification' in window && 'serviceWorker' in navigator) {
+      setPushSupported(true);
+      setPushPermission(Notification.permission);
+    }
+  }, []);
+
   // Set user data when loaded
   React.useEffect(() => {
     if (user) {
       if (user.full_name && !fullName) setFullName(user.full_name);
       if (user.avatar_url) setAvatarUrl(user.avatar_url);
       if (user.social_links) setSocialLinks({ ...socialLinks, ...user.social_links });
-      if (user.notification_preferences) setNotifications({ ...notifications, ...user.notification_preferences });
+      if (user.notification_preferences) {
+        setNotifications(prev => ({
+          ...prev,
+          ...user.notification_preferences,
+          reminder_times: { ...prev.reminder_times, ...user.notification_preferences?.reminder_times },
+          channels: { ...prev.channels, ...user.notification_preferences?.channels }
+        }));
+      }
     }
   }, [user]);
+
+  const requestPushPermission = async () => {
+    try {
+      const permission = await Notification.requestPermission();
+      setPushPermission(permission);
+      if (permission === 'granted') {
+        setNotifications(prev => ({ ...prev, channels: { ...prev.channels, push: true } }));
+        toast.success('Push notifications enabled!');
+      } else {
+        toast.error('Push notifications denied');
+      }
+    } catch (error) {
+      toast.error('Failed to enable push notifications');
+    }
+  };
 
   const updateUserMutation = useMutation({
     mutationFn: (data) => base44.auth.updateMe(data),
@@ -293,7 +333,8 @@ export default function Settings() {
                     <h2 className="text-lg font-semibold text-white">Notification Preferences</h2>
                   </div>
 
-                  <div className="space-y-4">
+                  <div className="space-y-6">
+                    {/* Master Toggle */}
                     <div className="flex items-center justify-between p-4 bg-[#0d1117] rounded-xl border border-gray-800">
                       <div>
                         <p className="font-medium text-white">Event Reminders</p>
@@ -307,30 +348,173 @@ export default function Settings() {
 
                     {notifications.event_reminders && (
                       <>
-                        <div className="flex items-center justify-between p-4 bg-[#0d1117] rounded-xl border border-gray-800 ml-4">
-                          <div>
-                            <p className="font-medium text-white">Day Before Reminder</p>
-                            <p className="text-sm text-gray-400">Email reminder 24 hours before event</p>
+                        {/* Notification Channels */}
+                        <div className="p-4 bg-[#0d1117] rounded-xl border border-gray-800">
+                          <p className="font-medium text-white mb-3">Notification Channels</p>
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                                  <svg className="w-4 h-4 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                    <polyline points="22,6 12,13 2,6" />
+                                  </svg>
+                                </div>
+                                <div>
+                                  <p className="text-sm font-medium text-white">Email</p>
+                                  <p className="text-xs text-gray-500">Receive reminders via email</p>
+                                </div>
+                              </div>
+                              <Switch
+                                checked={notifications.channels?.email}
+                                onCheckedChange={(checked) => setNotifications({ 
+                                  ...notifications, 
+                                  channels: { ...notifications.channels, email: checked } 
+                                })}
+                              />
+                            </div>
+                            
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                                  <Bell className="w-4 h-4 text-purple-400" />
+                                </div>
+                                <div>
+                                  <p className="text-sm font-medium text-white">Push Notifications</p>
+                                  <p className="text-xs text-gray-500">
+                                    {!pushSupported 
+                                      ? 'Not supported in this browser' 
+                                      : pushPermission === 'granted' 
+                                        ? 'Browser notifications enabled'
+                                        : pushPermission === 'denied'
+                                          ? 'Notifications blocked - check browser settings'
+                                          : 'Click to enable browser notifications'}
+                                  </p>
+                                </div>
+                              </div>
+                              {pushSupported && pushPermission !== 'granted' ? (
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  onClick={requestPushPermission}
+                                  disabled={pushPermission === 'denied'}
+                                  className="text-xs border-purple-500/50 text-purple-400 hover:bg-purple-500/10 bg-transparent"
+                                >
+                                  Enable
+                                </Button>
+                              ) : (
+                                <Switch
+                                  checked={notifications.channels?.push}
+                                  disabled={!pushSupported || pushPermission !== 'granted'}
+                                  onCheckedChange={(checked) => setNotifications({ 
+                                    ...notifications, 
+                                    channels: { ...notifications.channels, push: checked } 
+                                  })}
+                                />
+                              )}
+                            </div>
                           </div>
-                          <Switch
-                            checked={notifications.day_before}
-                            onCheckedChange={(checked) => setNotifications({ ...notifications, day_before: checked })}
-                          />
                         </div>
 
-                        <div className="flex items-center justify-between p-4 bg-[#0d1117] rounded-xl border border-gray-800 ml-4">
-                          <div>
-                            <p className="font-medium text-white">Hour Before Reminder</p>
-                            <p className="text-sm text-gray-400">Email reminder 1 hour before event</p>
+                        {/* Reminder Timing */}
+                        <div className="p-4 bg-[#0d1117] rounded-xl border border-gray-800">
+                          <p className="font-medium text-white mb-3">Reminder Timing</p>
+                          <p className="text-sm text-gray-400 mb-4">Choose when you'd like to be reminded before events</p>
+                          
+                          <div className="grid grid-cols-2 gap-3">
+                            <div 
+                              onClick={() => setNotifications({ 
+                                ...notifications, 
+                                reminder_times: { ...notifications.reminder_times, day_before: !notifications.reminder_times?.day_before } 
+                              })}
+                              className={`p-3 rounded-lg border cursor-pointer transition-all ${
+                                notifications.reminder_times?.day_before 
+                                  ? 'bg-yellow-500/10 border-yellow-500/50 text-yellow-400' 
+                                  : 'bg-[#161b22] border-gray-700 text-gray-400 hover:border-gray-600'
+                              }`}
+                            >
+                              <div className="flex items-center gap-2">
+                                <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
+                                  notifications.reminder_times?.day_before ? 'border-yellow-400 bg-yellow-400' : 'border-gray-500'
+                                }`}>
+                                  {notifications.reminder_times?.day_before && <Check className="w-3 h-3 text-black" />}
+                                </div>
+                                <span className="font-medium text-sm">24 Hours</span>
+                              </div>
+                              <p className="text-xs mt-1 opacity-70">Day before reminder</p>
+                            </div>
+
+                            <div 
+                              onClick={() => setNotifications({ 
+                                ...notifications, 
+                                reminder_times: { ...notifications.reminder_times, hour_before: !notifications.reminder_times?.hour_before } 
+                              })}
+                              className={`p-3 rounded-lg border cursor-pointer transition-all ${
+                                notifications.reminder_times?.hour_before 
+                                  ? 'bg-yellow-500/10 border-yellow-500/50 text-yellow-400' 
+                                  : 'bg-[#161b22] border-gray-700 text-gray-400 hover:border-gray-600'
+                              }`}
+                            >
+                              <div className="flex items-center gap-2">
+                                <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
+                                  notifications.reminder_times?.hour_before ? 'border-yellow-400 bg-yellow-400' : 'border-gray-500'
+                                }`}>
+                                  {notifications.reminder_times?.hour_before && <Check className="w-3 h-3 text-black" />}
+                                </div>
+                                <span className="font-medium text-sm">1 Hour</span>
+                              </div>
+                              <p className="text-xs mt-1 opacity-70">Hour before reminder</p>
+                            </div>
+
+                            <div 
+                              onClick={() => setNotifications({ 
+                                ...notifications, 
+                                reminder_times: { ...notifications.reminder_times, minutes_before_15: !notifications.reminder_times?.minutes_before_15 } 
+                              })}
+                              className={`p-3 rounded-lg border cursor-pointer transition-all ${
+                                notifications.reminder_times?.minutes_before_15 
+                                  ? 'bg-yellow-500/10 border-yellow-500/50 text-yellow-400' 
+                                  : 'bg-[#161b22] border-gray-700 text-gray-400 hover:border-gray-600'
+                              }`}
+                            >
+                              <div className="flex items-center gap-2">
+                                <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
+                                  notifications.reminder_times?.minutes_before_15 ? 'border-yellow-400 bg-yellow-400' : 'border-gray-500'
+                                }`}>
+                                  {notifications.reminder_times?.minutes_before_15 && <Check className="w-3 h-3 text-black" />}
+                                </div>
+                                <span className="font-medium text-sm">15 Minutes</span>
+                              </div>
+                              <p className="text-xs mt-1 opacity-70">Quick heads-up</p>
+                            </div>
+
+                            <div 
+                              onClick={() => setNotifications({ 
+                                ...notifications, 
+                                reminder_times: { ...notifications.reminder_times, minutes_before_5: !notifications.reminder_times?.minutes_before_5 } 
+                              })}
+                              className={`p-3 rounded-lg border cursor-pointer transition-all ${
+                                notifications.reminder_times?.minutes_before_5 
+                                  ? 'bg-yellow-500/10 border-yellow-500/50 text-yellow-400' 
+                                  : 'bg-[#161b22] border-gray-700 text-gray-400 hover:border-gray-600'
+                              }`}
+                            >
+                              <div className="flex items-center gap-2">
+                                <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
+                                  notifications.reminder_times?.minutes_before_5 ? 'border-yellow-400 bg-yellow-400' : 'border-gray-500'
+                                }`}>
+                                  {notifications.reminder_times?.minutes_before_5 && <Check className="w-3 h-3 text-black" />}
+                                </div>
+                                <span className="font-medium text-sm">5 Minutes</span>
+                              </div>
+                              <p className="text-xs mt-1 opacity-70">Last minute alert</p>
+                            </div>
                           </div>
-                          <Switch
-                            checked={notifications.hour_before}
-                            onCheckedChange={(checked) => setNotifications({ ...notifications, hour_before: checked })}
-                          />
                         </div>
                       </>
                     )}
 
+                    {/* Marketing Emails */}
                     <div className="flex items-center justify-between p-4 bg-[#0d1117] rounded-xl border border-gray-800">
                       <div>
                         <p className="font-medium text-white">Marketing Emails</p>
@@ -345,7 +529,7 @@ export default function Settings() {
                     <Button
                       onClick={handleSaveNotifications}
                       disabled={updateUserMutation.isPending}
-                      className="bg-yellow-600 hover:bg-yellow-700"
+                      className="bg-yellow-600 hover:bg-yellow-700 text-white"
                     >
                       {updateUserMutation.isPending ? (
                         <Loader2 className="w-4 h-4 animate-spin mr-2" />
