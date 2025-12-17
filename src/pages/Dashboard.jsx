@@ -305,26 +305,28 @@ export default function Dashboard() {
                 ) : (
                   <div className="space-y-3">
                     {tasks.slice(0, 6).map((task) => (
-                      <div key={task.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 transition-colors">
-                        <div className={`w-2 h-2 rounded-full flex-shrink-0 ${
-                          task.status === 'done' ? 'bg-green-400' :
-                          task.status === 'in_progress' ? 'bg-blue-400' :
-                          task.status === 'blocked' ? 'bg-red-400' :
-                          'bg-gray-500'
-                        }`} />
-                        <div className="flex-1 min-w-0">
-                          <p className="text-sm text-white truncate">{task.title}</p>
-                          <p className="text-xs text-gray-500">{task.category}</p>
+                      <Link key={task.id} to={createPageUrl('TaskBoard') + `?projectId=${task.project_id}`}>
+                        <div className="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer">
+                          <div className={`w-2 h-2 rounded-full flex-shrink-0 ${
+                            task.status === 'done' ? 'bg-green-400' :
+                            task.status === 'in_progress' ? 'bg-blue-400' :
+                            task.status === 'blocked' ? 'bg-red-400' :
+                            'bg-gray-500'
+                          }`} />
+                          <div className="flex-1 min-w-0">
+                            <p className="text-sm text-white truncate">{task.title}</p>
+                            <p className="text-xs text-gray-500">{task.category}</p>
+                          </div>
+                          <span className={`text-xs px-2 py-1 rounded ${
+                            task.status === 'done' ? 'bg-green-500/20 text-green-400' :
+                            task.status === 'in_progress' ? 'bg-blue-500/20 text-blue-400' :
+                            task.status === 'blocked' ? 'bg-red-500/20 text-red-400' :
+                            'bg-gray-700 text-gray-400'
+                          }`}>
+                            {task.status?.replace('_', ' ')}
+                          </span>
                         </div>
-                        <span className={`text-xs px-2 py-1 rounded ${
-                          task.status === 'done' ? 'bg-green-500/20 text-green-400' :
-                          task.status === 'in_progress' ? 'bg-blue-500/20 text-blue-400' :
-                          task.status === 'blocked' ? 'bg-red-500/20 text-red-400' :
-                          'bg-gray-700 text-gray-400'
-                        }`}>
-                          {task.status?.replace('_', ' ')}
-                        </span>
-                      </div>
+                      </Link>
                     ))}
                   </div>
                 )}
