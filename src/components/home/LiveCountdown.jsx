@@ -10,8 +10,15 @@ export default function LiveCountdown() {
   const { data: nextEvent } = useQuery({
     queryKey: ['nextUpcomingEvent'],
     queryFn: async () => {
-      const events = await base44.entities.Event.filter({ status: 'upcoming' }, 'date', 1);
-      return events[0] || null;
+      const today = new Date().toISOString().split('T')[0];
+      const events = await base44.entities.Event.filter({ 
+        status: 'upcoming',
+        date: { $gte: today }
+      }, 'date', 10);
+      // Sort by date and return the soonest one
+      if (events.length === 0) return null;
+      events.sort((a, b) => new Date(a.date) - new Date(b.date));
+      return events[0];
     },
     staleTime: 5 * 60 * 1000
   });
