@@ -1,16 +1,30 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Settings as SettingsIcon, User, CreditCard, Star, Check, Loader2, LogOut } from "lucide-react";
+import { Settings as SettingsIcon, User, CreditCard, Star, Check, Loader2, LogOut, Bell, Link2, Camera } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
 import { motion } from "framer-motion";
 import toast from "react-hot-toast";
 
 export default function Settings() {
   const [fullName, setFullName] = useState('');
+  const [avatarUrl, setAvatarUrl] = useState('');
   const [isEditing, setIsEditing] = useState(false);
+  const [socialLinks, setSocialLinks] = useState({
+    twitter: '',
+    github: '',
+    linkedin: '',
+    youtube: ''
+  });
+  const [notifications, setNotifications] = useState({
+    event_reminders: true,
+    day_before: true,
+    hour_before: true,
+    marketing_emails: false
+  });
   const queryClient = useQueryClient();
 
   const { data: user, isLoading: userLoading } = useQuery({
@@ -21,10 +35,13 @@ export default function Settings() {
     }
   });
 
-  // Set fullName when user loads
+  // Set user data when loaded
   React.useEffect(() => {
-    if (user?.full_name && !fullName) {
-      setFullName(user.full_name);
+    if (user) {
+      if (user.full_name && !fullName) setFullName(user.full_name);
+      if (user.avatar_url) setAvatarUrl(user.avatar_url);
+      if (user.social_links) setSocialLinks({ ...socialLinks, ...user.social_links });
+      if (user.notification_preferences) setNotifications({ ...notifications, ...user.notification_preferences });
     }
   }, [user]);
 
@@ -45,7 +62,32 @@ export default function Settings() {
       toast.error('Name cannot be empty');
       return;
     }
-    updateUserMutation.mutate({ full_name: fullName });
+    updateUserMutation.mutate({ 
+      full_name: fullName,
+      avatar_url: avatarUrl || null
+    });
+  };
+
+  const handleSaveNotifications = () => {
+    updateUserMutation.mutate({ notification_preferences: notifications });
+  };
+
+  const handleSaveSocialLinks = () => {
+    updateUserMutation.mutate({ social_links: socialLinks });
+  };
+
+  const handleAvatarUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    
+    try {
+      const { file_url } = await base44.integrations.Core.UploadFile({ file });
+      setAvatarUrl(file_url);
+      setIsEditing(true);
+      toast.success('Avatar uploaded');
+    } catch (error) {
+      toast.error('Failed to upload avatar');
+    }
   };
 
   const handleLogout = () => {
@@ -147,8 +189,27 @@ export default function Settings() {
                   <div className="space-y-4">
                     {/* Avatar */}
                     <div className="flex items-center gap-4">
-                      <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-2xl font-bold text-white">
-                        {user?.full_name?.charAt(0) || user?.email?.charAt(0) || 'U'}
+                      <div className="relative group">
+                        {avatarUrl || user?.avatar_url ? (
+                          <img 
+                            src={avatarUrl || user?.avatar_url} 
+                            alt="Avatar" 
+                            className="w-20 h-20 rounded-xl object-cover"
+                          />
+                        ) : (
+                          <div className="w-20 h-20 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-2xl font-bold text-white">
+                            {user?.full_name?.charAt(0) || user?.email?.charAt(0) || 'U'}
+                          </div>
+                        )}
+                        <label className="absolute inset-0 flex items-center justify-center bg-black/50 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+                          <Camera className="w-6 h-6 text-white" />
+                          <input 
+                            type="file" 
+                            accept="image/*" 
+                            className="hidden" 
+                            onChange={handleAvatarUpload}
+                          />
+                        </label>
                       </div>
                       <div>
                         <p className="font-medium text-white">{user?.full_name || 'No name set'}</p>
@@ -216,11 +277,175 @@ export default function Settings() {
               </Card>
             </motion.div>
 
-            {/* Subscription Section */}
+            {/* Notifications Section */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
+            >
+              <Card className="bg-[#161b22] border-gray-800 overflow-hidden">
+                <div className="h-1 bg-gradient-to-r from-yellow-500 to-orange-500" />
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="p-2 bg-yellow-500/20 rounded-lg">
+                      <Bell className="w-5 h-5 text-yellow-400" />
+                    </div>
+                    <h2 className="text-lg font-semibold text-white">Notification Preferences</h2>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between p-4 bg-[#0d1117] rounded-xl border border-gray-800">
+                      <div>
+                        <p className="font-medium text-white">Event Reminders</p>
+                        <p className="text-sm text-gray-400">Get notified about upcoming streams and events</p>
+                      </div>
+                      <Switch
+                        checked={notifications.event_reminders}
+                        onCheckedChange={(checked) => setNotifications({ ...notifications, event_reminders: checked })}
+                      />
+                    </div>
+
+                    {notifications.event_reminders && (
+                      <>
+                        <div className="flex items-center justify-between p-4 bg-[#0d1117] rounded-xl border border-gray-800 ml-4">
+                          <div>
+                            <p className="font-medium text-white">Day Before Reminder</p>
+                            <p className="text-sm text-gray-400">Email reminder 24 hours before event</p>
+                          </div>
+                          <Switch
+                            checked={notifications.day_before}
+                            onCheckedChange={(checked) => setNotifications({ ...notifications, day_before: checked })}
+                          />
+                        </div>
+
+                        <div className="flex items-center justify-between p-4 bg-[#0d1117] rounded-xl border border-gray-800 ml-4">
+                          <div>
+                            <p className="font-medium text-white">Hour Before Reminder</p>
+                            <p className="text-sm text-gray-400">Email reminder 1 hour before event</p>
+                          </div>
+                          <Switch
+                            checked={notifications.hour_before}
+                            onCheckedChange={(checked) => setNotifications({ ...notifications, hour_before: checked })}
+                          />
+                        </div>
+                      </>
+                    )}
+
+                    <div className="flex items-center justify-between p-4 bg-[#0d1117] rounded-xl border border-gray-800">
+                      <div>
+                        <p className="font-medium text-white">Marketing Emails</p>
+                        <p className="text-sm text-gray-400">Receive updates about new features and content</p>
+                      </div>
+                      <Switch
+                        checked={notifications.marketing_emails}
+                        onCheckedChange={(checked) => setNotifications({ ...notifications, marketing_emails: checked })}
+                      />
+                    </div>
+
+                    <Button
+                      onClick={handleSaveNotifications}
+                      disabled={updateUserMutation.isPending}
+                      className="bg-yellow-600 hover:bg-yellow-700"
+                    >
+                      {updateUserMutation.isPending ? (
+                        <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                      ) : null}
+                      Save Preferences
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+
+            {/* Social Links Section */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.15 }}
+            >
+              <Card className="bg-[#161b22] border-gray-800 overflow-hidden">
+                <div className="h-1 bg-gradient-to-r from-cyan-500 to-blue-500" />
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="p-2 bg-cyan-500/20 rounded-lg">
+                      <Link2 className="w-5 h-5 text-cyan-400" />
+                    </div>
+                    <h2 className="text-lg font-semibold text-white">Social Links</h2>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="text-sm font-medium text-gray-300 mb-2 block">Twitter / X</label>
+                      <div className="flex items-center gap-2">
+                        <span className="text-gray-500">@</span>
+                        <Input
+                          value={socialLinks.twitter}
+                          onChange={(e) => setSocialLinks({ ...socialLinks, twitter: e.target.value })}
+                          placeholder="username"
+                          className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 h-11"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="text-sm font-medium text-gray-300 mb-2 block">GitHub</label>
+                      <div className="flex items-center gap-2">
+                        <span className="text-gray-500">github.com/</span>
+                        <Input
+                          value={socialLinks.github}
+                          onChange={(e) => setSocialLinks({ ...socialLinks, github: e.target.value })}
+                          placeholder="username"
+                          className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 h-11"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="text-sm font-medium text-gray-300 mb-2 block">LinkedIn</label>
+                      <div className="flex items-center gap-2">
+                        <span className="text-gray-500">linkedin.com/in/</span>
+                        <Input
+                          value={socialLinks.linkedin}
+                          onChange={(e) => setSocialLinks({ ...socialLinks, linkedin: e.target.value })}
+                          placeholder="username"
+                          className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 h-11"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="text-sm font-medium text-gray-300 mb-2 block">YouTube</label>
+                      <div className="flex items-center gap-2">
+                        <span className="text-gray-500">youtube.com/@</span>
+                        <Input
+                          value={socialLinks.youtube}
+                          onChange={(e) => setSocialLinks({ ...socialLinks, youtube: e.target.value })}
+                          placeholder="channel"
+                          className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 h-11"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <Button
+                    onClick={handleSaveSocialLinks}
+                    disabled={updateUserMutation.isPending}
+                    className="mt-4 bg-cyan-600 hover:bg-cyan-700"
+                  >
+                    {updateUserMutation.isPending ? (
+                      <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                    ) : null}
+                    Save Social Links
+                  </Button>
+                </CardContent>
+              </Card>
+            </motion.div>
+
+            {/* Subscription Section */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
             >
               <Card className="bg-[#161b22] border-gray-800 overflow-hidden">
                 <div className="h-1 bg-gradient-to-r from-amber-500 to-orange-500" />
