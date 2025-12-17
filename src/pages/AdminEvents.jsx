@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
-import { ArrowLeft, Plus, Pencil, Trash2, Calendar, Clock, MapPin } from 'lucide-react';
+import { ArrowLeft, Plus, Pencil, Trash2, Calendar, Clock, MapPin, Bell } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -44,6 +44,16 @@ export default function AdminEvents() {
     queryKey: ['events'],
     queryFn: () => base44.entities.Event.list('date'),
   });
+
+  const { data: reminders = [] } = useQuery({
+    queryKey: ['event-reminders'],
+    queryFn: () => base44.entities.EventReminder.list(),
+  });
+
+  // Count reminders per event
+  const getReminderCount = (eventId) => {
+    return reminders.filter(r => r.event_id === eventId).length;
+  };
 
   const createMutation = useMutation({
     mutationFn: (data) => base44.entities.Event.create(data),
@@ -152,17 +162,18 @@ export default function AdminEvents() {
                 <TableHead className="text-gray-400">Time</TableHead>
                 <TableHead className="text-gray-400">Type</TableHead>
                 <TableHead className="text-gray-400">Status</TableHead>
+                <TableHead className="text-gray-400">Reminders</TableHead>
                 <TableHead className="text-gray-400 text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {isLoading ? (
                 <TableRow>
-                  <TableCell colSpan={6} className="text-center text-gray-500 py-8">Loading...</TableCell>
+                  <TableCell colSpan={7} className="text-center text-gray-500 py-8">Loading...</TableCell>
                 </TableRow>
               ) : events.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={6} className="text-center text-gray-500 py-8">No events yet. Add your first event!</TableCell>
+                  <TableCell colSpan={7} className="text-center text-gray-500 py-8">No events yet. Add your first event!</TableCell>
                 </TableRow>
               ) : (
                 events.map((event) => (
@@ -181,6 +192,12 @@ export default function AdminEvents() {
                       <span className={`text-xs px-2 py-1 rounded ${getStatusColor(event.status)}`}>
                         {event.status}
                       </span>
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex items-center gap-1.5">
+                        <Bell className="w-4 h-4 text-yellow-400" />
+                        <span className="text-white font-medium">{getReminderCount(event.id)}</span>
+                      </div>
                     </TableCell>
                     <TableCell className="text-right">
                       <div className="flex items-center justify-end gap-2">
