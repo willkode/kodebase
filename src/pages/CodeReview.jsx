@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { 
   Bug, Plus, Globe, Play, Settings, GitBranch, Loader2, 
-  AlertCircle, Code2, BarChart3, Sparkles, ArrowLeft
+  AlertCircle, Code2, BarChart3, Sparkles, ArrowLeft, Trash2, RefreshCw, Lightbulb
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,6 +16,184 @@ import { ProAccessGate } from "@/components/ProAccessGate";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import toast from "react-hot-toast";
+
+function AISuggestionsPanel({ repos, selectedRepoId, workspaceId }) {
+  const [suggestions, setSuggestions] = useState(null);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [selectedRepo, setSelectedRepo] = useState(selectedRepoId);
+  const queryClient = useQueryClient();
+
+  const generateSuggestions = async () => {
+    if (!selectedRepo) {
+      toast.error('Please select a repository first');
+      return;
+    }
+    
+    setIsGenerating(true);
+    try {
+      const response = await base44.functions.invoke('generateAppSuggestions', {
+        repo_id: selectedRepo,
+        workspace_id: workspaceId
+      });
+      setSuggestions(response.data);
+      toast.success('Suggestions generated!');
+    } catch (error) {
+      toast.error(error.response?.data?.error || 'Failed to generate suggestions');
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
+  const categoryConfig = {
+    feature: { label: 'New Feature', color: 'text-purple-400', bg: 'bg-purple-500/20', border: 'border-purple-500/30', icon: Sparkles },
+    improvement: { label: 'Improvement', color: 'text-blue-400', bg: 'bg-blue-500/20', border: 'border-blue-500/30', icon: Code2 },
+    integration: { label: 'Integration', color: 'text-cyan-400', bg: 'bg-cyan-500/20', border: 'border-cyan-500/30', icon: GitBranch },
+    ux: { label: 'UX Enhancement', color: 'text-pink-400', bg: 'bg-pink-500/20', border: 'border-pink-500/30', icon: Globe },
+    performance: { label: 'Performance', color: 'text-green-400', bg: 'bg-green-500/20', border: 'border-green-500/30', icon: BarChart3 },
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden">
+        <div className="h-1 bg-gradient-to-r from-amber-500 to-orange-500" />
+        <div className="p-6">
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 bg-gradient-to-br from-amber-500 to-orange-500 rounded-xl">
+                <Lightbulb className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <h2 className="text-xl font-semibold text-white">AI Feature Suggestions</h2>
+                <p className="text-sm text-gray-400">Get AI-powered recommendations for your app</p>
+              </div>
+            </div>
+          </div>
+
+          {repos.length === 0 ? (
+            <div className="text-center py-12">
+              <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 flex items-center justify-center">
+                <GitBranch className="w-8 h-8 text-amber-400" />
+              </div>
+              <p className="text-gray-300 mb-2">No repositories connected</p>
+              <p className="text-sm text-gray-500">Add a GitHub repository first to get AI suggestions</p>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              <div className="flex gap-4 items-end">
+                <div className="flex-1">
+                  <label className="text-sm text-gray-400 mb-2 block">Select Repository</label>
+                  <Select value={selectedRepo || ''} onValueChange={setSelectedRepo}>
+                    <SelectTrigger className="bg-[#0d1117] border-gray-700 text-white h-12 rounded-xl">
+                      <SelectValue placeholder="Select repository..." />
+                    </SelectTrigger>
+                    <SelectContent className="bg-[#161b22] border-gray-700">
+                      {repos.map(repo => (
+                        <SelectItem key={repo.id} value={repo.id} className="text-white">
+                          {repo.github_owner && repo.github_repo
+                            ? `${repo.github_owner}/${repo.github_repo}`
+                            : repo.repo_url}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <Button
+                  onClick={generateSuggestions}
+                  disabled={isGenerating || !selectedRepo}
+                  className="bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 h-12 px-6 rounded-xl"
+                >
+                  {isGenerating ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Analyzing...
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="w-4 h-4 mr-2" />
+                      Generate Suggestions
+                    </>
+                  )}
+                </Button>
+              </div>
+
+              {isGenerating && (
+                <div className="p-6 bg-[#0d1117] rounded-xl border border-amber-500/30">
+                  <div className="flex items-center gap-3 mb-4">
+                    <Loader2 className="w-5 h-5 text-amber-400 animate-spin" />
+                    <span className="text-white font-medium">Analyzing your codebase...</span>
+                  </div>
+                  <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+                    <div className="h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full animate-pulse" style={{ width: '60%' }} />
+                  </div>
+                  <p className="text-xs text-gray-400 mt-3">AI is reviewing your code structure, patterns, and identifying opportunities for new features</p>
+                </div>
+              )}
+
+              {suggestions && (
+                <div className="space-y-4 mt-6">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-lg font-semibold text-white">Recommended Additions</h3>
+                    <span className="text-sm text-gray-400">{suggestions.suggestions?.length || 0} suggestions</span>
+                  </div>
+
+                  {suggestions.summary && (
+                    <div className="p-4 bg-[#0d1117] rounded-xl border border-gray-800">
+                      <p className="text-sm text-gray-300">{suggestions.summary}</p>
+                    </div>
+                  )}
+
+                  <div className="grid gap-4">
+                    {suggestions.suggestions?.map((suggestion, idx) => {
+                      const config = categoryConfig[suggestion.category] || categoryConfig.feature;
+                      const Icon = config.icon;
+                      
+                      return (
+                        <div 
+                          key={idx}
+                          className={`p-5 bg-[#0d1117] rounded-xl border ${config.border} hover:border-opacity-60 transition-colors`}
+                        >
+                          <div className="flex items-start gap-4">
+                            <div className={`p-2 ${config.bg} rounded-lg flex-shrink-0`}>
+                              <Icon className={`w-5 h-5 ${config.color}`} />
+                            </div>
+                            <div className="flex-1">
+                              <div className="flex items-center gap-2 mb-2">
+                                <h4 className="font-semibold text-white">{suggestion.title}</h4>
+                                <span className={`text-xs px-2 py-0.5 rounded-full ${config.bg} ${config.color}`}>
+                                  {config.label}
+                                </span>
+                                {suggestion.priority && (
+                                  <span className={`text-xs px-2 py-0.5 rounded-full ${
+                                    suggestion.priority === 'high' ? 'bg-red-500/20 text-red-400' :
+                                    suggestion.priority === 'medium' ? 'bg-yellow-500/20 text-yellow-400' :
+                                    'bg-gray-500/20 text-gray-400'
+                                  }`}>
+                                    {suggestion.priority} priority
+                                  </span>
+                                )}
+                              </div>
+                              <p className="text-sm text-gray-400 mb-3">{suggestion.description}</p>
+                              {suggestion.implementation_hint && (
+                                <div className="p-3 bg-gray-900/50 rounded-lg border border-gray-800">
+                                  <p className="text-xs text-gray-500 mb-1">Implementation hint:</p>
+                                  <p className="text-sm text-gray-300">{suggestion.implementation_hint}</p>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function CodeReview() {
   const [showAddUrl, setShowAddUrl] = useState(false);
@@ -191,6 +369,43 @@ export default function CodeReview() {
     }
   });
 
+  const deleteUrlMutation = useMutation({
+    mutationFn: async (runId) => {
+      await base44.entities.CodeReviewRun.delete(runId);
+    },
+    onSuccess: () => {
+      toast.success('URL removed');
+      queryClient.invalidateQueries(['standalone-scanned-urls']);
+    },
+    onError: () => {
+      toast.error('Failed to remove URL');
+    }
+  });
+
+  const rescanUrlMutation = useMutation({
+    mutationFn: async ({ runId, url }) => {
+      setScanningUrlId(runId);
+      // Reset status to running
+      await base44.entities.CodeReviewRun.update(runId, { status: 'running', total_issues: 0 });
+      const response = await base44.functions.invoke('scanUrlForReview', {
+        project_id: 'standalone',
+        url: url,
+        run_id: runId
+      });
+      return response.data;
+    },
+    onSuccess: () => {
+      toast.success('Rescan completed');
+      setScanningUrlId(null);
+      queryClient.invalidateQueries(['standalone-scanned-urls']);
+      queryClient.invalidateQueries(['standalone-issues']);
+    },
+    onError: (error) => {
+      toast.error(error.response?.data?.error || 'Failed to rescan URL');
+      setScanningUrlId(null);
+    }
+  });
+
   const statusConfig = {
     queued: { label: 'Queued', color: 'text-gray-400', bg: 'bg-gray-600/20' },
     running: { label: 'Running', color: 'text-blue-400', bg: 'bg-blue-600/20' },
@@ -287,6 +502,17 @@ export default function CodeReview() {
             >
               <BarChart3 className="w-4 h-4" />
               Dashboard
+            </button>
+            <button
+              onClick={() => setActiveTab('suggestions')}
+              className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 ${
+                activeTab === 'suggestions'
+                  ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg'
+                  : 'text-gray-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <Lightbulb className="w-4 h-4" />
+              AI Suggestions
             </button>
           </div>
 
@@ -493,10 +719,37 @@ export default function CodeReview() {
                               )}
                               
                               {isCompleted && (
-                                <span className={`text-xs px-2 py-1 rounded-lg ${statusConfig.completed.bg} ${statusConfig.completed.color}`}>
-                                  Completed
-                                </span>
+                                <>
+                                  <Button
+                                    size="sm"
+                                    variant="ghost"
+                                    onClick={() => rescanUrlMutation.mutate({ runId: urlRun.id, url: urlRun.summary })}
+                                    disabled={rescanUrlMutation.isPending}
+                                    className="text-cyan-400 hover:text-cyan-300 hover:bg-cyan-500/10 h-8 px-2"
+                                    title="Rescan URL"
+                                  >
+                                    <RefreshCw className="w-3.5 h-3.5" />
+                                  </Button>
+                                  <span className={`text-xs px-2 py-1 rounded-lg ${statusConfig.completed.bg} ${statusConfig.completed.color}`}>
+                                    Completed
+                                  </span>
+                                </>
                               )}
+                              
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                onClick={() => {
+                                  if (confirm('Are you sure you want to delete this URL scan?')) {
+                                    deleteUrlMutation.mutate(urlRun.id);
+                                  }
+                                }}
+                                disabled={isScanning || deleteUrlMutation.isPending}
+                                className="text-gray-400 hover:text-red-400 hover:bg-red-500/10 h-8 px-2"
+                                title="Delete URL"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </Button>
                             </div>
                           </div>
                           
@@ -531,6 +784,14 @@ export default function CodeReview() {
 
         {activeTab === 'dashboard' && (
           <CodeReviewDashboard projectId="standalone" />
+        )}
+
+        {activeTab === 'suggestions' && (
+          <AISuggestionsPanel 
+            repos={repos} 
+            selectedRepoId={selectedRepoId}
+            workspaceId={workspaceId}
+          />
         )}
       </div>
 
