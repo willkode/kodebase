@@ -47,10 +47,8 @@ export default function Dashboard() {
   };
 
   const quickLinks = [
-    { name: 'MVP Vault', icon: Rocket, href: createPageUrl('MVPVault'), gradient: 'from-purple-500 to-pink-500', description: 'Manage your MVPs', pro: true },
+    { name: 'MVP Studio', icon: Rocket, href: createPageUrl('MVPVault'), gradient: 'from-purple-500 to-pink-500', description: 'Manage your MVPs', pro: true },
     { name: 'Code Review', icon: Bug, href: createPageUrl('CodeReview'), gradient: 'from-cyan-500 to-blue-500', description: 'AI code analysis', pro: true },
-    { name: 'MVP Wizard', icon: Sparkles, href: createPageUrl('MVPWizard'), gradient: 'from-amber-500 to-orange-500', description: 'Create new MVP' },
-    { name: 'All Tools', icon: Map, href: createPageUrl('Tools'), gradient: 'from-green-500 to-emerald-500', description: 'Browse all tools' },
   ];
 
   const handleLogout = () => {
@@ -186,7 +184,7 @@ export default function Dashboard() {
           className="mb-8"
         >
           <h2 className="text-lg font-semibold text-white mb-4">Quick Access</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 gap-4">
             {quickLinks.map((link, idx) => (
               <Link key={idx} to={link.href}>
                 <Card className="bg-[#161b22] border-gray-800 hover:border-gray-700 transition-all group cursor-pointer h-full">
@@ -218,11 +216,19 @@ export default function Dashboard() {
           >
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg font-semibold text-white">Recent Projects</h2>
-              <Link to={createPageUrl('MVPVault')}>
-                <Button variant="ghost" size="sm" className="text-gray-400 hover:text-white">
-                  View All <ChevronRight className="w-4 h-4 ml-1" />
-                </Button>
-              </Link>
+              <div className="flex items-center gap-2">
+                <Link to={createPageUrl('MVPVault')}>
+                  <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white text-sm">
+                    <Plus className="w-4 h-4 mr-1" />
+                    Add New Project
+                  </Button>
+                </Link>
+                <Link to={createPageUrl('MVPVault')}>
+                  <Button variant="ghost" size="sm" className="text-gray-400 hover:text-white">
+                    View All <ChevronRight className="w-4 h-4 ml-1" />
+                  </Button>
+                </Link>
+              </div>
             </div>
 
             {projects.length === 0 ? (
