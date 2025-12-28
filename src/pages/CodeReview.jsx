@@ -213,11 +213,9 @@ export default function CodeReview() {
     queryFn: () => base44.auth.me()
   });
 
-  const hasProAccess = user?.membership === 'pro' || user?.membership === 'lifetime';
-
-  // Show access gate if not logged in or no pro access
-  if (!userLoading && (!user || !hasProAccess)) {
-    return <ProAccessGate isLoggedIn={!!user} toolName="Code Review" icon={Bug} />;
+  // Show access gate if not logged in
+  if (!userLoading && !user) {
+    return <ProAccessGate isLoggedIn={false} toolName="Code Review" icon={Bug} />;
   }
 
   const { data: workspaces = [] } = useQuery({

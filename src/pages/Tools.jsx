@@ -119,7 +119,7 @@ export default function Tools() {
             
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-              <a href="https://pro.kodebase.us/login" target="_blank" rel="noopener noreferrer">
+              <a href="/login">
                 <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-6 text-lg rounded-xl shadow-lg shadow-purple-500/25">
                   <Rocket className="w-5 h-5 mr-2" />
                   Get Started Free
@@ -314,7 +314,7 @@ export default function Tools() {
               Join builders who've traded chaos for clarity. Start planning, 
               building, and shipping today.
             </p>
-            <a href="https://pro.kodebase.us/login" target="_blank" rel="noopener noreferrer">
+            <a href="/login">
               <Button className="bg-transparent border border-white text-white hover:bg-white/10 px-10 py-6 text-lg rounded-xl font-semibold">
                 <Rocket className="w-5 h-5 mr-2" />
                 Get Started Free
