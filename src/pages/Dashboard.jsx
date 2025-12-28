@@ -33,7 +33,6 @@ export default function Dashboard() {
     enabled: !!user?.workspace_id,
   });
 
-  const hasProAccess = user?.membership === 'pro' || user?.membership === 'lifetime';
   const activeTasks = tasks.filter(t => t.status === 'in_progress').length;
   const completedTasks = tasks.filter(t => t.status === 'done').length;
 
@@ -47,8 +46,8 @@ export default function Dashboard() {
   };
 
   const quickLinks = [
-    { name: 'MVP Studio', icon: Rocket, href: createPageUrl('MVPVault'), gradient: 'from-purple-500 to-pink-500', description: 'Manage your MVPs', pro: true },
-    { name: 'Code Review', icon: Bug, href: createPageUrl('CodeReview'), gradient: 'from-cyan-500 to-blue-500', description: 'AI code analysis', pro: true },
+    { name: 'MVP Studio', icon: Rocket, href: createPageUrl('MVPVault'), gradient: 'from-purple-500 to-pink-500', description: 'Manage your MVPs' },
+    { name: 'Code Review', icon: Bug, href: createPageUrl('CodeReview'), gradient: 'from-cyan-500 to-blue-500', description: 'AI code analysis' },
   ];
 
   const handleLogout = () => {
@@ -86,12 +85,6 @@ export default function Dashboard() {
             </div>
 
             <div className="flex items-center gap-3">
-              {hasProAccess && (
-                <span className="px-3 py-1.5 bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-500/30 rounded-full text-sm text-purple-300 flex items-center gap-1.5">
-                  <Star className="w-3.5 h-3.5" />
-                  {user?.membership === 'lifetime' ? 'Lifetime' : 'Pro'} Member
-                </span>
-              )}
               {user?.role === 'admin' && (
                 <Link to={createPageUrl('Admin')}>
                   <Button variant="outline" size="sm" className="border-red-500/50 text-red-400 hover:bg-red-500/10 bg-transparent">
@@ -192,12 +185,7 @@ export default function Dashboard() {
                     <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${link.gradient} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform`}>
                       <link.icon className="w-5 h-5 text-white" />
                     </div>
-                    <div className="flex items-center gap-2">
-                      <h3 className="font-medium text-white">{link.name}</h3>
-                      {link.pro && !hasProAccess && (
-                        <span className="text-xs px-1.5 py-0.5 bg-purple-500/20 text-purple-400 rounded">PRO</span>
-                      )}
-                    </div>
+                    <h3 className="font-medium text-white">{link.name}</h3>
                     <p className="text-xs text-gray-500 mt-1">{link.description}</p>
                   </CardContent>
                 </Card>
@@ -333,26 +321,7 @@ export default function Dashboard() {
               </CardContent>
             </Card>
 
-            {/* Upgrade Card for non-pro users */}
-            {!hasProAccess && (
-              <Card className="bg-gradient-to-br from-purple-900/50 to-pink-900/50 border-purple-500/30 mt-4">
-                <CardContent className="p-5">
-                  <div className="flex items-center gap-3 mb-3">
-                    <Star className="w-5 h-5 text-purple-400" />
-                    <h3 className="font-semibold text-white">Upgrade to Pro</h3>
-                  </div>
-                  <p className="text-sm text-gray-300 mb-4">
-                    Get access to MVP Studio, AI Code Review, and more powerful tools.
-                  </p>
-                  <a href="https://pro.kodebase.us/login">
-                    <Button className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
-                      <Sparkles className="w-4 h-4 mr-2" />
-                      Upgrade Now
-                    </Button>
-                  </a>
-                </CardContent>
-              </Card>
-            )}
+
           </motion.div>
         </div>
       </div>

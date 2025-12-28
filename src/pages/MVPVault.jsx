@@ -38,13 +38,6 @@ export default function MVPVault() {
     queryFn: () => base44.auth.me(),
   });
 
-  const hasProAccess = user?.membership === 'pro' || user?.membership === 'lifetime';
-
-  // Show access gate if not logged in or no pro access
-  if (!userLoading && (!user || !hasProAccess)) {
-    return <ProAccessGate isLoggedIn={!!user} toolName="MVP Studio" icon={Rocket} />;
-  }
-
   const { data: vaultData, isLoading } = useQuery({
     queryKey: ['mvp-vault', user?.workspace_id, search, stageFilter],
     queryFn: async () => {

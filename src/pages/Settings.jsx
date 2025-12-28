@@ -134,50 +134,7 @@ export default function Settings() {
     base44.auth.logout();
   };
 
-  const hasProAccess = user?.membership === 'pro' || user?.membership === 'lifetime';
 
-  const plans = [
-    {
-      name: 'Free',
-      price: '$0',
-      period: 'forever',
-      features: ['Access to public content', 'Community access', 'Basic tools'],
-      current: !hasProAccess,
-      priceId: null
-    },
-    {
-      name: 'Pro',
-      price: '$10',
-      period: '/month',
-      features: ['Full MVP Studio access', 'AI Code Review', 'Unlimited URL scans', 'Dev prompt generation', 'Priority support'],
-      current: user?.membership === 'pro',
-      priceId: 'price_1Sc7R40ksSrvWl45dTGhnnKB',
-      highlight: true
-    },
-    {
-      name: 'Lifetime',
-      price: '$120',
-      period: 'one-time',
-      features: ['Everything in Pro', 'Lifetime access', 'All future features', 'Founding member badge'],
-      current: user?.membership === 'lifetime',
-      priceId: 'price_1Sc7RI0ksSrvWl45nYZeZUPJ'
-    }
-  ];
-
-  const handleSubscribe = async (priceId) => {
-    if (!priceId) return;
-    try {
-      const response = await base44.functions.invoke('createCheckout', {
-        price_id: priceId,
-        user_email: user?.email
-      });
-      if (response.data?.url) {
-        window.location.href = response.data.url;
-      }
-    } catch (error) {
-      toast.error('Failed to start checkout');
-    }
-  };
 
   if (userLoading) {
     return (
@@ -254,12 +211,6 @@ export default function Settings() {
                       <div>
                         <p className="font-medium text-white">{user?.full_name || 'No name set'}</p>
                         <p className="text-sm text-gray-400">{user?.email}</p>
-                        {hasProAccess && (
-                          <span className="inline-flex items-center gap-1 mt-1 text-xs px-2 py-0.5 bg-purple-500/20 text-purple-400 rounded-full border border-purple-500/30">
-                            <Star className="w-3 h-3" />
-                            {user?.membership === 'lifetime' ? 'Lifetime' : 'Pro'} Member
-                          </span>
-                        )}
                       </div>
                     </div>
 
@@ -625,108 +576,7 @@ export default function Settings() {
               </Card>
             </motion.div>
 
-            {/* Subscription Section */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-            >
-              <Card className="bg-[#161b22] border-gray-800 overflow-hidden">
-                <div className="h-1 bg-gradient-to-r from-amber-500 to-orange-500" />
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="p-2 bg-amber-500/20 rounded-lg">
-                      <CreditCard className="w-5 h-5 text-amber-400" />
-                    </div>
-                    <h2 className="text-lg font-semibold text-white">Subscription</h2>
-                  </div>
 
-                  {/* Current Plan Banner */}
-                  <div className="mb-6 p-4 bg-[#0d1117] rounded-xl border border-gray-800">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="text-sm text-gray-400">Current Plan</p>
-                        <p className="text-xl font-bold text-white capitalize">
-                          {user?.membership || 'Free'}
-                        </p>
-                      </div>
-                      {hasProAccess && (
-                        <div className="px-3 py-1.5 bg-green-500/20 text-green-400 rounded-lg text-sm font-medium flex items-center gap-1.5">
-                          <Check className="w-4 h-4" />
-                          Active
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Plans Grid */}
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    {plans.map((plan, idx) => (
-                      <div
-                        key={plan.name}
-                        className={`p-5 rounded-xl border transition-all ${
-                          plan.highlight
-                            ? 'border-purple-500/50 bg-purple-500/5'
-                            : 'border-gray-800 bg-[#0d1117]'
-                        } ${plan.current ? 'ring-2 ring-purple-500' : ''}`}
-                      >
-                        {plan.highlight && (
-                          <span className="text-xs px-2 py-0.5 bg-purple-500 text-white rounded-full mb-3 inline-block">
-                            Popular
-                          </span>
-                        )}
-                        <h3 className="text-lg font-semibold text-white">{plan.name}</h3>
-                        <div className="flex items-baseline gap-1 mt-2 mb-4">
-                          <span className="text-3xl font-bold text-white">{plan.price}</span>
-                          <span className="text-gray-400 text-sm">{plan.period}</span>
-                        </div>
-                        <ul className="space-y-2 mb-5">
-                          {plan.features.map((feature, fIdx) => (
-                            <li key={fIdx} className="text-sm text-gray-300 flex items-start gap-2">
-                              <Check className="w-4 h-4 text-green-400 mt-0.5 flex-shrink-0" />
-                              {feature}
-                            </li>
-                          ))}
-                        </ul>
-                        {plan.current ? (
-                          <Button
-                            disabled
-                            className="w-full bg-gray-700 text-gray-300 cursor-not-allowed"
-                          >
-                            Current Plan
-                          </Button>
-                        ) : plan.priceId ? (
-                          <Button
-                            onClick={() => handleSubscribe(plan.priceId)}
-                            className={`w-full ${
-                              plan.highlight
-                                ? 'bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700'
-                                : 'bg-gray-700 hover:bg-gray-600 text-white'
-                            }`}
-                          >
-                            {hasProAccess && plan.name === 'Lifetime' ? 'Upgrade to Lifetime' : `Get ${plan.name}`}
-                          </Button>
-                        ) : (
-                          <Button
-                            disabled
-                            className="w-full bg-gray-800 text-gray-500 cursor-not-allowed"
-                          >
-                            Free Forever
-                          </Button>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Cancel Subscription Note */}
-                  {user?.membership === 'pro' && (
-                    <p className="text-xs text-gray-500 mt-4 text-center">
-                      To cancel your subscription, please contact support at support@kodebase.us
-                    </p>
-                  )}
-                </CardContent>
-              </Card>
-            </motion.div>
           </div>
         </div>
       </div>
