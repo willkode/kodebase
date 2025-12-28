@@ -59,6 +59,7 @@ export default function AdminEvents() {
     mutationFn: (data) => base44.entities.Event.create(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['events'] });
+      queryClient.invalidateQueries({ queryKey: ['nextUpcomingEvent'] });
       closeModal();
     }
   });
@@ -67,13 +68,17 @@ export default function AdminEvents() {
     mutationFn: ({ id, data }) => base44.entities.Event.update(id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['events'] });
+      queryClient.invalidateQueries({ queryKey: ['nextUpcomingEvent'] });
       closeModal();
     }
   });
 
   const deleteMutation = useMutation({
     mutationFn: (id) => base44.entities.Event.delete(id),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['events'] })
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['events'] });
+      queryClient.invalidateQueries({ queryKey: ['nextUpcomingEvent'] });
+    }
   });
 
   const openModal = (event = null) => {
