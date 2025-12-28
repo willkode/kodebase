@@ -31,6 +31,8 @@ export default function MVPWizard() {
   const [showPRDModal, setShowPRDModal] = useState(false);
   const [prdText, setPrdText] = useState('');
   const [parsingPRD, setParsingPRD] = useState(false);
+  const [creationProgress, setCreationProgress] = useState(0);
+  const [creationPhase, setCreationPhase] = useState('');
   
   const [wizardData, setWizardData] = useState({
     projectName: '',
@@ -173,7 +175,14 @@ Extract the following information from the PRD. If something is not mentioned, l
 
   const handleComplete = async () => {
     setCreating(true);
+    setCreationProgress(0);
+    setCreationPhase('Initializing project...');
+    
     try {
+      await new Promise(resolve => setTimeout(resolve, 500));
+      setCreationProgress(10);
+      setCreationPhase('Creating project...');
+      
       const project = await base44.entities.Project.create({
         workspace_id: user.workspace_id,
         name: wizardData.projectName,
@@ -184,6 +193,10 @@ Extract the following information from the PRD. If something is not mentioned, l
         kind: 'mvp',
         stage: 'idea'
       });
+
+      setCreationProgress(20);
+      setCreationPhase('Building MVP map items...');
+      await new Promise(resolve => setTimeout(resolve, 300));
 
       const mvpItems = [];
 
@@ -394,18 +407,33 @@ Extract the following information from the PRD. If something is not mentioned, l
           description: wizardData.mustNots,
           priority: 'must_have',
           order_index: 602
-        });
-      }
+          });
+          }
 
-      await base44.entities.MVPMapItem.bulkCreate(mvpItems);
-      await base44.functions.invoke('generateTasks', { project_id: project.id });
+          setCreationProgress(50);
+          setCreationPhase('Saving MVP items...');
+          await base44.entities.MVPMapItem.bulkCreate(mvpItems);
 
+          setCreationProgress(75);
+          setCreationPhase('Generating tasks from features...');
+          await new Promise(resolve => setTimeout(resolve, 500));
+          await base44.functions.invoke('generateTasks', { project_id: project.id });
+
+          setCreationProgress(95);
+          setCreationPhase('Finalizing...');
+
+      setCreationProgress(100);
+      setCreationPhase('Complete!');
+      await new Promise(resolve => setTimeout(resolve, 500));
+      
       toast.success('MVP created successfully!');
       navigate(createPageUrl('ProjectOverview') + `?id=${project.id}`);
     } catch (error) {
       console.error('Error creating MVP:', error);
       toast.error('Failed to create MVP');
       setCreating(false);
+      setCreationProgress(0);
+      setCreationPhase('');
     }
   };
 
@@ -885,6 +913,48 @@ Core Features:
                 )}
               </Button>
             </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Creation Progress Modal */}
+      <Dialog open={creating} onOpenChange={() => {}}>
+        <DialogContent className="bg-[#0d1117] border-gray-800 text-white sm:max-w-md" hideClose>
+          <DialogHeader>
+            <DialogTitle className="text-xl font-semibold text-white flex items-center gap-3">
+              <div className="p-2 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg animate-pulse">
+                <Sparkles className="w-5 h-5 text-white" />
+              </div>
+              Creating Your MVP
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-6 mt-4">
+            {/* Progress Bar */}
+            <div className="space-y-3">
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-gray-400">Progress</span>
+                <span className="text-white font-semibold">{creationProgress}%</span>
+              </div>
+              <div className="h-3 bg-gray-800 rounded-full overflow-hidden">
+                <div 
+                  className="h-full bg-gradient-to-r from-purple-600 to-pink-600 transition-all duration-500 ease-out rounded-full"
+                  style={{ width: `${creationProgress}%` }}
+                />
+              </div>
+            </div>
+
+            {/* Current Phase */}
+            <div className="p-4 bg-[#161b22] rounded-xl border border-gray-800">
+              <div className="flex items-center gap-3">
+                <Loader2 className="w-5 h-5 text-purple-400 animate-spin flex-shrink-0" />
+                <span className="text-gray-300">{creationPhase}</span>
+              </div>
+            </div>
+
+            {/* Info */}
+            <p className="text-xs text-gray-500 text-center">
+              This may take a few moments. Please don't close this window.
+            </p>
           </div>
         </DialogContent>
       </Dialog>
