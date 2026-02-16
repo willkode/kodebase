@@ -5,8 +5,19 @@ const X_BEARER_TOKEN = Deno.env.get('X_BEARER_TOKEN');
 Deno.serve(async (req) => {
     try {
         const base44 = createClientFromRequest(req);
+        const user = await base44.auth.me();
+
+        // No auth required - tweets are public content
         
-        const { username } = await req.json();
+        const { username, max_results = 10 } = await req.json();
+        
+        // Validate username
+        if (!username || typeof username !== 'string') {
+            return Response.json({ error: 'Valid username is required' }, { status: 400 });
+        }
+        
+        // Validate max_results
+        const limit = Math.min(Math.max(1, parseInt(max_results) || 10), 100);
 
         // Get user ID from username
         const userResponse = await fetch(
@@ -29,7 +40,7 @@ Deno.serve(async (req) => {
 
         // Get user's tweets
         const tweetsResponse = await fetch(
-            `https://api.twitter.com/2/users/${userId}/tweets?max_results=10&tweet.fields=created_at,public_metrics,text&expansions=attachments.media_keys&media.fields=url,preview_image_url`,
+            `https://api.twitter.com/2/users/${userId}/tweets?max_results=${limit}&tweet.fields=created_at,public_metrics,text&expansions=attachments.media_keys&media.fields=url,preview_image_url`,
             {
                 headers: {
                     'Authorization': `Bearer ${X_BEARER_TOKEN}`,

@@ -17,16 +17,27 @@ Deno.serve(async (req) => {
 
         const { email, firstName, lastName, tags } = await req.json();
 
+        // Validate email format
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email || !emailRegex.test(email)) {
+            return Response.json({ error: 'Valid email is required' }, { status: 400 });
+        }
+
+        // Only allow subscribing own email or admin
+        if (email !== user.email && user.role !== 'admin') {
+            return Response.json({ error: 'You can only subscribe your own email' }, { status: 403 });
+        }
+
         const response = await mailchimp.lists.addListMember(
             Deno.env.get("MAILCHIMP_AUDIENCE_ID"),
             {
                 email_address: email,
                 status: "subscribed",
                 merge_fields: {
-                    FNAME: firstName || "",
-                    LNAME: lastName || "",
+                    FNAME: String(firstName || "").slice(0, 50),
+                    LNAME: String(lastName || "").slice(0, 50),
                 },
-                tags: tags || [],
+                tags: Array.isArray(tags) ? tags.slice(0, 10) : [],
             }
         );
 
