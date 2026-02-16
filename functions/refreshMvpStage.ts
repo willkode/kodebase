@@ -34,6 +34,11 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Project not found' }, { status: 404 });
     }
 
+    // Verify user has access to this workspace
+    if (user.workspace_id && project.workspace_id !== user.workspace_id) {
+      return Response.json({ error: 'Unauthorized: You do not have access to this project' }, { status: 403 });
+    }
+
     // Skip if archived - respect manual override
     if (project.stage === 'archived') {
       return Response.json({ 

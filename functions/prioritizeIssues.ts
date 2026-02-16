@@ -15,28 +15,44 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'project_id is required' }, { status: 400 });
     }
 
+    // Limit number of issues to process
+    const maxIssues = 100;
+    
     // Fetch issues to prioritize
     let issues;
     if (issue_ids && issue_ids.length > 0) {
+      if (issue_ids.length > maxIssues) {
+        return Response.json({ error: `Maximum ${maxIssues} issues can be prioritized at once` }, { status: 400 });
+      }
       issues = await base44.entities.CodeReviewIssue.filter({ project_id, id: { $in: issue_ids } });
     } else {
-      issues = await base44.entities.CodeReviewIssue.filter({ project_id, status: { $in: ['open', 'in_progress'] } });
+      issues = await base44.entities.CodeReviewIssue.filter({ project_id, status: { $in: ['open', 'in_progress'] } }, '-created_date', maxIssues);
+    }
+    
+    // Verify user has access to these issues' workspace
+    if (issues.length > 0 && user.workspace_id && issues[0].workspace_id !== user.workspace_id) {
+      return Response.json({ error: 'Unauthorized: You do not have access to these issues' }, { status: 403 });
     }
 
     if (issues.length === 0) {
       return Response.json({ message: 'No issues to prioritize', updated: 0 });
     }
 
-    // Prepare context for AI analysis
+    // Sanitize and prepare context for AI analysis (prevent prompt injection)
+    const sanitizeForPrompt = (text) => {
+      if (!text) return '';
+      return String(text).replace(/[<>{}]/g, '').slice(0, 1000);
+    };
+
     const issuesSummary = issues.map(issue => ({
       id: issue.id,
-      title: issue.title,
+      title: sanitizeForPrompt(issue.title),
       severity: issue.severity,
       category: issue.category,
-      file_path: issue.file_path,
-      description: issue.description,
-      recommendation: issue.recommendation,
-      code_snippet: issue.code_snippet?.substring(0, 500) // Limit snippet size
+      file_path: sanitizeForPrompt(issue.file_path),
+      description: sanitizeForPrompt(issue.description),
+      recommendation: sanitizeForPrompt(issue.recommendation),
+      code_snippet: sanitizeForPrompt(issue.code_snippet)
     }));
 
     // Call AI to analyze and prioritize

@@ -27,6 +27,11 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Project not found' }, { status: 404 });
     }
 
+    // Verify user has access to this project's workspace
+    if (user.workspace_id && project.workspace_id !== user.workspace_id) {
+      return Response.json({ error: 'Unauthorized: You do not have access to this project' }, { status: 403 });
+    }
+
     // 2. Load MVP map items
     const mapItems = await base44.entities.MVPMapItem.filter({ project_id });
     
@@ -144,16 +149,24 @@ Return **only** a JSON object with this shape:
 
     const generatedTasks = aiResponse.tasks || [];
 
+    // Build map of valid map item IDs for validation
+    const validMapItemIds = new Set(mapItems.map(m => m.id));
+
     // Validate and normalize tasks
-    const tasks = generatedTasks.map((t, index) => ({
-      map_item_id: typeof t.map_item_id === 'string' ? t.map_item_id : null,
-      title: String(t.title || '').slice(0, 200),
-      description: String(t.description || '').slice(0, 5000),
-      category: t.category || 'other',
-      priority: t.priority || 'medium',
-      status: 'todo',
-      order_index: typeof t.order_index === 'number' ? t.order_index : index
-    }));
+    const tasks = generatedTasks.map((t, index) => {
+      // Validate map_item_id exists if provided
+      const mapItemId = typeof t.map_item_id === 'string' && validMapItemIds.has(t.map_item_id) ? t.map_item_id : null;
+      
+      return {
+        map_item_id: mapItemId,
+        title: String(t.title || 'Untitled Task').slice(0, 200),
+        description: String(t.description || '').slice(0, 5000),
+        category: ['spec', 'ui', 'logic', 'data', 'integration', 'qa', 'other'].includes(t.category) ? t.category : 'other',
+        priority: ['low', 'medium', 'high'].includes(t.priority) ? t.priority : 'medium',
+        status: 'todo',
+        order_index: typeof t.order_index === 'number' ? t.order_index : index
+      };
+    });
 
     // If preview mode, return tasks without creating
     if (mode === 'preview') {

@@ -15,19 +15,39 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'URL is required' }, { status: 400 });
     }
 
-    // Validate URL format
+    // Validate URL format and block SSRF targets
+    let parsedUrl;
     try {
-      new URL(url);
+      parsedUrl = new URL(url);
+      
+      // Block internal IPs and localhost
+      const hostname = parsedUrl.hostname.toLowerCase();
+      const blockedHosts = ['localhost', '127.0.0.1', '0.0.0.0', '169.254.169.254', '::1'];
+      const blockedRanges = ['10.', '172.16.', '172.17.', '172.18.', '172.19.', '172.20.', '172.21.', '172.22.', '172.23.', '172.24.', '172.25.', '172.26.', '172.27.', '172.28.', '172.29.', '172.30.', '172.31.', '192.168.'];
+      
+      if (blockedHosts.includes(hostname) || blockedRanges.some(range => hostname.startsWith(range))) {
+        return Response.json({ error: 'Invalid URL: internal or private addresses not allowed' }, { status: 400 });
+      }
+      
+      // Only allow http/https
+      if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
+        return Response.json({ error: 'Only HTTP/HTTPS URLs are allowed' }, { status: 400 });
+      }
     } catch {
       return Response.json({ error: 'Invalid URL format' }, { status: 400 });
     }
 
-    // Get project for workspace_id
+    // Get project for workspace_id and verify user access
     const projects = await base44.entities.Project.filter({ id: project_id });
     const project = projects[0];
     
     if (!project) {
       return Response.json({ error: 'Project not found' }, { status: 404 });
+    }
+    
+    // Verify user has access to this workspace
+    if (user.workspace_id && project.workspace_id !== user.workspace_id) {
+      return Response.json({ error: 'Unauthorized: You do not have access to this project' }, { status: 403 });
     }
 
     let reviewRun;
@@ -98,6 +118,18 @@ Focus on actionable, specific issues that a developer can fix.`;
       }
     });
 
+    // Sanitize HTML content to prevent XSS
+    const sanitizeHtml = (text) => {
+      if (!text) return text;
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#x27;')
+        .replace(/\//g, '&#x2F;');
+    };
+
     // Create issues from the analysis
     const createdIssues = [];
     for (const issue of analysisResult.issues || []) {
@@ -106,12 +138,12 @@ Focus on actionable, specific issues that a developer can fix.`;
         project_id: project_id,
         repo_id: 'url_scan',
         review_run_id: reviewRun.id,
-        file_path: issue.file_path || url,
+        file_path: sanitizeHtml(issue.file_path || url),
         severity: ['critical', 'major', 'minor'].includes(issue.severity) ? issue.severity : 'minor',
         category: ['security', 'performance', 'architecture', 'style', 'testing', 'ux', 'other'].includes(issue.category) ? issue.category : 'other',
-        title: issue.title,
-        description: issue.description,
-        recommendation: issue.recommendation,
+        title: sanitizeHtml(String(issue.title || 'Untitled Issue').slice(0, 200)),
+        description: sanitizeHtml(String(issue.description || '').slice(0, 5000)),
+        recommendation: sanitizeHtml(String(issue.recommendation || '').slice(0, 5000)),
         status: 'open'
       });
       createdIssues.push(createdIssue);

@@ -12,15 +12,23 @@ Deno.serve(async (req) => {
         const now = new Date();
         const results = [];
 
-        for (const reminder of reminders) {
-            const eventDate = new Date(reminder.event_date);
-            const timeDiff = eventDate - now;
-            const dayInMs = 24 * 60 * 60 * 1000;
-            const hourInMs = 60 * 60 * 1000;
-            const fiveMinInMs = 5 * 60 * 1000;
+        // Process reminders in parallel with concurrency limit
+        const emailPromises = [];
+        const maxConcurrent = 5;
+        
+        for (let i = 0; i < reminders.length; i += maxConcurrent) {
+            const batch = reminders.slice(i, i + maxConcurrent);
+            const batchPromises = batch.map(async (reminder) => {
+                const eventDate = new Date(reminder.event_date);
+                const timeDiff = eventDate - now;
+                const dayInMs = 24 * 60 * 60 * 1000;
+                const hourInMs = 60 * 60 * 1000;
+                const fiveMinInMs = 5 * 60 * 1000;
 
-            let updated = false;
-            let emailSent = false;
+                let updated = false;
+                let emailSent = false;
+
+                try {
 
             // Day before (22-26 hours before)
             if (!reminder.day_before_sent && timeDiff > 22 * hourInMs && timeDiff < 26 * hourInMs) {
@@ -116,21 +124,30 @@ Deno.serve(async (req) => {
                 emailSent = true;
             }
 
-            // Delete reminders for past events (more than 1 hour old)
-            if (timeDiff < -hourInMs) {
-                await base44.asServiceRole.entities.EventReminder.delete(reminder.id);
-                results.push({ 
-                    action: 'deleted', 
-                    reminder: reminder.id,
-                    reason: 'Event passed'
-                });
-            } else if (emailSent) {
-                results.push({ 
-                    action: 'sent', 
-                    reminder: reminder.id,
-                    email: reminder.user_email
-                });
-            }
+                // Delete reminders for past events (more than 1 hour old)
+                if (timeDiff < -hourInMs) {
+                    await base44.asServiceRole.entities.EventReminder.delete(reminder.id);
+                    return { 
+                        action: 'deleted', 
+                        reminder: reminder.id,
+                        reason: 'Event passed'
+                    };
+                } else if (emailSent) {
+                    return { 
+                        action: 'sent', 
+                        reminder: reminder.id,
+                        email: reminder.user_email
+                    };
+                }
+                return null;
+                } catch (error) {
+                    console.error(`Error processing reminder ${reminder.id}:`, error.message);
+                    return { action: 'error', reminder: reminder.id, error: error.message };
+                }
+            });
+            
+            const batchResults = await Promise.all(batchPromises);
+            results.push(...batchResults.filter(r => r !== null));
         }
 
         return Response.json({ 

@@ -23,20 +23,30 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Repository not found' }, { status: 404 });
     }
 
-    // Fetch repository content from GitHub
+    // Verify user has access to this workspace
+    if (user.workspace_id && repo.workspace_id !== user.workspace_id) {
+      return Response.json({ error: 'Unauthorized: You do not have access to this repository' }, { status: 403 });
+    }
+
+    // Fetch repository content from GitHub with authentication
     let codeContext = '';
+    const githubToken = Deno.env.get('GITHUB_TOKEN'); // Optional: Add to secrets for higher rate limits
     
     if (repo.github_owner && repo.github_repo) {
       try {
+        const headers = {
+          'Accept': 'application/vnd.github.v3+json',
+          'User-Agent': 'Base44-CodeReview'
+        };
+        
+        if (githubToken) {
+          headers['Authorization'] = `token ${githubToken}`;
+        }
+        
         // Fetch the repository's file tree
         const treeResponse = await fetch(
           `https://api.github.com/repos/${repo.github_owner}/${repo.github_repo}/git/trees/main?recursive=1`,
-          {
-            headers: {
-              'Accept': 'application/vnd.github.v3+json',
-              'User-Agent': 'Base44-CodeReview'
-            }
-          }
+          { headers }
         );
         
         if (treeResponse.ok) {
@@ -53,13 +63,17 @@ Deno.serve(async (req) => {
             )
           ).slice(0, 15) || [];
 
-          // Fetch content of key files
-          for (const file of relevantFiles.slice(0, 10)) {
+          // Fetch content of key files with rate limit handling
+          const filePromises = relevantFiles.slice(0, 10).map(async (file) => {
             try {
               const contentResponse = await fetch(
                 `https://api.github.com/repos/${repo.github_owner}/${repo.github_repo}/contents/${file.path}`,
                 {
-                  headers: {
+                  headers: githubToken ? {
+                    'Accept': 'application/vnd.github.v3+json',
+                    'User-Agent': 'Base44-CodeReview',
+                    'Authorization': `token ${githubToken}`
+                  } : {
                     'Accept': 'application/vnd.github.v3+json',
                     'User-Agent': 'Base44-CodeReview'
                   }
@@ -70,13 +84,28 @@ Deno.serve(async (req) => {
                 const contentData = await contentResponse.json();
                 if (contentData.content && contentData.size < 50000) {
                   const decoded = atob(contentData.content);
-                  codeContext += `\n\n--- File: ${file.path} ---\n${decoded.substring(0, 3000)}`;
+                  // Sanitize content to prevent prompt injection
+                  const sanitized = decoded.replace(/[<>{}]/g, '').substring(0, 3000);
+                  return `\n\n--- File: ${file.path} ---\n${sanitized}`;
+                }
+              }
+              
+              // Check for rate limiting
+              if (contentResponse.status === 403) {
+                const rateLimitRemaining = contentResponse.headers.get('X-RateLimit-Remaining');
+                if (rateLimitRemaining === '0') {
+                  throw new Error('GitHub API rate limit exceeded. Please add GITHUB_TOKEN to secrets.');
                 }
               }
             } catch (e) {
               // Skip files that can't be fetched
+              return '';
             }
-          }
+            return '';
+          });
+          
+          const fileContents = await Promise.all(filePromises);
+          codeContext += fileContents.filter(c => c).join('');
 
           // Add file structure
           codeContext += '\n\n--- Project Structure ---\n';

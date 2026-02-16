@@ -12,10 +12,22 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { project_id, repo_url, default_branch = 'main' } = await req.json();
+    const { project_id, repo_url, default_branch = 'main', workspace_id } = await req.json();
     
     if (!project_id || !repo_url) {
       return Response.json({ error: 'project_id and repo_url are required' }, { status: 400 });
+    }
+
+    // Get or use workspace_id
+    const targetWorkspaceId = workspace_id || user.workspace_id;
+    
+    if (!targetWorkspaceId) {
+      return Response.json({ error: 'workspace_id is required and not found in user profile' }, { status: 400 });
+    }
+    
+    // Verify user has access to this workspace
+    if (user.workspace_id && targetWorkspaceId !== user.workspace_id) {
+      return Response.json({ error: 'Unauthorized: You do not have access to this workspace' }, { status: 403 });
     }
 
     // Parse GitHub URL
@@ -38,7 +50,7 @@ Deno.serve(async (req) => {
 
     // Create repo record
     const repo = await base44.asServiceRole.entities.CodeRepo.create({
-      workspace_id: user.workspace_id,
+      workspace_id: targetWorkspaceId,
       project_id,
       provider,
       repo_url,
