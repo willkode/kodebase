@@ -19,9 +19,9 @@ export default function PromptAnalyzer() {
 
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 bg-red-600/20 border border-red-500/30 rounded-full px-4 py-2 text-sm text-red-300 mb-6">
+            <div className="inline-flex items-center gap-2 bg-green-600/20 border border-green-500/30 rounded-full px-4 py-2 text-sm text-green-300 mb-6">
               <BarChart3 className="w-4 h-4" />
-              Pro Tool
+              Free Tool
             </div>
 
             <div className="text-6xl mb-6">📊</div>
@@ -92,14 +92,10 @@ export default function PromptAnalyzer() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-gradient-to-br from-red-900/20 to-rose-900/20">
+      <section className="py-20 bg-gradient-to-br from-green-900/20 to-emerald-900/20">
         <div className="container mx-auto px-6 text-center">
-          <h2 className="text-4xl font-bold text-white mb-4">Write Better Prompts Today</h2>
-          <p className="text-gray-400 text-lg mb-8">Get full access with a Pro membership</p>
-          <Button className="bg-red-600 hover:bg-red-700 text-white px-8 py-6 text-lg font-semibold">
-            Start Pro - $5/mo
-            <ArrowRight className="w-5 h-5 ml-2" />
-          </Button>
+          <h2 className="text-4xl font-bold text-white mb-4">100% Free Prompt Analyzer</h2>
+          <p className="text-gray-400 text-lg mb-8">Analyze unlimited prompts completely free - no subscription required</p>
         </div>
       </section>
     </div>
