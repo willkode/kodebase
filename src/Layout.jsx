@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
 import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from './utils';
@@ -10,7 +10,14 @@ import { useQuery } from "@tanstack/react-query";
 const navLinks = [
   { name: 'Home', page: 'Home' },
   { name: 'Videos', page: 'Videos' },
-  { name: 'Resources', page: 'Resources' },
+  { 
+    name: 'Resources', 
+    page: 'Resources',
+    dropdown: [
+      { name: 'Blog & Guides', page: 'Resources' },
+      { name: 'API Library', page: 'APILibrary' }
+    ]
+  },
   { name: 'Tools', page: 'Tools' },
   { name: 'Community', page: 'Community' },
   { name: 'About', page: 'About' },
@@ -20,6 +27,8 @@ const navLinks = [
 export default function Layout({ children }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null);
+  const dropdownRef = useRef(null);
   
   const { data: user } = useQuery({
     queryKey: ['user'],
@@ -42,6 +51,17 @@ export default function Layout({ children }) {
     }
   }, [location?.pathname]);
 
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setOpenDropdown(null);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
   return (
     <HelmetProvider>
     <div className="min-h-screen bg-[#0a0e17] text-white">
@@ -59,16 +79,43 @@ export default function Layout({ children }) {
             </Link>
 
             {/* Desktop Nav */}
-            <div className="hidden lg:flex items-center gap-8">
+            <div className="hidden lg:flex items-center gap-8" ref={dropdownRef}>
               {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={createPageUrl(link.page)}
-                  className={`${link.highlight ? 'text-red-500 hover:text-red-400' : 'text-gray-300 hover:text-white'} transition-colors text-sm font-medium relative group`}
-                >
-                  {link.name}
-                  <span className={`absolute -bottom-1 left-0 w-0 h-0.5 ${link.highlight ? 'bg-red-400' : 'bg-red-500'} transition-all group-hover:w-full`}></span>
-                </Link>
+                link.dropdown ? (
+                  <div key={link.name} className="relative">
+                    <button
+                      onClick={() => setOpenDropdown(openDropdown === link.name ? null : link.name)}
+                      className="text-gray-300 hover:text-white transition-colors text-sm font-medium flex items-center gap-1 group"
+                    >
+                      {link.name}
+                      <ChevronDown className={`w-4 h-4 transition-transform ${openDropdown === link.name ? 'rotate-180' : ''}`} />
+                      <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-red-500 transition-all group-hover:w-full"></span>
+                    </button>
+                    {openDropdown === link.name && (
+                      <div className="absolute top-full left-0 mt-2 w-48 bg-[#1a2332] border border-gray-700 rounded-lg shadow-xl py-2 z-50">
+                        {link.dropdown.map((item) => (
+                          <Link
+                            key={item.name}
+                            to={createPageUrl(item.page)}
+                            onClick={() => setOpenDropdown(null)}
+                            className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/5 transition-colors"
+                          >
+                            {item.name}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <Link
+                    key={link.name}
+                    to={createPageUrl(link.page)}
+                    className={`${link.highlight ? 'text-red-500 hover:text-red-400' : 'text-gray-300 hover:text-white'} transition-colors text-sm font-medium relative group`}
+                  >
+                    {link.name}
+                    <span className={`absolute -bottom-1 left-0 w-0 h-0.5 ${link.highlight ? 'bg-red-400' : 'bg-red-500'} transition-all group-hover:w-full`}></span>
+                  </Link>
+                )
               ))}
             </div>
 
@@ -160,14 +207,30 @@ export default function Layout({ children }) {
           <div className="lg:hidden bg-[#0a0e17] border-t border-gray-800/50">
             <div className="container mx-auto px-6 py-4 space-y-3">
               {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={createPageUrl(link.page)}
-                  className="block py-2 text-gray-300 hover:text-white transition-colors font-medium"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {link.name}
-                </Link>
+                link.dropdown ? (
+                  <div key={link.name}>
+                    <div className="py-2 text-gray-300 font-medium">{link.name}</div>
+                    {link.dropdown.map((item) => (
+                      <Link
+                        key={item.name}
+                        to={createPageUrl(item.page)}
+                        className="block py-2 pl-4 text-gray-400 hover:text-white transition-colors"
+                        onClick={() => setMobileMenuOpen(false)}
+                      >
+                        {item.name}
+                      </Link>
+                    ))}
+                  </div>
+                ) : (
+                  <Link
+                    key={link.name}
+                    to={createPageUrl(link.page)}
+                    className="block py-2 text-gray-300 hover:text-white transition-colors font-medium"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {link.name}
+                  </Link>
+                )
               ))}
               <div className="pt-4 border-t border-gray-800">
                     {isLoggedIn ? (
