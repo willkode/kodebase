@@ -10,15 +10,17 @@ import { useQuery } from "@tanstack/react-query";
 const navLinks = [
   { name: 'Home', page: 'Home' },
   { name: 'Videos', page: 'Videos' },
+  { name: 'Resources', page: 'Resources' },
   { 
-    name: 'Resources', 
-    page: 'Resources',
+    name: 'Tools', 
+    page: 'Tools',
     dropdown: [
-      { name: 'Blog & Guides', page: 'Resources' },
-      { name: 'API Library', page: 'APILibrary' }
+      { name: 'API Library', page: 'APILibrary' },
+      { name: 'Code Review', page: 'CodeReview' },
+      { name: 'Prompt Analyzer', page: 'PromptAnalyzer' },
+      { name: 'Prompt Engine', page: 'PromptEngine' }
     ]
   },
-  { name: 'Tools', page: 'Tools' },
   { name: 'Community', page: 'Community' },
   { name: 'About', page: 'About' },
   { name: 'Hire Me', page: 'HireMe', highlight: true },
