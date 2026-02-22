@@ -16,7 +16,9 @@ import {
   Play,
   Shield,
   BarChart3,
-  Layers
+  Layers,
+  BookOpen,
+  Wand2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
@@ -38,9 +40,10 @@ const tools = [
       "Dev prompt studio with templates",
       "GitHub code review integration"
     ],
+    isFree: false
   },
   {
-    name: "Code Quality Reviewer",
+    name: "Code Review",
     tagline: "Find bugs before users do",
     description: "Connect your GitHub repo and get instant AI-powered code reviews. Security, performance, architecture — all analyzed in seconds.",
     icon: Bug,
@@ -55,6 +58,61 @@ const tools = [
       "Architecture recommendations",
       "One-click AI fix prompts"
     ],
+    isFree: true
+  },
+  {
+    name: "API Library",
+    tagline: "100+ ready-to-use prompts",
+    description: "Copy-paste API integration prompts for Stripe, email, auth, and more. Stop writing from scratch — start with battle-tested templates.",
+    icon: BookOpen,
+    gradient: "from-cyan-500 to-blue-500",
+    bgGradient: "from-cyan-600/20 to-blue-600/20",
+    borderColor: "border-cyan-500/30",
+    link: createPageUrl("APILibraryLP"),
+    appLink: createPageUrl("APILibrary"),
+    features: [
+      "100+ API integration prompts",
+      "Stripe, Auth, Email templates",
+      "Copy-paste ready code",
+      "Regularly updated library"
+    ],
+    isFree: true
+  },
+  {
+    name: "Prompt Analyzer",
+    tagline: "Score and improve your prompts",
+    description: "Get instant quality scores and actionable suggestions to make your AI conversations more effective and get better results.",
+    icon: BarChart3,
+    gradient: "from-green-500 to-emerald-500",
+    bgGradient: "from-green-600/20 to-emerald-600/20",
+    borderColor: "border-green-500/30",
+    link: createPageUrl("PromptAnalyzerLP"),
+    appLink: createPageUrl("PromptAnalyzer"),
+    features: [
+      "Instant quality scoring",
+      "Detailed improvement suggestions",
+      "Best practice guidance",
+      "Context optimization tips"
+    ],
+    isFree: true
+  },
+  {
+    name: "Prompt Engine",
+    tagline: "Generate perfect dev prompts",
+    description: "Describe what you're building and get context-rich prompts optimized for ChatGPT, Claude, or any AI coding assistant.",
+    icon: Wand2,
+    gradient: "from-violet-500 to-purple-500",
+    bgGradient: "from-violet-600/20 to-purple-600/20",
+    borderColor: "border-violet-500/30",
+    link: createPageUrl("PromptGeneratorLP"),
+    appLink: createPageUrl("PromptEngine"),
+    features: [
+      "Context-aware prompt generation",
+      "Optimized for all AI models",
+      "Task-specific templates",
+      "Smart variable substitution"
+    ],
+    isFree: true
   }
 ];
 
@@ -67,10 +125,10 @@ const workflow = [
 ];
 
 const stats = [
-  { value: "10x", label: "Faster planning" },
-  { value: "< 60s", label: "Code review time" },
-  { value: "50+", label: "Issue categories" },
-  { value: "1-click", label: "Fix prompts" }
+  { value: "5", label: "AI tools" },
+  { value: "4", label: "Completely free" },
+  { value: "100+", label: "API prompts" },
+  { value: "< 60s", label: "Code reviews" }
 ];
 
 export default function Tools() {
@@ -156,11 +214,15 @@ export default function Tools() {
               Your complete AI toolkit
             </h2>
             <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-              Two powerful tools designed to work together, helping you go from idea to shipped product.
+              Five powerful tools designed to work together, helping you go from idea to shipped product.
             </p>
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-600/20 border border-green-500/30 rounded-full text-sm mt-4">
+              <CheckCircle2 className="w-4 h-4 text-green-400" />
+              <span className="text-green-300">4 Tools Completely Free</span>
+            </div>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-6 max-w-7xl mx-auto">
             {tools.map((tool, idx) => (
               <motion.div
                 key={tool.name}
@@ -169,42 +231,51 @@ export default function Tools() {
                 transition={{ delay: idx * 0.1 }}
                 viewport={{ once: true }}
               >
-                <div className={`group relative bg-[#161b22] border ${tool.borderColor} rounded-2xl overflow-hidden hover:border-opacity-100 transition-all duration-300`}>
-                  {/* Header */}
-                  <div className={`p-8 bg-gradient-to-br ${tool.bgGradient}`}>
-                    <div className="flex items-center gap-4 mb-4">
-                      <div className={`p-3 rounded-xl bg-gradient-to-br ${tool.gradient}`}>
-                        <tool.icon className="w-7 h-7 text-white" />
-                      </div>
-                      <div>
-                        <h3 className="text-2xl font-bold text-white">{tool.name}</h3>
-                        <p className="text-sm text-gray-300">{tool.tagline}</p>
+                <div className={`group relative bg-[#161b22] border ${tool.borderColor} rounded-2xl overflow-hidden hover:border-opacity-100 transition-all duration-300 h-full`}>
+                  {/* Free Badge */}
+                  {tool.isFree && (
+                    <div className="absolute top-4 right-4 z-10">
+                      <div className="px-3 py-1 bg-green-600/90 backdrop-blur-sm rounded-full text-xs font-bold text-white">
+                        FREE
                       </div>
                     </div>
-                    <p className="text-gray-200 leading-relaxed">{tool.description}</p>
+                  )}
+                  
+                  {/* Header */}
+                  <div className={`p-6 bg-gradient-to-br ${tool.bgGradient}`}>
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className={`p-2.5 rounded-xl bg-gradient-to-br ${tool.gradient}`}>
+                        <tool.icon className="w-6 h-6 text-white" />
+                      </div>
+                      <div>
+                        <h3 className="text-xl font-bold text-white">{tool.name}</h3>
+                        <p className="text-xs text-gray-300">{tool.tagline}</p>
+                      </div>
+                    </div>
+                    <p className="text-sm text-gray-200 leading-relaxed">{tool.description}</p>
                   </div>
                   
                   {/* Features */}
-                  <div className="p-8">
-                    <ul className="space-y-3 mb-6">
+                  <div className="p-6 flex flex-col flex-1">
+                    <ul className="space-y-2 mb-6 flex-1">
                       {tool.features.map((feature, i) => (
-                        <li key={i} className="flex items-center gap-3 text-gray-300">
-                          <CheckCircle2 className="w-5 h-5 text-green-400 flex-shrink-0" />
+                        <li key={i} className="flex items-center gap-2 text-sm text-gray-300">
+                          <CheckCircle2 className="w-4 h-4 text-green-400 flex-shrink-0" />
                           <span>{feature}</span>
                         </li>
                       ))}
                     </ul>
                     
-                    <div className="flex gap-3">
+                    <div className="flex gap-2">
                       <Link to={tool.link} className="flex-1">
-                        <Button className="w-full bg-transparent border border-white text-white hover:bg-white/10 py-6 rounded-xl">
+                        <Button className="w-full bg-transparent border border-white text-white hover:bg-white/10 py-3 rounded-xl text-sm">
                           Learn More
                           <ArrowRight className="w-4 h-4 ml-2" />
                         </Button>
                       </Link>
                       {tool.appLink && (
                         <Link to={tool.appLink} className="flex-1">
-                          <Button className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white py-6 rounded-xl">
+                          <Button className={`w-full bg-gradient-to-r ${tool.gradient} hover:opacity-90 text-white py-3 rounded-xl text-sm`}>
                             Open Tool
                             <Zap className="w-4 h-4 ml-2" />
                           </Button>
