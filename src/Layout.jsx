@@ -18,8 +18,7 @@ const navLinks = [
       { name: 'API Library', page: 'APILibrary' },
       { name: 'Code Review', page: 'CodeReview' },
       { name: 'Prompt Analyzer', page: 'PromptAnalyzer' },
-      { name: 'Prompt Engine', page: 'PromptEngine' },
-      { name: 'Idea Validator', page: 'IdeaValidator' }
+      { name: 'Prompt Engine', page: 'PromptEngine' }
     ]
   },
   { name: 'Community', page: 'Community' },

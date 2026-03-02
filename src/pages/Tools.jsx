@@ -18,8 +18,7 @@ import {
   BarChart3,
   Layers,
   BookOpen,
-  Wand2,
-  Lightbulb
+  Wand2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
@@ -114,24 +113,6 @@ const tools = [
       "Smart variable substitution"
     ],
     isFree: true
-  },
-  {
-    name: "Idea Validator",
-    tagline: "Validate before you build",
-    description: "Run your app ideas through a 5-step AI validation pipeline. Get reality checks, risk analysis, MVP scope, and a final go/no-go verdict.",
-    icon: Lightbulb,
-    gradient: "from-yellow-500 to-orange-500",
-    bgGradient: "from-yellow-600/20 to-orange-600/20",
-    borderColor: "border-yellow-500/30",
-    link: createPageUrl("IdeaValidator"),
-    appLink: createPageUrl("IdeaValidator"),
-    features: [
-      "5-step validation pipeline",
-      "Reality check with market signals",
-      "Risk & assumption analysis",
-      "MVP scope & experiments"
-    ],
-    isFree: true
   }
 ];
 
@@ -144,8 +125,8 @@ const workflow = [
 ];
 
 const stats = [
-  { value: "6", label: "AI tools" },
-  { value: "5", label: "Completely free" },
+  { value: "5", label: "AI tools" },
+  { value: "4", label: "Completely free" },
   { value: "100+", label: "API prompts" },
   { value: "< 60s", label: "Code reviews" }
 ];
@@ -233,11 +214,11 @@ export default function Tools() {
               Your complete AI toolkit
             </h2>
             <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-              Six powerful tools designed to work together, helping you go from idea to shipped product.
+              Five powerful tools designed to work together, helping you go from idea to shipped product.
             </p>
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-600/20 border border-green-500/30 rounded-full text-sm mt-4">
               <CheckCircle2 className="w-4 h-4 text-green-400" />
-              <span className="text-green-300">5 Tools Completely Free</span>
+              <span className="text-green-300">4 Tools Completely Free</span>
             </div>
           </div>
 
