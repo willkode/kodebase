@@ -103,6 +103,11 @@ export default function LiveCountdown() {
     </div>
   );
 
+  // Hide section if no upcoming event
+  if (!nextEvent) {
+    return null;
+  }
+
   return (
     <section className="bg-[#0f1923] py-8">
       <div className="container mx-auto px-6">
