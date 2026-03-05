@@ -23,6 +23,7 @@ const navLinks = [
   },
   { name: 'Community', page: 'Community' },
   { name: 'About', page: 'About' },
+  { name: 'Base44 ER', page: 'Base44er', highlight: true },
   { name: 'Hire Me', page: 'HireMe', highlight: true },
 ];
 
