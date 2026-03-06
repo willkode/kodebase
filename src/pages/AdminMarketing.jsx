@@ -1,0 +1,253 @@
+import React, { useState } from "react";
+import { base44 } from "@/api/base44Client";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { FileText, Video, Calendar, Zap, AlertTriangle, CheckCircle2, Filter, RefreshCw, MessageSquare } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import ContentReviewCard from "@/components/admin/ContentReviewCard";
+import ContentEditModal from "@/components/admin/ContentEditModal";
+import toast from "react-hot-toast";
+
+const contentTypes = [
+  { key: "blog", label: "Blog Posts", icon: FileText, entity: "BlogPost", color: "text-blue-400" },
+  { key: "video", label: "Videos", icon: Video, entity: "Video", color: "text-red-400" },
+  { key: "event", label: "Events", icon: Calendar, entity: "Event", color: "text-purple-400" },
+  { key: "api_prompt", label: "API Prompts", icon: Zap, entity: "APIPrompt", color: "text-yellow-400" },
+];
+
+export default function AdminMarketing() {
+  const [activeTab, setActiveTab] = useState("blog");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [editItem, setEditItem] = useState(null);
+  const [editType, setEditType] = useState(null);
+  const queryClient = useQueryClient();
+
+  const { data: blogs = [], isLoading: blogsLoading } = useQuery({
+    queryKey: ["admin-blogs"],
+    queryFn: () => base44.entities.BlogPost.list("-created_date", 100),
+  });
+
+  const { data: videos = [], isLoading: videosLoading } = useQuery({
+    queryKey: ["admin-videos"],
+    queryFn: () => base44.entities.Video.list("-created_date", 100),
+  });
+
+  const { data: events = [], isLoading: eventsLoading } = useQuery({
+    queryKey: ["admin-events"],
+    queryFn: () => base44.entities.Event.list("-created_date", 100),
+  });
+
+  const { data: prompts = [], isLoading: promptsLoading } = useQuery({
+    queryKey: ["admin-prompts"],
+    queryFn: () => base44.entities.APIPrompt.list("-created_date", 100),
+  });
+
+  const getItems = () => {
+    const map = { blog: blogs, video: videos, event: events, api_prompt: prompts };
+    let items = map[activeTab] || [];
+    if (statusFilter !== "all") {
+      items = items.filter((i) => i.status === statusFilter);
+    }
+    return items;
+  };
+
+  const getEntity = () => contentTypes.find((c) => c.key === activeTab)?.entity;
+
+  const getStats = () => {
+    const all = { blog: blogs, video: videos, event: events, api_prompt: prompts };
+    let drafts = 0;
+    let issues = 0;
+    Object.values(all).forEach((list) => {
+      list.forEach((item) => {
+        if (item.status === "draft") drafts++;
+        if ((item.cover_image === undefined || item.cover_image === "") && item.youtube_url) issues++;
+        if ((item.featured_image === undefined || item.featured_image === "") && item.content) issues++;
+        if (item.tags?.length === 0 || !item.tags) issues++;
+      });
+    });
+    const staleEvents = events.filter(
+      (e) => e.status === "upcoming" && e.date && new Date(e.date) < new Date()
+    ).length;
+    return { drafts, issues, staleEvents, total: blogs.length + videos.length + events.length + prompts.length };
+  };
+
+  const handleApprove = async (item) => {
+    const entity = getEntity();
+    await base44.entities[entity].update(item.id, { status: "published" });
+    toast.success("Published!");
+    queryClient.invalidateQueries(["admin-" + activeTab + "s"]);
+    queryClient.invalidateQueries(["admin-" + activeTab]);
+  };
+
+  const handleReject = async (item) => {
+    const entity = getEntity();
+    await base44.entities[entity].update(item.id, { status: "draft" });
+    toast.success("Moved back to draft");
+    queryClient.invalidateQueries(["admin-" + activeTab + "s"]);
+    queryClient.invalidateQueries(["admin-" + activeTab]);
+  };
+
+  const handleDelete = async (item) => {
+    if (!confirm("Delete this item? This cannot be undone.")) return;
+    const entity = getEntity();
+    await base44.entities[entity].delete(item.id);
+    toast.success("Deleted");
+    queryClient.invalidateQueries(["admin-" + activeTab + "s"]);
+    queryClient.invalidateQueries(["admin-" + activeTab]);
+  };
+
+  const handleEdit = (item) => {
+    setEditItem(item);
+    setEditType(activeTab);
+  };
+
+  const handleSaveEdit = async (data) => {
+    const entity = getEntity();
+    const { id, created_date, updated_date, created_by, ...cleanData } = data;
+    await base44.entities[entity].update(editItem.id, cleanData);
+    toast.success("Updated!");
+    setEditItem(null);
+    queryClient.invalidateQueries(["admin-" + activeTab + "s"]);
+    queryClient.invalidateQueries(["admin-" + activeTab]);
+  };
+
+  const handleFixStaleEvents = async () => {
+    const stale = events.filter(
+      (e) => e.status === "upcoming" && e.date && new Date(e.date) < new Date()
+    );
+    if (stale.length === 0) {
+      toast("No stale events found");
+      return;
+    }
+    for (const e of stale) {
+      await base44.entities.Event.update(e.id, { status: "completed" });
+    }
+    toast.success(`Fixed ${stale.length} stale event(s)`);
+    queryClient.invalidateQueries(["admin-events"]);
+  };
+
+  const stats = getStats();
+  const items = getItems();
+  const isLoading = blogsLoading || videosLoading || eventsLoading || promptsLoading;
+
+  return (
+    <div className="min-h-screen bg-[#0a0e17] text-white py-12">
+      <div className="container mx-auto px-6">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+          <div>
+            <h1 className="text-3xl font-bold text-white">Marketing Hub</h1>
+            <p className="text-gray-400 mt-1">Review, approve, and manage all content from Mr Kode and your team.</p>
+          </div>
+          <div className="flex items-center gap-3">
+            <Button
+              onClick={handleFixStaleEvents}
+              variant="outline"
+              className="border-gray-700 text-gray-300 hover:bg-white/5 bg-transparent gap-2"
+            >
+              <RefreshCw className="w-4 h-4" />
+              Fix Stale Events
+            </Button>
+          </div>
+        </div>
+
+        {/* Stats */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          <div className="bg-[#161b22] border border-gray-800 rounded-xl p-4">
+            <div className="text-3xl font-bold text-white">{stats.total}</div>
+            <div className="text-sm text-gray-400">Total Content</div>
+          </div>
+          <div className="bg-[#161b22] border border-yellow-800/50 rounded-xl p-4">
+            <div className="text-3xl font-bold text-yellow-400">{stats.drafts}</div>
+            <div className="text-sm text-gray-400">Pending Review</div>
+          </div>
+          <div className="bg-[#161b22] border border-orange-800/50 rounded-xl p-4">
+            <div className="text-3xl font-bold text-orange-400">{stats.issues}</div>
+            <div className="text-sm text-gray-400">Data Issues</div>
+          </div>
+          <div className="bg-[#161b22] border border-red-800/50 rounded-xl p-4">
+            <div className="text-3xl font-bold text-red-400">{stats.staleEvents}</div>
+            <div className="text-sm text-gray-400">Stale Events</div>
+          </div>
+        </div>
+
+        {/* Content Tabs */}
+        <Tabs value={activeTab} onValueChange={setActiveTab}>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+            <TabsList className="bg-[#161b22] border border-gray-800 p-1">
+              {contentTypes.map((ct) => (
+                <TabsTrigger
+                  key={ct.key}
+                  value={ct.key}
+                  className="data-[state=active]:bg-red-600 data-[state=active]:text-white text-gray-400 gap-2"
+                >
+                  <ct.icon className="w-4 h-4" />
+                  <span className="hidden sm:inline">{ct.label}</span>
+                </TabsTrigger>
+              ))}
+            </TabsList>
+
+            <Select value={statusFilter} onValueChange={setStatusFilter}>
+              <SelectTrigger className="w-40 bg-[#161b22] border-gray-800 text-white">
+                <Filter className="w-4 h-4 mr-2 text-gray-400" />
+                <SelectValue placeholder="All Statuses" />
+              </SelectTrigger>
+              <SelectContent className="bg-[#161b22] border-gray-700">
+                <SelectItem value="all" className="text-white">All Statuses</SelectItem>
+                <SelectItem value="draft" className="text-white">Draft</SelectItem>
+                <SelectItem value="published" className="text-white">Published</SelectItem>
+                {activeTab === "event" && (
+                  <>
+                    <SelectItem value="upcoming" className="text-white">Upcoming</SelectItem>
+                    <SelectItem value="completed" className="text-white">Completed</SelectItem>
+                    <SelectItem value="cancelled" className="text-white">Cancelled</SelectItem>
+                  </>
+                )}
+              </SelectContent>
+            </Select>
+          </div>
+
+          {isLoading ? (
+            <div className="flex items-center justify-center py-20">
+              <div className="w-8 h-8 border-2 border-red-500 border-t-transparent rounded-full animate-spin" />
+            </div>
+          ) : items.length === 0 ? (
+            <div className="text-center py-20 bg-[#161b22] border border-gray-800 rounded-xl">
+              <MessageSquare className="w-12 h-12 text-gray-600 mx-auto mb-4" />
+              <h3 className="text-lg font-semibold text-white mb-2">No content found</h3>
+              <p className="text-gray-400 text-sm">
+                {statusFilter !== "all"
+                  ? "Try changing the status filter."
+                  : "Ask Mr Kode to create some content for you!"}
+              </p>
+            </div>
+          ) : (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              {items.map((item) => (
+                <ContentReviewCard
+                  key={item.id}
+                  item={item}
+                  type={activeTab}
+                  onApprove={handleApprove}
+                  onReject={handleReject}
+                  onDelete={handleDelete}
+                  onEdit={handleEdit}
+                />
+              ))}
+            </div>
+          )}
+        </Tabs>
+      </div>
+
+      {/* Edit Modal */}
+      <ContentEditModal
+        isOpen={!!editItem}
+        onClose={() => setEditItem(null)}
+        item={editItem}
+        type={editType}
+        onSave={handleSaveEdit}
+      />
+    </div>
+  );
+}

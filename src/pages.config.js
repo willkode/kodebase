@@ -55,6 +55,7 @@ import AdminBlogPosts from './pages/AdminBlogPosts';
 import AdminEvents from './pages/AdminEvents';
 import AdminSEO from './pages/AdminSEO';
 import AdminVideos from './pages/AdminVideos';
+import Base44er from './pages/Base44er';
 import CodeQualityReviewerLP from './pages/CodeQualityReviewerLP';
 import CodeReview from './pages/CodeReview';
 import Community from './pages/Community';
@@ -98,7 +99,7 @@ import howToCreateYourFirstMvpRoadmap from './pages/how-to-create-your-first-mvp
 import theCompleteGuideToChoosingYourMvpTechStack from './pages/the-complete-guide-to-choosing-your-mvp-tech-stack';
 import theUltimateGuideForBeginningYourVibeCodingJourney from './pages/the-ultimate-guide-for-beginning-your-vibe-coding-journey';
 import theVibeCodingMindsetBuildFastDontOverthink from './pages/the-vibe-coding-mindset-build-fast-dont-overthink';
-import Base44er from './pages/Base44er';
+import AdminMarketing from './pages/AdminMarketing';
 import __Layout from './Layout.jsx';
 
 
@@ -111,6 +112,7 @@ export const PAGES = {
     "AdminEvents": AdminEvents,
     "AdminSEO": AdminSEO,
     "AdminVideos": AdminVideos,
+    "Base44er": Base44er,
     "CodeQualityReviewerLP": CodeQualityReviewerLP,
     "CodeReview": CodeReview,
     "Community": Community,
@@ -154,7 +156,7 @@ export const PAGES = {
     "the-complete-guide-to-choosing-your-mvp-tech-stack": theCompleteGuideToChoosingYourMvpTechStack,
     "the-ultimate-guide-for-beginning-your-vibe-coding-journey": theUltimateGuideForBeginningYourVibeCodingJourney,
     "the-vibe-coding-mindset-build-fast-dont-overthink": theVibeCodingMindsetBuildFastDontOverthink,
-    "Base44er": Base44er,
+    "AdminMarketing": AdminMarketing,
 }
 
 export const pagesConfig = {
