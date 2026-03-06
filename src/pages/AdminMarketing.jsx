@@ -217,6 +217,17 @@ export default function AdminMarketing() {
               ))}
             </TabsList>
 
+            <div className="flex items-center gap-3">
+              {activeTab === "api_prompt" && (
+                <Button
+                  onClick={handleApproveAllPrompts}
+                  disabled={approvingAll}
+                  className="bg-green-600 hover:bg-green-700 text-white gap-2"
+                >
+                  {approvingAll ? <RefreshCw className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
+                  {approvingAll ? "Approving..." : "Approve All"}
+                </Button>
+              )}
             <Select value={statusFilter} onValueChange={setStatusFilter}>
               <SelectTrigger className="w-40 bg-[#161b22] border-gray-800 text-white">
                 <Filter className="w-4 h-4 mr-2 text-gray-400" />
@@ -235,6 +246,7 @@ export default function AdminMarketing() {
                 )}
               </SelectContent>
             </Select>
+            </div>
           </div>
 
           {isLoading ? (
