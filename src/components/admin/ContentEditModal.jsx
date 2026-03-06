@@ -80,7 +80,7 @@ export default function ContentEditModal({ isOpen, onClose, item, type, onSave }
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="bg-[#0d1117] border-gray-800 text-white sm:max-w-lg max-h-[80vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-white">Edit {type === "api_prompt" ? "API Prompt" : type.charAt(0).toUpperCase() + type.slice(1)}</DialogTitle>
+          <DialogTitle className="text-white">Edit {type === "api_prompt" ? "API Prompt" : (type || "").charAt(0).toUpperCase() + (type || "").slice(1)}</DialogTitle>
         </DialogHeader>
         <div className="space-y-4 mt-4">
           {fields.map((field) => (
