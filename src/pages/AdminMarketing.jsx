@@ -7,6 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import ContentReviewCard from "@/components/admin/ContentReviewCard";
 import ContentEditModal from "@/components/admin/ContentEditModal";
+import ApproveAllProgressModal from "@/components/admin/ApproveAllProgressModal";
 import toast from "react-hot-toast";
 
 const contentTypes = [
@@ -113,30 +114,67 @@ export default function AdminMarketing() {
   };
 
   const [approvingAll, setApprovingAll] = useState(false);
+  const [approveProgress, setApproveProgress] = useState(null);
+  const [showApproveModal, setShowApproveModal] = useState(false);
 
   const handleApproveAllPrompts = async () => {
+    setShowApproveModal(true);
+
     const drafts = prompts.filter((p) => p.status === "draft");
     if (drafts.length === 0) {
-      toast("No draft prompts to approve");
-      return;
-    }
-    
-    // Validate all drafts have required fields
-    const incomplete = drafts.filter(
-      (p) => !p.title || !p.description || !p.category
-    );
-    if (incomplete.length > 0) {
-      toast.error(`${incomplete.length} prompt(s) missing required fields (title, description, or category). Fix them first.`);
+      setApproveProgress({ total: 0, processed: 0, results: [], status: "no_drafts", skippedCount: 0 });
       return;
     }
 
-    setApprovingAll(true);
-    let count = 0;
-    for (const p of drafts) {
-      await base44.entities.APIPrompt.update(p.id, { status: "published" });
-      count++;
+    // Validate all drafts have required fields
+    setApproveProgress({ total: drafts.length, processed: 0, results: [], status: "validating", skippedCount: 0 });
+
+    const incomplete = drafts.filter((p) => !p.title || !p.description || !p.category);
+    if (incomplete.length > 0) {
+      setApproveProgress({
+        total: drafts.length,
+        processed: 0,
+        results: incomplete.map((p) => ({ id: p.id, title: p.title })),
+        status: "validation_failed",
+        skippedCount: 0,
+      });
+      return;
     }
-    toast.success(`Published ${count} prompt(s)!`);
+
+    // Process each prompt
+    setApprovingAll(true);
+    const results = [];
+    let processed = 0;
+
+    // Initialize results as pending
+    setApproveProgress({
+      total: drafts.length,
+      processed: 0,
+      results: drafts.map((p) => ({ id: p.id, title: p.title, status: "pending" })),
+      status: "running",
+      skippedCount: 0,
+    });
+
+    for (const p of drafts) {
+      try {
+        await base44.entities.APIPrompt.update(p.id, { status: "published" });
+        results.push({ id: p.id, title: p.title, status: "success" });
+      } catch (err) {
+        results.push({ id: p.id, title: p.title, status: "error" });
+      }
+      processed++;
+      setApproveProgress({
+        total: drafts.length,
+        processed,
+        results: [
+          ...results,
+          ...drafts.slice(processed).map((pp) => ({ id: pp.id, title: pp.title, status: "pending" })),
+        ],
+        status: processed === drafts.length ? "done" : "running",
+        skippedCount: 0,
+      });
+    }
+
     queryClient.invalidateQueries(["admin-prompts"]);
     setApprovingAll(false);
   };
@@ -280,6 +318,13 @@ export default function AdminMarketing() {
           )}
         </Tabs>
       </div>
+
+      {/* Approve All Progress Modal */}
+      <ApproveAllProgressModal
+        isOpen={showApproveModal}
+        onClose={() => { setShowApproveModal(false); setApproveProgress(null); }}
+        progress={approveProgress}
+      />
 
       {/* Edit Modal */}
       <ContentEditModal
