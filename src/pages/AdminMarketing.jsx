@@ -112,6 +112,35 @@ export default function AdminMarketing() {
     queryClient.invalidateQueries(["admin-" + activeTab]);
   };
 
+  const [approvingAll, setApprovingAll] = useState(false);
+
+  const handleApproveAllPrompts = async () => {
+    const drafts = prompts.filter((p) => p.status === "draft");
+    if (drafts.length === 0) {
+      toast("No draft prompts to approve");
+      return;
+    }
+    
+    // Validate all drafts have required fields
+    const incomplete = drafts.filter(
+      (p) => !p.title || !p.description || !p.category
+    );
+    if (incomplete.length > 0) {
+      toast.error(`${incomplete.length} prompt(s) missing required fields (title, description, or category). Fix them first.`);
+      return;
+    }
+
+    setApprovingAll(true);
+    let count = 0;
+    for (const p of drafts) {
+      await base44.entities.APIPrompt.update(p.id, { status: "published" });
+      count++;
+    }
+    toast.success(`Published ${count} prompt(s)!`);
+    queryClient.invalidateQueries(["admin-prompts"]);
+    setApprovingAll(false);
+  };
+
   const handleFixStaleEvents = async () => {
     const stale = events.filter(
       (e) => e.status === "upcoming" && e.date && new Date(e.date) < new Date()
