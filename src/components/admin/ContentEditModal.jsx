@@ -47,7 +47,9 @@ const fieldConfigs = {
 
 export default function ContentEditModal({ isOpen, onClose, item, type, onSave }) {
   const [formData, setFormData] = useState({});
-  const fields = fieldConfigs[type] || [];
+  const fields = fieldConfigs[type || "blog"] || [];
+
+  if (!isOpen || !item || !type) return null;
 
   useEffect(() => {
     if (item) {
