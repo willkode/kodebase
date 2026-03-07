@@ -220,15 +220,15 @@ export default function ComingSoonBackground({ style, className }) {
 
           let alpha;
           if (ch.isBright) {
-            alpha = 0.6 + Math.sin(t * 2 + idx) * 0.2;
+            alpha = 0.7 + Math.sin(t * 2 + idx) * 0.25;
           } else {
-            alpha = rand(0.06, 0.25);
+            alpha = rand(0.12, 0.45);
           }
 
-          // Fade near figure center
+          // Fade near figure center (but keep more visible)
           const distFromCenter = Math.abs(col.x - W / 2) / (W / 2);
-          if (distFromCenter < 0.25 && rawY > H * 0.15 && rawY < H * 0.85) {
-            alpha *= 0.15 + distFromCenter * 3;
+          if (distFromCenter < 0.2 && rawY > H * 0.2 && rawY < H * 0.8) {
+            alpha *= 0.3 + distFromCenter * 3.5;
           }
 
           if (ch.isRed) {
