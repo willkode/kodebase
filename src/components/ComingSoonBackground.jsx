@@ -182,20 +182,22 @@ export default function ComingSoonBackground({ style, className }) {
       ctx.fillStyle = "#060810";
       ctx.fillRect(0, 0, W, H);
 
-      // --- Red glow behind figure ---
+      // --- Strong red glow behind figure ---
       const glowX = W / 2;
-      const glowY = H * 0.35;
-      const glow = ctx.createRadialGradient(glowX, glowY, 0, glowX, glowY, W * 0.5);
-      glow.addColorStop(0, "rgba(120,20,20,0.25)");
-      glow.addColorStop(0.3, "rgba(80,15,15,0.15)");
-      glow.addColorStop(0.6, "rgba(40,10,15,0.08)");
+      const glowY = H * 0.38;
+      const glow = ctx.createRadialGradient(glowX, glowY, 0, glowX, glowY, W * 0.55);
+      glow.addColorStop(0, "rgba(160,25,25,0.45)");
+      glow.addColorStop(0.2, "rgba(130,20,20,0.3)");
+      glow.addColorStop(0.45, "rgba(80,15,15,0.18)");
+      glow.addColorStop(0.7, "rgba(40,10,15,0.08)");
       glow.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, W, H);
 
-      // Secondary warm glow lower
-      const glow2 = ctx.createRadialGradient(glowX, H * 0.55, 0, glowX, H * 0.55, W * 0.4);
-      glow2.addColorStop(0, "rgba(100,20,15,0.12)");
+      // Secondary warm glow lower/wider
+      const glow2 = ctx.createRadialGradient(glowX, H * 0.5, 0, glowX, H * 0.5, W * 0.5);
+      glow2.addColorStop(0, "rgba(120,20,15,0.2)");
+      glow2.addColorStop(0.5, "rgba(60,10,10,0.1)");
       glow2.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = glow2;
       ctx.fillRect(0, 0, W, H);
