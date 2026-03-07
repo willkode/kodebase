@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import GlitchPreloader from '@/components/GlitchPreloader';
 import { HelmetProvider } from 'react-helmet-async';
 import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from './utils';
