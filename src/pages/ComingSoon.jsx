@@ -42,34 +42,13 @@ export default function ComingSoon() {
 
   return (
     <div className="fixed inset-0 bg-[#060810] overflow-hidden">
-      <MatrixRainBackground />
+      {/* Full-screen hero animation background */}
+      <HeroAnimation className="fixed inset-0" style={{ position: "fixed", inset: 0, width: "100%", height: "100%", zIndex: 1 }} />
 
-      {/* Hooded figure — centered, anchored to bottom */}
-      <div
-        className="fixed inset-0 pointer-events-none flex items-center justify-center"
-        style={{ zIndex: 2 }}
-      >
-        <img
-          src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/e57e88908_unnamed-removebg-preview.png"
-          alt=""
-          style={{
-            height: "100vh",
-            width: "auto",
-            objectFit: "contain",
-            opacity: 0.65,
-            filter: "drop-shadow(0 0 60px rgba(180,20,20,0.5))",
-          }}
-        />
-      </div>
-
-      {/* Dark gradient overlay so text stays readable */}
+      {/* Dark overlay so text stays readable */}
       <div
         className="fixed inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse at center, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.65) 100%)",
-          zIndex: 3,
-        }}
+        style={{ background: "rgba(0,0,0,0.45)", zIndex: 2 }}
       />
 
       {/* Content */}
