@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import ComingSoonBackground from "@/components/ComingSoonBackground";
 import GlitchTransition from "@/components/GlitchTransition";
 import GlitchDigit from "@/components/GlitchDigit";
+import { base44 } from "@/api/base44Client";
 
 const TARGET_DATE = new Date("2026-03-12T00:00:00");
 
