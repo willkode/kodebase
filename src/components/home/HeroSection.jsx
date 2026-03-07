@@ -9,16 +9,8 @@ export default function HeroSection() {
 
   return (
     <section className="relative min-h-[80vh] overflow-hidden">
-      {/* Background Image */}
-      <div className="absolute inset-0">
-        <img
-          src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/21f6d107d_Gemini_Generated_Image_jnr9nrjnr9nrjnr9.png"
-          alt="Gaming Setup"
-          loading="eager"
-          className="w-full h-full object-cover" />
-
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0e17]/95 via-[#0a0e17]/80 to-transparent"></div>
-      </div>
+      {/* Background */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0a0e17] via-[#0a0e17]/95 to-[#060810]"></div>
       
       {/* Glowing orbs */}
       <div className="absolute top-20 left-10 w-72 h-72 bg-red-600/30 rounded-full blur-[120px]"></div>
