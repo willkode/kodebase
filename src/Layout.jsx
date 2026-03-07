@@ -29,6 +29,7 @@ const navLinks = [
 ];
 
 export default function Layout({ children, currentPageName }) {
+  const [showPreloader, setShowPreloader] = useState(() => !sessionStorage.getItem('preloaderShown'));
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
