@@ -80,42 +80,28 @@ export default function ComingSoon() {
       >
         {/* Main Title */}
         <motion.h1
-          className="font-black text-white uppercase leading-none tracking-widest mb-2"
+          className="font-black uppercase leading-none tracking-widest mb-4"
           style={{
-            fontSize: "clamp(2rem, 6vw, 5.5rem)",
+            fontSize: "clamp(2.5rem, 7vw, 6rem)",
             textShadow: "0 0 30px rgba(255,255,255,0.3)",
           }}
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          THE CODE BASE PROJECT
+          <span className="text-white">Coming </span>
+          <span style={{ color: "#e03030", textShadow: "0 0 25px rgba(220,40,40,0.6)" }}>Soon</span>
         </motion.h1>
 
-        {/* Red subtitle */}
-        <motion.h2
-          className="font-black uppercase tracking-widest mb-6"
-          style={{
-            fontSize: "clamp(1.2rem, 4vw, 3.2rem)",
-            color: "#e03030",
-            textShadow: "0 0 20px rgba(220,40,40,0.6)",
-          }}
-          initial={{ opacity: 0, y: -20 }}
+        {/* Subtitle */}
+        <motion.p
+          className="text-gray-300 text-base md:text-xl max-w-xl mb-8 font-medium"
+          style={{ textShadow: "0 0 10px rgba(255,255,255,0.15)" }}
+          initial={{ opacity: 0, y: -15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.15 }}
         >
-          INITIALIZING GLOBAL LAUNCH
-        </motion.h2>
-
-        {/* Date line */}
-        <motion.p
-          className="text-white uppercase tracking-widest text-sm md:text-base font-semibold mb-8"
-          style={{ textShadow: "0 0 10px rgba(255,255,255,0.4)" }}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-        >
-          DATA ACQUISITION: MARCH 12, 2026
+          We're building the next evolution of KodeBase. Be the first to know when it drops.
         </motion.p>
 
         {/* Countdown */}
