@@ -160,32 +160,45 @@ export default function ComingSoon() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
         >
-          {!submitted ? (
-            <form onSubmit={handleSubmit} className="flex gap-0 rounded-lg overflow-hidden border border-gray-600/50">
-              <input
-                type="email"
-                required
-                placeholder="Enter your credentials (email)..."
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="flex-1 bg-black/60 px-5 py-4 text-white placeholder-gray-500 focus:outline-none text-sm md:text-base"
-              />
-              <button
-                type="submit"
-                className="bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-4 uppercase tracking-widest text-sm transition-colors whitespace-nowrap"
+          <AnimatePresence mode="wait">
+            {!submitted ? (
+              <motion.form
+                key="form"
+                onSubmit={handleSubmit}
+                className="flex gap-0 rounded-lg overflow-hidden border border-gray-600/50"
+                exit={{ opacity: 0, scale: 0.95, filter: "blur(4px)" }}
+                transition={{ duration: 0.2 }}
               >
-                NOTIFY
-              </button>
-            </form>
-          ) : (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="bg-green-900/30 border border-green-700/50 rounded-lg p-4"
-            >
-              <p className="text-green-300 font-semibold">ACCESS GRANTED. You're on the list.</p>
-            </motion.div>
-          )}
+                <input
+                  type="email"
+                  required
+                  placeholder="Enter your credentials (email)..."
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="flex-1 bg-black/60 px-5 py-4 text-white placeholder-gray-500 focus:outline-none text-sm md:text-base"
+                />
+                <button
+                  type="submit"
+                  disabled={glitching}
+                  className="bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-4 uppercase tracking-widest text-sm transition-colors whitespace-nowrap disabled:opacity-70"
+                >
+                  {glitching ? "..." : "NOTIFY"}
+                </button>
+              </motion.form>
+            ) : (
+              <motion.div
+                key="success"
+                initial={{ opacity: 0, scale: 0.8, y: 10 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                className="bg-green-900/30 border border-green-700/50 rounded-lg p-4"
+              >
+                <p className="text-green-300 font-semibold" style={{ textShadow: "0 0 10px rgba(74,222,128,0.4)" }}>
+                  ACCESS GRANTED. You're on the list.
+                </p>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.div>
       </div>
     </div>
