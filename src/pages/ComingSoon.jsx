@@ -34,11 +34,18 @@ function Pad(n) {
 export default function ComingSoon() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [glitching, setGlitching] = useState(false);
   const { days, hours, minutes, seconds } = useCountdown(TARGET_DATE);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (email) setSubmitted(true);
+    if (email && !glitching) {
+      setGlitching(true);
+      setTimeout(() => {
+        setSubmitted(true);
+        setTimeout(() => setGlitching(false), 300);
+      }, 1000);
+    }
   };
 
   return (
