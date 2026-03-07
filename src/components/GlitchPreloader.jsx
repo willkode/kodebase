@@ -4,7 +4,6 @@ export default function GlitchPreloader({ onComplete }) {
   const canvasRef = useRef(null);
   const animFrameRef = useRef(null);
   const startTimeRef = useRef(null);
-  const hoodImgRef = useRef(null);
   const [fading, setFading] = useState(false);
   const DURATION = 2200; // ms before fade out
   const FADE_DURATION = 600;
@@ -99,46 +98,26 @@ export default function GlitchPreloader({ onComplete }) {
       ctx.fillStyle = vignette;
       ctx.fillRect(0, 0, W, H);
 
-      // Draw hooded figure
-      if (hoodImgRef.current && hoodImgRef.current.complete) {
-        const img = hoodImgRef.current;
-        const imgH = H * 0.75;
-        const imgW = (img.naturalWidth / img.naturalHeight) * imgH;
-        const imgX = W / 2 - imgW / 2;
-        const imgY = H - imgH + H * 0.05;
-        const glitch = Math.random() < 0.15 ? rand(-4, 4) : 0;
-        ctx.save();
-        ctx.globalAlpha = 0.92;
-        ctx.drawImage(img, imgX + glitch, imgY, imgW, imgH);
-        // chromatic red ghost
-        ctx.globalAlpha = 0.18;
-        ctx.globalCompositeOperation = "screen";
-        ctx.fillStyle = "rgba(255,40,40,1)";
-        ctx.fillRect(imgX + glitch + 3, imgY, imgW, imgH);
-        ctx.restore();
-      }
-
-      // Logo above figure
+      // Logo in center
       const logoText = "KODEBASE";
       const glitchOffset = Math.random() < 0.3 ? rand(-6, 6) : 0;
       ctx.save();
       ctx.font = `bold ${Math.floor(W * 0.045)}px monospace`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      const textY = H * 0.18;
       // Red ghost
       ctx.fillStyle = "rgba(255,60,60,0.5)";
-      ctx.fillText(logoText, W / 2 + glitchOffset + 3, textY + 1);
+      ctx.fillText(logoText, W / 2 + glitchOffset + 3, H / 2 + 1);
       // Blue ghost
       ctx.fillStyle = "rgba(60,60,255,0.3)";
-      ctx.fillText(logoText, W / 2 - glitchOffset - 3, textY - 1);
+      ctx.fillText(logoText, W / 2 - glitchOffset - 3, H / 2 - 1);
       // Main white
       ctx.fillStyle = Math.random() < 0.05 ? "rgba(255,80,80,1)" : "rgba(255,255,255,0.95)";
-      ctx.fillText(logoText, W / 2, textY);
+      ctx.fillText(logoText, W / 2, H / 2);
       // Subtitle
       ctx.font = `${Math.floor(W * 0.012)}px monospace`;
-      ctx.fillStyle = "rgba(200,200,200,0.7)";
-      ctx.fillText("SIGNAL ACQUIRING...", W / 2, textY + Math.floor(W * 0.032));
+      ctx.fillStyle = "rgba(200,200,200,0.6)";
+      ctx.fillText("SIGNAL ACQUIRING...", W / 2, H / 2 + Math.floor(W * 0.032));
       ctx.restore();
 
       // Trigger fade after DURATION
