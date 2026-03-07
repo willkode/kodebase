@@ -86,21 +86,10 @@ export default function HeroSection() {
                 </div>
           </div>
           
-          {/* Right content - Will Kode */}
-          <div className="relative flex justify-center z-30 hidden lg:block">
-            <div className="relative">
-              {/* Glow behind character */}
-              <div className="absolute inset-0 bg-gradient-to-t from-red-600/40 via-transparent to-transparent blur-3xl"></div>
-              
-              {/* Will Kode image */}
-              <div className="relative w-full max-w-[700px] h-[400px] sm:h-[600px] lg:h-[800px] flex items-center justify-center">
-                                <img
-                  src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/8d813722e_willkode.png"
-                  alt="Will Kode"
-                  loading="eager"
-                  className="relative z-30 w-full h-full object-cover scale-110" />
-
-              </div>
+          {/* Right content - Hero Animation */}
+          <div className="relative hidden lg:block">
+            <div className="relative w-full h-[500px] xl:h-[620px] rounded-2xl overflow-hidden">
+              <HeroAnimation style={{ borderRadius: "1rem" }} />
             </div>
           </div>
         </div>
