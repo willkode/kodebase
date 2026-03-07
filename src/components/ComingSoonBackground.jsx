@@ -157,16 +157,16 @@ export default function ComingSoonBackground({ style, className }) {
         const edgeY = figTop + progress * (figBottom - figTop) * 0.7;
         const jitter = rand(-8, 8);
 
-        if (Math.random() < 0.5) {
-          const isRed = Math.random() < 0.4;
+        if (Math.random() < 0.6) {
+          const isRed = Math.random() < 0.5;
           ctx.fillStyle = isRed
-            ? `rgba(${Math.floor(rand(150, 220))},30,30,${rand(0.15, 0.5)})`
-            : `rgba(60,70,100,${rand(0.1, 0.35)})`;
-          ctx.fillRect(edgeX + jitter, edgeY + rand(-4, 4), rand(1, 4), rand(1, 3));
+            ? `rgba(${Math.floor(rand(170, 240))},35,35,${rand(0.25, 0.65)})`
+            : `rgba(70,80,120,${rand(0.15, 0.45)})`;
+          ctx.fillRect(edgeX + jitter, edgeY + rand(-4, 4), rand(1, 5), rand(1, 4));
         }
 
         // Tiny data chars at edges
-        if (Math.random() < 0.25) {
+        if (Math.random() < 0.35) {
           const c = Math.random() > 0.5 ? "0" : "1";
           ctx.font = `${Math.floor(rand(7, 11))}px monospace`;
           ctx.fillStyle = `rgba(${Math.random() < 0.4 ? "180,50,50" : "80,90,120"},${rand(0.15, 0.45)})`;
