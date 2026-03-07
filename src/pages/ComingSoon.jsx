@@ -23,7 +23,8 @@ export default function ComingSoon() {
         <img
           src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/e57e88908_unnamed-removebg-preview.png"
           alt=""
-          className="h-[140vh] max-h-[1200px] w-auto object-contain opacity-80"
+          className="w-auto object-contain opacity-80"
+          style={{ filter: "drop-shadow(0 0 40px rgba(200,30,30,0.4))", height: "140vh", marginBottom: "-20vh" }}
           style={{ filter: "drop-shadow(0 0 40px rgba(200,30,30,0.4))" }}
         />
       </div>
