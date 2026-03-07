@@ -59,7 +59,7 @@ export default function ComingSoonBackground({ style, className }) {
       y: Math.random(),
       text: getFragText(),
       size: rand(8, 13),
-      opacity: rand(0.08, 0.3),
+      opacity: rand(0.15, 0.45),
       speed: rand(0.08, 0.35),
       isRed: Math.random() < 0.4,
     }));
