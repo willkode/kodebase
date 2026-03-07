@@ -80,7 +80,7 @@
     "resend": "^3.2.0",
     "@mailchimp/mailchimp_marketing": "^3.0.80",
     "stripe": "^14.0.0",
-    "normalize-range": "^0.1.2",
+    "normalize-range": "0.1.2",
     "autoprefixer": "10.4.14"
   },
   "devDependencies": {
