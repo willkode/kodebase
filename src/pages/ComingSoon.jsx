@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import MatrixRainBackground from "@/components/MatrixRainBackground";
+import HeroAnimation from "@/components/HeroAnimation";
 
 const TARGET_DATE = new Date("2026-03-12T00:00:00");
 
