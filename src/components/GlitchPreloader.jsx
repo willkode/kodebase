@@ -4,6 +4,7 @@ export default function GlitchPreloader({ onComplete }) {
   const canvasRef = useRef(null);
   const animFrameRef = useRef(null);
   const startTimeRef = useRef(null);
+  const hoodImgRef = useRef(null);
   const [fading, setFading] = useState(false);
   const DURATION = 2200; // ms before fade out
   const FADE_DURATION = 600;
