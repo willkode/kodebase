@@ -67,6 +67,11 @@ export default function Layout({ children, currentPageName }) {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  const handlePreloaderComplete = () => {
+    sessionStorage.setItem('preloaderShown', '1');
+    setShowPreloader(false);
+  };
+
   if (currentPageName === 'ComingSoon') {
     return (
       <HelmetProvider>
