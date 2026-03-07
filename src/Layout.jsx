@@ -27,7 +27,7 @@ const navLinks = [
   { name: 'Hire Me', page: 'HireMe', highlight: true },
 ];
 
-export default function Layout({ children }) {
+export default function Layout({ children, currentPageName }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
