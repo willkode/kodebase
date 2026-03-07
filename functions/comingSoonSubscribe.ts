@@ -25,10 +25,12 @@ Deno.serve(async (req) => {
 
         return Response.json({ success: true, id: response.id });
     } catch (error) {
+        const body = error.response?.body || error.response?.text || {};
         // Mailchimp returns 400 if already subscribed
-        if (error.status === 400 && error.response?.body?.title === "Member Exists") {
+        if (error.status === 400 && (body.title === "Member Exists" || String(body).includes("Member Exists"))) {
             return Response.json({ success: true, already_subscribed: true });
         }
-        return Response.json({ error: error.message }, { status: 500 });
+        console.error("Mailchimp error:", JSON.stringify(body), error.message);
+        return Response.json({ error: body.detail || error.message || "Subscription failed" }, { status: 500 });
     }
 });
