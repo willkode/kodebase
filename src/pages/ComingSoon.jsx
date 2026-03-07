@@ -133,16 +133,10 @@ export default function ComingSoon() {
                 </div>
               )}
               <div className="flex flex-col items-center">
-                <span
-                  className="font-black text-white tabular-nums"
-                  style={{
-                    fontSize: "clamp(2.5rem, 7vw, 5.5rem)",
-                    textShadow: "0 0 20px rgba(255,255,255,0.5)",
-                    lineHeight: 1,
-                  }}
-                >
-                  {item.value}
-                </span>
+                <GlitchDigit
+                  value={item.value}
+                  fontSize="clamp(2.5rem, 7vw, 5.5rem)"
+                />
                 <span
                   className="text-red-500 text-xs md:text-sm font-bold tracking-widest mt-1"
                   style={{ textShadow: "0 0 8px rgba(220,40,40,0.5)" }}
