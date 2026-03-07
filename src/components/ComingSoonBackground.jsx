@@ -232,14 +232,14 @@ export default function ComingSoonBackground({ style, className }) {
           }
 
           if (ch.isRed) {
-            const r = ch.isBright ? 240 : Math.floor(rand(140, 200));
-            ctx.fillStyle = `rgba(${r},${Math.floor(rand(25, 60))},${Math.floor(rand(30, 60))},${alpha})`;
+            const r = ch.isBright ? 255 : Math.floor(rand(160, 220));
+            ctx.fillStyle = `rgba(${r},${Math.floor(rand(30, 70))},${Math.floor(rand(35, 70))},${alpha})`;
           } else {
-            const v = Math.floor(rand(60, 120));
-            ctx.fillStyle = `rgba(${v},${v + 10},${v + 30},${alpha * 0.7})`;
+            const v = Math.floor(rand(80, 140));
+            ctx.fillStyle = `rgba(${v},${v + 10},${v + 30},${alpha * 0.8})`;
           }
 
-          ctx.font = `${ch.isBright ? 12 : 10}px monospace`;
+          ctx.font = `${ch.isBright ? 13 : 11}px monospace`;
           ctx.fillText(ch.char, col.x, rawY);
         });
       });
