@@ -54,7 +54,7 @@ export default function ComingSoon() {
       {/* Content */}
       <div
         className="relative flex flex-col items-center justify-center min-h-screen px-6 text-center"
-        style={{ zIndex: 4 }}
+        style={{ zIndex: 3 }}
       >
         {/* Main Title */}
         <motion.h1
