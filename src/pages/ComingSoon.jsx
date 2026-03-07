@@ -37,16 +37,25 @@ export default function ComingSoon() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [glitching, setGlitching] = useState(false);
+  const [error, setError] = useState("");
   const { days, hours, minutes, seconds } = useCountdown(TARGET_DATE);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (email && !glitching) {
-      setGlitching(true);
+    if (!email || glitching) return;
+    setError("");
+    setGlitching(true);
+
+    const res = await base44.functions.invoke("comingSoonSubscribe", { email });
+
+    if (res.data?.success) {
       setTimeout(() => {
         setSubmitted(true);
         setTimeout(() => setGlitching(false), 300);
-      }, 1000);
+      }, 600);
+    } else {
+      setGlitching(false);
+      setError(res.data?.error || "Something went wrong. Try again.");
     }
   };
 
