@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { ChevronRight, Play } from "lucide-react";
 import JoinCommunityModal from './JoinCommunityModal';
+import HeroAnimation from '@/components/HeroAnimation';
 
 export default function HeroSection() {
   const [showJoinModal, setShowJoinModal] = useState(false);
