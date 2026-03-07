@@ -17,7 +17,7 @@ export default function ComingSoon() {
 
       {/* Hooded figure */}
       <div
-        className="fixed inset-0 pointer-events-none flex items-end justify-center"
+        className="fixed inset-0 pointer-events-none flex items-end justify-center overflow-hidden"
         style={{ zIndex: 2 }}
       >
         <img
