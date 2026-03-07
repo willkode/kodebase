@@ -121,17 +121,23 @@ export default function ComingSoonBackground({ style, className }) {
       );
       ctx.closePath();
 
-      // Very dark fill - slightly transparent so data rain shows through edges
+      // Dark fill with slight visibility
       const figGrad = ctx.createLinearGradient(cx, figTop, cx, figBottom);
-      figGrad.addColorStop(0, "rgba(8,10,18,0.92)");
-      figGrad.addColorStop(0.4, "rgba(5,7,14,0.95)");
-      figGrad.addColorStop(1, "rgba(3,4,10,0.98)");
+      figGrad.addColorStop(0, "rgba(12,14,24,0.88)");
+      figGrad.addColorStop(0.3, "rgba(8,10,18,0.92)");
+      figGrad.addColorStop(0.7, "rgba(5,7,14,0.95)");
+      figGrad.addColorStop(1, "rgba(3,4,10,0.97)");
       ctx.fillStyle = figGrad;
       ctx.fill();
 
-      // Subtle edge highlight - data/glitch effect on silhouette edges
-      ctx.strokeStyle = "rgba(100,40,40,0.15)";
-      ctx.lineWidth = 1.5;
+      // Visible edge highlight with red tint
+      ctx.strokeStyle = "rgba(140,50,50,0.3)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      
+      // Second softer edge glow
+      ctx.strokeStyle = "rgba(100,30,30,0.15)";
+      ctx.lineWidth = 5;
       ctx.stroke();
 
       // Hood interior darkness
