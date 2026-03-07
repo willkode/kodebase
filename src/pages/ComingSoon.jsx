@@ -15,6 +15,19 @@ export default function ComingSoon() {
     <div className="fixed inset-0 bg-[#080a12] overflow-hidden">
       <MatrixRainBackground />
 
+      {/* Hooded figure */}
+      <div
+        className="fixed inset-0 pointer-events-none flex items-end justify-center"
+        style={{ zIndex: 2 }}
+      >
+        <img
+          src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/e57e88908_unnamed-removebg-preview.png"
+          alt=""
+          className="h-[70vh] max-h-[600px] w-auto object-contain opacity-80"
+          style={{ filter: "drop-shadow(0 0 40px rgba(200,30,30,0.4))" }}
+        />
+      </div>
+
       {/* Radial glow overlay */}
       <div
         className="fixed inset-0 pointer-events-none"
