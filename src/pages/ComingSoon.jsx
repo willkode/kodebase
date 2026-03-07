@@ -45,10 +45,10 @@ export default function ComingSoon() {
       {/* Full-screen background — hooded figure + data rain */}
       <ComingSoonBackground className="fixed inset-0" style={{ position: "fixed", inset: 0, width: "100%", height: "100%", zIndex: 1 }} />
 
-      {/* Dark overlay so text stays readable */}
+      {/* Light overlay for text readability */}
       <div
         className="fixed inset-0 pointer-events-none"
-        style={{ background: "rgba(0,0,0,0.45)", zIndex: 2 }}
+        style={{ background: "rgba(0,0,0,0.2)", zIndex: 2 }}
       />
 
       {/* Content */}
