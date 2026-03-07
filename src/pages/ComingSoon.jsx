@@ -42,8 +42,8 @@ export default function ComingSoon() {
 
   return (
     <div className="fixed inset-0 bg-[#060810] overflow-hidden">
-      {/* Full-screen hero animation background */}
-      <HeroAnimation className="fixed inset-0" style={{ position: "fixed", inset: 0, width: "100%", height: "100%", zIndex: 1 }} />
+      {/* Full-screen background — hooded figure + data rain */}
+      <ComingSoonBackground className="fixed inset-0" style={{ position: "fixed", inset: 0, width: "100%", height: "100%", zIndex: 1 }} />
 
       {/* Dark overlay so text stays readable */}
       <div
