@@ -81,7 +81,8 @@
     "@mailchimp/mailchimp_marketing": "^3.0.80",
     "stripe": "^14.0.0",
     "normalize-range": "0.1.2",
-    "autoprefixer": "10.4.13"
+    "autoprefixer": "10.4.13",
+    "postcss-preset-env": "^9.3.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.19.0",
