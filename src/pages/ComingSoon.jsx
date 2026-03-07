@@ -204,6 +204,11 @@ export default function ComingSoon() {
               </motion.div>
             )}
           </AnimatePresence>
+          {error && (
+            <p className="text-red-400 text-sm mt-3" style={{ textShadow: "0 0 6px rgba(220,40,40,0.4)" }}>
+              {error}
+            </p>
+          )}
         </motion.div>
       </div>
     </div>
