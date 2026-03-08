@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 
 const PHOTO_URL =
-  "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/b8db4d930_image.png";
+  "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/a9e2f3b9d_unnamed1.jpg";
 
 const badges = [
   { icon: "🚀", label: "Growth & SEO" },
