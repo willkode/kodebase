@@ -149,7 +149,7 @@ export default function ComingSoon() {
         </div>
 
         {/* ── RIGHT COLUMN — image that fades into left ── */}
-        <div className="hidden lg:block absolute inset-y-0 right-0 w-1/2">
+        <div className="hidden lg:block relative w-1/2">
           {/* Main image */}
           <div
             className="absolute inset-0"
