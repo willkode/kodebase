@@ -79,7 +79,7 @@ export default function ComingSoon() {
       <CyberHeroHeader items={navItems} />
 
       {/* ── Hero content ── */}
-      <div className="relative z-10 flex min-h-screen items-center">
+      <div className="absolute inset-0 z-10 flex items-center">
         <div className="w-full px-6 sm:px-10 md:px-14 lg:px-16 xl:px-20">
           <div className="max-w-2xl pt-24 pb-16 lg:pt-0 lg:pb-0">
             {/* Headline */}
