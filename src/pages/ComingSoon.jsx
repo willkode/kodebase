@@ -22,7 +22,7 @@ export default function ComingSoon() {
   const [submitted, setSubmitted] = useState(false);
   const [glitching, setGlitching] = useState(false);
   const [error, setError] = useState("");
-  const [showSignup, setShowSignup] = useState(false);
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
