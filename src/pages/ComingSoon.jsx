@@ -154,7 +154,7 @@ export default function ComingSoon() {
         </div>
 
         {/* ── RIGHT COLUMN — image that fades into left ── */}
-        <div className="hidden lg:block relative w-1/2 overflow-hidden border-r-2 border-[#4A000B]">
+        <div className="hidden lg:block relative w-1/2 overflow-hidden ">
           {/* Social Icons */}
           <div className="absolute top-6 right-6 z-20 flex items-center gap-3">
             {/* TikTok */}
