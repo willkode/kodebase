@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
 import TerminalPanel from "@/components/base44er/TerminalPanel";
 import PlanCard from "@/components/base44er/PlanCard";
+import HeroTerminalMock from "@/components/base44er/HeroTerminalMock";
 
 const includes = [
   {
@@ -100,18 +101,7 @@ export default function Base44er() {
                 </div>
               </TerminalPanel>
 
-              <TerminalPanel title="output.log" prompt="tail -f service-summary.log">
-                <div className="space-y-4 font-mono text-sm leading-7 text-gray-300">
-                  <div><span className="text-[#39d353]">[ok]</span> Review of app structure, logic, and security risks</div>
-                  <div><span className="text-[#39d353]">[ok]</span> Clear breakdown of what is wrong and why</div>
-                  <div><span className="text-[#39d353]">[ok]</span> Actionable fixes you can actually apply</div>
-                  <div><span className="text-red-300">[hot]</span> March special for review + fix</div>
-                  <div className="rounded-xl border border-[#1f3a2e] bg-black/30 p-4 text-[#d2f8df]">
-                    <div className="mb-1 text-xs uppercase tracking-[0.3em] text-[#7ee787]">Use when</div>
-                    <p>Your app feels off, something is broken, or you want experienced feedback before launch.</p>
-                  </div>
-                </div>
-              </TerminalPanel>
+              <HeroTerminalMock />
             </div>
 
             <div className="mt-8 grid gap-6 lg:grid-cols-2">
