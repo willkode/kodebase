@@ -204,6 +204,8 @@ export default function ComingSoon() {
           <div className="absolute inset-0 bg-gradient-to-r from-[#0a0e1a] via-[#0a0e1a]/60 to-transparent" />
           {/* Top/bottom vignette */}
           <div className="absolute inset-0 bg-gradient-to-b from-[#0a0e1a]/50 via-transparent to-[#0a0e1a]/50" />
+          {/* Binary mouse trail */}
+          <BinaryMouseTrail />
         </div>
 
         {/* Mobile: show image as background behind text */}
