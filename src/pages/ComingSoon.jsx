@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import GlitchTransition from "@/components/GlitchTransition";
 import CyberHeroHeader from "@/components/coming-soon/CyberHeroHeader";
 import CyberGlitchHeadline from "@/components/coming-soon/CyberGlitchHeadline";
