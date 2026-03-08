@@ -45,7 +45,7 @@ export default function ComingSoon() {
       <GlitchTransition active={glitching} />
 
       <div className="relative min-h-screen flex items-center justify-center p-6" style={{ padding: "100px", paddingTop: "75px" }}>
-      <div className="relative w-full max-w-[1190px] mx-auto flex flex-col lg:flex-row rounded-lg overflow-hidden" style={{ minHeight: "calc(100vh - 300px)" }}>
+      <div className="relative w-full max-w-[1190px] mx-auto flex flex-col lg:flex-row rounded-lg" style={{ minHeight: "calc(100vh - 300px)" }}>
         {/* ── LEFT COLUMN — text content ── */}
         <div className="relative z-10 flex flex-col justify-center w-full lg:w-1/2 px-8 py-16 sm:px-12 md:px-16 lg:px-20 xl:px-24">
           {/* Solid dark background for left column */}
@@ -154,9 +154,9 @@ export default function ComingSoon() {
         </div>
 
         {/* ── RIGHT COLUMN — image that fades into left ── */}
-        <div className="hidden lg:block relative w-1/2" style={{ boxShadow: "30px 30px 80px 20px rgba(200, 20, 20, 0.35), 15px 15px 40px 10px rgba(255, 40, 40, 0.2)", transform: "rotate(0deg)" }}>
-          {/* Red hue shadow at 130 degrees */}
-          <div className="absolute -inset-4 -z-10 rounded-lg" style={{ background: "linear-gradient(130deg, transparent 30%, rgba(200, 20, 20, 0.3) 70%, rgba(255, 40, 40, 0.15) 100%)", filter: "blur(40px)" }} />
+        <div className="hidden lg:block relative w-1/2 overflow-hidden">
+          {/* Red hue glow behind right column at 130deg */}
+          <div className="absolute inset-0 z-30 pointer-events-none" style={{ boxShadow: "inset -40px 60px 100px -20px rgba(220, 30, 30, 0.4), inset -20px 30px 60px -10px rgba(255, 50, 50, 0.2)" }} />
           {/* Social Icons */}
           <div className="absolute top-6 right-6 z-20 flex items-center gap-3">
             {/* TikTok */}
