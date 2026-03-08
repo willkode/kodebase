@@ -3,8 +3,7 @@ import React, { useRef, useEffect, useCallback, useMemo } from "react";
 const FONT_SIZE = 16;
 const CHAR_WIDTH = 10;
 const CHAR_HEIGHT = 20;
-const CHARACTER_SET =
-  "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&*()-_{}[]:;<>,.?/";
+const CHARACTER_SET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&*()-_{}[]:;<>,.?/";
 const PARTICLE_POOL_SIZE = 5000;
 const RENDER_THROTTLE = 16;
 
@@ -13,27 +12,23 @@ function hexToRgb(hex) {
   const shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
   hex = hex.replace(shorthandRegex, (_, r, g, b) => r + r + g + g + b + b);
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-  return result
-    ? {
-        r: parseInt(result[1], 16),
-        g: parseInt(result[2], 16),
-        b: parseInt(result[3], 16),
-      }
-    : null;
+  return result ? {
+    r: parseInt(result[1], 16),
+    g: parseInt(result[2], 16),
+    b: parseInt(result[3], 16)
+  } : null;
 }
 
 class Particle {
-  constructor() {
-    this.x = 0;
-    this.y = 0;
-    this.char = "";
-    this.opacity = 0;
-    this.targetOpacity = 0;
-    this.opacityVelocity = 0;
-    this.lastUpdate = 0;
-    this.isActive = false;
-    this.isDirty = false;
-  }
+  x = 0;
+  y = 0;
+  char = "";
+  opacity = 0;
+  targetOpacity = 0;
+  opacityVelocity = 0;
+  lastUpdate = 0;
+  isActive = false;
+  isDirty = false;
 
   reset(x, y, char) {
     this.x = x;
@@ -80,9 +75,10 @@ class Particle {
 }
 
 class ParticlePool {
+  pool = [];
+  activeParticles = new Set();
+
   constructor(size) {
-    this.pool = [];
-    this.activeParticles = new Set();
     for (let i = 0; i < size; i++) {
       this.pool.push(new Particle());
     }
@@ -109,29 +105,27 @@ class ParticlePool {
   }
 
   clear() {
-    this.activeParticles.forEach((p) => this.release(p));
+    this.activeParticles.forEach(p => this.release(p));
   }
 }
 
 class RenderingEngine {
+  offscreenCanvas = null;
+  offscreenCtx = null;
+  lastRenderTime = 0;
+
   constructor(ctx, throttle = RENDER_THROTTLE) {
     this.ctx = ctx;
-    this.offscreenCanvas = null;
-    this.offscreenCtx = null;
-    this.lastRenderTime = 0;
     this.renderThrottle = throttle;
     this.setupOffscreenCanvas();
   }
 
   setupOffscreenCanvas() {
     if (typeof window !== "undefined" && window.OffscreenCanvas) {
-      this.offscreenCanvas = new window.OffscreenCanvas(
-        this.ctx.canvas.width,
-        this.ctx.canvas.height
-      );
+      this.offscreenCanvas = new window.OffscreenCanvas(this.ctx.canvas.width, this.ctx.canvas.height);
       this.offscreenCtx = this.offscreenCanvas.getContext("2d", {
         alpha: true,
-        desynchronized: true,
+        desynchronized: true
       });
       if (this.offscreenCtx) {
         this.offscreenCtx.font = `${FONT_SIZE}px monospace`;
@@ -143,16 +137,13 @@ class RenderingEngine {
   render(particles, glitchColor, forceRender = false) {
     const now = performance.now();
     if (!forceRender && now - this.lastRenderTime < this.renderThrottle) return;
-
     this.lastRenderTime = now;
     const renderCtx = this.offscreenCtx || this.ctx;
     const baseColor = hexToRgb(glitchColor);
     if (!baseColor) return;
-
     renderCtx.clearRect(0, 0, renderCtx.canvas.width, renderCtx.canvas.height);
-
     const opacityBuckets = new Map();
-    particles.forEach((particle) => {
+    particles.forEach(particle => {
       if (particle.opacity > 0.01) {
         const bucketKey = Math.round(particle.opacity * 20) / 20;
         if (!opacityBuckets.has(bucketKey)) {
@@ -161,17 +152,12 @@ class RenderingEngine {
         opacityBuckets.get(bucketKey).push(particle);
       }
     });
-
     opacityBuckets.forEach((bucket, opacity) => {
       renderCtx.globalAlpha = opacity;
-      bucket.forEach((particle) => {
+      bucket.forEach(particle => {
         const gradient = renderCtx.createRadialGradient(
-          particle.x + CHAR_WIDTH / 2,
-          particle.y + CHAR_HEIGHT / 2,
-          0,
-          particle.x + CHAR_WIDTH / 2,
-          particle.y + CHAR_HEIGHT / 2,
-          CHAR_WIDTH * 1.5
+          particle.x + CHAR_WIDTH / 2, particle.y + CHAR_HEIGHT / 2, 0,
+          particle.x + CHAR_WIDTH / 2, particle.y + CHAR_HEIGHT / 2, CHAR_WIDTH * 1.5
         );
         gradient.addColorStop(0, `rgba(${baseColor.r}, ${baseColor.g}, ${baseColor.b}, 1)`);
         gradient.addColorStop(0.5, `rgba(${baseColor.r}, ${baseColor.g}, ${baseColor.b}, 0.5)`);
@@ -180,7 +166,6 @@ class RenderingEngine {
         renderCtx.fillText(particle.char, particle.x, particle.y);
       });
     });
-
     if (this.offscreenCanvas && this.offscreenCtx) {
       this.ctx.clearRect(0, 0, this.ctx.canvas.width, this.ctx.canvas.height);
       this.ctx.drawImage(this.offscreenCanvas, 0, 0);
@@ -199,11 +184,11 @@ class RenderingEngine {
   }
 }
 
-function useMatrixAnimation(canvasRef, interactionRef, options) {
+const useMatrixAnimation = (canvasRef, interactionRef, options) => {
   const {
     glitchColor = "#00ffff",
     glitchRadius = 100,
-    performanceMode = "balanced",
+    performanceMode = "balanced"
   } = options;
 
   const particlePoolRef = useRef(null);
@@ -224,18 +209,15 @@ function useMatrixAnimation(canvasRef, interactionRef, options) {
     }
   }, [performanceMode]);
 
-  const handleMouseMove = useCallback(
-    (event) => {
-      const interactionElement = interactionRef?.current;
-      if (!interactionElement) return;
-      const rect = interactionElement.getBoundingClientRect();
-      mousePosRef.current = {
-        x: event.clientX - rect.left,
-        y: event.clientY - rect.top,
-      };
-    },
-    [interactionRef]
-  );
+  const handleMouseMove = useCallback(event => {
+    const interactionElement = interactionRef?.current;
+    if (!interactionElement) return;
+    const rect = interactionElement.getBoundingClientRect();
+    mousePosRef.current = {
+      x: event.clientX - rect.left,
+      y: event.clientY - rect.top
+    };
+  }, [interactionRef]);
 
   const handleMouseLeave = useCallback(() => {
     mousePosRef.current = null;
@@ -245,11 +227,10 @@ function useMatrixAnimation(canvasRef, interactionRef, options) {
     const canvas = canvasRef.current;
     const interactionElement = interactionRef?.current || canvas;
     if (!canvas || !interactionElement) return;
-
     const context = canvas.getContext("2d", {
       alpha: true,
       desynchronized: true,
-      willReadFrequently: false,
+      willReadFrequently: false
     });
     if (!context) return;
 
@@ -265,12 +246,9 @@ function useMatrixAnimation(canvasRef, interactionRef, options) {
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
       context.font = `${FONT_SIZE}px monospace`;
       context.textBaseline = "top";
-
       gridRef.current.cols = Math.ceil(width / CHAR_WIDTH);
       gridRef.current.rows = Math.ceil(height / CHAR_HEIGHT);
-
       particlePoolRef.current?.clear();
-
       for (let row = 0; row < gridRef.current.rows; row++) {
         for (let col = 0; col < gridRef.current.cols; col++) {
           const x = col * CHAR_WIDTH;
@@ -279,21 +257,18 @@ function useMatrixAnimation(canvasRef, interactionRef, options) {
           particlePoolRef.current?.acquire(x, y, char);
         }
       }
-
       renderingEngineRef.current?.resize(canvas.width, canvas.height);
     };
 
-    const animate = (currentTime) => {
+    const animate = currentTime => {
       const deltaTime = currentTime - lastFrameTime.current;
-
       if (deltaTime >= performanceSettings.updateInterval) {
         const particles = particlePoolRef.current?.getActiveParticles() || [];
         const mousePos = mousePosRef.current;
         let needsRender = false;
-
         for (let i = 0; i < particles.length; i += performanceSettings.batchSize) {
           const batch = particles.slice(i, i + performanceSettings.batchSize);
-          batch.forEach((particle) => {
+          batch.forEach(particle => {
             let targetOpacity = 0;
             if (mousePos) {
               const dx = particle.x - mousePos.x + CHAR_WIDTH / 2;
@@ -309,29 +284,25 @@ function useMatrixAnimation(canvasRef, interactionRef, options) {
             }
           });
         }
-
         if (needsRender && renderingEngineRef.current) {
           renderingEngineRef.current.render(particles, glitchColor);
         }
         lastFrameTime.current = currentTime;
       }
-
       animationFrameId.current = requestAnimationFrame(animate);
     };
 
     interactionElement.addEventListener("mousemove", handleMouseMove, { passive: true });
     interactionElement.addEventListener("mouseleave", handleMouseLeave, { passive: true });
 
-    const resizeObserver = new ResizeObserver((entries) => {
+    const resizeObserver = new ResizeObserver(entries => {
       if (!entries || entries.length === 0) return;
       const { width, height } = entries[0].contentRect;
       setup(width, height);
     });
-
     if (canvas.parentElement) {
       resizeObserver.observe(canvas.parentElement);
     }
-
     lastFrameTime.current = performance.now();
     animate(lastFrameTime.current);
 
@@ -345,7 +316,7 @@ function useMatrixAnimation(canvasRef, interactionRef, options) {
       particlePoolRef.current?.clear();
     };
   }, [glitchColor, glitchRadius, handleMouseMove, handleMouseLeave, canvasRef, interactionRef, performanceSettings]);
-}
+};
 
 const LetterGlitch = React.memo(({ glitchColor, glitchRadius, interactionRef, performanceMode = "balanced" }) => {
   const canvasRef = useRef(null);
@@ -354,26 +325,13 @@ const LetterGlitch = React.memo(({ glitchColor, glitchRadius, interactionRef, pe
 });
 LetterGlitch.displayName = "LetterGlitch";
 
-const GlitchVault = React.memo(({
-  children,
-  className,
-  glitchColor = "#0AF0F0",
-  glitchRadius = 120,
-  performanceMode = "balanced",
-  disabled = false,
-}) => {
+const GlitchVault = React.memo(({ children, className, glitchColor = "#0AF0F0", glitchRadius = 120, performanceMode = "balanced", disabled = false }) => {
   const interactionRef = useRef(null);
-
   return (
     <div ref={interactionRef} className={`relative rounded-2xl overflow-hidden ${className || ""}`}>
       {!disabled && (
         <div className="absolute inset-0 z-0">
-          <LetterGlitch
-            interactionRef={interactionRef}
-            glitchColor={glitchColor}
-            glitchRadius={glitchRadius}
-            performanceMode={performanceMode}
-          />
+          <LetterGlitch interactionRef={interactionRef} glitchColor={glitchColor} glitchRadius={glitchRadius} performanceMode={performanceMode} />
         </div>
       )}
       <div className="relative z-20">{children}</div>
