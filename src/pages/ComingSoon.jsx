@@ -45,7 +45,7 @@ export default function ComingSoon() {
       <GlitchTransition active={glitching} />
 
       <div className="relative min-h-screen flex items-center justify-center p-6" style={{ padding: "100px", paddingTop: "75px" }}>
-      <div className="relative w-full max-w-[1190px] mx-auto flex flex-col lg:flex-row rounded-lg" style={{ minHeight: "calc(100vh - 300px)", boxShadow: "80px 0px 80px -30px rgba(140, 10, 10, 0.5), 40px 0px 40px -20px rgba(160, 20, 20, 0.25)" }}>
+      <div className="relative w-full max-w-[1190px] mx-auto flex flex-col lg:flex-row rounded-lg" style={{ minHeight: "calc(100vh - 300px)" }}>
         {/* ── LEFT COLUMN — text content ── */}
         <div className="relative z-10 flex flex-col justify-center w-full lg:w-1/2 px-8 py-16 sm:px-12 md:px-16 lg:px-20 xl:px-24">
           {/* Solid dark background for left column */}
