@@ -4,6 +4,7 @@ export default function GlitchPreloader({ onComplete }) {
   const canvasRef = useRef(null);
   const animFrameRef = useRef(null);
   const startTimeRef = useRef(null);
+  const logoRef = useRef(null);
   const [fading, setFading] = useState(false);
   const DURATION = 2200; // ms before fade out
   const FADE_DURATION = 600;
@@ -98,26 +99,32 @@ export default function GlitchPreloader({ onComplete }) {
       ctx.fillStyle = vignette;
       ctx.fillRect(0, 0, W, H);
 
-      // Logo in center
-      const logoText = "KODEBASE";
-      const glitchOffset = Math.random() < 0.3 ? rand(-6, 6) : 0;
+      // Logo image in center
+      const logo = logoRef.current;
+      if (logo && logo.complete && logo.naturalWidth > 0) {
+        const logoH = Math.floor(W * 0.06);
+        const logoW = (logo.naturalWidth / logo.naturalHeight) * logoH;
+        const glitchOffset = Math.random() < 0.3 ? rand(-6, 6) : 0;
+        
+        // Red ghost
+        ctx.globalAlpha = 0.4;
+        ctx.drawImage(logo, W / 2 - logoW / 2 + glitchOffset + 4, H / 2 - logoH / 2 + 1, logoW, logoH);
+        // Blue ghost
+        ctx.globalAlpha = 0.25;
+        ctx.drawImage(logo, W / 2 - logoW / 2 - glitchOffset - 4, H / 2 - logoH / 2 - 1, logoW, logoH);
+        // Main logo
+        ctx.globalAlpha = Math.random() < 0.05 ? 0.6 : 0.95;
+        ctx.drawImage(logo, W / 2 - logoW / 2, H / 2 - logoH / 2, logoW, logoH);
+        ctx.globalAlpha = 1;
+      }
+      
+      // Subtitle
       ctx.save();
-      ctx.font = `bold ${Math.floor(W * 0.045)}px monospace`;
+      ctx.font = `${Math.floor(W * 0.012)}px monospace`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      // Red ghost
-      ctx.fillStyle = "rgba(255,60,60,0.5)";
-      ctx.fillText(logoText, W / 2 + glitchOffset + 3, H / 2 + 1);
-      // Blue ghost
-      ctx.fillStyle = "rgba(60,60,255,0.3)";
-      ctx.fillText(logoText, W / 2 - glitchOffset - 3, H / 2 - 1);
-      // Main white
-      ctx.fillStyle = Math.random() < 0.05 ? "rgba(255,80,80,1)" : "rgba(255,255,255,0.95)";
-      ctx.fillText(logoText, W / 2, H / 2);
-      // Subtitle
-      ctx.font = `${Math.floor(W * 0.012)}px monospace`;
       ctx.fillStyle = "rgba(200,200,200,0.6)";
-      ctx.fillText("SIGNAL ACQUIRING...", W / 2, H / 2 + Math.floor(W * 0.032));
+      ctx.fillText("SIGNAL ACQUIRING...", W / 2, H / 2 + Math.floor(W * 0.045));
       ctx.restore();
 
       // Trigger fade after DURATION
@@ -147,6 +154,12 @@ export default function GlitchPreloader({ onComplete }) {
       }}
     >
       <canvas ref={canvasRef} className="w-full h-full" />
+      <img
+        ref={logoRef}
+        src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/b0f82202f_kode-base-logo-white.png"
+        alt=""
+        className="hidden"
+      />
     </div>
   );
 }
