@@ -99,10 +99,10 @@ export default function GlitchPreloader({ onComplete }) {
       ctx.fillStyle = vignette;
       ctx.fillRect(0, 0, W, H);
 
-      // Logo image in center
+      // Logo image in center — clamp size so it's visible on mobile
       const logo = logoRef.current;
       if (logo && logo.complete && logo.naturalWidth > 0) {
-        const logoH = Math.floor(W * 0.06);
+        const logoH = Math.max(36, Math.floor(W * 0.06));
         const logoW = (logo.naturalWidth / logo.naturalHeight) * logoH;
         const glitchOffset = Math.random() < 0.15 ? rand(-3, 3) : 0;
         
@@ -118,13 +118,14 @@ export default function GlitchPreloader({ onComplete }) {
         ctx.globalAlpha = 1;
       }
       
-      // Subtitle
+      // Subtitle — min 12px so it's readable on mobile
       ctx.save();
-      ctx.font = `${Math.floor(W * 0.012)}px monospace`;
+      const fontSize = Math.max(12, Math.floor(W * 0.012));
+      ctx.font = `${fontSize}px monospace`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillStyle = "rgba(200,200,200,0.6)";
-      ctx.fillText("Connecting to KodeBase...", W / 2, H / 2 + Math.floor(W * 0.045));
+      ctx.fillText("Connecting to KodeBase...", W / 2, H / 2 + Math.max(28, Math.floor(W * 0.045)));
       ctx.restore();
 
       // Trigger fade after DURATION

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import GlitchTransition from "@/components/GlitchTransition";
 import CyberGlitchHeadline from "@/components/coming-soon/CyberGlitchHeadline";
@@ -14,6 +14,15 @@ export default function ComingSoon() {
   const [submitted, setSubmitted] = useState(false);
   const [glitching, setGlitching] = useState(false);
   const [error, setError] = useState("");
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mql = window.matchMedia("(min-width: 1024px)");
+    setIsDesktop(mql.matches);
+    const handler = (e) => setIsDesktop(e.matches);
+    mql.addEventListener("change", handler);
+    return () => mql.removeEventListener("change", handler);
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -46,7 +55,7 @@ export default function ComingSoon() {
       <GlitchTransition active={glitching} />
 
       <div className="relative min-h-screen flex items-center justify-center px-4 py-10 sm:px-8 sm:py-14 md:px-12 lg:px-16 lg:py-16 xl:px-[100px] xl:pt-[75px]">
-      <div className="relative w-full max-w-[1190px] mx-auto flex flex-col lg:flex-row rounded-lg" style={{ minHeight: "calc(100vh - 300px)" }}>
+      <div className="relative w-full max-w-[1190px] mx-auto flex flex-col lg:flex-row rounded-lg lg:min-h-[calc(100vh-300px)]">
         {/* ── LEFT COLUMN — text content ── */}
         <div className="relative z-10 flex flex-col justify-center w-full lg:w-1/2 px-5 py-10 sm:px-8 sm:py-14 md:px-12 lg:px-16 xl:px-24">
           {/* Solid dark background for left column */}
@@ -177,34 +186,35 @@ export default function ComingSoon() {
           </div>
         </div>
 
-        {/* ── RIGHT COLUMN — video that fades into left (desktop only) ── */}
-        <div className="hidden lg:block relative w-1/2 overflow-hidden">
-          {/* Main video */}
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="absolute inset-0 w-full h-full object-cover"
-            style={{ filter: "brightness(0.5) saturate(0.9)" }}
-            src="https://prod-ao-ext.cdn.opus.pro/motion-graphics/copy-motion/69adc47b0afea7b7ebbc3f91/videos/video_e5da8127-0e5a-4f2d-93a6-e5b633ca1fcb.mp4"
-          />
-          {/* Fade into dark left side */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0a0e1a] via-[#0a0e1a]/60 to-transparent" />
-          {/* Top/bottom vignette */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0a0e1a]/50 via-transparent to-[#0a0e1a]/50" />
-        </div>
+        {/* ── RIGHT COLUMN — video (conditionally rendered to prevent mobile download) ── */}
+        {isDesktop && (
+          <div className="relative w-1/2 overflow-hidden">
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="absolute inset-0 w-full h-full object-cover"
+              style={{ filter: "brightness(0.5) saturate(0.9)" }}
+              src="https://prod-ao-ext.cdn.opus.pro/motion-graphics/copy-motion/69adc47b0afea7b7ebbc3f91/videos/video_e5da8127-0e5a-4f2d-93a6-e5b633ca1fcb.mp4"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0a0e1a] via-[#0a0e1a]/60 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#0a0e1a]/50 via-transparent to-[#0a0e1a]/50" />
+          </div>
+        )}
 
-        {/* Mobile: dimmed background image (no video download on mobile) */}
-        <div
-          className="lg:hidden absolute inset-0 z-0"
-          style={{
-            backgroundImage: `url(${BG_IMAGE_URL})`,
-            backgroundPosition: "70% center",
-            backgroundSize: "cover",
-            filter: "brightness(0.15) saturate(0.7)",
-          }}
-        />
+        {/* Mobile: dimmed background image */}
+        {!isDesktop && (
+          <div
+            className="absolute inset-0 z-0"
+            style={{
+              backgroundImage: `url(${BG_IMAGE_URL})`,
+              backgroundPosition: "70% center",
+              backgroundSize: "cover",
+              filter: "brightness(0.15) saturate(0.7)",
+            }}
+          />
+        )}
       </div>
       </div>
 
