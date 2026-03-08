@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import GlitchTransition from "@/components/GlitchTransition";
 import CyberGlitchHeadline from "@/components/coming-soon/CyberGlitchHeadline";
 import CyberCountdown from "@/components/coming-soon/CyberCountdown";
+import BinaryMouseTrail from "@/components/coming-soon/BinaryMouseTrail";
 import { base44 } from "@/api/base44Client";
 
 const BG_IMAGE_URL =
