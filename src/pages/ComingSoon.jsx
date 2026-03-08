@@ -94,83 +94,66 @@ export default function ComingSoon() {
 
             {/* Sub-copy */}
             <motion.p
-                className="mt-8 max-w-[340px] text-sm leading-relaxed text-gray-300/90 sm:text-[15px] italic"
+                className="mt-6 max-w-[340px] text-sm leading-relaxed text-gray-300/90 sm:text-[15px] italic"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.18 }}>
-
               We're building the next evolution of KodeBase. Be the first to know when it drops.
             </motion.p>
 
-            {/* REGISTER NOW button */}
+            {/* ETA Countdown */}
             <motion.div
-                className="mt-10"
+                className="mt-6"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.28 }}>
-
-              <button
-                  type="button"
-                  onClick={() => {
-                    setShowSignup(true);
-                    setError("");
-                  }}
-                  className="group relative px-8 py-3 text-[12px] font-bold uppercase tracking-[0.28em] text-white transition-all hover:text-red-400">
-
-                {/* Corner brackets */}
-                <span className="absolute left-0 top-0 h-3 w-3 border-l-2 border-t-2 border-red-500" />
-                <span className="absolute right-0 top-0 h-3 w-3 border-r-2 border-t-2 border-red-500" />
-                <span className="absolute left-0 bottom-0 h-3 w-3 border-l-2 border-b-2 border-red-500" />
-                <span className="absolute right-0 bottom-0 h-3 w-3 border-r-2 border-b-2 border-red-500" />
-                REGISTER NOW
-              </button>
+                transition={{ duration: 0.8, delay: 0.25 }}>
+              <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.35em] text-red-400/80 font-bold mb-3">
+                Launching March 12, 2026
+              </p>
+              <CyberCountdown />
             </motion.div>
 
-            {/* Signup form (appears after clicking REGISTER NOW) */}
-            <AnimatePresence mode="wait">
-              {(showSignup || submitted || error) &&
-                <motion.div
-                  key={submitted ? "success" : "signup"}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 8 }}
-                  transition={{ duration: 0.25 }}
-                  className="mt-6 max-w-[380px]">
+            {/* Newsletter CTA */}
+            <motion.div
+                className="mt-8 max-w-[400px]"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.35 }}>
 
-                  {!submitted ?
-                  <form
-                    onSubmit={handleSubmit}
-                    className="border border-white/10 bg-black/40 p-2 backdrop-blur-sm">
-
-                      <div className="flex flex-col gap-2 sm:flex-row">
-                        <input
+              {!submitted ? (
+                <div>
+                  <p className="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-gray-400 mb-3">
+                    Get notified at launch
+                  </p>
+                  <form onSubmit={handleSubmit} className="border border-white/10 bg-black/40 p-2 backdrop-blur-sm">
+                    <div className="flex flex-col gap-2 sm:flex-row">
+                      <input
                         type="email"
                         required
                         placeholder="Enter your email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="min-w-0 flex-1 border border-white/10 bg-[#06101b] px-4 py-3 text-sm text-white placeholder:text-gray-400 focus:border-red-500/70 focus:outline-none" />
-
-                        <button
+                        className="min-w-0 flex-1 border border-white/10 bg-[#06101b] px-4 py-3 text-sm text-white placeholder:text-gray-400 focus:border-red-500/70 focus:outline-none"
+                      />
+                      <button
                         type="submit"
                         disabled={glitching}
-                        className="border border-red-500/80 bg-red-600/90 px-5 py-3 text-[11px] font-bold uppercase tracking-[0.24em] text-white transition-colors hover:bg-red-500 disabled:opacity-70">
-
-                          {glitching ? "Wait" : "Notify"}
-                        </button>
-                      </div>
-                      {error && <p className="mt-3 text-xs text-red-300">{error}</p>}
-                    </form> :
-
-                  <div className="border border-emerald-400/35 bg-emerald-500/10 px-4 py-3">
-                      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-300">
-                        Access granted — you're on the list.
-                      </p>
+                        className="border border-red-500/80 bg-red-600/90 px-5 py-3 text-[11px] font-bold uppercase tracking-[0.24em] text-white transition-colors hover:bg-red-500 disabled:opacity-70"
+                      >
+                        {glitching ? "Wait" : "Notify Me"}
+                      </button>
                     </div>
-                  }
-                </motion.div>
-                }
-            </AnimatePresence>
+                    {error && <p className="mt-3 text-xs text-red-300">{error}</p>}
+                  </form>
+                </div>
+              ) : (
+                <div className="border border-emerald-400/35 bg-emerald-500/10 px-4 py-3">
+                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-300">
+                    Access granted — you're on the list.
+                  </p>
+                </div>
+              )}
+            </motion.div>
           </div>
         </div>
       </div>
