@@ -53,7 +53,7 @@ export default function ComingSoon() {
           backgroundImage: `url(${BG_IMAGE_URL})`,
           backgroundPosition: "65% center",
           backgroundSize: "cover",
-          filter: "brightness(0.38) saturate(0.85)",
+          filter: "brightness(0.45) saturate(0.9)",
         }}
       />
       {/* Red chromatic shift */}
@@ -69,9 +69,9 @@ export default function ComingSoon() {
         }}
       />
       {/* Dark gradient from left to let text breathe */}
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,14,26,0.92)_0%,rgba(10,14,26,0.7)_38%,rgba(10,14,26,0.15)_65%,rgba(10,14,26,0.35)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,14,26,0.88)_0%,rgba(10,14,26,0.55)_35%,rgba(10,14,26,0.08)_60%,rgba(10,14,26,0.2)_100%)]" />
       {/* Subtle top-bottom vignette */}
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,14,26,0.6)_0%,transparent_30%,transparent_70%,rgba(10,14,26,0.7)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,14,26,0.5)_0%,transparent_25%,transparent_75%,rgba(10,14,26,0.5)_100%)]" />
 
       {/* ── Navigation ── */}
       <CyberHeroHeader items={navItems} />
@@ -86,12 +86,12 @@ export default function ComingSoon() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.08 }}
             >
-              <CyberGlitchHeadline lines={["CYBER SECURITY", "CONFERENCES", "OF 2017"]} />
+              <CyberGlitchHeadline lines={["CYBER SECURITY", "CONFERENCES"]} redLine="OF 2017" />
             </motion.div>
 
             {/* Sub-copy */}
             <motion.p
-              className="mt-8 max-w-[340px] text-sm leading-relaxed text-gray-200 sm:text-[15px]"
+              className="mt-8 max-w-[340px] text-sm leading-relaxed text-gray-300/90 sm:text-[15px] italic"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.18 }}
