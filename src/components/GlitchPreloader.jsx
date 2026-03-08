@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, useMemo } from "react";
 
 const LOGO_URL =
   "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/b0f82202f_kode-base-logo-white.png";
@@ -74,16 +74,51 @@ export default function GlitchPreloader({ onComplete }) {
     }
   }, [visibleLines]);
 
+  // Glitch state
+  const [glitchActive, setGlitchActive] = useState(false);
+
+  useEffect(() => {
+    const trigger = () => {
+      setGlitchActive(true);
+      setTimeout(() => setGlitchActive(false), 120 + Math.random() * 180);
+    };
+    const id = setInterval(trigger, 1800 + Math.random() * 2500);
+    trigger();
+    return () => clearInterval(id);
+  }, []);
+
   return (
     <div
-      className="fixed inset-0 z-[9999] bg-[#0a0e1a] flex items-center justify-center p-4"
+      className="fixed inset-0 z-[9999] bg-[#0a0e1a] flex items-center justify-center p-4 overflow-hidden"
       style={{
         transition: `opacity ${FADE_DURATION}ms ease-out`,
         opacity: fading ? 0 : 1,
         pointerEvents: fading ? "none" : "all",
       }}
     >
-      <div className="w-full max-w-lg">
+      {/* Scanlines overlay */}
+      <div
+        className="pointer-events-none fixed inset-0 z-[10000]"
+        style={{
+          background: "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.12) 2px, rgba(0,0,0,0.12) 4px)",
+        }}
+      />
+
+      {/* Screen flicker */}
+      {glitchActive && (
+        <div
+          className="pointer-events-none fixed inset-0 z-[10001]"
+          style={{ backgroundColor: "rgba(255,60,60,0.04)" }}
+        />
+      )}
+
+      <div
+        className="w-full max-w-lg"
+        style={{
+          transform: glitchActive ? `translate(${Math.random() > 0.5 ? 2 : -2}px, ${Math.random() > 0.5 ? 1 : -1}px)` : "none",
+          transition: glitchActive ? "none" : "transform 0.1s",
+        }}
+      >
         {/* Logo */}
         <div className="flex items-center gap-3 mb-6">
           <img src={LOGO_URL} alt="KodeBase" className="h-8 w-auto" />
@@ -111,19 +146,39 @@ export default function GlitchPreloader({ onComplete }) {
           {/* Terminal body */}
           <div
             ref={terminalRef}
-            className="bg-[#080c14] px-4 py-4 font-mono text-[12px] sm:text-[13px] leading-relaxed min-h-[200px] max-h-[280px] overflow-y-auto"
+            className="bg-[#080c14] px-4 py-4 font-mono text-[12px] sm:text-[13px] leading-relaxed min-h-[200px] max-h-[280px] overflow-y-auto relative"
           >
+            {/* Glitch bar */}
+            {glitchActive && (
+              <div
+                className="absolute left-0 right-0 h-[2px] bg-red-500/30 pointer-events-none z-10"
+                style={{ top: `${20 + Math.random() * 60}%` }}
+              />
+            )}
             {visibleLines.map((line, i) => (
               <div key={i} className={`${line.color || "text-gray-300"} mb-1`}>
                 {i === 0 ? (
-                  <span>
+                  <span
+                    style={glitchActive && Math.random() > 0.5 ? {
+                      textShadow: "2px 0 #ff0000, -2px 0 #00ffff",
+                    } : undefined}
+                  >
                     {typedText}
                     {typedText.length < line.text.length && (
                       <span className="inline-block w-2 h-4 bg-gray-300 ml-0.5 animate-pulse align-middle" />
                     )}
                   </span>
                 ) : (
-                  <span className="text-gray-400">{line.text}</span>
+                  <span
+                    className="text-gray-400"
+                    style={glitchActive && Math.random() > 0.7 ? {
+                      textShadow: "1px 0 #ff0000, -1px 0 #00ffff",
+                      transform: `translateX(${Math.random() > 0.5 ? 3 : -3}px)`,
+                      display: "inline-block",
+                    } : undefined}
+                  >
+                    {line.text}
+                  </span>
                 )}
               </div>
             ))}
