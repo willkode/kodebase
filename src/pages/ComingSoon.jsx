@@ -183,27 +183,15 @@ export default function ComingSoon() {
               </svg>
             </a>
           </div>
-          {/* Main image */}
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage: `url(${BG_IMAGE_URL})`,
-              backgroundPosition: "center center",
-              backgroundSize: "cover",
-              filter: "brightness(0.5) saturate(0.9)",
-            }}
-          />
-          {/* Red chromatic shift */}
-          <div
-            className="absolute inset-0 opacity-25 mix-blend-screen"
-            style={{
-              backgroundImage: `url(${BG_IMAGE_URL})`,
-              backgroundPosition: "center center",
-              backgroundSize: "cover",
-              transform: "translateX(5px)",
-              filter: "blur(1.5px) brightness(0.5)",
-              backgroundColor: "rgba(200, 20, 20, 0.12)",
-            }}
+          {/* Main video */}
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover"
+            style={{ filter: "brightness(0.5) saturate(0.9)" }}
+            src="https://prod-ao-ext.cdn.opus.pro/motion-graphics/copy-motion/69adc47b0afea7b7ebbc3f91/videos/video_e5da8127-0e5a-4f2d-93a6-e5b633ca1fcb.mp4"
           />
           {/* Fade into dark left side */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#0a0e1a] via-[#0a0e1a]/60 to-transparent" />
