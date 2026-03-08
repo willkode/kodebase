@@ -44,7 +44,8 @@ export default function ComingSoon() {
       />
       <GlitchTransition active={glitching} />
 
-      <div className="relative min-h-screen flex flex-col lg:flex-row">
+      <div className="relative min-h-screen flex items-center justify-center p-6" style={{ padding: "150px" }}>
+      <div className="relative w-full flex flex-col lg:flex-row rounded-lg overflow-hidden" style={{ minHeight: "calc(100vh - 300px)" }}>
         {/* ── LEFT COLUMN — text content ── */}
         <div className="relative z-10 flex flex-col justify-center w-full lg:w-1/2 px-8 py-16 sm:px-12 md:px-16 lg:px-20 xl:px-24 min-h-screen">
           {/* Solid dark background for left column */}
