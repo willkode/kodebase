@@ -124,7 +124,7 @@ export default function GlitchPreloader({ onComplete }) {
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillStyle = "rgba(200,200,200,0.6)";
-      ctx.fillText("SIGNAL ACQUIRING...", W / 2, H / 2 + Math.floor(W * 0.045));
+      ctx.fillText("Connecting to KodeBase...", W / 2, H / 2 + Math.floor(W * 0.045));
       ctx.restore();
 
       // Trigger fade after DURATION
