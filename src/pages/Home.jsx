@@ -9,6 +9,7 @@ import TopStreamedGames from '../components/home/TopStreamedGames';
 import ProMembership from '../components/home/ProMembership';
 import NextEvents from '../components/home/NextEvents';
 import TwitterFeed from '../components/home/TwitterFeed';
+import LaunchCountdown from '../components/home/LaunchCountdown';
 
 export default function Home() {
   return (
