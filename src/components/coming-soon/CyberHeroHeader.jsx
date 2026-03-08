@@ -8,8 +8,15 @@ export default function CyberHeroHeader({ items }) {
     <header className="absolute inset-x-0 top-0 z-30 px-6 py-5 sm:px-10 md:px-14 lg:px-16 lg:py-7">
       <div className="flex items-center justify-between">
         {/* Logo — left */}
-        <div className="text-[11px] font-bold uppercase tracking-[0.42em] text-white sm:text-xs">
-          ANONYM<span className="text-red-500">OUS</span>
+        <div className="flex items-center gap-3">
+          <img 
+            src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/7feb47fe7_kode-base-logo-white.png"
+            alt="KodeBase"
+            className="h-8 w-auto"
+          />
+          <span className="text-[11px] font-bold uppercase tracking-[0.42em] sm:text-xs">
+            <span className="text-white">KODE</span><span className="text-red-500">BASE</span>
+          </span>
         </div>
 
         {/* Nav — center (desktop) */}
