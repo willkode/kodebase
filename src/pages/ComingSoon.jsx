@@ -1,28 +1,18 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import GlitchTransition from "@/components/GlitchTransition";
-import CyberHeroHeader from "@/components/coming-soon/CyberHeroHeader";
 import CyberGlitchHeadline from "@/components/coming-soon/CyberGlitchHeadline";
 import CyberCountdown from "@/components/coming-soon/CyberCountdown";
 import { base44 } from "@/api/base44Client";
 
 const BG_IMAGE_URL =
-"https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/a9e2f3b9d_unnamed1.jpg";
-
-const navItems = [
-{ label: "Home", active: true },
-{ label: "About", active: false },
-{ label: "Speakers", active: false },
-{ label: "Partners", active: false },
-{ label: "Contact", active: false }];
-
+  "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/a9e2f3b9d_unnamed1.jpg";
 
 export default function ComingSoon() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [glitching, setGlitching] = useState(false);
   const [error, setError] = useState("");
-
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -44,69 +34,64 @@ export default function ComingSoon() {
   };
 
   return (
-    <div className="bg-[#010b19] p-4 min-h-screen flex items-center justify-center sm:p-8 md:p-12" style={{ fontFamily: '"Saira Semi Condensed", sans-serif' }}>
-      <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <div className="relative w-full max-w-[1200px] aspect-[16/10] overflow-hidden bg-[#0a0e1a] text-white rounded-lg shadow-2xl shadow-black/50">
+    <div
+      className="min-h-screen bg-[#0a0e1a] text-white"
+      style={{ fontFamily: '"Saira Semi Condensed", sans-serif' }}
+    >
+      <link
+        href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+      />
       <GlitchTransition active={glitching} />
 
-      {/* ── Background image ── */}
-      <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `url(${BG_IMAGE_URL})`,
-            backgroundPosition: "65% center",
-            backgroundSize: "cover",
-            filter: "brightness(0.45) saturate(0.9)"
-          }} />
+      <div className="relative min-h-screen flex flex-col lg:flex-row">
+        {/* ── LEFT COLUMN — text content ── */}
+        <div className="relative z-10 flex flex-col justify-center w-full lg:w-1/2 px-8 py-16 sm:px-12 md:px-16 lg:px-20 xl:px-24 min-h-screen">
+          {/* Solid dark background for left column */}
+          <div className="absolute inset-0 bg-[#0a0e1a] z-0" />
 
-      {/* Red chromatic shift */}
-      <div
-          className="absolute inset-0 opacity-30 mix-blend-screen"
-          style={{
-            backgroundImage: `url(${BG_IMAGE_URL})`,
-            backgroundPosition: "65% center",
-            backgroundSize: "cover",
-            transform: "translateX(6px)",
-            filter: "blur(1.5px) brightness(0.5)",
-            backgroundColor: "rgba(200, 20, 20, 0.12)"
-          }} />
+          <div className="relative z-10">
+            {/* Logo */}
+            <motion.div
+              className="mb-12"
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+            >
+              <img
+                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/7feb47fe7_kode-base-logo-white.png"
+                alt="KodeBase"
+                className="h-9 w-auto"
+              />
+            </motion.div>
 
-      {/* Dark gradient from left to let text breathe */}
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,14,26,0.88)_0%,rgba(10,14,26,0.55)_35%,rgba(10,14,26,0.08)_60%,rgba(10,14,26,0.2)_100%)]" />
-      {/* Subtle top-bottom vignette */}
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,14,26,0.5)_0%,transparent_25%,transparent_75%,rgba(10,14,26,0.5)_100%)]" />
-
-      {/* ── Navigation ── */}
-      <CyberHeroHeader items={navItems} />
-
-      {/* ── Hero content ── */}
-      <div className="absolute inset-0 z-10 flex items-center">
-        <div className="w-full px-6 sm:px-10 md:px-14 lg:px-16 xl:px-20">
-          <div className="max-w-2xl pt-24 pb-16 lg:pt-0 lg:pb-0">
             {/* Headline */}
             <motion.div
-                initial={{ opacity: 0, x: -28 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, delay: 0.08 }}>
-
+              initial={{ opacity: 0, x: -28 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.08 }}
+            >
               <CyberGlitchHeadline lines={["COMING"]} redLine="SOON" />
             </motion.div>
 
             {/* Sub-copy */}
             <motion.p
-                className="mt-6 max-w-[340px] text-sm leading-relaxed text-gray-300/90 sm:text-[15px] italic"
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.18 }}>
-              We're building the next evolution of KodeBase. Be the first to know when it drops.
+              className="mt-6 max-w-[360px] text-sm leading-relaxed text-gray-300/90 sm:text-[15px] italic"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.18 }}
+            >
+              We're building the next evolution of KodeBase. Be the first to
+              know when it drops.
             </motion.p>
 
             {/* ETA Countdown */}
             <motion.div
-                className="mt-6"
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.25 }}>
+              className="mt-8"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.25 }}
+            >
               <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.35em] text-red-400/80 font-bold mb-3">
                 Launching March 12, 2026
               </p>
@@ -115,17 +100,20 @@ export default function ComingSoon() {
 
             {/* Newsletter CTA */}
             <motion.div
-                className="mt-8 max-w-[400px]"
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.35 }}>
-
+              className="mt-10 max-w-[420px]"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.35 }}
+            >
               {!submitted ? (
                 <div>
                   <p className="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-gray-400 mb-3">
                     Get notified at launch
                   </p>
-                  <form onSubmit={handleSubmit} className="border border-white/10 bg-black/40 p-2 backdrop-blur-sm">
+                  <form
+                    onSubmit={handleSubmit}
+                    className="border border-white/10 bg-black/40 p-2 backdrop-blur-sm"
+                  >
                     <div className="flex flex-col gap-2 sm:flex-row">
                       <input
                         type="email"
@@ -143,7 +131,9 @@ export default function ComingSoon() {
                         {glitching ? "Wait" : "Notify Me"}
                       </button>
                     </div>
-                    {error && <p className="mt-3 text-xs text-red-300">{error}</p>}
+                    {error && (
+                      <p className="mt-3 text-xs text-red-300">{error}</p>
+                    )}
                   </form>
                 </div>
               ) : (
@@ -156,8 +146,48 @@ export default function ComingSoon() {
             </motion.div>
           </div>
         </div>
+
+        {/* ── RIGHT COLUMN — image that fades into left ── */}
+        <div className="hidden lg:block absolute inset-y-0 right-0 w-1/2">
+          {/* Main image */}
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage: `url(${BG_IMAGE_URL})`,
+              backgroundPosition: "center center",
+              backgroundSize: "cover",
+              filter: "brightness(0.5) saturate(0.9)",
+            }}
+          />
+          {/* Red chromatic shift */}
+          <div
+            className="absolute inset-0 opacity-25 mix-blend-screen"
+            style={{
+              backgroundImage: `url(${BG_IMAGE_URL})`,
+              backgroundPosition: "center center",
+              backgroundSize: "cover",
+              transform: "translateX(5px)",
+              filter: "blur(1.5px) brightness(0.5)",
+              backgroundColor: "rgba(200, 20, 20, 0.12)",
+            }}
+          />
+          {/* Fade into dark left side */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0a0e1a] via-[#0a0e1a]/60 to-transparent" />
+          {/* Top/bottom vignette */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0a0e1a]/50 via-transparent to-[#0a0e1a]/50" />
+        </div>
+
+        {/* Mobile: show image as background behind text */}
+        <div
+          className="lg:hidden absolute inset-0 z-0"
+          style={{
+            backgroundImage: `url(${BG_IMAGE_URL})`,
+            backgroundPosition: "70% center",
+            backgroundSize: "cover",
+            filter: "brightness(0.2) saturate(0.7)",
+          }}
+        />
       </div>
     </div>
-    </div>);
-
+  );
 }
