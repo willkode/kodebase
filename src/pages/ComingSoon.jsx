@@ -150,7 +150,12 @@ export default function ComingSoon() {
         </div>
 
         {/* ── RIGHT COLUMN — image that fades into left ── */}
-        <div className="hidden lg:block relative w-1/2">
+        <GlitchVault
+          className="hidden lg:block relative w-1/2 !rounded-none"
+          glitchColor="#ef4444"
+          glitchRadius={180}
+          performanceMode="high"
+        >
           {/* Social Icons */}
           <div className="absolute top-6 right-6 z-20 flex items-center gap-3">
             {/* TikTok */}
@@ -180,7 +185,7 @@ export default function ComingSoon() {
           </div>
           {/* Main image */}
           <div
-            className="absolute inset-0"
+            className="absolute inset-0 -z-10"
             style={{
               backgroundImage: `url(${BG_IMAGE_URL})`,
               backgroundPosition: "center center",
@@ -190,7 +195,7 @@ export default function ComingSoon() {
           />
           {/* Red chromatic shift */}
           <div
-            className="absolute inset-0 opacity-25 mix-blend-screen"
+            className="absolute inset-0 opacity-25 mix-blend-screen -z-10"
             style={{
               backgroundImage: `url(${BG_IMAGE_URL})`,
               backgroundPosition: "center center",
@@ -201,12 +206,12 @@ export default function ComingSoon() {
             }}
           />
           {/* Fade into dark left side */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0a0e1a] via-[#0a0e1a]/60 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0a0e1a] via-[#0a0e1a]/60 to-transparent -z-10" />
           {/* Top/bottom vignette */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0a0e1a]/50 via-transparent to-[#0a0e1a]/50" />
-          {/* Binary mouse trail */}
-          <BinaryMouseTrail />
-        </div>
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0a0e1a]/50 via-transparent to-[#0a0e1a]/50 -z-10" />
+          {/* Spacer to maintain height */}
+          <div className="w-full h-full" style={{ minHeight: "calc(100vh - 300px)" }} />
+        </GlitchVault>
 
         {/* Mobile: show image as background behind text */}
         <div
