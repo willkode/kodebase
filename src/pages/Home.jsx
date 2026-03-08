@@ -16,6 +16,7 @@ export default function Home() {
     <div className="bg-[#0a0e17]">
       <SEO pageName="Home" />
       <HeroSection />
+      <LaunchCountdown />
       <LiveCountdown />
       <RetroGamesSection />
       <LatestVideos />
