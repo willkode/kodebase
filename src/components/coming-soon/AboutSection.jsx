@@ -140,14 +140,7 @@ export default function AboutSection() {
             </div>
           </div>
 
-          {/* Impact line */}
-          <p className="mt-6 text-sm sm:text-[15px] text-gray-300 leading-relaxed">
-            Track record of measurable impact:{" "}
-            <span className="font-bold text-white">
-              high-availability systems, faster delivery, and improved
-              conversion.
-            </span>
-          </p>
+
         </motion.div>
       </div>
     </section>
