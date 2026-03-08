@@ -87,7 +87,7 @@ export default function ComingSoon() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.08 }}
             >
-              <CyberGlitchHeadline lines={["CYBER SECURITY", "CONFERENCES"]} redLine="OF 2017" />
+              <CyberGlitchHeadline lines={["COMING"]} redLine="SOON" />
             </motion.div>
 
             {/* Sub-copy */}
