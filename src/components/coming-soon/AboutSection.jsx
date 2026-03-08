@@ -44,7 +44,7 @@ export default function AboutSection() {
       >
         <span className="w-8 h-[2px] bg-red-500" />
         <span className="text-xs sm:text-sm uppercase tracking-[0.25em] text-red-400 font-semibold">
-          About William Burgess
+          About Will Kode
         </span>
       </motion.div>
 
@@ -64,7 +64,7 @@ export default function AboutSection() {
 
             <img
               src={PHOTO_URL}
-              alt="William Burgess"
+              alt="Will Kode"
               className="w-full aspect-[4/3] object-cover object-top rounded-sm"
             />
           </div>
