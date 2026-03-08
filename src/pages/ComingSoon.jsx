@@ -59,11 +59,16 @@ export default function ComingSoon() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <img
-                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/7feb47fe7_kode-base-logo-white.png"
-                alt="KodeBase"
-                className="h-9 w-auto"
-              />
+              <div className="flex items-center gap-3">
+                <img
+                  src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/7feb47fe7_kode-base-logo-white.png"
+                  alt="KodeBase"
+                  className="h-9 w-auto"
+                />
+                <span className="text-2xl font-black uppercase tracking-wide">
+                  <span className="text-white">Kode</span><span className="text-red-500">Base</span>
+                </span>
+              </div>
             </motion.div>
 
             {/* Headline */}
