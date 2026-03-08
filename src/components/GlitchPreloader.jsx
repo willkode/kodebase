@@ -4,8 +4,8 @@ const LOGO_URL =
   "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/b0f82202f_kode-base-logo-white.png";
 
 const LINES = [
-  { text: "$ ssh kodebase@launch.kodebase.io", delay: 0, typing: true },
-  { text: "Connecting to kodebase.io port 443...", delay: 800, typing: false },
+  { text: "$ ssh kodebase@launch.kodebase.us", delay: 0, typing: true },
+  { text: "Connecting to kodebase.us port 443...", delay: 800, typing: false },
   { text: "Connection established.", delay: 1400, typing: false },
   { text: "Authenticating with public key \"willkode@kodebase\"...", delay: 1800, typing: false },
   { text: "Authenticated.", delay: 2400, typing: false, color: "text-emerald-400" },
