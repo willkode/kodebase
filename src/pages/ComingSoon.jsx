@@ -43,7 +43,8 @@ export default function ComingSoon() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#0a0e1a] text-white">
+    <div className="relative min-h-screen overflow-hidden bg-[#0a0e1a] text-white" style={{ fontFamily: '"Saira Semi Condensed", sans-serif' }}>
+      <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
       <GlitchTransition active={glitching} />
 
       {/* ── Background image ── */}

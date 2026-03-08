@@ -40,7 +40,6 @@ function GlitchLine({ text, isRed }) {
 export default function CyberGlitchHeadline({ lines, redLine }) {
   return (
     <div>
-      <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@700;800;900&display=swap" rel="stylesheet" />
       <h1
         className="font-black uppercase leading-[0.92] tracking-[-0.03em]"
         style={{
