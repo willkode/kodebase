@@ -97,9 +97,7 @@ export default function ComingSoon() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.18 }}
             >
-              Join the community and be part
-              of the future of the information
-              security industry
+              We're building the next evolution of KodeBase. Be the first to know when it drops.
             </motion.p>
 
             {/* REGISTER NOW button */}
