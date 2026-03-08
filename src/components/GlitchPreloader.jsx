@@ -23,73 +23,73 @@ export default function GlitchPreloader({ onComplete }) {
     const rand = (min, max) => Math.random() * (max - min) + min;
     const randInt = (min, max) => Math.floor(rand(min, max));
 
+    let lastDrawTime = 0;
+    const FRAME_INTERVAL = 150; // ~6-7 fps — slow, deliberate glitch feel
+
     const draw = (timestamp) => {
       if (!startTimeRef.current) startTimeRef.current = timestamp;
       const elapsed = timestamp - startTimeRef.current;
 
+      // Throttle redraws
+      if (timestamp - lastDrawTime < FRAME_INTERVAL) {
+        animFrameRef.current = requestAnimationFrame(draw);
+        return;
+      }
+      lastDrawTime = timestamp;
+
       const W = canvas.width;
       const H = canvas.height;
 
-      // Dark navy base
-      ctx.fillStyle = `rgb(${randInt(8, 14)}, ${randInt(12, 20)}, ${randInt(28, 38)})`;
+      // Dark navy base — stable color
+      ctx.fillStyle = "rgb(10, 14, 26)";
       ctx.fillRect(0, 0, W, H);
 
-      // Draw horizontal glitch bands
-      const numBands = randInt(40, 80);
+      // Draw horizontal glitch bands — fewer, subtler
       let y = 0;
       while (y < H) {
-        const bandH = randInt(1, 18);
-        const intense = Math.random() < 0.18; // bright red band
-        const mid = Math.random() < 0.08;     // medium red
-        const offsetX = intense ? rand(-W * 0.4, W * 0.4) : rand(-30, 30);
+        const bandH = randInt(2, 14);
+        const intense = Math.random() < 0.08;
+        const mid = Math.random() < 0.05;
+        const offsetX = intense ? rand(-W * 0.15, W * 0.15) : rand(-10, 10);
 
         if (intense) {
-          // Bright coral/red glitch stripe
-          const r = randInt(220, 255);
-          const g = randInt(50, 100);
-          const b = randInt(60, 110);
-          ctx.fillStyle = `rgba(${r},${g},${b},${rand(0.7, 1)})`;
-          ctx.fillRect(offsetX, y, W * rand(0.3, 1.1), bandH);
-
-          // Secondary shifted copy (chromatic aberration)
-          ctx.fillStyle = `rgba(${r - 30},${g + 20},${b + 40},0.35)`;
-          ctx.fillRect(offsetX + rand(-8, 8), y, W * rand(0.3, 1.1), bandH);
+          const r = randInt(180, 220);
+          const g = randInt(40, 70);
+          const b = randInt(50, 80);
+          ctx.fillStyle = `rgba(${r},${g},${b},${rand(0.4, 0.7)})`;
+          ctx.fillRect(offsetX, y, W * rand(0.3, 0.8), bandH);
         } else if (mid) {
-          // Dark crimson band
-          ctx.fillStyle = `rgba(${randInt(100, 180)},${randInt(10, 40)},${randInt(30, 70)},${rand(0.4, 0.85)})`;
-          ctx.fillRect(offsetX, y, W * rand(0.2, 0.9), bandH);
+          ctx.fillStyle = `rgba(${randInt(80, 140)},${randInt(10, 30)},${randInt(25, 55)},${rand(0.25, 0.5)})`;
+          ctx.fillRect(offsetX, y, W * rand(0.2, 0.7), bandH);
         } else {
-          // Dark navy/blue noise band
-          ctx.fillStyle = `rgba(${randInt(5, 30)},${randInt(10, 40)},${randInt(50, 90)},${rand(0.2, 0.6)})`;
+          ctx.fillStyle = `rgba(${randInt(8, 20)},${randInt(12, 30)},${randInt(40, 65)},${rand(0.15, 0.4)})`;
           ctx.fillRect(0, y, W, bandH);
         }
 
-        y += bandH + randInt(0, 3);
+        y += bandH + randInt(1, 5);
       }
 
       // Scanlines overlay
       for (let sy = 0; sy < H; sy += 4) {
-        ctx.fillStyle = `rgba(0,0,0,${rand(0.08, 0.22)})`;
+        ctx.fillStyle = "rgba(0,0,0,0.12)";
         ctx.fillRect(0, sy, W, 1);
       }
 
-      // Random white pixel noise (static)
-      const noiseCount = randInt(200, 600);
+      // Sparse pixel noise
+      const noiseCount = randInt(80, 200);
       for (let i = 0; i < noiseCount; i++) {
         const px = randInt(0, W);
         const py = randInt(0, H);
-        const size = Math.random() < 0.9 ? 1 : 2;
-        const bright = randInt(180, 255);
-        ctx.fillStyle = `rgba(${bright},${bright},${bright},${rand(0.5, 1)})`;
-        ctx.fillRect(px, py, size, size);
+        const bright = randInt(150, 220);
+        ctx.fillStyle = `rgba(${bright},${bright},${bright},${rand(0.3, 0.7)})`;
+        ctx.fillRect(px, py, 1, 1);
       }
 
-      // Vertical tear glitch (occasional)
-      if (Math.random() < 0.15) {
+      // Occasional vertical tear
+      if (Math.random() < 0.08) {
         const tx = randInt(0, W);
-        const tw = randInt(1, 4);
-        ctx.fillStyle = `rgba(255,80,80,${rand(0.3, 0.7)})`;
-        ctx.fillRect(tx, 0, tw, H);
+        ctx.fillStyle = `rgba(255,80,80,${rand(0.15, 0.4)})`;
+        ctx.fillRect(tx, 0, randInt(1, 3), H);
       }
 
       // CRT vignette
@@ -104,16 +104,16 @@ export default function GlitchPreloader({ onComplete }) {
       if (logo && logo.complete && logo.naturalWidth > 0) {
         const logoH = Math.floor(W * 0.06);
         const logoW = (logo.naturalWidth / logo.naturalHeight) * logoH;
-        const glitchOffset = Math.random() < 0.3 ? rand(-6, 6) : 0;
+        const glitchOffset = Math.random() < 0.15 ? rand(-3, 3) : 0;
         
         // Red ghost
-        ctx.globalAlpha = 0.4;
-        ctx.drawImage(logo, W / 2 - logoW / 2 + glitchOffset + 4, H / 2 - logoH / 2 + 1, logoW, logoH);
+        ctx.globalAlpha = 0.3;
+        ctx.drawImage(logo, W / 2 - logoW / 2 + glitchOffset + 3, H / 2 - logoH / 2 + 1, logoW, logoH);
         // Blue ghost
-        ctx.globalAlpha = 0.25;
-        ctx.drawImage(logo, W / 2 - logoW / 2 - glitchOffset - 4, H / 2 - logoH / 2 - 1, logoW, logoH);
+        ctx.globalAlpha = 0.2;
+        ctx.drawImage(logo, W / 2 - logoW / 2 - glitchOffset - 3, H / 2 - logoH / 2 - 1, logoW, logoH);
         // Main logo
-        ctx.globalAlpha = Math.random() < 0.05 ? 0.6 : 0.95;
+        ctx.globalAlpha = 0.95;
         ctx.drawImage(logo, W / 2 - logoW / 2, H / 2 - logoH / 2, logoW, logoH);
         ctx.globalAlpha = 1;
       }
