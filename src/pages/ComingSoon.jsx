@@ -154,7 +154,9 @@ export default function ComingSoon() {
         </div>
 
         {/* ── RIGHT COLUMN — image that fades into left ── */}
-        <div className="hidden lg:block relative w-1/2">
+        <div className="hidden lg:block relative w-1/2" style={{ boxShadow: "30px 30px 80px 20px rgba(200, 20, 20, 0.35), 15px 15px 40px 10px rgba(255, 40, 40, 0.2)", transform: "rotate(0deg)" }}>
+          {/* Red hue shadow at 130 degrees */}
+          <div className="absolute -inset-4 -z-10 rounded-lg" style={{ background: "linear-gradient(130deg, transparent 30%, rgba(200, 20, 20, 0.3) 70%, rgba(255, 40, 40, 0.15) 100%)", filter: "blur(40px)" }} />
           {/* Social Icons */}
           <div className="absolute top-6 right-6 z-20 flex items-center gap-3">
             {/* TikTok */}
