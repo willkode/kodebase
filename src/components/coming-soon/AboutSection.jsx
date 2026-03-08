@@ -33,7 +33,7 @@ const skills = [
 
 export default function AboutSection() {
   return (
-    <section className="w-full max-w-[1190px] mx-auto px-6 sm:px-8 py-16 sm:py-24">
+    <section className="w-full max-w-[1190px] mx-auto px-4 sm:px-6 md:px-8 py-12 sm:py-16 md:py-24">
       {/* Section label */}
       <motion.div
         className="flex items-center gap-3 mb-10"
@@ -64,7 +64,8 @@ export default function AboutSection() {
 
             <img
               src={PHOTO_URL}
-              alt="Will Kode"
+              alt="Will Kode — Senior IT & AI Leader"
+              loading="lazy"
               className="w-full aspect-[4/3] object-cover object-top rounded-sm"
             />
           </div>

@@ -30,7 +30,7 @@ function Unit({ value, label }) {
 
   return (
     <div className="flex flex-col items-center">
-      <div className="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center bg-black/40 border border-white/10 backdrop-blur-sm relative overflow-hidden">
+      <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 flex items-center justify-center bg-black/40 border border-white/10 backdrop-blur-sm relative overflow-hidden">
         <span
           className={`text-xl sm:text-2xl font-black tabular-nums transition-colors duration-150 ${glitch ? "text-red-500" : "text-white"}`}
           style={{
@@ -81,7 +81,7 @@ export default function CyberCountdown() {
   }, []);
 
   return (
-    <div className="flex items-center gap-2 sm:gap-3">
+    <div className="flex items-center gap-1.5 sm:gap-2 md:gap-3">
       <Unit value={time.days} label="Days" />
       <span className="text-red-500/60 text-lg font-bold mt-[-18px]">:</span>
       <Unit value={time.hours} label="Hrs" />
