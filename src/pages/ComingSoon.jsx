@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import GlitchTransition from "@/components/GlitchTransition";
 import CyberHeroHeader from "@/components/coming-soon/CyberHeroHeader";
 import CyberGlitchHeadline from "@/components/coming-soon/CyberGlitchHeadline";
+import CyberCountdown from "@/components/coming-soon/CyberCountdown";
 import { base44 } from "@/api/base44Client";
 
 const BG_IMAGE_URL =
