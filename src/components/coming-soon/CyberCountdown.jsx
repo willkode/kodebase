@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 
 const LAUNCH_DATE = new Date("2026-03-12T00:00:00-05:00");
 
@@ -14,15 +14,56 @@ function getTimeLeft() {
 }
 
 function Unit({ value, label }) {
+  const [glitch, setGlitch] = useState(false);
+  const prevValue = useRef(value);
+
+  useEffect(() => {
+    if (prevValue.current !== value) {
+      prevValue.current = value;
+      setGlitch(true);
+      const t = setTimeout(() => setGlitch(false), 300);
+      return () => clearTimeout(t);
+    }
+  }, [value]);
+
+  const display = String(value).padStart(2, "0");
+
   return (
     <div className="flex flex-col items-center">
-      <div className="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center bg-black/40 border border-white/10 backdrop-blur-sm">
+      <div className="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center bg-black/40 border border-white/10 backdrop-blur-sm relative overflow-hidden">
         <span
-          className="text-xl sm:text-2xl font-black text-white tabular-nums"
-          style={{ fontFamily: '"Saira Semi Condensed", sans-serif' }}
+          className={`text-xl sm:text-2xl font-black tabular-nums transition-colors duration-150 ${glitch ? "text-red-500" : "text-white"}`}
+          style={{
+            fontFamily: '"Saira Semi Condensed", sans-serif',
+            textShadow: glitch ? "2px 0 #ff0000, -2px 0 #00ffff, 0 0 8px rgba(255,0,0,0.6)" : "none",
+          }}
         >
-          {String(value).padStart(2, "0")}
+          {display}
         </span>
+        {glitch && (
+          <>
+            <span
+              className="absolute text-xl sm:text-2xl font-black tabular-nums text-red-500/40 pointer-events-none"
+              style={{
+                fontFamily: '"Saira Semi Condensed", sans-serif',
+                transform: "translate(3px, -1px)",
+                clipPath: "inset(0 0 60% 0)",
+              }}
+            >
+              {display}
+            </span>
+            <span
+              className="absolute text-xl sm:text-2xl font-black tabular-nums text-cyan-400/30 pointer-events-none"
+              style={{
+                fontFamily: '"Saira Semi Condensed", sans-serif',
+                transform: "translate(-2px, 1px)",
+                clipPath: "inset(50% 0 0 0)",
+              }}
+            >
+              {display}
+            </span>
+          </>
+        )}
       </div>
       <span className="mt-1.5 text-[8px] sm:text-[9px] uppercase tracking-[0.3em] text-gray-500 font-semibold">
         {label}
