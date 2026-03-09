@@ -188,13 +188,13 @@ export default function ComingSoon() {
 
         {/* ── RIGHT COLUMN — video (conditionally rendered to prevent mobile download) ── */}
         {isDesktop && (
-          <div className="relative w-1/2 overflow-hidden">
+          <div className="relative w-1/2 overflow-hidden bg-[#0a0e1a]">
             <video
               autoPlay
               loop
               muted
               playsInline
-              className="absolute inset-0 w-full h-full object-cover"
+              className="absolute inset-[-2px] w-[calc(100%+4px)] h-[calc(100%+4px)] object-cover"
               style={{ filter: "brightness(0.5) saturate(0.9)" }}
               src="https://prod-ao-ext.cdn.opus.pro/motion-graphics/copy-motion/69adc47b0afea7b7ebbc3f91/videos/video_e5da8127-0e5a-4f2d-93a6-e5b633ca1fcb.mp4"
             />
