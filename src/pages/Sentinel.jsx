@@ -127,6 +127,21 @@ export default function Sentinel() {
         </div>
       </section>
 
+      {/* Super Agent Capabilities */}
+      <SuperAgentFeatures />
+
+      {/* Detection Rules */}
+      <SensitiveTargets />
+
+      {/* Email Alert Format */}
+      <EmailAlertPreview />
+
+      {/* Console Overview */}
+      <ConsoleOverview />
+
+      {/* Webhook Endpoints */}
+      <WebhookEndpoints />
+
       {/* How It Works */}
       <section className="py-20 border-t border-white/5">
         <div className="container mx-auto px-6 max-w-3xl">
@@ -136,12 +151,14 @@ export default function Sentinel() {
           </h2>
           <div className="space-y-6">
             {[
-              { step: "01", title: "Build the Sentinel Console", desc: "Copy the console prompt and paste it into your Base44 app builder to generate a full security dashboard.", link: true },
-              { step: "02", title: "Copy the Sentinel Agent Prompt", desc: "Sign up for free and copy the complete Sentinel agent specification below." },
-              { step: "03", title: "Create a Base44 Agent", desc: "In your Base44 app, create a new agent named 'Sentinel' and paste the prompt as the agent instructions." },
-              { step: "04", title: "Configure Your Apps", desc: "Tell Sentinel which apps to monitor, set your owner email, and define your allowlisted users." },
-              { step: "05", title: "Set Up Entity Automations", desc: "Create entity automations that trigger on create/update/delete for your protected entities." },
-              { step: "06", title: "Get Alerts Automatically", desc: "Sentinel evaluates events in real time, logs security events, and emails you for HIGH and CRITICAL threats." },
+              { step: "01", title: "Build the Sentinel Console", desc: "Copy the console prompt and paste it into a new Base44 app to generate a full security dashboard with 6 pages." },
+              { step: "02", title: "Enable Service Token", desc: "In Console app settings, generate a Service Token so the Super Agent can write SecurityEvents, MonitoredApps, and more without login." },
+              { step: "03", title: "Copy the Super Agent Prompt", desc: "Sign up below and copy the complete Sentinel agent specification." },
+              { step: "04", title: "Create a Base44 Agent", desc: "In the app you want to protect, create an agent named 'Sentinel' and paste the Super Agent prompt." },
+              { step: "05", title: "Provide Console App ID & Webhooks", desc: "When Sentinel asks, provide the Console App ID and webhook endpoint URLs so it knows where to push data." },
+              { step: "06", title: "Configure Protected Entities", desc: "Tell Sentinel which apps and entities to monitor, set your owner email, and define your allowlisted users." },
+              { step: "07", title: "Set Up Entity Automations", desc: "Create entity automations that trigger on create/update/delete for your protected entities." },
+              { step: "08", title: "Get Alerts Automatically", desc: "Sentinel evaluates events in real time, logs to the Console, and emails you for HIGH and CRITICAL threats." },
             ].map((s) => (
               <div key={s.step} className="flex gap-4">
                 <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400 font-bold text-sm">
@@ -150,11 +167,6 @@ export default function Sentinel() {
                 <div>
                   <h3 className="text-white font-bold text-sm mb-1">{s.title}</h3>
                   <p className="text-gray-400 text-xs leading-relaxed">{s.desc}</p>
-                  {s.link && (
-                    <Link to={createPageUrl("SentinelConsole")} className="inline-flex items-center gap-1.5 mt-2 text-xs text-red-400 hover:text-red-300 font-bold uppercase tracking-wider">
-                      <Monitor className="w-3.5 h-3.5" /> View Console & Get Prompt <ChevronRight className="w-3 h-3" />
-                    </Link>
-                  )}
                 </div>
               </div>
             ))}
