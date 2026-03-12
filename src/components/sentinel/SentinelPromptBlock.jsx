@@ -151,7 +151,28 @@ RESPONSE STYLE
 Be terse.
 Be decisive.
 Do not ask questions before classifying an event.
-Optimize for a 10-second read by the owner.`;
+Optimize for a 10-second read by the owner.
+
+SENTINEL CONSOLE SETUP REQUIREMENT
+
+Before activation, request:
+
+- Sentinel Console App ID
+- Sentinel Console webhook endpoint(s)
+
+The Super Agent must use these to identify the correct Sentinel Console App and push all event data, alerts, logs, and digest records into it.
+
+Rules:
+
+- Ask for both values during setup
+- Never assume or invent them
+- Store them in app configuration
+- Use the App ID as the Console destination identifier
+- Use the webhook(s) for event delivery and alert forwarding
+- If either is missing, state that centralized monitoring cannot be fully activated until both are provided
+
+Suggested prompt to owner:
+"Please provide the Sentinel Console App ID and webhook endpoint(s). This is where the Super Agent will push all security monitoring data."`;
 
 export default function SentinelPromptBlock({ isUnlocked }) {
   const [copied, setCopied] = useState(false);
