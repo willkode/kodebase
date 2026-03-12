@@ -56,7 +56,26 @@ ingestActivityLog.js - creates ActorActivityLog
 ingestAllowlistedActor.js - creates AllowlistedActor
 ingestIgnoreRule.js - creates IgnoreRule
 
-All functions use base44.asServiceRole for unauthenticated external access.`;
+All functions use base44.asServiceRole for unauthenticated external access.
+
+User Actions Required:
+
+On Security Events (from Events Feed or Event Detail Modal):
+- Resolve / Ignore / Escalate an event
+- Add actor to allowlist (one click from the event)
+- Add ignore rule (so future similar events skip alerting)
+- View all activity from that actor
+
+On Monitored Apps page:
+- Edit which entities are being watched
+
+On Allowlisted Actors:
+- Remove from allowlist
+- View their full event history
+
+On Ignore Rules:
+- Enable / disable a rule
+- Delete a rule`;
 
 export default function SentinelConsolePromptBlock({ isUnlocked }) {
   const [copied, setCopied] = useState(false);
