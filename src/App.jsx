@@ -10,6 +10,7 @@ import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import Sentinel from '@/pages/Sentinel';
+import SentinelConsole from '@/pages/SentinelConsole';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -64,6 +65,11 @@ const AuthenticatedApp = () => {
       <Route path="/Sentinel" element={
         <LayoutWrapper currentPageName="Sentinel">
           <Sentinel />
+        </LayoutWrapper>
+      } />
+      <Route path="/SentinelConsole" element={
+        <LayoutWrapper currentPageName="SentinelConsole">
+          <SentinelConsole />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />
