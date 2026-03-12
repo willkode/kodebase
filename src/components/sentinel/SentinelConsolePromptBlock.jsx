@@ -55,7 +55,21 @@ SecurityIgnoreRule:
 ActorActivityLog:
 - app_id, actor_email, actor_user_id, entity_name, event_type, timestamp, flagged (boolean), security_event_id
 
-Design: Dark theme with #0a0e17 background. Red accent color. Terminal/cyber aesthetic. Use Saira Semi Condensed font. All text must have sufficient contrast.`;
+Design: Dark theme with #0a0e17 background. Red accent color. Terminal/cyber aesthetic. Use Saira Semi Condensed font. All text must have sufficient contrast.
+
+Service Token Integration:
+
+The app needs to accept data from an external service token. In the app settings, generate and expose a Service Token that allows external systems to write data to this app's entities.
+
+Once enabled, the following entities should be writable via the service token (no user login required):
+
+- SecurityEvent
+- MonitoredApp
+- AllowlistedActor
+- IgnoreRule
+- ActorActivityLog
+
+The service token should be accessible from the app's Settings or API section so it can be copied and used by external integrations.`;
 
 export default function SentinelConsolePromptBlock({ isUnlocked }) {
   const [copied, setCopied] = useState(false);
