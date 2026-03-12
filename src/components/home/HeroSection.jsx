@@ -1,100 +1,201 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
-import { ChevronRight, Play } from "lucide-react";
-import JoinCommunityModal from './JoinCommunityModal';
-import HeroAnimation from '@/components/HeroAnimation';
+import { Shield, ChevronRight, Zap, Eye, Bell } from "lucide-react";
+import { Link } from "react-router-dom";
+import { createPageUrl } from "@/utils";
+import { motion } from "framer-motion";
 
 export default function HeroSection() {
-  const [showJoinModal, setShowJoinModal] = useState(false);
+  const [glitch, setGlitch] = useState(false);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setGlitch(true);
+      setTimeout(() => setGlitch(false), 150);
+    }, 3000 + Math.random() * 2000);
+    return () => clearInterval(id);
+  }, []);
 
   return (
-    <section className="relative min-h-[80vh] overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0a0e17] via-[#0a0e17]/95 to-[#060810]"></div>
-      
+    <section className="relative min-h-[85vh] overflow-hidden bg-[#0a0e17]">
+      <link
+        href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+      />
+
+      {/* Scanlines */}
+      <div
+        className="pointer-events-none absolute inset-0 z-20"
+        style={{
+          background: "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px)",
+        }}
+      />
+
+      {/* Grid bg */}
+      <div
+        className="absolute inset-0 opacity-[0.04]"
+        style={{
+          backgroundImage: "linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)",
+          backgroundSize: "60px 60px",
+        }}
+      />
+
       {/* Glowing orbs */}
-      <div className="absolute top-20 left-10 w-72 h-72 bg-red-600/30 rounded-full blur-[120px]"></div>
-      <div className="absolute bottom-20 right-20 w-96 h-96 bg-rose-500/20 rounded-full blur-[150px]"></div>
-      <div className="absolute top-40 right-40 w-64 h-64 bg-red-500/20 rounded-full blur-[100px]"></div>
+      <div className="absolute top-20 left-10 w-72 h-72 bg-red-600/20 rounded-full blur-[120px]" />
+      <div className="absolute bottom-20 right-20 w-96 h-96 bg-red-500/10 rounded-full blur-[150px]" />
 
-      <div className="relative z-10 container mx-auto px-6 py-16 flex items-center justify-center min-h-[80vh]">
-        <div className="grid lg:grid-cols-2 gap-12 items-center w-full">
-          {/* Left content */}
-          <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 bg-red-600/20 border border-red-500/30 rounded-full px-4 py-2">
-                  <span className="text-sm text-red-300">Hosted by: Will Kode</span>
-                </div>
-
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight">
-                    <span className="text-white">Master the Art of</span>
-                    <br />
-                    <span className="text-red-500">Vibe Coding</span>
-                  </h1>
-
-                  <p className="text-gray-300 text-base sm:text-lg max-w-lg leading-relaxed">
-                    Learn to build full-stack apps with AI, master prompt engineering, and get access to pro tools, templates, and a community of builders.
-                  </p>
-
-                  <div className="space-y-2 text-orange-400 text-base">
-                    <p className="flex items-center gap-2"><span>✔</span> Build full-stack apps with AI assistance</p>
-                    <p className="flex items-center gap-2"><span>✔</span> WebApps, Desktop Apps, Mobile Apps</p>
-                    <p className="flex items-center gap-2"><span>✔</span> Learn prompt engineering for developers</p>
-                    <p className="flex items-center gap-2"><span>✔</span> Learn marketing strategies to grow your app user base</p>
-                  </div>
-            
-            <div className="flex flex-wrap gap-4 pt-4">
-                <a href="#pricing">
-                  <Button className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white px-8 py-6 text-lg font-semibold rounded-lg shadow-lg shadow-red-500/25 transition-all hover:shadow-red-500/40">
-                    Start Building (Its Free)
-                    <ChevronRight className="ml-2 w-5 h-5" />
-                  </Button>
-                </a>
-                <Button
-                                    variant="outline"
-                                    className="border-0 bg-transparent text-white hover:bg-red-500/10 hover:text-white px-8 py-6 text-lg rounded-lg"
-                                    onClick={() => setShowJoinModal(true)}>
-
-                                                            <Play className="w-5 h-5 mr-2 text-red-500" />
-                                                            Watch Intro
-                                                          </Button>
-              </div>
-
-
-
-              {/* Stats */}
-                <div className="grid grid-cols-3 gap-4 sm:gap-8 pt-6">
-                  <div>
-                    <div className="text-xl sm:text-2xl font-bold text-white">30+</div>
-                    <div className="text-xs sm:text-sm text-gray-500">Years Experience</div>
-                  </div>
-                  <div>
-                    <div className="text-xl sm:text-2xl font-bold text-white">130+</div>
-                    <div className="text-xs sm:text-sm text-gray-500">Apps Shipped</div>
-                  </div>
-                  <div>
-                    <div className="text-xl sm:text-2xl font-bold text-white">2K+</div>
-                    <div className="text-xs sm:text-sm text-gray-500">Members</div>
-                  </div>
-                </div>
-          </div>
+      <div className="relative z-10 container mx-auto px-6 flex items-center justify-center min-h-[85vh]">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center w-full py-16">
           
-          {/* Right content - Hero Animation */}
-          <div className="relative hidden lg:block">
-            <div className="relative w-full h-[500px] xl:h-[620px] rounded-2xl overflow-hidden">
-              <HeroAnimation style={{ borderRadius: "1rem" }} />
-            </div>
+          {/* Left — Copy */}
+          <div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+            >
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 text-[10px] sm:text-xs uppercase tracking-[0.3em] font-bold text-red-400 border border-red-500/30 bg-red-500/5 rounded-full mb-6">
+                <Zap className="w-3 h-3" />
+                New Super Agent Prompt
+              </span>
+            </motion.div>
+
+            <motion.h1
+              className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase leading-[1.1] mb-6"
+              style={{ fontFamily: '"Saira Semi Condensed", sans-serif' }}
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, delay: 0.1 }}
+            >
+              <span className="text-white" style={glitch ? { textShadow: "2px 0 #ff0000, -2px 0 #00ffff" } : undefined}>
+                Base44
+              </span>
+              <br />
+              <span className="text-red-500" style={glitch ? { textShadow: "2px 0 #ff0000, -2px 0 #00ffff" } : undefined}>
+                Sentinel
+              </span>
+            </motion.h1>
+
+            <motion.p
+              className="text-gray-300 text-base sm:text-lg max-w-lg leading-relaxed mb-8"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+            >
+              An AI-powered Intrusion Detection &amp; Security Monitoring System for your Base44 apps. Detect unauthorized access, privilege escalation, and suspicious activity — automatically.
+            </motion.p>
+
+            <motion.div
+              className="space-y-3 mb-8"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.3 }}
+            >
+              {[
+                "Real-time threat detection across all entities",
+                "Automated severity classification & email alerts",
+                "Privilege escalation & cross-tenant monitoring",
+                "Daily security digest with health scoring",
+              ].map((item, i) => (
+                <p key={i} className="flex items-center gap-3 text-emerald-400 text-sm sm:text-base">
+                  <Shield className="w-4 h-4 flex-shrink-0" />
+                  {item}
+                </p>
+              ))}
+            </motion.div>
+
+            <motion.div
+              className="flex flex-wrap gap-4"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.4 }}
+            >
+              <Link to={createPageUrl("Sentinel")}>
+                <Button className="bg-red-600 hover:bg-red-500 text-white px-8 py-6 text-base font-bold uppercase tracking-wider rounded-lg shadow-lg shadow-red-500/25 transition-all hover:shadow-red-500/40">
+                  Get Sentinel
+                  <ChevronRight className="ml-2 w-5 h-5" />
+                </Button>
+              </Link>
+              <Link to={createPageUrl("Resources")}>
+                <Button
+                  variant="outline"
+                  className="border-gray-700 bg-transparent text-white hover:bg-white/5 hover:text-white px-8 py-6 text-base rounded-lg"
+                >
+                  Explore Resources
+                </Button>
+              </Link>
+            </motion.div>
+
+            {/* Stats */}
+            <motion.div
+              className="grid grid-cols-3 gap-4 sm:gap-8 pt-10"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.5 }}
+            >
+              <div>
+                <div className="text-xl sm:text-2xl font-bold text-white">8</div>
+                <div className="text-xs sm:text-sm text-gray-500">Threat Patterns</div>
+              </div>
+              <div>
+                <div className="text-xl sm:text-2xl font-bold text-white">4</div>
+                <div className="text-xs sm:text-sm text-gray-500">Severity Levels</div>
+              </div>
+              <div>
+                <div className="text-xl sm:text-2xl font-bold text-white">24/7</div>
+                <div className="text-xs sm:text-sm text-gray-500">Monitoring</div>
+              </div>
+            </motion.div>
           </div>
+
+          {/* Right — Terminal visual */}
+          <motion.div
+            className="relative hidden lg:block"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+          >
+            <div className="relative rounded-xl overflow-hidden border border-white/10 shadow-2xl shadow-red-500/10">
+              {/* Title bar */}
+              <div className="flex items-center gap-2 px-4 py-3 bg-[#111827] border-b border-white/5">
+                <span className="w-3 h-3 rounded-full bg-red-500" />
+                <span className="w-3 h-3 rounded-full bg-yellow-500/60" />
+                <span className="w-3 h-3 rounded-full bg-green-500/40" />
+                <span className="ml-3 text-[11px] text-gray-500 font-mono">sentinel — monitoring</span>
+              </div>
+              {/* Terminal body */}
+              <div className="bg-[#080c14] p-6 font-mono text-[12px] sm:text-[13px] leading-relaxed min-h-[400px] space-y-2">
+                <p className="text-gray-500">$ sentinel --status</p>
+                <p className="text-emerald-400">✓ Sentinel active — monitoring 2 apps</p>
+                <p className="text-gray-500 mt-4">$ sentinel --scan latest</p>
+                <p className="text-gray-400">Scanning entity events...</p>
+                <p className="text-gray-400">Checking actor trust status...</p>
+                <p className="text-gray-400">Evaluating threat patterns...</p>
+                <div className="mt-4 border border-red-500/30 bg-red-500/5 rounded p-3">
+                  <p className="text-red-400 font-bold">🚨 [CRITICAL] Intrusion Detected</p>
+                  <p className="text-gray-400 mt-1">Entity: <span className="text-white">Permissions</span></p>
+                  <p className="text-gray-400">Actor: <span className="text-white">unknown@tempmail.com</span></p>
+                  <p className="text-gray-400">Event: <span className="text-white">update</span></p>
+                  <p className="text-gray-400">Pattern: <span className="text-red-300">Privilege Escalation</span></p>
+                  <p className="text-gray-400">Confidence: <span className="text-white">96</span></p>
+                </div>
+                <p className="text-emerald-400 mt-3">→ SecurityEvent logged</p>
+                <p className="text-emerald-400">→ Alert sent to owner@example.com</p>
+                <div className="mt-4 flex items-center gap-2">
+                  <Eye className="w-3 h-3 text-gray-500" />
+                  <span className="text-gray-500">Last scan: just now</span>
+                  <Bell className="w-3 h-3 text-gray-500 ml-4" />
+                  <span className="text-gray-500">Alerts: 1 critical</span>
+                </div>
+                <p className="text-gray-600 mt-4 animate-pulse">█</p>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
-      
-      {/* Bottom gradient fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#0f1923] to-transparent"></div>
 
-      {/* Join Community Modal */}
-      <JoinCommunityModal
-        isOpen={showJoinModal}
-        onClose={() => setShowJoinModal(false)} />
-
-      </section>);
-
+      {/* Bottom gradient */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#0f1923] to-transparent z-10" />
+    </section>
+  );
 }
