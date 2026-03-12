@@ -8,6 +8,11 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import SEO from "@/components/SEO";
 import SentinelPromptsSection from "@/components/sentinel/SentinelPromptsSection";
+import SuperAgentFeatures from "@/components/sentinel/SuperAgentFeatures";
+import SensitiveTargets from "@/components/sentinel/SensitiveTargets";
+import ConsoleOverview from "@/components/sentinel/ConsoleOverview";
+import WebhookEndpoints from "@/components/sentinel/WebhookEndpoints";
+import EmailAlertPreview from "@/components/sentinel/EmailAlertPreview";
 
 const THREAT_PATTERNS = [
   { icon: Lock, title: "Unauthorized Entity Writes", desc: "Detects creates, updates, or deletes by unauthenticated or unpermitted actors on protected entities." },
