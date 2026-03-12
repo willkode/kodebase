@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Shield, Copy, Check, ChevronRight, AlertTriangle, Eye, Bell, Lock, Zap, Server, UserX, Database, Code2 } from "lucide-react";
+import { Shield, Copy, Check, ChevronRight, AlertTriangle, Eye, Bell, Lock, Zap, Server, UserX, Database, Code2, Monitor } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import { createPageUrl } from "@/utils";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -130,11 +132,12 @@ export default function Sentinel() {
           </h2>
           <div className="space-y-6">
             {[
-              { step: "01", title: "Copy the Sentinel Prompt", desc: "Sign up for free and copy the complete agent specification below." },
-              { step: "02", title: "Create a Base44 Agent", desc: "In your Base44 app, create a new agent named 'Sentinel' and paste the prompt as the agent instructions." },
-              { step: "03", title: "Configure Your Apps", desc: "Tell Sentinel which apps to monitor, set your owner email, and define your allowlisted users." },
-              { step: "04", title: "Set Up Entity Automations", desc: "Create entity automations that trigger on create/update/delete for your protected entities." },
-              { step: "05", title: "Get Alerts Automatically", desc: "Sentinel evaluates events in real time, logs security events, and emails you for HIGH and CRITICAL threats." },
+              { step: "01", title: "Build the Sentinel Console", desc: "Copy the console prompt and paste it into your Base44 app builder to generate a full security dashboard.", link: true },
+              { step: "02", title: "Copy the Sentinel Agent Prompt", desc: "Sign up for free and copy the complete Sentinel agent specification below." },
+              { step: "03", title: "Create a Base44 Agent", desc: "In your Base44 app, create a new agent named 'Sentinel' and paste the prompt as the agent instructions." },
+              { step: "04", title: "Configure Your Apps", desc: "Tell Sentinel which apps to monitor, set your owner email, and define your allowlisted users." },
+              { step: "05", title: "Set Up Entity Automations", desc: "Create entity automations that trigger on create/update/delete for your protected entities." },
+              { step: "06", title: "Get Alerts Automatically", desc: "Sentinel evaluates events in real time, logs security events, and emails you for HIGH and CRITICAL threats." },
             ].map((s) => (
               <div key={s.step} className="flex gap-4">
                 <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400 font-bold text-sm">
@@ -143,6 +146,11 @@ export default function Sentinel() {
                 <div>
                   <h3 className="text-white font-bold text-sm mb-1">{s.title}</h3>
                   <p className="text-gray-400 text-xs leading-relaxed">{s.desc}</p>
+                  {s.link && (
+                    <Link to={createPageUrl("SentinelConsole")} className="inline-flex items-center gap-1.5 mt-2 text-xs text-red-400 hover:text-red-300 font-bold uppercase tracking-wider">
+                      <Monitor className="w-3.5 h-3.5" /> View Console & Get Prompt <ChevronRight className="w-3 h-3" />
+                    </Link>
+                  )}
                 </div>
               </div>
             ))}
