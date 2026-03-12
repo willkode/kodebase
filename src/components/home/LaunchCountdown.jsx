@@ -1,50 +1,14 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
-
-const LAUNCH_DATE = new Date("2026-03-12T00:00:00-05:00"); // March 12, 2026 CST
-
-function getTimeLeft() {
-  const now = new Date();
-  const diff = LAUNCH_DATE - now;
-  if (diff <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0 };
-  return {
-    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
-    minutes: Math.floor((diff / (1000 * 60)) % 60),
-    seconds: Math.floor((diff / 1000) % 60),
-  };
-}
-
-function CountdownUnit({ value, label }) {
-  return (
-    <div className="flex flex-col items-center">
-      <div className="relative w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 flex items-center justify-center bg-[#0f1524] border border-red-500/20 rounded-lg">
-        <span
-          className="text-3xl sm:text-4xl md:text-5xl font-black text-white tabular-nums"
-          style={{ fontFamily: '"Saira Semi Condensed", sans-serif' }}
-        >
-          {String(value).padStart(2, "0")}
-        </span>
-        <div className="absolute inset-x-0 top-1/2 h-px bg-white/5" />
-      </div>
-      <span className="mt-2 text-[10px] sm:text-xs uppercase tracking-[0.25em] text-gray-500 font-semibold">
-        {label}
-      </span>
-    </div>
-  );
-}
+import { createPageUrl } from "@/utils";
+import { BookOpen, Wrench } from "lucide-react";
 
 export default function LaunchCountdown() {
-  const [time, setTime] = useState(getTimeLeft);
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState("idle"); // idle | loading | success | error
   const [errorMsg, setErrorMsg] = useState("");
-
-  useEffect(() => {
-    const id = setInterval(() => setTime(getTimeLeft()), 1000);
-    return () => clearInterval(id);
-  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -88,7 +52,7 @@ export default function LaunchCountdown() {
           transition={{ duration: 0.6 }}
         >
           <span className="inline-block px-4 py-1.5 text-[10px] sm:text-xs uppercase tracking-[0.3em] font-bold text-red-400 border border-red-500/30 bg-red-500/5 rounded-full mb-6">
-            Launch Date — March 12, 2026
+            Work In Progress
           </span>
         </motion.div>
 
@@ -101,31 +65,41 @@ export default function LaunchCountdown() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
         >
-          We Go <span className="text-red-500">Live</span> In
+          We're <span className="text-red-500">Building</span> Something Great
         </motion.h2>
 
         <motion.p
-          className="text-gray-400 text-sm sm:text-base max-w-md mx-auto mb-12"
+          className="text-gray-400 text-sm sm:text-base max-w-lg mx-auto mb-10"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.15 }}
         >
-          The next evolution of KodeBase is almost here. Don't miss it.
+          We're currently working on our platform. In the meantime, explore our free resources to start learning and building today.
         </motion.p>
 
-        {/* Countdown */}
+        {/* Resource CTAs */}
         <motion.div
-          className="flex justify-center gap-3 sm:gap-5 md:gap-8 mb-16"
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+          className="flex flex-col sm:flex-row justify-center gap-4 mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          <CountdownUnit value={time.days} label="Days" />
-          <CountdownUnit value={time.hours} label="Hours" />
-          <CountdownUnit value={time.minutes} label="Minutes" />
-          <CountdownUnit value={time.seconds} label="Seconds" />
+          <Link
+            to={createPageUrl("Resources")}
+            className="inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white text-sm font-bold uppercase tracking-[0.15em] px-8 py-4 rounded-lg transition-colors"
+          >
+            <BookOpen className="w-4 h-4" />
+            Explore Resources
+          </Link>
+          <Link
+            to={createPageUrl("Tools")}
+            className="inline-flex items-center justify-center gap-2 bg-[#0f1524] border border-gray-700 hover:border-red-500/50 text-white text-sm font-bold uppercase tracking-[0.15em] px-8 py-4 rounded-lg transition-colors"
+          >
+            <Wrench className="w-4 h-4" />
+            Try Our Tools
+          </Link>
         </motion.div>
 
         {/* Newsletter CTA */}
