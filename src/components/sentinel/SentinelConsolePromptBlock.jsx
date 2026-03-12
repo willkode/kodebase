@@ -5,71 +5,58 @@ import { toast } from "sonner";
 
 const CONSOLE_PROMPT = `Build a security monitoring dashboard called "Sentinel Console."
 
-This app displays and manages security events from an intrusion detection system. It has the following pages and features:
+This app displays and manages security events from an intrusion detection system with a dark mode, professional security operations center aesthetic.
 
-1. Dashboard (home) A summary view showing:
-   - Total open events by severity (CRITICAL, HIGH, MEDIUM, LOW) as colored stat cards
-   - A list of monitored apps with their health status badge (CLEAN = green, WATCH = yellow, ALERT = red)
-   - A feed of the 10 most recent unresolved SecurityEvents
+Design Requirements:
 
-2. Events Feed A full table/list of all SecurityEvents with:
-   - Columns: Severity badge, App, Entity, Actor email, Threat Pattern, Confidence %, Detected At, Status
-   - Filter bar: by severity, status (open/reviewing/resolved/ignored), app name, date range
-   - Click any row to open a detail drawer/modal with all fields
-   - In the detail view: buttons to mark as Resolved, Reviewing, or Ignored — with a notes input
+- Dark slate/blue-gray color scheme (slate-950 background, slate-900 cards)
+- Red/amber/orange/blue severity badges, green/yellow/red health status badges
+- Smooth transitions, subtle shadows, professional data density
+- Mobile-responsive with horizontal scroll tables
+- Shared navigation layout with 6 pages
 
-3. Actor Management Two tabs:
-   - Allowlisted Actors — table of trusted actors with app, email, role, reason. Add new allowlist entry inline.
-   - Ignore Rules — table of active ignore rules with entity, event type, actor pattern, reason. Toggle active/inactive. Add new rule inline.
+Entities:
 
-4. Monitored Apps A card grid of all monitored apps showing:
-   - App name, owner email, health status badge, last scan time, active/inactive toggle
-   - Click to expand: list of monitored entities, notes
+SecurityEvent - severity (CRITICAL/HIGH/MEDIUM/LOW), app, entity, actor_email, threat_pattern, confidence (number 0-100), detected_at (datetime), status (open/reviewing/resolved/ignored), notes, ip_address, action_taken
 
-5. Activity Log Table view of ActorActivityLog — actor, entity, event type, timestamp, flagged badge, linked SecurityEvent ID
+MonitoredApp - app_name, owner_email, health_status (CLEAN/WATCH/ALERT), last_scan (datetime), is_active (boolean), monitored_entities (array of strings), notes
 
-Required Entities:
+AllowlistedActor - app, actor_email, role, reason, added_at (datetime)
 
-SecurityEvent:
-- app_id, app_name, entity_name, event_type (create/update/delete/function_call), function_name
-- actor_email, actor_user_id, actor_role, actor_ip
-- payload_summary, raw_payload_json
-- threat_pattern (Unauthorized Write, Suspicious Signup, Bulk Data Abuse, Admin Tampering, Backend Function Abuse, Schema Probing, Privilege Escalation, Cross-Tenant Drift)
-- severity (LOW, MEDIUM, HIGH, CRITICAL)
-- confidence_score (0-100)
-- detected_at (datetime)
-- resolved (boolean), resolved_at, resolution_notes
-- owner_notified (boolean), notification_sent_at
-- status (open, reviewing, resolved, ignored)
+IgnoreRule - entity, event_type, actor_pattern, reason, is_active (boolean), created_at (datetime)
 
-SecurityMonitoredApp:
-- app_id, app_name, is_active (boolean), protected_entities_json, owner_email
-- health_status (CLEAN, WATCH, ALERT), last_scan_at, notes
+ActorActivityLog - actor_email, entity, event_type, timestamp (datetime), is_flagged (boolean), security_event_id, metadata (object)
 
-SecurityAllowlist:
-- app_id, actor_email, actor_user_id, role, notes, is_active
+Pages:
 
-SecurityIgnoreRule:
-- app_id, rule_name, match_type (entity/actor/pattern/function), match_value, notes, is_active
+Dashboard (/Dashboard as home) - 4 stat cards showing open event counts by severity (CRITICAL/HIGH/MEDIUM/LOW) with colored icons, card grid of monitored apps with health badges, feed of 10 most recent open SecurityEvents
 
-ActorActivityLog:
-- app_id, actor_email, actor_user_id, entity_name, event_type, timestamp, flagged (boolean), security_event_id
+Events Feed (/EventsFeed) - Full table with severity badge, app, entity, actor, threat pattern, confidence %, detected at, status columns. Filter bar with search, severity dropdown, status dropdown, app text filter. Click row opens detail modal with all fields, update status buttons (Resolved/Reviewing/Ignored), notes textarea
 
-Design: Dark theme with #0a0e17 background. Red accent color. Terminal/cyber aesthetic. Use Saira Semi Condensed font. All text must have sufficient contrast.
+Actor Management (/ActorManagement) - Two tabs: "Allowlisted Actors" table (app, email, role, reason, added date) with inline add form and delete buttons; "Ignore Rules" table (entity, event type, actor pattern, reason, created, active toggle) with inline add form and delete buttons
 
-Service Token Integration:
+Monitored Apps (/MonitoredApps) - Card grid showing app name, owner, health badge, last scan, active/inactive toggle. Click to expand shows monitored entities as badges and notes section
 
-The app needs to accept data from an external service token. In the app settings, generate and expose a Service Token that allows external systems to write data to this app's entities.
+Activity Log (/ActivityLog) - Table of actor, entity, event type, timestamp, flagged badge, linked security event ID with external link icon to Events Feed
 
-Once enabled, the following entities should be writable via the service token (no user login required):
+API Settings (/APISettings) - Documentation page showing 5 webhook endpoints with endpoint URLs, copy buttons, tabs for Fields/Example/cURL for each endpoint
 
-- SecurityEvent
-- MonitoredApp
-- AllowlistedActor
-- IgnoreRule
-- ActorActivityLog
+Components:
 
-The service token should be accessible from the app's Settings or API section so it can be copied and used by external integrations.`;
+Layout.jsx - header with Shield icon + "Sentinel Console", nav tabs for all 6 pages
+SeverityBadge.jsx - CRITICAL (red, Zap icon), HIGH (amber, AlertTriangle), MEDIUM (orange, AlertCircle), LOW (blue, Info)
+StatusBadge.jsx - supports event status (open/reviewing/resolved/ignored) and health status (CLEAN/WATCH/ALERT)
+EventDetailModal.jsx - dialog showing all event details with action buttons to change status
+
+Backend Functions (webhook endpoints using service role):
+
+ingestSecurityEvent.js - validates required fields, creates SecurityEvent
+ingestMonitoredApp.js - validates, creates MonitoredApp
+ingestActivityLog.js - creates ActorActivityLog
+ingestAllowlistedActor.js - creates AllowlistedActor
+ingestIgnoreRule.js - creates IgnoreRule
+
+All functions use base44.asServiceRole for unauthenticated external access.`;
 
 export default function SentinelConsolePromptBlock({ isUnlocked }) {
   const [copied, setCopied] = useState(false);
