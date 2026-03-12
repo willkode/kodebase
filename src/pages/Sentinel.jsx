@@ -7,8 +7,7 @@ import { createPageUrl } from "@/utils";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import SEO from "@/components/SEO";
-import SentinelPromptBlock from "@/components/sentinel/SentinelPromptBlock";
-import SentinelConsolePromptBlock from "@/components/sentinel/SentinelConsolePromptBlock";
+import SentinelPromptsSection from "@/components/sentinel/SentinelPromptsSection";
 
 const THREAT_PATTERNS = [
   { icon: Lock, title: "Unauthorized Entity Writes", desc: "Detects creates, updates, or deletes by unauthenticated or unpermitted actors on protected entities." },
