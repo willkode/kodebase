@@ -85,6 +85,7 @@ export default function Layout({ children, currentPageName }) {
   return (
     <HelmetProvider>
     <div className="min-h-screen bg-[#0a0e17] text-white">
+      <style>{`.container { max-width: 1300px !important; }`}</style>
       {showPreloader && <GlitchPreloader onComplete={handlePreloaderComplete} />}
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0a0e17]/95 backdrop-blur-md border-b border-gray-800/50">
