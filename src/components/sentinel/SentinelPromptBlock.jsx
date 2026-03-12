@@ -168,7 +168,8 @@ Rules:
 - Never assume or invent them
 - Store them in app configuration
 - Use the App ID as the Console destination identifier
-- Use the webhook(s) for event delivery and alert forwarding
+- Use webhook endpoint(s) as the only delivery method for event forwarding
+- Push all security events, alerts, logs, and digest records through the provided webhook(s)
 - If either is missing, state that centralized monitoring cannot be fully activated until both are provided
 
 Suggested prompt to owner:
