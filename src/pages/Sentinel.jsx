@@ -9,6 +9,7 @@ import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import SEO from "@/components/SEO";
 import SentinelPromptBlock from "@/components/sentinel/SentinelPromptBlock";
+import SentinelConsolePromptBlock from "@/components/sentinel/SentinelConsolePromptBlock";
 
 const THREAT_PATTERNS = [
   { icon: Lock, title: "Unauthorized Entity Writes", desc: "Detects creates, updates, or deletes by unauthenticated or unpermitted actors on protected entities." },
@@ -158,17 +159,42 @@ export default function Sentinel() {
         </div>
       </section>
 
-      {/* Get the Prompt */}
+      {/* Get the Prompts */}
       <section id="get-prompt" className="py-20 border-t border-white/5">
         <div className="container mx-auto px-6 max-w-4xl">
           <h2 className="text-2xl sm:text-3xl font-black uppercase text-center mb-4">
             <span className="text-white">Get the </span>
-            <span className="text-red-500">Sentinel Prompt</span>
+            <span className="text-red-500">Sentinel Prompts</span>
           </h2>
           <p className="text-gray-400 text-center max-w-xl mx-auto mb-10 text-sm">
-            Sign up for our free newsletter to unlock the full Sentinel agent prompt. Copy it and paste it into your Base44 agent.
+            Two prompts to set up Sentinel: one builds the console UI, the other powers the SuperAgent.
           </p>
-          <SentinelPromptBlock />
+
+          <div className="space-y-10">
+            {/* Prompt #1 — Console */}
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <span className="flex-shrink-0 w-8 h-8 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400 font-bold text-xs">1</span>
+                <div>
+                  <h3 className="text-white font-bold text-sm uppercase tracking-wide">Console Prompt</h3>
+                  <p className="text-gray-500 text-xs">Paste into your Base44 app builder to generate the full security dashboard.</p>
+                </div>
+              </div>
+              <SentinelConsolePromptBlock />
+            </div>
+
+            {/* Prompt #2 — SuperAgent */}
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <span className="flex-shrink-0 w-8 h-8 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400 font-bold text-xs">2</span>
+                <div>
+                  <h3 className="text-white font-bold text-sm uppercase tracking-wide">SuperAgent Prompt</h3>
+                  <p className="text-gray-500 text-xs">Paste into a Base44 Agent to power Sentinel's intrusion detection and alerting.</p>
+                </div>
+              </div>
+              <SentinelPromptBlock />
+            </div>
+          </div>
         </div>
       </section>
     </div>
