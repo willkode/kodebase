@@ -40,9 +40,26 @@ export default function HeroSection() {
         }}
       />
 
+      {/* Background video — right-aligned, fades left */}
+      <div className="absolute inset-0 z-[1] hidden lg:block">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute top-0 right-0 w-[60%] h-full object-cover"
+          style={{ filter: "brightness(0.4) saturate(0.8)" }}
+          src="https://prod-ao-ext.cdn.opus.pro/motion-graphics/copy-motion/69adc47b0afea7b7ebbc3f91/videos/video_e5da8127-0e5a-4f2d-93a6-e5b633ca1fcb.mp4"
+        />
+        {/* Fade to dark towards left */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0e17] via-[#0a0e17]/90 to-transparent" />
+        {/* Top/bottom fade */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0a0e17]/60 via-transparent to-[#0a0e17]/80" />
+      </div>
+
       {/* Glowing orbs */}
-      <div className="absolute top-20 left-10 w-72 h-72 bg-red-600/20 rounded-full blur-[120px]" />
-      <div className="absolute bottom-20 right-20 w-96 h-96 bg-red-500/10 rounded-full blur-[150px]" />
+      <div className="absolute top-20 left-10 w-72 h-72 bg-red-600/20 rounded-full blur-[120px] z-[2]" />
+      <div className="absolute bottom-20 right-20 w-96 h-96 bg-red-500/10 rounded-full blur-[150px] z-[2]" />
 
       <div className="relative z-10 container mx-auto px-6 flex items-center justify-center min-h-[85vh]">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center w-full py-16">
