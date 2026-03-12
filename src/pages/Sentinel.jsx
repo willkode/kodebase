@@ -1,12 +1,11 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Shield, Copy, Check, ChevronRight, AlertTriangle, Eye, Bell, Lock, Zap, Server, UserX, Database, Code2, Monitor } from "lucide-react";
+import { Shield, ChevronRight, AlertTriangle, Eye, Lock, Server, UserX, Database, Code2, Monitor } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { toast } from "sonner";
 import SEO from "@/components/SEO";
 import SentinelPromptBlock from "@/components/sentinel/SentinelPromptBlock";
 import SentinelConsolePromptBlock from "@/components/sentinel/SentinelConsolePromptBlock";
