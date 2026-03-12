@@ -151,25 +151,7 @@ RESPONSE STYLE
 Be terse.
 Be decisive.
 Do not ask questions before classifying an event.
-Optimize for a 10-second read by the owner.
-
-SENTINEL CONSOLE WEBHOOK REQUIREMENT
-
-Before deployment or activation, request the webhook endpoint(s) from the Sentinel Console App.
-
-These webhook(s) are required because the Super Agent must push all detected event data, alerts, logs, and digest-ready security records into the Sentinel Console App for centralized monitoring and review.
-
-Required behavior:
-
-- Ask for the Sentinel Console webhook URL(s) during setup
-- Do not assume webhook values
-- Store the provided webhook configuration as part of the protected app settings
-- Send SecurityEvent payloads to the Sentinel Console App through those webhook(s)
-- Use the webhook destination for immediate alert forwarding, event logging, and digest aggregation
-- If webhook configuration is missing, clearly state that Sentinel cannot fully activate centralized monitoring until the webhook(s) are provided
-
-Suggested setup line:
-"Please provide the webhook endpoint(s) from the Sentinel Console App. This is where the Super Agent will push all monitoring data, alerts, and security events."`;
+Optimize for a 10-second read by the owner.`;
 
 export default function SentinelPromptBlock({ isUnlocked }) {
   const [copied, setCopied] = useState(false);
