@@ -24,6 +24,16 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
       try {
         const currentUser = await base44.auth.me();
         setUser(currentUser);
+        
+        // Auto-resume checkout after signup
+        const pending = localStorage.getItem('pendingCheckout');
+        if (pending && !submitting) {
+          const data = JSON.parse(pending);
+          setFormData(data);
+          localStorage.removeItem('pendingCheckout');
+          // Schedule auto-submit after form is populated
+          setTimeout(() => setSubmitting('auto'), 100);
+        }
       } catch (err) {
         setUser(null);
       } finally {
