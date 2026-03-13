@@ -79,15 +79,18 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
           await redirectToStripeCheckout({
             service_name: resolvedConfig.service_name || serviceType,
             amount_cents: resolvedConfig.amount_cents,
-            customer_email: formData.email,
-            customer_name: formData.full_name || formData.name,
+            customer_email: user.email,
+            customer_name: user.full_name,
             metadata: { service_type: serviceType, ...(resolvedConfig.metadata || {}) },
           });
           return; // Stripe redirects the page
         }
       }
 
-      if (thankYouPath) {
+      // Navigate to booking path if provided (after payment)
+      if (bookingPath) {
+        navigate(bookingPath);
+      } else if (thankYouPath) {
         navigate(thankYouPath);
       }
     } finally {
