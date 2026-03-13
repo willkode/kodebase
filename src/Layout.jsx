@@ -128,8 +128,13 @@ export default function Layout({ children, currentPageName }) {
                   <div
                     key={link.name}
                     className="relative"
-                    onMouseEnter={() => setOpenDropdown(link.name)}
-                    onMouseLeave={() => setOpenDropdown(null)}
+                    onMouseEnter={() => {
+                      clearTimeout(dropdownTimeoutRef.current);
+                      setOpenDropdown(link.name);
+                    }}
+                    onMouseLeave={() => {
+                      dropdownTimeoutRef.current = setTimeout(() => setOpenDropdown(null), 2000);
+                    }}
                   >
                     <button
                       className="text-gray-300 hover:text-white transition-colors text-sm font-medium flex items-center gap-1 group"
