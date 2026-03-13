@@ -96,11 +96,7 @@ const AuthenticatedApp = () => {
           <SentinelConsole />
         </LayoutWrapper>
       } />
-      <Route path="/Home2" element={
-        <LayoutWrapper currentPageName="Home2">
-          <Home2 />
-        </LayoutWrapper>
-      } />
+      <Route path="/Home2" element={<Navigate to="/" replace />} />
       <Route path="/KodeSessions" element={
         <LayoutWrapper currentPageName="KodeSessions">
           <KodeSessions />
