@@ -58,7 +58,6 @@ import AdminMarketing from './pages/AdminMarketing';
 import AdminSEO from './pages/AdminSEO';
 import AdminVideos from './pages/AdminVideos';
 import Base44er from './pages/Base44er';
-import CRMActionQueue from './pages/CRMActionQueue';
 import Cart from './pages/Cart';
 import CodeQualityReviewerLP from './pages/CodeQualityReviewerLP';
 import CodeReview from './pages/CodeReview';
@@ -132,8 +131,6 @@ import ThankYouAudit from './pages/ThankYouAudit';
 import ThankYouInquiry from './pages/ThankYouInquiry';
 import ThankYouSentinelPro from './pages/ThankYouSentinelPro';
 import ThankYouSession from './pages/ThankYouSession';
-import CRMCompanies from './pages/CRMCompanies';
-import CRMContactDetail from './pages/CRMContactDetail';
 import __Layout from './Layout.jsx';
 
 
@@ -149,7 +146,6 @@ export const PAGES = {
     "AdminSEO": AdminSEO,
     "AdminVideos": AdminVideos,
     "Base44er": Base44er,
-    "CRMActionQueue": CRMActionQueue,
     "Cart": Cart,
     "CodeQualityReviewerLP": CodeQualityReviewerLP,
     "CodeReview": CodeReview,
@@ -223,8 +219,6 @@ export const PAGES = {
     "ThankYouInquiry": ThankYouInquiry,
     "ThankYouSentinelPro": ThankYouSentinelPro,
     "ThankYouSession": ThankYouSession,
-    "CRMCompanies": CRMCompanies,
-    "CRMContactDetail": CRMContactDetail,
 }
 
 export const pagesConfig = {
