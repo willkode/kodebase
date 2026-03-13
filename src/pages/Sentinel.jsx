@@ -15,22 +15,22 @@ import WebhookEndpoints from "@/components/sentinel/WebhookEndpoints";
 import EmailAlertPreview from "@/components/sentinel/EmailAlertPreview";
 
 const THREAT_PATTERNS = [
-  { icon: Lock, title: "Unauthorized Entity Writes", desc: "Detects creates, updates, or deletes by unauthenticated or unpermitted actors on protected entities." },
-  { icon: UserX, title: "Suspicious Signups", desc: "Flags disposable emails, fake usernames, burst signups, and malformed identity patterns." },
-  { icon: Database, title: "Bulk Data Abuse", desc: "Catches actors creating too many records in short time windows across monitored entities." },
-  { icon: Shield, title: "Admin Entity Tampering", desc: "Alerts when non-admin actors write to User, Settings, Config, Permissions, Roles, or other sensitive entities." },
-  { icon: Code2, title: "Backend Function Abuse", desc: "Monitors for repeated calls to privileged endpoints, brute-force parameter testing, and rate abuse." },
-  { icon: Eye, title: "Schema Probing", desc: "Flags junk test payloads, placeholder values, type mismatches, and exploratory field attempts." },
-  { icon: AlertTriangle, title: "Privilege Escalation", desc: "Detects attempts to modify role, is_admin, permissions, tenant_id, owner_id, or other security-sensitive fields." },
-  { icon: Server, title: "Cross-Tenant Drift", desc: "Catches records written with tenant, company, or owner scope that doesn't match the actor's allowed scope." },
-];
+{ icon: Lock, title: "Unauthorized Entity Writes", desc: "Detects creates, updates, or deletes by unauthenticated or unpermitted actors on protected entities." },
+{ icon: UserX, title: "Suspicious Signups", desc: "Flags disposable emails, fake usernames, burst signups, and malformed identity patterns." },
+{ icon: Database, title: "Bulk Data Abuse", desc: "Catches actors creating too many records in short time windows across monitored entities." },
+{ icon: Shield, title: "Admin Entity Tampering", desc: "Alerts when non-admin actors write to User, Settings, Config, Permissions, Roles, or other sensitive entities." },
+{ icon: Code2, title: "Backend Function Abuse", desc: "Monitors for repeated calls to privileged endpoints, brute-force parameter testing, and rate abuse." },
+{ icon: Eye, title: "Schema Probing", desc: "Flags junk test payloads, placeholder values, type mismatches, and exploratory field attempts." },
+{ icon: AlertTriangle, title: "Privilege Escalation", desc: "Detects attempts to modify role, is_admin, permissions, tenant_id, owner_id, or other security-sensitive fields." },
+{ icon: Server, title: "Cross-Tenant Drift", desc: "Catches records written with tenant, company, or owner scope that doesn't match the actor's allowed scope." }];
+
 
 const SEVERITY_LEVELS = [
-  { level: "CRITICAL", color: "bg-red-500", textColor: "text-red-400", desc: "Active breach, privilege escalation, cross-tenant access" },
-  { level: "HIGH", color: "bg-orange-500", textColor: "text-orange-400", desc: "Confirmed unauthorized write or strong abuse signal" },
-  { level: "MEDIUM", color: "bg-yellow-500", textColor: "text-yellow-400", desc: "Suspicious pattern, not fully confirmed" },
-  { level: "LOW", color: "bg-blue-500", textColor: "text-blue-400", desc: "Anomaly worth logging" },
-];
+{ level: "CRITICAL", color: "bg-red-500", textColor: "text-red-400", desc: "Active breach, privilege escalation, cross-tenant access" },
+{ level: "HIGH", color: "bg-orange-500", textColor: "text-orange-400", desc: "Confirmed unauthorized write or strong abuse signal" },
+{ level: "MEDIUM", color: "bg-yellow-500", textColor: "text-yellow-400", desc: "Suspicious pattern, not fully confirmed" },
+{ level: "LOW", color: "bg-blue-500", textColor: "text-blue-400", desc: "Anomaly worth logging" }];
+
 
 export default function Sentinel() {
   return (
@@ -52,16 +52,16 @@ export default function Sentinel() {
 
           <motion.h1
             className="text-4xl sm:text-5xl md:text-6xl font-black uppercase mb-6"
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }}
-          >
+            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }}>
+
             <span className="text-white">Base44 </span>
             <span className="text-red-500">Sentinel</span>
           </motion.h1>
 
           <motion.p
             className="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed"
-            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }}
-          >
+            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }}>
+
             A complete Intrusion Detection &amp; Security Monitoring System for Base44 apps.
             Paste the prompt into your Base44 agent and Sentinel will monitor your apps for unauthorized access, privilege escalation, bulk abuse, and more.
           </motion.p>
@@ -74,7 +74,7 @@ export default function Sentinel() {
               </Button>
             </a>
             <Link to="/services/sentinel-pro">
-              <Button variant="outline" className="border-gray-600 bg-transparent text-white hover:bg-white/5 hover:text-white px-8 py-6 text-base rounded-lg">
+              <Button variant="outline" className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border shadow-sm h-9 border-gray-600 bg-transparent text-white hover:bg-white/5 hover:text-white px-8 py-6 text-base rounded-lg">
                 Want It Done For You?
               </Button>
             </Link>
@@ -93,20 +93,20 @@ export default function Sentinel() {
             Sentinel evaluates every entity event and backend function call against these threat models in real time.
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {THREAT_PATTERNS.map((t, i) => (
-              <motion.div
-                key={t.title}
-                className="bg-[#0f1524] border border-white/5 rounded-xl p-5 hover:border-red-500/30 transition-colors"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.05 }}
-              >
+            {THREAT_PATTERNS.map((t, i) =>
+            <motion.div
+              key={t.title}
+              className="bg-[#0f1524] border border-white/5 rounded-xl p-5 hover:border-red-500/30 transition-colors"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: i * 0.05 }}>
+
                 <t.icon className="w-6 h-6 text-red-400 mb-3" />
                 <h3 className="text-white font-bold text-sm mb-2">{t.title}</h3>
                 <p className="text-gray-400 text-xs leading-relaxed">{t.desc}</p>
               </motion.div>
-            ))}
+            )}
           </div>
         </div>
       </section>
@@ -119,15 +119,15 @@ export default function Sentinel() {
             <span className="text-red-500">Classification</span>
           </h2>
           <div className="space-y-4">
-            {SEVERITY_LEVELS.map((s) => (
-              <div key={s.level} className="flex items-center gap-4 bg-[#0f1524] border border-white/5 rounded-lg p-4">
+            {SEVERITY_LEVELS.map((s) =>
+            <div key={s.level} className="flex items-center gap-4 bg-[#0f1524] border border-white/5 rounded-lg p-4">
                 <div className={`w-3 h-3 rounded-full ${s.color} flex-shrink-0`} />
                 <div>
                   <span className={`font-bold text-sm ${s.textColor}`}>{s.level}</span>
                   <p className="text-gray-400 text-xs mt-0.5">{s.desc}</p>
                 </div>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </section>
@@ -156,16 +156,16 @@ export default function Sentinel() {
           </h2>
           <div className="space-y-6">
             {[
-              { step: "01", title: "Build the Sentinel Console", desc: "Copy the console prompt and paste it into a new Base44 app to generate a full security dashboard with 6 pages." },
-              { step: "02", title: "Enable Service Token", desc: "In Console app settings, generate a Service Token so the Super Agent can write SecurityEvents, MonitoredApps, and more without login." },
-              { step: "03", title: "Copy the Super Agent Prompt", desc: "Sign up below and copy the complete Sentinel agent specification." },
-              { step: "04", title: "Create a Base44 Agent", desc: "In the app you want to protect, create an agent named 'Sentinel' and paste the Super Agent prompt." },
-              { step: "05", title: "Provide Console App ID & Webhooks", desc: "When Sentinel asks, provide the Console App ID and webhook endpoint URLs so it knows where to push data." },
-              { step: "06", title: "Configure Protected Entities", desc: "Tell Sentinel which apps and entities to monitor, set your owner email, and define your allowlisted users." },
-              { step: "07", title: "Set Up Entity Automations", desc: "Create entity automations that trigger on create/update/delete for your protected entities." },
-              { step: "08", title: "Get Alerts Automatically", desc: "Sentinel evaluates events in real time, logs to the Console, and emails you for HIGH and CRITICAL threats." },
-            ].map((s) => (
-              <div key={s.step} className="flex gap-4">
+            { step: "01", title: "Build the Sentinel Console", desc: "Copy the console prompt and paste it into a new Base44 app to generate a full security dashboard with 6 pages." },
+            { step: "02", title: "Enable Service Token", desc: "In Console app settings, generate a Service Token so the Super Agent can write SecurityEvents, MonitoredApps, and more without login." },
+            { step: "03", title: "Copy the Super Agent Prompt", desc: "Sign up below and copy the complete Sentinel agent specification." },
+            { step: "04", title: "Create a Base44 Agent", desc: "In the app you want to protect, create an agent named 'Sentinel' and paste the Super Agent prompt." },
+            { step: "05", title: "Provide Console App ID & Webhooks", desc: "When Sentinel asks, provide the Console App ID and webhook endpoint URLs so it knows where to push data." },
+            { step: "06", title: "Configure Protected Entities", desc: "Tell Sentinel which apps and entities to monitor, set your owner email, and define your allowlisted users." },
+            { step: "07", title: "Set Up Entity Automations", desc: "Create entity automations that trigger on create/update/delete for your protected entities." },
+            { step: "08", title: "Get Alerts Automatically", desc: "Sentinel evaluates events in real time, logs to the Console, and emails you for HIGH and CRITICAL threats." }].
+            map((s) =>
+            <div key={s.step} className="flex gap-4">
                 <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400 font-bold text-sm">
                   {s.step}
                 </div>
@@ -174,7 +174,7 @@ export default function Sentinel() {
                   <p className="text-gray-400 text-xs leading-relaxed">{s.desc}</p>
                 </div>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </section>
@@ -204,6 +204,6 @@ export default function Sentinel() {
 
       {/* Get the Prompts */}
       <SentinelPromptsSection />
-    </div>
-  );
+    </div>);
+
 }
