@@ -75,6 +75,7 @@ function AdminAgentTest() {
     setResponse(null);
 
     try {
+      const url = `${BASE_URL}${endpoint}`;
       const options = {
         method,
         headers: {
@@ -87,16 +88,22 @@ function AdminAgentTest() {
         options.body = JSON.stringify(body);
       }
 
-      const res = await fetch(`${BASE_URL}${endpoint}`, options);
+      console.log(`[AdminAgentTest] API Request: ${method} ${url}`, options);
+      
+      const res = await fetch(url, options);
       const data = await res.json();
 
+      console.log(`[AdminAgentTest] API Response (${res.status}):`, data);
+
       if (!res.ok) {
-        setError(data);
+        console.error(`[AdminAgentTest] API Error (${res.status}):`, data);
+        setError({ ...data, status: res.status, url, method });
       } else {
         setResponse(data);
       }
     } catch (err) {
-      setError({ message: err.message });
+      console.error('[AdminAgentTest] Fetch Error:', err);
+      setError({ message: err.message, stack: err.stack });
     } finally {
       setLoading(false);
     }
