@@ -9,6 +9,8 @@ import { useNavigate } from "react-router-dom";
 import { trackEvent } from "@/components/GoogleAnalytics";
 import { sendResendEmail } from "@/components/sendResendEmail";
 import { redirectToStripeCheckout } from "@/components/services/useStripeCheckout";
+import { useCart } from "@/components/useCart";
+import AddToCartButton from "@/components/services/AddToCartButton";
 
 const sessionPlans = [
   { id: "1-hour", name: "1 Hour Session", price: 7500, label: "1 Hour ($75)", icon: Clock },
