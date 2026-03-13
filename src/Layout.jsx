@@ -276,16 +276,30 @@ export default function Layout({ children, currentPageName }) {
                 link.dropdown ? (
                   <div key={link.name}>
                     <div className="py-2 text-gray-300 font-medium">{link.name}</div>
-                    {link.dropdown.map((item) => (
+                    {link.dropdown.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <Link
+                          key={item.name}
+                          to={item.href || createPageUrl(item.page)}
+                          className="flex items-center gap-3 py-2 pl-4 text-gray-400 hover:text-white transition-colors"
+                          onClick={() => setMobileMenuOpen(false)}
+                        >
+                          {Icon && <Icon className="w-4 h-4 text-gray-500" />}
+                          {item.name}
+                        </Link>
+                      );
+                    })}
+                    {link.viewAllHref && (
                       <Link
-                        key={item.name}
-                        to={item.href || createPageUrl(item.page)}
-                        className="block py-2 pl-4 text-gray-400 hover:text-white transition-colors"
+                        to={link.viewAllHref}
+                        className="flex items-center gap-2 py-2 pl-4 text-sm text-red-400 hover:text-red-300 transition-colors"
                         onClick={() => setMobileMenuOpen(false)}
                       >
-                        {item.name}
+                        {link.viewAllLabel || 'View All'}
+                        <ArrowRight className="w-3 h-3" />
                       </Link>
-                    ))}
+                    )}
                   </div>
                 ) : (
                   <Link
