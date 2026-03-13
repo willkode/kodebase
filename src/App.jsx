@@ -18,6 +18,15 @@ import ERService from '@/pages/ERService';
 import SecurityAudit from '@/pages/SecurityAudit';
 import SentinelPro from '@/pages/SentinelPro';
 import CustomProject from '@/pages/CustomProject';
+import ServicesHub from '@/pages/services/ServicesHub';
+import KodeSessionsPage from '@/pages/services/KodeSessionsPage';
+import ERServicePage from '@/pages/services/ERServicePage';
+import SecurityAuditPage from '@/pages/services/SecurityAuditPage';
+import SentinelProPage from '@/pages/services/SentinelProPage';
+import HireMePage from '@/pages/services/HireMePage';
+import ThankYouSession from '@/pages/services/ThankYouSession';
+import ThankYouAudit from '@/pages/services/ThankYouAudit';
+import ThankYouInquiry from '@/pages/services/ThankYouInquiry';
 import { Navigate } from 'react-router-dom';
 
 const { Pages, Layout, mainPage } = pagesConfig;
@@ -109,6 +118,51 @@ const AuthenticatedApp = () => {
       <Route path="/CustomProject" element={
         <LayoutWrapper currentPageName="CustomProject">
           <CustomProject />
+        </LayoutWrapper>
+      } />
+      <Route path="/services" element={
+        <LayoutWrapper currentPageName="Services">
+          <ServicesHub />
+        </LayoutWrapper>
+      } />
+      <Route path="/services/kode-sessions" element={
+        <LayoutWrapper currentPageName="KodeSessions">
+          <KodeSessionsPage />
+        </LayoutWrapper>
+      } />
+      <Route path="/services/er-service" element={
+        <LayoutWrapper currentPageName="ERService">
+          <ERServicePage />
+        </LayoutWrapper>
+      } />
+      <Route path="/services/security-audit" element={
+        <LayoutWrapper currentPageName="SecurityAudit">
+          <SecurityAuditPage />
+        </LayoutWrapper>
+      } />
+      <Route path="/services/sentinel-pro" element={
+        <LayoutWrapper currentPageName="SentinelPro">
+          <SentinelProPage />
+        </LayoutWrapper>
+      } />
+      <Route path="/services/hire-me" element={
+        <LayoutWrapper currentPageName="HireMe">
+          <HireMePage />
+        </LayoutWrapper>
+      } />
+      <Route path="/services/thank-you/session" element={
+        <LayoutWrapper currentPageName="ThankYouSession">
+          <ThankYouSession />
+        </LayoutWrapper>
+      } />
+      <Route path="/services/thank-you/audit" element={
+        <LayoutWrapper currentPageName="ThankYouAudit">
+          <ThankYouAudit />
+        </LayoutWrapper>
+      } />
+      <Route path="/services/thank-you/inquiry" element={
+        <LayoutWrapper currentPageName="ThankYouInquiry">
+          <ThankYouInquiry />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />
