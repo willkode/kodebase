@@ -9,7 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 const defaultForm = {
   contact_id: '', contact_name: '', company_name: '', source: '', source_page: '',
   service_of_interest: '', lead_type: 'inquiry', estimated_value: '',
-  urgency: 'medium', stage: 'new', temperature: 'warm', next_action: '', notes: ''
+  urgency: 'medium', stage: 'new', temperature: 'warm', next_action: '', next_followup_date: '', notes: ''
 };
 
 export default function LeadFormModal({ open, onClose, onSave, lead, contacts = [] }) {
@@ -117,9 +117,15 @@ export default function LeadFormModal({ open, onClose, onSave, lead, contacts = 
             <Label className="text-gray-400 text-xs">Source</Label>
             <Input value={form.source} onChange={e => set('source', e.target.value)} className="bg-gray-800 border-gray-700 text-white mt-1" />
           </div>
-          <div>
-            <Label className="text-gray-400 text-xs">Next Action</Label>
-            <Input value={form.next_action} onChange={e => set('next_action', e.target.value)} className="bg-gray-800 border-gray-700 text-white mt-1" placeholder="What should happen next?" />
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <Label className="text-gray-400 text-xs">Next Action</Label>
+              <Input value={form.next_action} onChange={e => set('next_action', e.target.value)} className="bg-gray-800 border-gray-700 text-white mt-1" placeholder="What should happen next?" />
+            </div>
+            <div>
+              <Label className="text-gray-400 text-xs">Follow-up Date</Label>
+              <Input type="date" value={form.next_followup_date || ''} onChange={e => set('next_followup_date', e.target.value)} className="bg-gray-800 border-gray-700 text-white mt-1" />
+            </div>
           </div>
           <div>
             <Label className="text-gray-400 text-xs">Notes</Label>
