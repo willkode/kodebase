@@ -196,6 +196,16 @@ export default function KodeSessionsOrderForm() {
 
   const inputClass = "bg-[#0d1117] border-gray-700 text-white placeholder:text-gray-500";
 
+  if (authLoading) {
+    return (
+      <section className="py-20" id="form">
+        <div className="container mx-auto px-6 flex items-center justify-center">
+          <Loader2 className="w-6 h-6 animate-spin text-red-500" />
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="py-20" id="form">
       <div className="container mx-auto px-6">
@@ -205,6 +215,15 @@ export default function KodeSessionsOrderForm() {
             <>
               <h2 className="text-3xl font-bold text-white text-center mb-2">Book a Kode Session</h2>
               <p className="text-gray-400 text-center text-sm mb-10">Choose your session type and pay with Stripe. We'll then collect your details and schedule the call.</p>
+              
+              {!user && (
+                <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-4 text-blue-300 text-sm mb-8">
+                  <p className="mb-3">You must create an account to book a session.</p>
+                  <Button onClick={() => base44.auth.redirectToLogin()} className="bg-blue-600 hover:bg-blue-700 text-white w-full">
+                    Create Account & Sign In
+                  </Button>
+                </div>
+              )}
 
               <div className="grid md:grid-cols-3 gap-6 mb-8">
                 {sessionPlans.map(plan => {
