@@ -88,7 +88,7 @@ export default function GlitchPreloader({ onComplete, quick = false }) {
       setGlitchActive(true);
       setTimeout(() => setGlitchActive(false), 120 + Math.random() * 180);
     };
-    const id = setInterval(trigger, 1800 + Math.random() * 2500);
+    const id = setInterval(trigger, 900 + Math.random() * 1250);
     trigger();
     return () => clearInterval(id);
   }, []);
