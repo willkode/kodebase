@@ -22,35 +22,45 @@ export default function SentinelProOrderForm() {
     e.preventDefault();
     setSubmitting(true);
 
-    await base44.entities.ServiceOrder.create({
-      service_type: "sentinel-pro",
-      package_name: "Sentinel Pro",
-      full_name: formData.full_name,
-      email: formData.email,
-      app_name: formData.app_name,
-      app_url: formData.app_url,
-      notes: [
-        `Company: ${formData.company_name || "—"}`,
-        `App Stage: ${formData.app_stage || "—"}`,
-        `Users: ${formData.number_of_users || "—"}`,
-        `Sensitive Entities: ${formData.sensitive_entities || "—"}`,
-        `Current Security: ${formData.current_security_setup || "—"}`,
-        `Main Goal: ${formData.main_goal || "—"}`,
-      ].join("\n"),
-      price: 250,
-      payment_status: "pending",
-      fulfillment_status: "pending",
-    });
-
-    await sendResendEmail({
-      to: "will@kodeagency.us",
-      subject: `[Sentinel Pro] New Order — ${formData.full_name}`,
-      body: `New Sentinel Pro order!\n\nName: ${formData.full_name}\nEmail: ${formData.email}\nCompany: ${formData.company_name || "—"}\nApp: ${formData.app_name} (${formData.app_url})\nStage: ${formData.app_stage || "—"}\nUsers: ${formData.number_of_users || "—"}\nSensitive Entities: ${formData.sensitive_entities || "—"}\nCurrent Security: ${formData.current_security_setup || "—"}\nMain Goal: ${formData.main_goal || "—"}`
-    });
-
-    // CRM auto-intake
     try {
-      await base44.functions.invoke('crmIntake', {
+      // Create the order
+      await base44.entities.ServiceOrder.create({
+        service_type: "sentinel-pro",
+        package_name: "Sentinel Pro",
+        full_name: formData.full_name,
+        email: formData.email,
+        app_name: formData.app_name,
+        app_url: formData.app_url,
+        notes: [
+          `Company: ${formData.company_name || "—"}`,
+          `App Stage: ${formData.app_stage || "—"}`,
+          `Users: ${formData.number_of_users || "—"}`,
+          `Sensitive Entities: ${formData.sensitive_entities || "—"}`,
+          `Current Security: ${formData.current_security_setup || "—"}`,
+          `Main Goal: ${formData.main_goal || "—"}`,
+        ].join("\n"),
+        price: 250,
+        payment_status: "pending",
+        fulfillment_status: "pending",
+      });
+
+      // Send email notification
+      await sendResendEmail({
+        to: "will@kodeagency.us",
+        subject: `[Sentinel Pro] New Order — ${formData.full_name}`,
+        body: `New Sentinel Pro order!\n\nName: ${formData.full_name}\nEmail: ${formData.email}\nCompany: ${formData.company_name || "—"}\nApp: ${formData.app_name} (${formData.app_url})\nStage: ${formData.app_stage || "—"}\nUsers: ${formData.number_of_users || "—"}\nSensitive Entities: ${formData.sensitive_entities || "—"}\nCurrent Security: ${formData.current_security_setup || "—"}\nMain Goal: ${formData.main_goal || "—"}`
+      });
+
+      // Track event
+      trackEvent('purchase', {
+        event_category: 'service_order',
+        service_type: 'Sentinel Pro',
+        value: 250,
+        currency: 'USD',
+      });
+
+      // CRM auto-intake (fire and forget)
+      base44.functions.invoke('crmIntake', {
         full_name: formData.full_name || '',
         email: formData.email || '',
         company_name: formData.company_name || '',
@@ -61,28 +71,19 @@ export default function SentinelProOrderForm() {
         urgency: 'medium',
         notes: formData.main_goal || '',
         form_data: formData,
+      }).catch(e => console.warn('CRM intake failed (non-blocking):', e));
+
+      // Redirect to Stripe checkout
+      await redirectToStripeCheckout({
+        service_name: "Sentinel Pro — Custom Setup + Security Hardening",
+        amount_cents: 25000,
+        customer_email: formData.email,
+        customer_name: formData.full_name,
+        metadata: { service_type: "Sentinel Pro", app_name: formData.app_name, app_url: formData.app_url },
       });
-    } catch (e) {
-      console.warn('CRM intake failed (non-blocking):', e);
+    } finally {
+      setSubmitting(false);
     }
-
-    trackEvent('purchase', {
-      event_category: 'service_order',
-      service_type: 'Sentinel Pro',
-      value: 250,
-      currency: 'USD',
-    });
-
-    // Redirect to Stripe checkout
-    await redirectToStripeCheckout({
-      service_name: "Sentinel Pro — Custom Setup + Security Hardening",
-      amount_cents: 25000,
-      customer_email: formData.email,
-      customer_name: formData.full_name,
-      metadata: { service_type: "Sentinel Pro", app_name: formData.app_name, app_url: formData.app_url },
-    });
-    // Stripe handles redirect, no need to navigate
-    setSubmitting(false);
   };
 
   return (
