@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -10,15 +10,37 @@ import { trackEvent } from "@/components/GoogleAnalytics";
 import { sendResendEmail } from "@/components/sendResendEmail";
 import { redirectToStripeCheckout } from "@/components/services/useStripeCheckout";
 
-export default function ServiceForm({ title, fields, serviceType, thankYouPath, accentClass = "bg-red-600 hover:bg-red-700", stripeConfig }) {
+export default function ServiceForm({ title, fields, serviceType, thankYouPath, accentClass = "bg-red-600 hover:bg-red-700", stripeConfig, bookingPath }) {
   const [formData, setFormData] = useState({});
   const [submitting, setSubmitting] = useState(false);
+  const [user, setUser] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
   const navigate = useNavigate();
 
   const set = (key, val) => setFormData(prev => ({ ...prev, [key]: val }));
 
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const currentUser = await base44.auth.me();
+        setUser(currentUser);
+      } catch (err) {
+        setUser(null);
+      } finally {
+        setAuthLoading(false);
+      }
+    };
+    checkAuth();
+  }, []);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    
+    if (!user) {
+      base44.auth.redirectToLogin();
+      return;
+    }
+
     setSubmitting(true);
 
     try {
