@@ -445,8 +445,6 @@ export default function Layout({ children, currentPageName }) {
               </ul>
             </div>
 
-        </div>
-
         {/* Subscribe Section */}
         <div className="pt-8 border-t border-gray-800/50">
           <div className="w-full lg:w-1/5">
