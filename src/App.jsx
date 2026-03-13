@@ -12,6 +12,7 @@ import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import Sentinel from '@/pages/Sentinel';
 import SentinelConsole from '@/pages/SentinelConsole';
 import Home from '@/pages/Home';
+import Home2 from '@/pages/Home2';
 import { Navigate } from 'react-router-dom';
 
 const { Pages, Layout, mainPage } = pagesConfig;
@@ -73,6 +74,11 @@ const AuthenticatedApp = () => {
       <Route path="/SentinelConsole" element={
         <LayoutWrapper currentPageName="SentinelConsole">
           <SentinelConsole />
+        </LayoutWrapper>
+      } />
+      <Route path="/Home2" element={
+        <LayoutWrapper currentPageName="Home2">
+          <Home2 />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />
