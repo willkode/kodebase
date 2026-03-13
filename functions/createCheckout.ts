@@ -9,14 +9,22 @@ Deno.serve(async (req) => {
             return Response.json({ error: 'Unauthorized' }, { status: 401 });
         }
 
+        if (!user.id || !user.email) {
+            return Response.json({ error: 'User missing required fields' }, { status: 401 });
+        }
+
         const { service_name, amount_cents, customer_email, customer_name, metadata } = await req.json();
 
         if (!service_name || !amount_cents) {
             return Response.json({ error: 'service_name and amount_cents are required' }, { status: 400 });
         }
 
-        const origin = req.headers.get('origin') || req.headers.get('referer')?.replace(/\/[^/]*$/, '') || 'https://kodebase.us';
         const apiKey = Deno.env.get("STRIPE_API_KEY");
+        if (!apiKey) {
+            return Response.json({ error: 'Stripe API key not configured' }, { status: 500 });
+        }
+
+        const origin = req.headers.get('origin') || req.headers.get('referer')?.replace(/\/[^/]*$/, '') || 'https://kodebase.us';
 
         const params = new URLSearchParams({
             'customer_email': customer_email || user.email,
