@@ -188,15 +188,15 @@ const AuthenticatedApp = () => {
           <ThankYouSentinelPro />
         </LayoutWrapper>
       } />
-      <Route path="/crm" element={<CRMDashboard />} />
-      <Route path="/crm/contacts" element={<CRMContacts />} />
-      <Route path="/crm/contacts/:id" element={<CRMContactDetail />} />
-      <Route path="/crm/companies" element={<CRMCompanies />} />
-      <Route path="/crm/leads" element={<CRMLeads />} />
-      <Route path="/crm/orders" element={<CRMOrders />} />
-      <Route path="/crm/interactions" element={<CRMInteractions />} />
-      <Route path="/crm/pipeline" element={<CRMPipeline />} />
-      <Route path="/crm/actions" element={<CRMActionQueue />} />
+      <Route path="/crm" element={<LayoutWrapper currentPageName="CRMDashboard"><CRMDashboard /></LayoutWrapper>} />
+      <Route path="/crm/contacts" element={<LayoutWrapper currentPageName="CRMContacts"><CRMContacts /></LayoutWrapper>} />
+      <Route path="/crm/contacts/:id" element={<LayoutWrapper currentPageName="CRMContactDetail"><CRMContactDetail /></LayoutWrapper>} />
+      <Route path="/crm/companies" element={<LayoutWrapper currentPageName="CRMCompanies"><CRMCompanies /></LayoutWrapper>} />
+      <Route path="/crm/leads" element={<LayoutWrapper currentPageName="CRMLeads"><CRMLeads /></LayoutWrapper>} />
+      <Route path="/crm/orders" element={<LayoutWrapper currentPageName="CRMOrders"><CRMOrders /></LayoutWrapper>} />
+      <Route path="/crm/interactions" element={<LayoutWrapper currentPageName="CRMInteractions"><CRMInteractions /></LayoutWrapper>} />
+      <Route path="/crm/pipeline" element={<LayoutWrapper currentPageName="CRMPipeline"><CRMPipeline /></LayoutWrapper>} />
+      <Route path="/crm/actions" element={<LayoutWrapper currentPageName="CRMActionQueue"><CRMActionQueue /></LayoutWrapper>} />
       <Route path="/admin/agent-test" element={
         <LayoutWrapper currentPageName="AdminAgentTest">
           <AdminAgentTest />
