@@ -89,6 +89,7 @@ export default function NextEvents() {
           {events.map((event) => (
             <div 
               key={event.id}
+              onClick={() => setDetailModal(event)}
               className="group flex flex-col md:flex-row md:items-center gap-4 md:gap-6 p-5 rounded-xl bg-[#1a2332] border border-gray-800/50 hover:border-red-500/30 transition-all cursor-pointer"
             >
               {/* Image */}
@@ -106,21 +107,21 @@ export default function NextEvents() {
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1">
                   <span className={`text-xs font-semibold px-2 py-0.5 rounded flex items-center gap-1 ${
-                                          event.type === 'Q&A' 
-                                            ? 'text-purple-400 bg-purple-400/10' 
-                                            : 'text-red-400 bg-red-400/10'
-                                        }`}>
-                                        <Video className="w-3 h-3" />
-                                        {event.type || 'Live Build'}
-                                      </span>
+                    event.type === 'Q&A' 
+                      ? 'text-purple-400 bg-purple-400/10' 
+                      : 'text-red-400 bg-red-400/10'
+                  }`}>
+                    <Video className="w-3 h-3" />
+                    {event.type || 'Live Build'}
+                  </span>
                 </div>
-                <h3 className="font-bold text-white group-hover:text-red-400 transition-colors truncate">
+                <h3 className="font-bold text-white group-hover:text-red-400 transition-colors">
                   {event.title}
                 </h3>
               </div>
 
               {/* Meta info */}
-              <div className="flex flex-wrap md:flex-nowrap items-center gap-4 md:gap-8 text-sm text-gray-400">
+              <div className="flex flex-wrap md:flex-nowrap items-center gap-4 md:gap-8 text-sm text-gray-400 shrink-0">
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-gray-500" />
                   <span>{formatEventDate(event.date)} • {event.time}</span>
@@ -129,24 +130,6 @@ export default function NextEvents() {
                   <MapPin className="w-4 h-4 text-gray-500" />
                   <span>{event.location || 'YouTube Live'}</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Users className="w-4 h-4 text-gray-500" />
-                  <span>Join us live!</span>
-                </div>
-              </div>
-
-              {/* Action */}
-              <div className="flex items-center gap-3">
-                <button 
-                  onClick={() => handleSetReminder(event)}
-                  className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg text-sm font-medium transition-colors"
-                >
-                  <Bell className="w-4 h-4" />
-                  <span className="hidden sm:inline">Set Reminder</span>
-                </button>
-                <button className="hidden md:flex items-center gap-1 text-red-400 hover:text-red-300 transition-colors font-medium">
-                  <ExternalLink className="w-4 h-4" />
-                </button>
               </div>
             </div>
           ))}
