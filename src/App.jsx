@@ -39,6 +39,7 @@ import CRMInteractions from '@/pages/crm/CRMInteractions';
 import CRMPipeline from '@/pages/crm/CRMPipeline';
 import CRMActionQueue from '@/pages/crm/CRMActionQueue';
 import AdminAgentTest from '@/pages/AdminAgentTest';
+import Cart from '@/pages/Cart';
 import { Navigate } from 'react-router-dom';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 
