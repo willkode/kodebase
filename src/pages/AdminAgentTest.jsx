@@ -16,11 +16,35 @@ function AdminAgentTest() {
   const [error, setError] = useState(null);
   const [conversationId, setConversationId] = useState('');
   const [messageText, setMessageText] = useState('');
+  const [debugInfo, setDebugInfo] = useState({});
+  const location = useLocation();
+
+  useEffect(() => {
+    const debug = {
+      timestamp: new Date().toISOString(),
+      currentPath: location.pathname,
+      currentUrl: window.location.href,
+      pageTitle: document.title,
+      pageLoaded: true,
+      componentName: 'AdminAgentTest'
+    };
+    
+    console.log('[AdminAgentTest] Component mounted:', debug);
+    setDebugInfo(debug);
+  }, [location]);
 
   const { data: user, isLoading: userLoading } = useQuery({
     queryKey: ['user'],
     queryFn: () => base44.auth.me(),
-    retry: false
+    retry: false,
+    onSuccess: (data) => {
+      console.log('[AdminAgentTest] User loaded:', data);
+      setDebugInfo(prev => ({ ...prev, userEmail: data?.email, userRole: data?.role }));
+    },
+    onError: (err) => {
+      console.log('[AdminAgentTest] User load error:', err);
+      setDebugInfo(prev => ({ ...prev, userLoadError: err.message }));
+    }
   });
 
   if (userLoading) {
