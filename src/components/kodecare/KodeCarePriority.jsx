@@ -28,9 +28,11 @@ export default function KodeCarePriority() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.08 }}
-              className="bg-[#161b22] border border-gray-800 rounded-lg p-4 flex items-center gap-3"
+              className="bg-[#161b22] border border-gray-800 rounded-xl p-5 flex flex-col items-center text-center gap-3"
             >
-              <p.icon className="w-5 h-5 text-red-400 flex-shrink-0" />
+              <div className="w-10 h-10 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center">
+                <p.icon className="w-5 h-5 text-red-400" />
+              </div>
               <span className="text-gray-200 text-sm font-medium">{p.label}</span>
             </motion.div>
           ))}
