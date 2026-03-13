@@ -108,13 +108,33 @@ export default function SentinelProOrderForm() {
     }
   };
 
+  if (authLoading) {
+    return (
+      <section className="py-20" id="form">
+        <div className="container mx-auto px-6 flex items-center justify-center">
+          <Loader2 className="w-6 h-6 animate-spin text-red-500" />
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="py-20" id="form">
       <div className="container mx-auto px-6">
         <div className="max-w-xl mx-auto">
           <h2 className="text-3xl font-bold text-white text-center mb-2">Order Sentinel Pro</h2>
           <p className="text-gray-400 text-center text-sm mb-8">$250 one-time · 30-min onboarding call included</p>
-          <form onSubmit={handleSubmit} className="space-y-4 bg-[#161b22] border border-gray-800 rounded-xl p-8">
+          
+          {!user && (
+            <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-4 text-blue-300 text-sm mb-8">
+              <p className="mb-3">You must create an account to order Sentinel Pro.</p>
+              <Button onClick={() => base44.auth.redirectToLogin()} className="bg-blue-600 hover:bg-blue-700 text-white w-full">
+                Create Account & Sign In
+              </Button>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-4 bg-[#161b22] border border-gray-800 rounded-xl p-8" disabled={!user}>
             <div className="grid grid-cols-2 gap-4">
               <Input placeholder="Full Name *" className={commonClass} value={formData.full_name || ""} onChange={(e) => set("full_name", e.target.value)} required />
               <Input type="email" placeholder="Email Address *" className={commonClass} value={formData.email || ""} onChange={(e) => set("email", e.target.value)} required />
