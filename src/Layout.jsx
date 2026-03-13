@@ -123,9 +123,13 @@ export default function Layout({ children, currentPageName }) {
             <div className="hidden lg:flex items-center gap-8" ref={dropdownRef}>
               {navLinks.map((link) => (
                 link.dropdown ? (
-                  <div key={link.name} className="relative">
+                  <div
+                    key={link.name}
+                    className="relative"
+                    onMouseEnter={() => setOpenDropdown(link.name)}
+                    onMouseLeave={() => setOpenDropdown(null)}
+                  >
                     <button
-                      onClick={() => setOpenDropdown(openDropdown === link.name ? null : link.name)}
                       className="text-gray-300 hover:text-white transition-colors text-sm font-medium flex items-center gap-1 group"
                     >
                       {link.name}
