@@ -10,22 +10,37 @@ import { useQuery } from "@tanstack/react-query";
 
 const navLinks = [
   { name: 'Home', page: 'Home2' },
-  { name: 'Videos', page: 'Videos' },
-  { name: 'Resources', page: 'Resources' },
+  { 
+    name: 'Learn', 
+    dropdown: [
+      { name: 'Blog', page: 'Resources' },
+      { name: 'Videos', page: 'Videos' },
+      { name: 'Guides', page: 'Resources' },
+    ]
+  },
   { 
     name: 'Tools', 
-    page: 'Tools',
     dropdown: [
-      { name: 'API Library', page: 'APILibrary' },
+      { name: 'MVP Mapper', page: 'MVPMapper' },
       { name: 'Code Review', page: 'CodeReview' },
       { name: 'Prompt Analyzer', page: 'PromptAnalyzer' },
-      { name: 'Prompt Engine', page: 'PromptEngine' }
+      { name: 'Prompt Engine', page: 'PromptEngine' },
+      { name: 'API Library', page: 'APILibrary' },
+      { name: 'Sentinel', page: 'Sentinel' },
+    ]
+  },
+  { 
+    name: 'Services', 
+    dropdown: [
+      { name: 'Kode Sessions', page: 'KodeSessions' },
+      { name: 'ER Service', page: 'ERService' },
+      { name: 'Security Audit', page: 'SecurityAudit' },
+      { name: 'Sentinel Pro', page: 'SentinelPro' },
+      { name: 'Hire Me', page: 'CustomProject' },
     ]
   },
   { name: 'Community', page: 'Community' },
   { name: 'About', page: 'About' },
-  { name: 'Base44 ER', page: 'Base44er', highlight: true },
-  { name: 'Hire Me', page: 'HireMe', highlight: true },
 ];
 
 export default function Layout({ children, currentPageName }) {
