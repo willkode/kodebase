@@ -1,13 +1,15 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Users, Building2, Target, ShoppingCart, MessageSquare, ArrowLeft } from 'lucide-react';
+import { LayoutDashboard, Users, Building2, Target, ShoppingCart, MessageSquare, ArrowLeft, Columns3, Zap } from 'lucide-react';
 
 const navItems = [
   { name: 'Dashboard', path: '/crm', icon: LayoutDashboard },
   { name: 'Contacts', path: '/crm/contacts', icon: Users },
   { name: 'Companies', path: '/crm/companies', icon: Building2 },
+  { name: 'Pipeline', path: '/crm/pipeline', icon: Columns3 },
   { name: 'Leads', path: '/crm/leads', icon: Target },
   { name: 'Orders', path: '/crm/orders', icon: ShoppingCart },
+  { name: 'Actions', path: '/crm/actions', icon: Zap },
   { name: 'Interactions', path: '/crm/interactions', icon: MessageSquare },
 ];
 
