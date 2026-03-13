@@ -228,7 +228,7 @@ export default function KodeCareOrderForm({ availableHours, onOrderPlaced, loadi
                 />
               )}
               {step === 1 && (
-                <StepDetails key="details" formData={formData} set={set} selectedPlan={selectedPlan} />
+                <StepDetails key="details" formData={formData} set={set} selectedPlan={selectedPlan} user={user} />
               )}
               {step === 2 && (
                 <StepSchedule key="schedule" formData={formData} set={set} availableDays={availableDays} selectedPlan={selectedPlan} />
