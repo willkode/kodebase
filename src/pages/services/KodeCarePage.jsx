@@ -45,17 +45,17 @@ const pricingCards = [
   {
     title: "KodeCare 10", subtitle: "10 hours per month", price: "$500", priceNote: "/month",
     features: ["10 dedicated hours", "Priority scheduling", "Ongoing support access", "Best for maintenance, fixes, and small improvements"],
-    ctaLabel: "Get Started", onCTA: scrollToForm,
+    ctaLabel: "Order Now", onCTA: scrollToForm,
   },
   {
     title: "KodeCare 20", subtitle: "20 hours per month", price: "$1,000", priceNote: "/month",
     features: ["20 dedicated hours", "Priority scheduling", "Better continuity", "Best for recurring support and active projects"],
-    ctaLabel: "Get Started", onCTA: scrollToForm, featured: true, badge: "Most Popular",
+    ctaLabel: "Order Now", onCTA: scrollToForm, featured: true, badge: "Most Popular",
   },
   {
     title: "KodeCare 40", subtitle: "40 hours per month", price: "$2,000", priceNote: "/month",
     features: ["40 dedicated hours", "Top priority access", "Deepest continuity", "Best for consistent execution and deeper support"],
-    ctaLabel: "Get Started", onCTA: scrollToForm,
+    ctaLabel: "Order Now", onCTA: scrollToForm,
   },
 ];
 
