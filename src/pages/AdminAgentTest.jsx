@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { useLocation } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -9,7 +10,7 @@ const AGENT_ID = '69b326c6cd95d947e9419b59';
 const API_KEY = 'e1be1de9da4e4f68a10ce1d65a73a5c8';
 const BASE_URL = 'https://app.base44.com/api/agents';
 
-export default function AdminAgentTest() {
+function AdminAgentTest() {
   const [response, setResponse] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
