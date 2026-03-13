@@ -54,6 +54,7 @@ export default function Layout({ children, currentPageName }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
   const dropdownRef = useRef(null);
+  const dropdownTimeoutRef = useRef(null);
   
   const { data: user } = useQuery({
     queryKey: ['user'],
