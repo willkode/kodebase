@@ -28,6 +28,7 @@ import KodeCarePage from '@/pages/services/KodeCarePage';
 import ThankYouSession from '@/pages/services/ThankYouSession';
 import ThankYouAudit from '@/pages/services/ThankYouAudit';
 import ThankYouInquiry from '@/pages/services/ThankYouInquiry';
+import ThankYouSentinelPro from '@/pages/services/ThankYouSentinelPro';
 import { Navigate } from 'react-router-dom';
 
 const { Pages, Layout, mainPage } = pagesConfig;
@@ -169,6 +170,11 @@ const AuthenticatedApp = () => {
       <Route path="/services/thank-you/inquiry" element={
         <LayoutWrapper currentPageName="ThankYouInquiry">
           <ThankYouInquiry />
+        </LayoutWrapper>
+      } />
+      <Route path="/services/thank-you/sentinel-pro" element={
+        <LayoutWrapper currentPageName="ThankYouSentinelPro">
+          <ThankYouSentinelPro />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />
