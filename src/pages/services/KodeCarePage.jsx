@@ -75,6 +75,33 @@ const faqItems = [
 ];
 
 export default function KodeCarePage() {
+  const queryClient = useQueryClient();
+
+  // Load capacity
+  const { data: capacityList, isLoading: loadingCapacity } = useQuery({
+    queryKey: ["kodecare-capacity"],
+    queryFn: () => base44.entities.KodeCareCapacity.list("-created_date", 1),
+    initialData: [],
+  });
+
+  // Load active/pending orders to calculate used hours
+  const { data: orders, isLoading: loadingOrders } = useQuery({
+    queryKey: ["kodecare-orders"],
+    queryFn: () => base44.entities.KodeCareOrder.list(),
+    initialData: [],
+  });
+
+  const totalHours = capacityList?.[0]?.total_hours || 0;
+  const usedHours = orders
+    .filter(o => o.status === "pending" || o.status === "active")
+    .reduce((sum, o) => sum + (o.hours || 0), 0);
+  const availableHours = Math.max(0, totalHours - usedHours);
+  const loading = loadingCapacity || loadingOrders;
+
+  const handleOrderPlaced = () => {
+    queryClient.invalidateQueries({ queryKey: ["kodecare-orders"] });
+  };
+
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
       <SEO
@@ -89,8 +116,8 @@ export default function KodeCarePage() {
         headline="KodeCare"
         subheadline="Monthly support for development, fixes, and growth. Get ongoing support for updates, improvements, troubleshooting, strategy, and technical execution without hiring a full in-house team."
         buttons={[
+          { label: "Place an Order", onClick: scrollToForm },
           { label: "Book a Call", onClick: scrollToCall },
-          { label: "Request Retainer Details", onClick: scrollToForm },
         ]}
       />
 
