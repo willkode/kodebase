@@ -99,8 +99,8 @@ export default function SentinelProOrderForm() {
       await redirectToStripeCheckout({
         service_name: "Sentinel Pro — Custom Setup + Security Hardening",
         amount_cents: 25000,
-        customer_email: formData.email,
-        customer_name: formData.full_name,
+        customer_email: user.email,
+        customer_name: user.full_name,
         metadata: { service_type: "Sentinel Pro", app_name: formData.app_name, app_url: formData.app_url },
       });
     } finally {
