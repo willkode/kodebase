@@ -98,12 +98,32 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
     }
   };
 
+  if (authLoading) {
+    return (
+      <section className="py-20" id="form">
+        <div className="container mx-auto px-6 flex items-center justify-center">
+          <Loader2 className="w-6 h-6 animate-spin text-red-500" />
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="py-20" id="form">
       <div className="container mx-auto px-6">
         <div className="max-w-xl mx-auto">
           <h2 className="text-3xl font-bold text-white text-center mb-8">{title}</h2>
-          <form onSubmit={handleSubmit} className="space-y-4 bg-[#161b22] border border-gray-800 rounded-xl p-8">
+          
+          {!user && (
+            <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-4 text-blue-300 text-sm mb-8">
+              <p className="mb-3">You must create an account to request this service.</p>
+              <Button onClick={() => base44.auth.redirectToLogin()} className="bg-blue-600 hover:bg-blue-700 text-white w-full">
+                Create Account & Sign In
+              </Button>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-4 bg-[#161b22] border border-gray-800 rounded-xl p-8" disabled={!user}>
             {fields.map((field) => {
               const commonClass = "bg-[#0d1117] border-gray-700 text-white placeholder:text-gray-500";
               if (field.type === "select") {
