@@ -126,11 +126,26 @@ export default function NextEvents() {
                   <Clock className="w-4 h-4 text-gray-500" />
                   <span>{formatEventDate(event.date)} • {event.time}</span>
                 </div>
-                <div className="flex items-center gap-2">
+                <a
+                  href="https://www.youtube.com/@kodebaseofficial"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={e => e.stopPropagation()}
+                  className="flex items-center gap-2 hover:text-red-400 transition-colors"
+                >
                   <MapPin className="w-4 h-4 text-gray-500" />
                   <span>{event.location || 'YouTube Live'}</span>
-                </div>
+                </a>
               </div>
+
+              {/* Set Reminder */}
+              <button
+                onClick={(e) => { e.stopPropagation(); handleSetReminder(event); }}
+                className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-600/20 text-red-400 border border-red-600/30 hover:bg-red-600/30 text-xs font-semibold transition-colors"
+              >
+                <Bell className="w-3.5 h-3.5" />
+                Set Reminder
+              </button>
             </div>
           ))}
         </div>
