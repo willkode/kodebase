@@ -114,6 +114,13 @@ export default function ERServicePage() {
         serviceType="ER Service"
         fields={formFields}
         thankYouPath="/services/thank-you/audit"
+        stripeConfig={(formData) => {
+          const prices = { "audit": 5000, "audit-fix": 12500 };
+          const labels = { "audit": "ER Service — Audit Only", "audit-fix": "ER Service — Audit + Fix" };
+          const amount = prices[formData.selected_package];
+          if (!amount) return null;
+          return { service_name: labels[formData.selected_package], amount_cents: amount };
+        }}
       />
 
       <ServiceFAQ items={[
