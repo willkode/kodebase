@@ -53,10 +53,7 @@ export default function NextEvents() {
               Upcoming Streams & Events
             </h2>
           </div>
-          <button className="hidden md:flex items-center gap-2 text-red-400 hover:text-red-300 transition-colors font-medium">
-            View Calendar
-            <ChevronRight className="w-5 h-5" />
-          </button>
+
         </div>
 
         {/* Events List */}
