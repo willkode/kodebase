@@ -3,7 +3,7 @@ import GlitchPreloader from '@/components/GlitchPreloader';
 import { HelmetProvider } from 'react-helmet-async';
 import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from './utils';
-import { Search, Menu, X, ChevronDown } from 'lucide-react';
+import { Search, Menu, X, ChevronDown, ArrowRight, Map, SearchCode, Sparkles, Terminal, BookOpen, Shield, Video, FileText, MonitorCheck, Headphones, Wrench, ShieldCheck, Users, Briefcase } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
@@ -13,31 +13,34 @@ const navLinks = [
   { 
     name: 'Learn', 
     dropdown: [
-      { name: 'Blog', page: 'Resources' },
-      { name: 'Videos', page: 'Videos' },
-      { name: 'Guides', page: 'Resources' },
+      { name: 'Blog', page: 'Resources', icon: FileText, desc: 'Articles & tutorials' },
+      { name: 'Videos', page: 'Videos', icon: Video, desc: 'Watch & learn' },
+      { name: 'Guides', page: 'Resources', icon: BookOpen, desc: 'Step-by-step guides' },
     ]
   },
   { 
     name: 'Tools', 
+    viewAllHref: '/Tools',
+    viewAllLabel: 'View All Tools',
     dropdown: [
-      { name: 'MVP Mapper', page: 'MVPMapper' },
-      { name: 'Code Review', page: 'CodeReview' },
-      { name: 'Prompt Analyzer', page: 'PromptAnalyzer' },
-      { name: 'Prompt Engine', page: 'PromptEngine' },
-      { name: 'API Library', page: 'APILibrary' },
-      { name: 'Sentinel', page: 'Sentinel' },
+      { name: 'MVP Mapper', page: 'MVPMapper', icon: Map, desc: 'Plan your app architecture' },
+      { name: 'Code Review', page: 'CodeReview', icon: SearchCode, desc: 'AI-powered code analysis' },
+      { name: 'Prompt Analyzer', page: 'PromptAnalyzer', icon: Sparkles, desc: 'Optimize your prompts' },
+      { name: 'Prompt Engine', page: 'PromptEngine', icon: Terminal, desc: 'Generate & manage prompts' },
+      { name: 'API Library', page: 'APILibrary', icon: BookOpen, desc: 'Ready-to-use API prompts' },
+      { name: 'Sentinel', page: 'Sentinel', icon: Shield, desc: 'Security monitoring system' },
     ]
   },
   { 
     name: 'Services', 
+    viewAllHref: '/services',
+    viewAllLabel: 'View All Services',
     dropdown: [
-      { name: 'All Services', href: '/services' },
-      { name: 'Kode Sessions', href: '/services/kode-sessions' },
-      { name: 'ER Service', href: '/services/er-service' },
-      { name: 'Security Audit + Fix', href: '/services/security-audit' },
-      { name: 'Sentinel Pro', href: '/services/sentinel-pro' },
-      { name: 'Hire Me', href: '/services/hire-me' },
+      { name: 'Kode Sessions', href: '/services/kode-sessions', icon: Headphones, desc: '1-on-1 expert sessions' },
+      { name: 'ER Service', href: '/services/er-service', icon: Wrench, desc: 'Emergency app repair' },
+      { name: 'Security Audit + Fix', href: '/services/security-audit', icon: ShieldCheck, desc: 'Full security review' },
+      { name: 'Sentinel Pro', href: '/services/sentinel-pro', icon: MonitorCheck, desc: 'Premium monitoring' },
+      { name: 'Hire Me', href: '/services/hire-me', icon: Briefcase, desc: 'Custom project work' },
     ]
   },
   { name: 'Community', page: 'Community' },
