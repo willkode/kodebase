@@ -136,6 +136,78 @@ export default function NextEvents() {
         </div>
       </div>
 
+      {/* Detail Modal */}
+      {detailModal && !reminderModal && (
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-[#1a2332] rounded-2xl border border-gray-800 max-w-lg w-full p-6 relative">
+            <button 
+              onClick={() => setDetailModal(null)}
+              className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            {/* Event Image */}
+            <div className="relative w-full h-40 rounded-xl overflow-hidden mb-6">
+              <img 
+                src={detailModal.featured_image || detailModal.image || 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=300&fit=crop'}
+                alt={detailModal.title}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1a2332] via-transparent to-transparent"></div>
+              <span className={`absolute top-3 left-3 text-xs font-semibold px-2.5 py-1 rounded-lg flex items-center gap-1 ${
+                detailModal.type === 'Q&A' 
+                  ? 'text-purple-300 bg-purple-500/20 border border-purple-500/30' 
+                  : 'text-red-300 bg-red-500/20 border border-red-500/30'
+              }`}>
+                <Video className="w-3 h-3" />
+                {detailModal.type || 'Live Build'}
+              </span>
+            </div>
+
+            <h2 className="text-xl font-bold text-white mb-2">{detailModal.title}</h2>
+            {detailModal.subtitle && (
+              <p className="text-gray-400 text-sm mb-4">{detailModal.subtitle}</p>
+            )}
+
+            <div className="bg-[#0f1923] rounded-xl p-4 mb-6 space-y-3">
+              <div className="flex items-center gap-3 text-sm text-gray-300">
+                <Clock className="w-4 h-4 text-red-400 shrink-0" />
+                <span>{formatEventDate(detailModal.date)} at {detailModal.time}</span>
+              </div>
+              <div className="flex items-center gap-3 text-sm text-gray-300">
+                <MapPin className="w-4 h-4 text-red-400 shrink-0" />
+                <span>{detailModal.location || 'YouTube Live'}</span>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-3">
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleSetReminder(detailModal);
+                }}
+                className="flex-1 flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white px-4 py-3 rounded-xl text-sm font-semibold transition-colors"
+              >
+                <Bell className="w-4 h-4" />
+                Set Reminder
+              </button>
+              <a
+                href="https://www.youtube.com/@kodebaseofficial?sub_confirmation=1"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 flex items-center justify-center gap-2 bg-[#0f1923] hover:bg-white/10 text-white px-4 py-3 rounded-xl text-sm font-semibold border border-gray-700 transition-colors"
+              >
+                <svg className="w-4 h-4 text-red-500" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+                Follow on YouTube
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Reminder Modal */}
       {reminderModal && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
