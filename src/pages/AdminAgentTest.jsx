@@ -1,14 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { AlertCircle, CheckCircle, Loader } from 'lucide-react';
+import { AlertCircle, CheckCircle, Loader, Trash2 } from 'lucide-react';
+
+const AGENT_ID = '69b326c6cd95d947e9419b59';
+const API_KEY = 'e1be1de9da4e4f68a10ce1d65a73a5c8';
+const BASE_URL = 'https://app.base44.com/api/agents';
 
 export default function AdminAgentTest() {
   const [response, setResponse] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [conversationId, setConversationId] = useState('');
+  const [messageText, setMessageText] = useState('');
 
   const { data: user, isLoading: userLoading } = useQuery({
     queryKey: ['user'],
@@ -16,10 +22,9 @@ export default function AdminAgentTest() {
     retry: false
   });
 
-  // Check if user is admin
   if (userLoading) {
     return (
-      <div className="min-h-screen bg-[#0a0e17] flex items-center justify-center">
+      <div className="flex items-center justify-center p-6">
         <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
       </div>
     );
@@ -27,36 +32,37 @@ export default function AdminAgentTest() {
 
   if (!user || user.role !== 'admin') {
     return (
-      <div className="min-h-screen bg-[#0a0e17] flex items-center justify-center p-6">
+      <div className="flex items-center justify-center p-6">
         <div className="max-w-md w-full text-center">
-          <div className="bg-[#1a2332] border border-red-500/30 rounded-2xl p-12">
-            <AlertCircle className="w-10 h-10 text-red-400 mx-auto mb-4" />
-            <h1 className="text-2xl font-bold text-white mb-2">Access Denied</h1>
-            <p className="text-gray-400">Only admins can access this page.</p>
+          <div className="bg-red-50 border border-red-200 rounded-2xl p-12">
+            <AlertCircle className="w-10 h-10 text-red-600 mx-auto mb-4" />
+            <h1 className="text-2xl font-bold text-red-900 mb-2">Access Denied</h1>
+            <p className="text-red-700">Only admins can access this page.</p>
           </div>
         </div>
       </div>
     );
   }
 
-  const testAPI = async () => {
+  const callAPI = async (method, endpoint, body = null) => {
     setLoading(true);
     setError(null);
     setResponse(null);
 
     try {
-      const res = await fetch('https://app.base44.com/api/apps/69a756e9f5df095cfa4d8633/agents/conversations', {
-        method: 'POST',
+      const options = {
+        method,
         headers: {
           'Content-Type': 'application/json',
-          'api_key': 'e1be1de9da4e4f68a10ce1d65a73a5c8'
-        },
-        body: JSON.stringify({
-          agent_name: 'default',
-          metadata: {}
-        })
-      });
+          'api_key': API_KEY
+        }
+      };
+      
+      if (body) {
+        options.body = JSON.stringify(body);
+      }
 
+      const res = await fetch(`${BASE_URL}${endpoint}`, options);
       const data = await res.json();
 
       if (!res.ok) {
@@ -70,6 +76,28 @@ export default function AdminAgentTest() {
       setLoading(false);
     }
   };
+
+  const testCreateConversation = () => callAPI('POST', `/${AGENT_ID}/conversations`, { metadata: {} });
+  const testListConversations = () => callAPI('GET', `/${AGENT_ID}/conversations`);
+  const testGetConversation = () => {
+    if (!conversationId) {
+      setError({ message: 'Please enter a conversation ID' });
+      return;
+    }
+    callAPI('GET', `/${AGENT_ID}/conversations/${conversationId}`);
+  };
+  const testAddMessage = () => {
+    if (!conversationId || !messageText) {
+      setError({ message: 'Please enter conversation ID and message text' });
+      return;
+    }
+    callAPI('POST', `/${AGENT_ID}/conversations/${conversationId}/messages`, {
+      role: 'user',
+      content: messageText,
+      file_urls: []
+    });
+  };
+  const testGetMemory = () => callAPI('GET', `/${AGENT_ID}/memory`);
 
   return (
     <div className="p-6">
