@@ -336,7 +336,7 @@ export default function Layout({ children, currentPageName }) {
                 ) : (
                   <Link
                     key={link.name}
-                    to={createPageUrl(link.page)}
+                    to={link.href || createPageUrl(link.page)}
                     className="block py-2 text-gray-300 hover:text-white transition-colors font-medium"
                     onClick={() => setMobileMenuOpen(false)}
                   >
