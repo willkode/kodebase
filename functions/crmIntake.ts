@@ -28,29 +28,35 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Email is required' }, { status: 400 });
     }
 
-    // 1. Find or create contact
-    const existingContacts = await base44.asServiceRole.entities.CRMContact.filter({ email });
-    let contact;
-
     const nameParts = full_name.trim().split(/\s+/);
     const first_name = nameParts[0] || '';
     const last_name = nameParts.slice(1).join(' ') || '';
+    const displayName = full_name.trim() || first_name;
 
-    if (existingContacts.length > 0) {
-      contact = existingContacts[0];
-      // Update last contact date
-      await base44.asServiceRole.entities.CRMContact.update(contact.id, {
-        last_contact_date: new Date().toISOString(),
-        // Update company if we have it and they don't
-        ...(company_name && !contact.company_name ? { company_name } : {}),
-        // Update phone if we have it and they don't
-        ...(phone && !contact.phone ? { phone } : {}),
-      });
-    } else {
+    // 1. Find or create contact
+    let contact;
+    let isNew = false;
+
+    try {
+      const existing = await base44.asServiceRole.entities.CRMContact.filter({ email });
+      if (existing && existing.length > 0) {
+        contact = existing[0];
+        await base44.asServiceRole.entities.CRMContact.update(contact.id, {
+          last_contact_date: new Date().toISOString(),
+          ...(company_name && !contact.company_name ? { company_name } : {}),
+          ...(phone && !contact.phone ? { phone } : {}),
+        });
+      }
+    } catch (err) {
+      console.log('Filter failed, will create new contact:', err.message);
+    }
+
+    if (!contact) {
+      isNew = true;
       contact = await base44.asServiceRole.entities.CRMContact.create({
         first_name,
         last_name,
-        full_name: full_name.trim(),
+        full_name: displayName,
         email,
         phone,
         company_name,
@@ -65,7 +71,7 @@ Deno.serve(async (req) => {
     // 2. Create lead
     const lead = await base44.asServiceRole.entities.CRMLead.create({
       contact_id: contact.id,
-      contact_name: full_name.trim() || contact.full_name || contact.first_name,
+      contact_name: displayName || contact.full_name || contact.first_name,
       company_name: company_name || contact.company_name || '',
       source: source_page || 'service form',
       source_page,
@@ -87,7 +93,7 @@ Deno.serve(async (req) => {
 
     await base44.asServiceRole.entities.CRMInteraction.create({
       contact_id: contact.id,
-      contact_name: full_name.trim() || contact.full_name || contact.first_name,
+      contact_name: displayName || contact.full_name || contact.first_name,
       type: 'note',
       summary: `Service form submitted: ${service_type}\n\n${formSummary}`,
       outcome: 'Lead created — awaiting response',
@@ -100,11 +106,11 @@ Deno.serve(async (req) => {
       success: true,
       contact_id: contact.id,
       lead_id: lead.id,
-      is_new_contact: existingContacts.length === 0,
+      is_new_contact: isNew,
     });
 
   } catch (error) {
-    console.error('CRM intake error:', error);
+    console.error('CRM intake error:', error.message);
     return Response.json({ error: error.message }, { status: 500 });
   }
 });
