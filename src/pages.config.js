@@ -111,8 +111,6 @@ import theCompleteGuideToChoosingYourMvpTechStack from './pages/the-complete-gui
 import theUltimateGuideForBeginningYourVibeCodingJourney from './pages/the-ultimate-guide-for-beginning-your-vibe-coding-journey';
 import theVibeCodingMindsetBuildFastDontOverthink from './pages/the-vibe-coding-mindset-build-fast-dont-overthink';
 import Cart from './pages/Cart';
-import CRMCompanies from './pages/CRMCompanies';
-import CRMContactDetail from './pages/CRMContactDetail';
 import CRMActionQueue from './pages/CRMActionQueue';
 import CRMCompanies from './pages/CRMCompanies';
 import CRMContactDetail from './pages/CRMContactDetail';
@@ -202,8 +200,6 @@ export const PAGES = {
     "the-ultimate-guide-for-beginning-your-vibe-coding-journey": theUltimateGuideForBeginningYourVibeCodingJourney,
     "the-vibe-coding-mindset-build-fast-dont-overthink": theVibeCodingMindsetBuildFastDontOverthink,
     "Cart": Cart,
-    "CRMCompanies": CRMCompanies,
-    "CRMContactDetail": CRMContactDetail,
     "CRMActionQueue": CRMActionQueue,
     "CRMCompanies": CRMCompanies,
     "CRMContactDetail": CRMContactDetail,
