@@ -13,6 +13,11 @@ import Sentinel from '@/pages/Sentinel';
 import SentinelConsole from '@/pages/SentinelConsole';
 import Home from '@/pages/Home';
 import Home2 from '@/pages/Home2';
+import KodeSessions from '@/pages/KodeSessions';
+import ERService from '@/pages/ERService';
+import SecurityAudit from '@/pages/SecurityAudit';
+import SentinelPro from '@/pages/SentinelPro';
+import CustomProject from '@/pages/CustomProject';
 import { Navigate } from 'react-router-dom';
 
 const { Pages, Layout, mainPage } = pagesConfig;
@@ -79,6 +84,31 @@ const AuthenticatedApp = () => {
       <Route path="/Home2" element={
         <LayoutWrapper currentPageName="Home2">
           <Home2 />
+        </LayoutWrapper>
+      } />
+      <Route path="/KodeSessions" element={
+        <LayoutWrapper currentPageName="KodeSessions">
+          <KodeSessions />
+        </LayoutWrapper>
+      } />
+      <Route path="/ERService" element={
+        <LayoutWrapper currentPageName="ERService">
+          <ERService />
+        </LayoutWrapper>
+      } />
+      <Route path="/SecurityAudit" element={
+        <LayoutWrapper currentPageName="SecurityAudit">
+          <SecurityAudit />
+        </LayoutWrapper>
+      } />
+      <Route path="/SentinelPro" element={
+        <LayoutWrapper currentPageName="SentinelPro">
+          <SentinelPro />
+        </LayoutWrapper>
+      } />
+      <Route path="/CustomProject" element={
+        <LayoutWrapper currentPageName="CustomProject">
+          <CustomProject />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />
