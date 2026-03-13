@@ -92,7 +92,8 @@ export default function KodeSessionsOrderForm() {
   // Step 0: Select plan and pay with Stripe
   const handleSelectPlan = async (planId) => {
     if (!user) {
-      base44.auth.redirectToLogin();
+      localStorage.setItem('pendingKodeSession', JSON.stringify({ plan: planId, formData }));
+      base44.auth.redirectToLogin(window.location.pathname);
       return;
     }
 
