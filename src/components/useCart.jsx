@@ -1,0 +1,48 @@
+import { useState, useEffect } from 'react';
+
+const CART_STORAGE_KEY = 'kodebase_cart';
+
+export function useCart() {
+  const [items, setItems] = useState([]);
+
+  // Load cart from localStorage on mount
+  useEffect(() => {
+    const saved = localStorage.getItem(CART_STORAGE_KEY);
+    if (saved) {
+      try {
+        setItems(JSON.parse(saved));
+      } catch (e) {
+        console.error('Failed to load cart:', e);
+      }
+    }
+  }, []);
+
+  // Save to localStorage whenever items change
+  useEffect(() => {
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+  }, [items]);
+
+  const addToCart = (item) => {
+    const newItem = {
+      id: `${item.serviceType}-${Date.now()}`,
+      ...item,
+      addedAt: new Date().toISOString(),
+    };
+    setItems(prev => [...prev, newItem]);
+  };
+
+  const removeFromCart = (itemId) => {
+    setItems(prev => prev.filter(item => item.id !== itemId));
+  };
+
+  const clearCart = () => {
+    setItems([]);
+  };
+
+  return {
+    items,
+    addToCart,
+    removeFromCart,
+    clearCart,
+  };
+}
