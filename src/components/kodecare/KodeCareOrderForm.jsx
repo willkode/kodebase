@@ -142,8 +142,8 @@ export default function KodeCareOrderForm({ availableHours, onOrderPlaced, loadi
       await redirectToStripeCheckout({
         service_name: `KodeCare — ${selectedPlan?.name} (${selectedHours} hrs/mo)`,
         amount_cents: amountCents,
-        customer_email: formData.email,
-        customer_name: formData.full_name,
+        customer_email: user.email,
+        customer_name: user.full_name,
         metadata: { service_type: "KodeCare", plan: formData.plan, hours: String(selectedHours) },
       });
     } finally {
