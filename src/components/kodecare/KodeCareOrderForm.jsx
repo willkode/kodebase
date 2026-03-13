@@ -55,9 +55,25 @@ export default function KodeCareOrderForm({ availableHours, onOrderPlaced, loadi
   const [step, setStep] = useState(0);
   const [formData, setFormData] = useState({});
   const [submitting, setSubmitting] = useState(false);
+  const [user, setUser] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
   const navigate = useNavigate();
 
   const set = (key, val) => setFormData(prev => ({ ...prev, [key]: val }));
+
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const currentUser = await base44.auth.me();
+        setUser(currentUser);
+      } catch (err) {
+        setUser(null);
+      } finally {
+        setAuthLoading(false);
+      }
+    };
+    checkAuth();
+  }, []);
 
   const selectedPlan = plans.find(p => p.id === formData.plan);
   const selectedHours = selectedPlan?.hours || 0;
