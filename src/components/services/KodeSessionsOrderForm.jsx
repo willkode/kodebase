@@ -91,37 +91,25 @@ export default function KodeSessionsOrderForm() {
     }
   };
 
-  // Step 0: Select plan and pay with Stripe
-  const handleSelectPlan = async (planId) => {
-    if (!user) {
-      localStorage.setItem('pendingKodeSession', JSON.stringify({ plan: planId, formData }));
-      base44.auth.redirectToLogin(window.location.pathname);
-      return;
-    }
-
+  // Step 0: Select plan and add to cart
+  const handleSelectPlan = (planId) => {
+    const { addToCart } = useCart();
+    const plan = sessionPlans.find(p => p.id === planId);
+    
     if (planId === "kodecare") {
       navigate("/services/kodecare");
       return;
     }
 
-    setSelectedPlan(planId);
-    setSubmitting(true);
-
-    try {
-      const plan = sessionPlans.find(p => p.id === planId);
-      
-      // Redirect to Stripe checkout
-      await redirectToStripeCheckout({
-        service_name: `Kode Session — ${plan.name}`,
-        amount_cents: plan.price,
-        customer_email: user.email,
-        customer_name: user.full_name,
-        metadata: { service_type: "Kode Session", session_type: planId },
-      });
-    } catch (err) {
-      console.error('Stripe redirect error:', err);
-      setSubmitting(false);
-    }
+    // Add to cart and navigate
+    addToCart({
+      serviceType: 'kode-session',
+      service_name: `Kode Session — ${plan.name}`,
+      amount_cents: plan.price,
+      description: plan.name,
+      details: { type: planId, price: `$${(plan.price / 100).toFixed(2)}` },
+    });
+    navigate('/cart');
   };
 
   // Step 1: Details form after payment
