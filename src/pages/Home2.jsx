@@ -1,6 +1,6 @@
 import React from "react";
 import SEO from "@/components/SEO";
-import Home2Hero from "@/components/home2/Home2Hero";
+import HeroSection from "@/components/home/HeroSection";
 import SentinelSpotlight from "@/components/home2/SentinelSpotlight";
 import ToolsShowcase from "@/components/home2/ToolsShowcase";
 import WhyKodeBase from "@/components/home2/WhyKodeBase";
@@ -10,7 +10,7 @@ export default function Home2() {
   return (
     <div className="bg-[#0a0e17]">
       <SEO pageName="Home2" />
-      <Home2Hero />
+      <HeroSection />
       <SentinelSpotlight />
       <ToolsShowcase />
       <WhyKodeBase />
