@@ -2,14 +2,11 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 
-export default function ServiceHero({ badge, badgeIcon: BadgeIcon, headline, highlightedText, subheadline, priceCallout, buttons, accentColor = "red", glowColors }) {
-  const glowLeft = glowColors?.[0] || `${accentColor}-600/20`;
-  const glowRight = glowColors?.[1] || `${accentColor}-500/10`;
-
+export default function ServiceHero({ badge, badgeIcon: BadgeIcon, headline, highlightedText, subheadline, priceCallout, buttons }) {
   return (
     <section className="relative pt-20 pb-16 overflow-hidden">
-      <div className={`absolute top-20 left-10 w-72 h-72 bg-${glowLeft} rounded-full blur-[120px]`} />
-      <div className={`absolute bottom-20 right-20 w-96 h-96 bg-${glowRight} rounded-full blur-[150px]`} />
+      <div className="absolute top-20 left-10 w-72 h-72 bg-red-600/20 rounded-full blur-[120px]" />
+      <div className="absolute bottom-20 right-20 w-96 h-96 bg-orange-500/10 rounded-full blur-[150px]" />
       <div className="container mx-auto px-6 relative">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-4xl mx-auto text-center">
           {badge && (
