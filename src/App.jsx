@@ -29,6 +29,13 @@ import ThankYouSession from '@/pages/services/ThankYouSession';
 import ThankYouAudit from '@/pages/services/ThankYouAudit';
 import ThankYouInquiry from '@/pages/services/ThankYouInquiry';
 import ThankYouSentinelPro from '@/pages/services/ThankYouSentinelPro';
+import CRMDashboard from '@/pages/crm/CRMDashboard';
+import CRMContacts from '@/pages/crm/CRMContacts';
+import CRMContactDetail from '@/pages/crm/CRMContactDetail';
+import CRMCompanies from '@/pages/crm/CRMCompanies';
+import CRMLeads from '@/pages/crm/CRMLeads';
+import CRMOrders from '@/pages/crm/CRMOrders';
+import CRMInteractions from '@/pages/crm/CRMInteractions';
 import { Navigate } from 'react-router-dom';
 
 const { Pages, Layout, mainPage } = pagesConfig;
@@ -177,6 +184,13 @@ const AuthenticatedApp = () => {
           <ThankYouSentinelPro />
         </LayoutWrapper>
       } />
+      <Route path="/crm" element={<CRMDashboard />} />
+      <Route path="/crm/contacts" element={<CRMContacts />} />
+      <Route path="/crm/contacts/:id" element={<CRMContactDetail />} />
+      <Route path="/crm/companies" element={<CRMCompanies />} />
+      <Route path="/crm/leads" element={<CRMLeads />} />
+      <Route path="/crm/orders" element={<CRMOrders />} />
+      <Route path="/crm/interactions" element={<CRMInteractions />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
