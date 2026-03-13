@@ -464,7 +464,7 @@ export default function Layout({ children, currentPageName }) {
           {/* Bottom */}
           <div className="pt-8 border-t border-gray-800/50 flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-gray-600 text-sm">
-              © 2024 KodeBase. All rights reserved.
+              © {new Date().getFullYear()} KodeBase. All rights reserved.
             </p>
             <div className="flex items-center gap-6 text-sm text-gray-600">
               <a href="#" className="hover:text-white transition-colors">Privacy</a>
