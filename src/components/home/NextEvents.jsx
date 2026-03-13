@@ -57,6 +57,11 @@ export default function NextEvents() {
         </div>
 
         {/* Events List */}
+        {events.length === 0 && (
+          <div className="text-center py-12 text-gray-500">
+            <p>No upcoming events scheduled. Check back soon!</p>
+          </div>
+        )}
         <div className="space-y-4">
           {events.map((event) => (
             <div 
