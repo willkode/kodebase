@@ -1,7 +1,4 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.20';
-import Stripe from 'npm:stripe@14.0.0';
-
-const stripe = new Stripe(Deno.env.get("STRIPE_API_KEY"));
 
 Deno.serve(async (req) => {
     try {
@@ -19,34 +16,46 @@ Deno.serve(async (req) => {
         }
 
         const origin = req.headers.get('origin') || req.headers.get('referer')?.replace(/\/[^/]*$/, '') || 'https://kodebase.us';
+        const apiKey = Deno.env.get("STRIPE_API_KEY");
 
-        const session = await stripe.checkout.sessions.create({
-            customer_email: customer_email || user.email,
-            client_reference_id: user.id,
-            line_items: [
-                {
-                    price_data: {
-                        currency: 'usd',
-                        product_data: {
-                            name: service_name,
-                        },
-                        unit_amount: amount_cents,
-                    },
-                    quantity: 1,
-                },
-            ],
-            mode: 'payment',
-            success_url: `${origin}/PaymentSuccess?session_id={CHECKOUT_SESSION_ID}`,
-            cancel_url: `${origin}/PaymentCancelled`,
-            metadata: {
-                user_id: user.id,
-                user_email: user.email,
-                customer_name: customer_name || user.full_name || '',
-                service_name: service_name,
-                ...(metadata || {}),
-            },
+        const params = new URLSearchParams({
+            'customer_email': customer_email || user.email,
+            'client_reference_id': user.id,
+            'line_items[0][price_data][currency]': 'usd',
+            'line_items[0][price_data][product_data][name]': service_name,
+            'line_items[0][price_data][unit_amount]': amount_cents.toString(),
+            'line_items[0][quantity]': '1',
+            'mode': 'payment',
+            'success_url': `${origin}/PaymentSuccess?session_id={CHECKOUT_SESSION_ID}`,
+            'cancel_url': `${origin}/PaymentCancelled`,
+            'metadata[user_id]': user.id,
+            'metadata[user_email]': user.email,
+            'metadata[customer_name]': customer_name || user.full_name || '',
+            'metadata[service_name]': service_name,
         });
 
+        // Add additional metadata
+        if (metadata) {
+            Object.entries(metadata).forEach(([key, value]) => {
+                params.append(`metadata[${key}]`, String(value));
+            });
+        }
+
+        const response = await fetch('https://api.stripe.com/v1/checkout/sessions', {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${apiKey}`,
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: params.toString(),
+        });
+
+        if (!response.ok) {
+            const error = await response.text();
+            throw new Error(`Stripe API error: ${error}`);
+        }
+
+        const session = await response.json();
         return Response.json({ url: session.url });
     } catch (error) {
         return Response.json({ error: error.message }, { status: 500 });
