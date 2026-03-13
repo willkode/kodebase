@@ -75,12 +75,12 @@ export default function AdminAgentTest() {
     setResponse(null);
 
     try {
-      const url = `${BASE_URL}${endpoint}`;
+      const url = `${baseUrl}${endpoint}`;
       const options = {
         method,
         headers: {
           'Content-Type': 'application/json',
-          'api_key': API_KEY
+          'api_key': apiKey
         }
       };
       
@@ -104,6 +104,40 @@ export default function AdminAgentTest() {
     } catch (err) {
       console.error('[AdminAgentTest] Fetch Error:', err);
       setError({ message: err.message, stack: err.stack });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const testConnection = async () => {
+    setLoading(true);
+    setError(null);
+    setResponse(null);
+
+    try {
+      const url = `${baseUrl}/${agentId}/conversations`;
+      const options = {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          'api_key': apiKey
+        }
+      };
+
+      console.log('[AdminAgentTest] Testing connection:', url);
+      
+      const res = await fetch(url, options);
+      const data = await res.json();
+
+      if (!res.ok) {
+        setError({ message: 'Connection failed', status: res.status, details: data });
+      } else {
+        setResponse({ message: 'Connection successful!', status: res.status, data });
+        setConnectionTested(true);
+      }
+    } catch (err) {
+      console.error('[AdminAgentTest] Connection test error:', err);
+      setError({ message: err.message, type: 'connection_error' });
     } finally {
       setLoading(false);
     }
