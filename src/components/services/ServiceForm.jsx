@@ -24,6 +24,18 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
       try {
         const currentUser = await base44.auth.me();
         setUser(currentUser);
+        
+        // Resume pending checkout after login
+        if (currentUser) {
+          const pending = localStorage.getItem('pendingCheckout');
+          if (pending) {
+            const data = JSON.parse(pending);
+            setFormData(data);
+            localStorage.removeItem('pendingCheckout');
+            // Auto-submit after a brief delay to ensure state is updated
+            setTimeout(() => handleSubmit(), 100);
+          }
+        }
       } catch (err) {
         setUser(null);
       } finally {
