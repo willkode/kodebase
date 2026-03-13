@@ -35,10 +35,9 @@ Deno.serve(async (req) => {
     }
 });
 
-async function getMd5Hash(input) {
-    const encoder = new TextEncoder();
-    const data = encoder.encode(input);
-    const hashBuffer = await crypto.subtle.digest("MD5", data);
-    const hashArray = Array.from(new Uint8Array(hashBuffer));
-    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+import { createHash } from 'npm:crypto-js@4.2.0/md5.js';
+import CryptoJS from 'npm:crypto-js@4.2.0';
+
+function getMd5Hash(input) {
+    return CryptoJS.MD5(input).toString();
 }
