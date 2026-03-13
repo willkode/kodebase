@@ -434,6 +434,18 @@ export default function Layout({ children, currentPageName }) {
             </div>
 
             <div>
+              <h4 className="font-bold text-white mb-4">Tools</h4>
+              <ul className="space-y-2">
+                <li><Link to="/MVPMapper" className="text-gray-400 hover:text-white transition-colors text-sm">MVP Mapper</Link></li>
+                <li><Link to="/CodeReview" className="text-gray-400 hover:text-white transition-colors text-sm">Code Review</Link></li>
+                <li><Link to="/PromptAnalyzer" className="text-gray-400 hover:text-white transition-colors text-sm">Prompt Analyzer</Link></li>
+                <li><Link to="/PromptEngine" className="text-gray-400 hover:text-white transition-colors text-sm">Prompt Engine</Link></li>
+                <li><Link to="/APILibrary" className="text-gray-400 hover:text-white transition-colors text-sm">API Library</Link></li>
+                <li><Link to="/Sentinel" className="text-gray-400 hover:text-white transition-colors text-sm">Sentinel</Link></li>
+              </ul>
+            </div>
+
+            <div>
               <h4 className="font-bold text-white mb-4">Subscribe</h4>
               <p className="text-gray-500 text-sm mb-4">Get the latest updates and news</p>
               <div className="flex gap-2">
