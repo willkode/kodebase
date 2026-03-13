@@ -34,7 +34,19 @@ export default function Cart() {
     checkAuth();
   }, []);
 
-  const handleCheckout = async () => {
+  const handleProceedToIntake = () => {
+    setCheckoutStep('intake');
+  };
+
+  const handleIntakeSubmit = async () => {
+    if (!intakeData.full_name || !intakeData.email) {
+      alert('Please fill in required fields');
+      return;
+    }
+    setCheckoutStep('payment');
+  };
+
+  const handlePayment = async () => {
     if (!user) {
       alert('Please sign in to continue');
       return;
@@ -48,36 +60,27 @@ export default function Cart() {
     setCheckoutLoading(true);
 
     try {
-      // Process each item in the cart
-      for (const item of items) {
-        if (item.serviceType === 'kode-session') {
-          // Redirect to Kode Sessions booking with item data
-          localStorage.setItem('cartCheckoutItem', JSON.stringify(item));
-          navigate('/services/kode-sessions');
-          return;
-        } else if (item.serviceType === 'kodecare') {
-          // Redirect to KodeCare booking
-          localStorage.setItem('cartCheckoutItem', JSON.stringify(item));
-          navigate('/services/kodecare');
-          return;
-        } else {
-          // Standard service - process and redirect to Stripe
-          const { redirectToStripeCheckout } = await import('@/components/services/useStripeCheckout');
-          await redirectToStripeCheckout({
-            service_name: item.service_name || item.serviceType,
-            amount_cents: item.amount_cents || 0,
-            customer_email: user.email,
-            customer_name: user.full_name,
-            metadata: { service_type: item.serviceType, cart_item_id: item.id },
-          });
-          return;
-        }
-      }
-
-      clearCart();
+      const item = items[0]; // Process first item
+      const { redirectToStripeCheckout } = await import('@/components/services/useStripeCheckout');
+      
+      // Store intake data for post-payment
+      localStorage.setItem('checkoutIntakeData', JSON.stringify(intakeData));
+      localStorage.setItem('checkoutItem', JSON.stringify(item));
+      
+      await redirectToStripeCheckout({
+        service_name: item.service_name || item.serviceType,
+        amount_cents: item.amount_cents || 0,
+        customer_email: user.email,
+        customer_name: user.full_name,
+        metadata: { 
+          service_type: item.serviceType, 
+          cart_item_id: item.id,
+          checkout_step: 'payment'
+        },
+      });
     } catch (err) {
-      console.error('Checkout error:', err);
-      alert('Checkout failed. Please try again.');
+      console.error('Payment error:', err);
+      alert('Payment failed. Please try again.');
     } finally {
       setCheckoutLoading(false);
     }
