@@ -72,7 +72,7 @@ export default function AdminAgentTest() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0e17] pt-20 p-6">
+    <div className="p-6">
       <div className="max-w-2xl mx-auto">
         <h1 className="text-3xl font-bold text-white mb-8">SuperAgent API Test</h1>
 
