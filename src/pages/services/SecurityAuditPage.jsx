@@ -106,6 +106,13 @@ export default function SecurityAuditPage() {
         fields={formFields}
         thankYouPath="/services/thank-you/audit"
         accentClass="bg-emerald-600 hover:bg-emerald-700"
+        stripeConfig={(formData) => {
+          const prices = { "audit": 5000, "audit-fix": 12500 };
+          const labels = { "audit": "Security Audit", "audit-fix": "Security Audit + Fix" };
+          const amount = prices[formData.selected_package];
+          if (!amount) return null;
+          return { service_name: labels[formData.selected_package], amount_cents: amount };
+        }}
       />
 
       <ServiceFAQ items={[
