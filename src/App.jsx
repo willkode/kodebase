@@ -203,6 +203,11 @@ const AuthenticatedApp = () => {
           <AdminAgentTest />
         </LayoutWrapper>
       } />
+      <Route path="/cart" element={
+        <LayoutWrapper currentPageName="Cart">
+          <Cart />
+        </LayoutWrapper>
+      } />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
