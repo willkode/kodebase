@@ -74,6 +74,8 @@ export default function KodeCareOrderForm({ availableHours, onOrderPlaced, loadi
     if (!canGoNext()) return;
     setSubmitting(true);
 
+    const priceMap = { "kodecare-10": 500, "kodecare-20": 1000, "kodecare-40": 2000 };
+
     try {
       await base44.entities.KodeCareOrder.create({
         full_name: formData.full_name,
@@ -106,7 +108,6 @@ export default function KodeCareOrderForm({ availableHours, onOrderPlaced, loadi
       if (onOrderPlaced) onOrderPlaced(selectedHours);
 
       // CRM auto-intake (fire and forget)
-      const priceMap = { "kodecare-10": 500, "kodecare-20": 1000, "kodecare-40": 2000 };
       base44.functions.invoke('crmIntake', {
         full_name: formData.full_name || '',
         email: formData.email || '',
