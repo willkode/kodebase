@@ -6,17 +6,17 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { AlertCircle, CheckCircle, Loader } from 'lucide-react';
 
-const AGENT_ID = '69b326c6cd95d947e9419b59';
-const API_KEY = 'e1be1de9da4e4f68a10ce1d65a73a5c8';
-const BASE_URL = 'https://app.base44.com/api/agents';
-
 export default function AdminAgentTest() {
+  const [agentId, setAgentId] = useState('69b326c6cd95d947e9419b59');
+  const [apiKey, setApiKey] = useState('e1be1de9da4e4f68a10ce1d65a73a5c8');
+  const [baseUrl, setBaseUrl] = useState('https://app.base44.com/api/agents');
   const [response, setResponse] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [conversationId, setConversationId] = useState('');
   const [messageText, setMessageText] = useState('');
   const [debugInfo, setDebugInfo] = useState({});
+  const [connectionTested, setConnectionTested] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
