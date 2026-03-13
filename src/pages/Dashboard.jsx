@@ -48,6 +48,7 @@ export default function Dashboard() {
   const quickLinks = [
     { name: 'MVP Studio', icon: Rocket, href: createPageUrl('MVPVault'), gradient: 'from-purple-500 to-pink-500', description: 'Manage your MVPs' },
     { name: 'Code Review', icon: Bug, href: createPageUrl('CodeReview'), gradient: 'from-cyan-500 to-blue-500', description: 'AI code analysis' },
+    { name: 'CRM', icon: User, href: '/crm', gradient: 'from-red-500 to-orange-500', description: 'Manage relationships' },
   ];
 
   const handleLogout = () => {
