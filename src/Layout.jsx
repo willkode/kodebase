@@ -28,7 +28,7 @@ const navLinks = [
       { name: 'Prompt Analyzer', page: 'PromptAnalyzer', icon: Sparkles, desc: 'Optimize your prompts' },
       { name: 'Prompt Engine', page: 'PromptEngine', icon: Terminal, desc: 'Generate & manage prompts' },
       { name: 'API Library', page: 'APILibrary', icon: BookOpen, desc: 'Ready-to-use API prompts' },
-      { name: 'Sentinel', page: 'Sentinel', icon: Shield, desc: 'Security monitoring system' },
+      { name: 'Sentinel', page: 'Sentinel', icon: Shield, desc: 'Security monitoring system', isNew: true },
     ]
   },
   { 
@@ -39,7 +39,7 @@ const navLinks = [
       { name: 'Kode Sessions', href: '/services/kode-sessions', icon: Headphones, desc: '1-on-1 expert sessions' },
       { name: 'ER Service', href: '/services/er-service', icon: Wrench, desc: 'Emergency app repair' },
       { name: 'Security Audit + Fix', href: '/services/security-audit', icon: ShieldCheck, desc: 'Full security review' },
-      { name: 'Sentinel Pro', href: '/services/sentinel-pro', icon: MonitorCheck, desc: 'Premium monitoring' },
+      { name: 'Sentinel Pro', href: '/services/sentinel-pro', icon: MonitorCheck, desc: 'Premium monitoring', isNew: true },
       { name: 'KodeCare', href: '/services/kodecare', icon: Heart, desc: 'Ongoing monthly support retainers' },
       { name: 'Hire Me', href: '/services/hire-me', icon: Briefcase, desc: 'Custom project work' },
     ]
@@ -179,7 +179,10 @@ export default function Layout({ children, currentPageName }) {
                                   </div>
                                 )}
                                 <div>
-                                  <div className="text-sm font-medium text-gray-200 group-hover:text-white transition-colors">{item.name}</div>
+                                  <div className="text-sm font-medium text-gray-200 group-hover:text-white transition-colors flex items-center gap-2">
+                                    {item.name}
+                                    {item.isNew && <span className="text-[10px] font-bold uppercase bg-red-500 text-white px-1.5 py-0.5 rounded-full leading-none">New</span>}
+                                  </div>
                                   {item.desc && <div className="text-xs text-gray-500 mt-0.5">{item.desc}</div>}
                                 </div>
                               </Link>
