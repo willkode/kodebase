@@ -189,7 +189,7 @@ export default function KodeCarePage() {
 
       <ServiceFAQ items={faqItems} />
 
-      <KodeCareOrderForm availableHours={availableHours} onOrderPlaced={handleOrderPlaced} />
+      <KodeCareOrderForm availableHours={availableHours} onOrderPlaced={handleOrderPlaced} loading={loading} />
 
       {/* Book a Call section */}
       <section className="py-16 bg-[#0d1117]" id="call-section">
