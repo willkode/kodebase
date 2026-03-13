@@ -197,7 +197,11 @@ const AuthenticatedApp = () => {
       <Route path="/crm/interactions" element={<CRMInteractions />} />
       <Route path="/crm/pipeline" element={<CRMPipeline />} />
       <Route path="/crm/actions" element={<CRMActionQueue />} />
-      <Route path="/admin/agent-test" element={<AdminAgentTest />} />
+      <Route path="/admin/agent-test" element={
+        <LayoutWrapper currentPageName="AdminAgentTest">
+          <AdminAgentTest />
+        </LayoutWrapper>
+      } />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
