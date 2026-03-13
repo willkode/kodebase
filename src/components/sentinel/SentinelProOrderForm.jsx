@@ -45,6 +45,24 @@ export default function SentinelProOrderForm() {
       body: `New Sentinel Pro order!\n\nName: ${formData.full_name}\nEmail: ${formData.email}\nCompany: ${formData.company_name || "—"}\nApp: ${formData.app_name} (${formData.app_url})\nStage: ${formData.app_stage || "—"}\nUsers: ${formData.number_of_users || "—"}\nSensitive Entities: ${formData.sensitive_entities || "—"}\nCurrent Security: ${formData.current_security_setup || "—"}\nMain Goal: ${formData.main_goal || "—"}`
     });
 
+    // CRM auto-intake
+    try {
+      await base44.functions.invoke('crmIntake', {
+        full_name: formData.full_name || '',
+        email: formData.email || '',
+        company_name: formData.company_name || '',
+        service_type: 'Sentinel Pro',
+        source_page: 'Sentinel Pro',
+        lead_type: 'booking',
+        estimated_value: 250,
+        urgency: 'medium',
+        notes: formData.main_goal || '',
+        form_data: formData,
+      });
+    } catch (e) {
+      console.warn('CRM intake failed (non-blocking):', e);
+    }
+
     navigate("/services/thank-you/sentinel-pro");
     setSubmitting(false);
   };

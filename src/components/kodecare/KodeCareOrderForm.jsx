@@ -92,6 +92,25 @@ export default function KodeCareOrderForm({ availableHours, onOrderPlaced, loadi
       body: `New KodeCare Order\n\nName: ${formData.full_name}\nEmail: ${formData.email}\nCompany: ${formData.company_name || "—"}\nWebsite: ${formData.website || "—"}\nPlan: ${formData.plan}\nHours: ${selectedHours}\nMonthly Needs: ${formData.monthly_needs || "—"}\nHelp Type: ${formData.help_type || "—"}\nDetails: ${formData.details || "—"}\n\nOnboarding Call: ${formData.onboarding_date} at ${formData.onboarding_time} CST`
     });
 
+    // CRM auto-intake
+    const priceMap = { "kodecare-10": 500, "kodecare-20": 1000, "kodecare-40": 2000 };
+    try {
+      await base44.functions.invoke('crmIntake', {
+        full_name: formData.full_name || '',
+        email: formData.email || '',
+        company_name: formData.company_name || '',
+        service_type: `KodeCare (${selectedPlan?.name || formData.plan})`,
+        source_page: 'KodeCare',
+        lead_type: 'booking',
+        estimated_value: priceMap[formData.plan] || null,
+        urgency: 'medium',
+        notes: formData.help_type || formData.monthly_needs || '',
+        form_data: formData,
+      });
+    } catch (e) {
+      console.warn('CRM intake failed (non-blocking):', e);
+    }
+
     if (onOrderPlaced) onOrderPlaced(selectedHours);
     setSubmitting(false);
     navigate("/services/thank-you/inquiry");

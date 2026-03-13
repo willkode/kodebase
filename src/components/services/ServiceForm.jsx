@@ -26,6 +26,24 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
       body: `Service: ${serviceType}\n\n${bodyLines}`
     });
 
+    // CRM auto-intake
+    try {
+      await base44.functions.invoke('crmIntake', {
+        full_name: formData.full_name || formData.name || '',
+        email: formData.email || '',
+        phone: formData.phone || '',
+        company_name: formData.company_name || '',
+        service_type: serviceType,
+        source_page: serviceType,
+        lead_type: 'inquiry',
+        urgency: formData.urgency === 'asap' ? 'high' : formData.urgency === 'this-week' ? 'medium' : 'low',
+        notes: formData.problem_summary || formData.issue_summary || formData.project_description || formData.biggest_security_concern || '',
+        form_data: formData,
+      });
+    } catch (e) {
+      console.warn('CRM intake failed (non-blocking):', e);
+    }
+
     if (thankYouPath) {
       navigate(thankYouPath);
     }
