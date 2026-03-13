@@ -133,17 +133,42 @@ export default function Layout({ children, currentPageName }) {
                       <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-red-500 transition-all group-hover:w-full"></span>
                     </button>
                     {openDropdown === link.name && (
-                      <div className="absolute top-full left-0 mt-2 w-48 bg-[#1a2332] border border-gray-700 rounded-lg shadow-xl py-2 z-50">
-                        {link.dropdown.map((item) => (
-                          <Link
-                            key={item.name}
-                            to={item.href || createPageUrl(item.page)}
-                            onClick={() => setOpenDropdown(null)}
-                            className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/5 transition-colors"
-                          >
-                            {item.name}
-                          </Link>
-                        ))}
+                      <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-[#111827] border border-gray-700/80 rounded-xl shadow-2xl z-50 p-4 min-w-[420px]">
+                        <div className="grid grid-cols-2 gap-1">
+                          {link.dropdown.map((item) => {
+                            const Icon = item.icon;
+                            return (
+                              <Link
+                                key={item.name}
+                                to={item.href || createPageUrl(item.page)}
+                                onClick={() => setOpenDropdown(null)}
+                                className="flex items-start gap-3 px-3 py-3 rounded-lg hover:bg-white/5 transition-colors group"
+                              >
+                                {Icon && (
+                                  <div className="mt-0.5 w-8 h-8 rounded-lg bg-white/5 border border-gray-700/50 flex items-center justify-center shrink-0 group-hover:border-red-500/40 group-hover:bg-red-500/10 transition-colors">
+                                    <Icon className="w-4 h-4 text-gray-400 group-hover:text-red-400 transition-colors" />
+                                  </div>
+                                )}
+                                <div>
+                                  <div className="text-sm font-medium text-gray-200 group-hover:text-white transition-colors">{item.name}</div>
+                                  {item.desc && <div className="text-xs text-gray-500 mt-0.5">{item.desc}</div>}
+                                </div>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                        {link.viewAllHref && (
+                          <div className="mt-2 pt-3 border-t border-gray-700/50">
+                            <Link
+                              to={link.viewAllHref}
+                              onClick={() => setOpenDropdown(null)}
+                              className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-red-400 hover:text-red-300 transition-colors group"
+                            >
+                              {link.viewAllLabel || 'View All'}
+                              <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                            </Link>
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>
