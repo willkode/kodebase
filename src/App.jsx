@@ -36,6 +36,8 @@ import CRMCompanies from '@/pages/crm/CRMCompanies';
 import CRMLeads from '@/pages/crm/CRMLeads';
 import CRMOrders from '@/pages/crm/CRMOrders';
 import CRMInteractions from '@/pages/crm/CRMInteractions';
+import CRMPipeline from '@/pages/crm/CRMPipeline';
+import CRMActionQueue from '@/pages/crm/CRMActionQueue';
 import { Navigate } from 'react-router-dom';
 
 const { Pages, Layout, mainPage } = pagesConfig;
@@ -191,6 +193,8 @@ const AuthenticatedApp = () => {
       <Route path="/crm/leads" element={<CRMLeads />} />
       <Route path="/crm/orders" element={<CRMOrders />} />
       <Route path="/crm/interactions" element={<CRMInteractions />} />
+      <Route path="/crm/pipeline" element={<CRMPipeline />} />
+      <Route path="/crm/actions" element={<CRMActionQueue />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
