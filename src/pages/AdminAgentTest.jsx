@@ -6,13 +6,16 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { AlertCircle, CheckCircle, Loader } from 'lucide-react';
 
+const DEFAULT_BASE_URL = 'https://api.base44.com/api/agents';
+const FETCH_TIMEOUT = 15000;
+
 export default function AdminAgentTest() {
-  const [agentId, setAgentId] = useState('69b326c6cd95d947e9419b59');
-  const [apiKey, setApiKey] = useState('e1be1de9da4e4f68a10ce1d65a73a5c8');
-  const [baseUrl, setBaseUrl] = useState('https://app.base44.com/api/agents');
+  const [agentId, setAgentId] = useState('');
+  const [apiKey, setApiKey] = useState('');
+  const [baseUrl, setBaseUrl] = useState(DEFAULT_BASE_URL);
   const [response, setResponse] = useState(null);
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(false);
   const [conversationId, setConversationId] = useState('');
   const [messageText, setMessageText] = useState('');
   const [debugInfo, setDebugInfo] = useState({});
@@ -33,19 +36,25 @@ export default function AdminAgentTest() {
     setDebugInfo(debug);
   }, [location]);
 
-  const { data: user, isLoading: userLoading } = useQuery({
+  const { data: user, isLoading: userLoading, error: userError } = useQuery({
     queryKey: ['user'],
     queryFn: () => base44.auth.me(),
-    retry: false,
-    onSuccess: (data) => {
-      console.log('[AdminAgentTest] User loaded:', data);
-      setDebugInfo(prev => ({ ...prev, userEmail: data?.email, userRole: data?.role }));
-    },
-    onError: (err) => {
-      console.log('[AdminAgentTest] User load error:', err);
-      setDebugInfo(prev => ({ ...prev, userLoadError: err.message }));
-    }
+    retry: false
   });
+
+  useEffect(() => {
+    if (user) {
+      console.log('[AdminAgentTest] User loaded:', user);
+      setDebugInfo(prev => ({ ...prev, userEmail: user?.email, userRole: user?.role }));
+    }
+  }, [user]);
+
+  useEffect(() => {
+    if (userError) {
+      console.log('[AdminAgentTest] User load error:', userError);
+      setDebugInfo(prev => ({ ...prev, userLoadError: userError.message }));
+    }
+  }, [userError]);
 
   if (userLoading) {
     return (
@@ -70,9 +79,17 @@ export default function AdminAgentTest() {
   }
 
   const callAPI = async (method, endpoint, body = null) => {
+    if (!apiKey) {
+      setError({ message: 'Please enter your API key' });
+      return;
+    }
+
     setLoading(true);
     setError(null);
     setResponse(null);
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT);
 
     try {
       const url = `${baseUrl}${endpoint}`;
@@ -81,14 +98,15 @@ export default function AdminAgentTest() {
         headers: {
           'Content-Type': 'application/json',
           'api_key': apiKey
-        }
+        },
+        signal: controller.signal
       };
       
       if (body) {
         options.body = JSON.stringify(body);
       }
 
-      console.log(`[AdminAgentTest] API Request: ${method} ${url}`, options);
+      console.log(`[AdminAgentTest] API Request: ${method} ${url}`);
       
       const res = await fetch(url, options);
       const data = await res.json();
@@ -102,17 +120,31 @@ export default function AdminAgentTest() {
         setResponse(data);
       }
     } catch (err) {
-      console.error('[AdminAgentTest] Fetch Error:', err);
-      setError({ message: err.message, stack: err.stack });
+      if (err.name === 'AbortError') {
+        console.error('[AdminAgentTest] Request timeout');
+        setError({ message: 'Request timeout (15s). API may be unreachable.', type: 'timeout' });
+      } else {
+        console.error('[AdminAgentTest] Fetch Error:', err);
+        setError({ message: err.message, stack: err.stack });
+      }
     } finally {
+      clearTimeout(timeoutId);
       setLoading(false);
     }
   };
 
   const testConnection = async () => {
+    if (!apiKey) {
+      setError({ message: 'Please enter your API key' });
+      return;
+    }
+
     setLoading(true);
     setError(null);
     setResponse(null);
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT);
 
     try {
       const result = await base44.functions.invoke('testSuperAgentConnection', {
@@ -131,6 +163,7 @@ export default function AdminAgentTest() {
       console.error('[AdminAgentTest] Connection test error:', err);
       setError({ message: err.message, type: 'connection_error' });
     } finally {
+      clearTimeout(timeoutId);
       setLoading(false);
     }
   };
@@ -171,7 +204,7 @@ export default function AdminAgentTest() {
                 type="text"
                 value={baseUrl}
                 onChange={(e) => setBaseUrl(e.target.value)}
-                placeholder="https://app.base44.com/api/agents"
+                placeholder="https://api.base44.com/api/agents"
                 className="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
@@ -191,9 +224,10 @@ export default function AdminAgentTest() {
                 type="password"
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}
-                placeholder="Your API key"
+                placeholder="Paste your API key here (not saved)"
                 className="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
+              <p className="text-xs text-gray-500 mt-1">🔒 Not saved between sessions for security</p>
             </div>
             <Button
               onClick={testConnection}
@@ -216,7 +250,7 @@ export default function AdminAgentTest() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <Button
               onClick={testCreateConversation}
-              disabled={loading}
+              disabled={loading || !apiKey}
               variant="outline"
               className="w-full"
             >
@@ -225,7 +259,7 @@ export default function AdminAgentTest() {
             </Button>
             <Button
               onClick={testListConversations}
-              disabled={loading}
+              disabled={loading || !apiKey}
               variant="outline"
               className="w-full"
             >
@@ -250,7 +284,7 @@ export default function AdminAgentTest() {
             </div>
             <Button
               onClick={testGetConversation}
-              disabled={loading || !conversationId}
+              disabled={loading || !conversationId || !apiKey}
               variant="outline"
               className="w-full"
             >
@@ -275,7 +309,7 @@ export default function AdminAgentTest() {
             </div>
             <Button
               onClick={testAddMessage}
-              disabled={loading || !conversationId || !messageText}
+              disabled={loading || !conversationId || !messageText || !apiKey}
               className="w-full bg-blue-600 hover:bg-blue-700 text-white"
             >
               {loading ? <Loader className="w-4 h-4 mr-2 animate-spin" /> : null}
@@ -288,7 +322,7 @@ export default function AdminAgentTest() {
           <h2 className="text-lg font-semibold text-gray-900 mb-4">Memory Operations</h2>
           <Button
             onClick={testGetMemory}
-            disabled={loading}
+            disabled={loading || !apiKey}
             variant="outline"
             className="w-full"
           >
