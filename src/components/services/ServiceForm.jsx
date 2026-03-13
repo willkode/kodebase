@@ -49,7 +49,8 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
     e.preventDefault();
     
     if (!user) {
-      base44.auth.redirectToLogin();
+      localStorage.setItem('pendingCheckout', JSON.stringify(formData));
+      base44.auth.redirectToLogin(window.location.pathname);
       return;
     }
 
