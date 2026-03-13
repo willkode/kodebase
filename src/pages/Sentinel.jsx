@@ -67,11 +67,12 @@ export default function Sentinel() {
           </motion.p>
 
           <motion.div className="flex flex-wrap justify-center gap-4" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.3 }}>
-            <a href="#get-prompt">
+            <a href="#get-prompt" className="flex flex-col items-center">
               <Button className="bg-red-600 hover:bg-red-500 text-white px-10 py-6 text-base font-bold uppercase tracking-wider rounded-lg shadow-lg shadow-red-500/25">
                 GET THE PROMPT - FREE!
                 <ChevronRight className="ml-2 w-5 h-5" />
               </Button>
+              <span className="text-gray-400 text-xs mt-2">Prompts + Instructions</span>
             </a>
             <Link to="/services/sentinel-pro" className="flex flex-col items-center">
               <Button variant="outline" className="border-red-500/60 bg-transparent text-white hover:bg-white/5 hover:text-white px-8 py-6 text-base rounded-lg">
