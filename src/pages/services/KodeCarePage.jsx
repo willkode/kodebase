@@ -1,5 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import { Heart, Clock, Zap, Calendar, Code, Settings, Compass, Wrench, CheckCircle2 } from "lucide-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { base44 } from "@/api/base44Client";
 import SEO from "@/components/SEO";
 import ServiceHero from "@/components/services/ServiceHero";
 import ServiceIncludes from "@/components/services/ServiceIncludes";
@@ -7,15 +9,18 @@ import ServicePricingCards from "@/components/services/ServicePricingCards";
 import ServiceProcess from "@/components/services/ServiceProcess";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
-import ServiceForm from "@/components/services/ServiceForm";
 import KodeCareWhatIs from "@/components/kodecare/KodeCareWhatIs";
 import KodeCareWhoFor from "@/components/kodecare/KodeCareWhoFor";
 import KodeCareComparison from "@/components/kodecare/KodeCareComparison";
 import KodeCarePriority from "@/components/kodecare/KodeCarePriority";
 import KodeCareCommonRequests from "@/components/kodecare/KodeCareCommonRequests";
+import KodeCareAvailability from "@/components/kodecare/KodeCareAvailability";
+import KodeCareOrderForm from "@/components/kodecare/KodeCareOrderForm";
 
 const scrollToForm = () => document.getElementById("form")?.scrollIntoView({ behavior: "smooth" });
 const scrollToCall = () => document.getElementById("call-section")?.scrollIntoView({ behavior: "smooth" });
+
+const planHoursMap = { "kodecare-10": 10, "kodecare-20": 20, "kodecare-40": 40 };
 
 const includesItems = [
   {
