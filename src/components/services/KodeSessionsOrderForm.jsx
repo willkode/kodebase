@@ -94,7 +94,6 @@ export default function KodeSessionsOrderForm() {
 
   // Step 0: Select plan and add to cart
   const handleSelectPlan = (planId) => {
-    const { addToCart } = useCart();
     const plan = sessionPlans.find(p => p.id === planId);
     
     if (planId === "kodecare") {
