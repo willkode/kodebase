@@ -65,7 +65,11 @@ const AuthenticatedApp = () => {
   // Render the main app
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/Home2" replace />} />
+      <Route path="/" element={
+        <LayoutWrapper currentPageName="Home2">
+          <Home2 />
+        </LayoutWrapper>
+      } />
       <Route path="/Home" element={
         <LayoutWrapper currentPageName="Home">
           <Home />
