@@ -8,8 +8,9 @@ import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
 import { trackEvent } from "@/components/GoogleAnalytics";
 import { sendResendEmail } from "@/components/sendResendEmail";
+import { redirectToStripeCheckout } from "@/components/services/useStripeCheckout";
 
-export default function ServiceForm({ title, fields, serviceType, thankYouPath, accentClass = "bg-red-600 hover:bg-red-700" }) {
+export default function ServiceForm({ title, fields, serviceType, thankYouPath, accentClass = "bg-red-600 hover:bg-red-700", stripeConfig }) {
   const [formData, setFormData] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const navigate = useNavigate();
@@ -51,6 +52,21 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
       service_type: serviceType,
       form_name: title,
     });
+
+    // If Stripe payment config is provided, redirect to checkout
+    if (stripeConfig) {
+      const resolvedConfig = typeof stripeConfig === 'function' ? stripeConfig(formData) : stripeConfig;
+      if (resolvedConfig && resolvedConfig.amount_cents) {
+        await redirectToStripeCheckout({
+          service_name: resolvedConfig.service_name || serviceType,
+          amount_cents: resolvedConfig.amount_cents,
+          customer_email: formData.email,
+          customer_name: formData.full_name || formData.name,
+          metadata: { service_type: serviceType, ...(resolvedConfig.metadata || {}) },
+        });
+        return; // Stripe redirects the page
+      }
+    }
 
     if (thankYouPath) {
       navigate(thankYouPath);
