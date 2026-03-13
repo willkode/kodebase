@@ -171,6 +171,55 @@ export default function AdminAgentTest() {
         <h1 className="text-3xl font-bold text-gray-900 mb-8">SuperAgent API Test</h1>
 
         <Card className="bg-white border-gray-200 p-6 mb-6">
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">API Configuration</h2>
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Base URL</label>
+              <input
+                type="text"
+                value={baseUrl}
+                onChange={(e) => setBaseUrl(e.target.value)}
+                placeholder="https://app.base44.com/api/agents"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Agent ID</label>
+              <input
+                type="text"
+                value={agentId}
+                onChange={(e) => setAgentId(e.target.value)}
+                placeholder="Your agent ID"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">API Key</label>
+              <input
+                type="password"
+                value={apiKey}
+                onChange={(e) => setApiKey(e.target.value)}
+                placeholder="Your API key"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+            <Button
+              onClick={testConnection}
+              disabled={loading || !agentId || !apiKey || !baseUrl}
+              className="w-full bg-green-600 hover:bg-green-700 text-white"
+            >
+              {loading ? <Loader className="w-4 h-4 mr-2 animate-spin" /> : null}
+              Test Connection
+            </Button>
+            {connectionTested && !error && (
+              <div className="bg-green-50 border border-green-200 rounded-md p-3">
+                <p className="text-sm text-green-800 font-medium">✓ Connection successful!</p>
+              </div>
+            )}
+          </div>
+        </Card>
+
+        <Card className="bg-white border-gray-200 p-6 mb-6">
           <h2 className="text-lg font-semibold text-gray-900 mb-4">Conversation Management</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <Button
