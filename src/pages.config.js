@@ -58,6 +58,8 @@ import AdminMarketing from './pages/AdminMarketing';
 import AdminSEO from './pages/AdminSEO';
 import AdminVideos from './pages/AdminVideos';
 import Base44er from './pages/Base44er';
+import CRMActionQueue from './pages/CRMActionQueue';
+import Cart from './pages/Cart';
 import CodeQualityReviewerLP from './pages/CodeQualityReviewerLP';
 import CodeReview from './pages/CodeReview';
 import ComingSoon from './pages/ComingSoon';
@@ -110,7 +112,6 @@ import howToCreateYourFirstMvpRoadmap from './pages/how-to-create-your-first-mvp
 import theCompleteGuideToChoosingYourMvpTechStack from './pages/the-complete-guide-to-choosing-your-mvp-tech-stack';
 import theUltimateGuideForBeginningYourVibeCodingJourney from './pages/the-ultimate-guide-for-beginning-your-vibe-coding-journey';
 import theVibeCodingMindsetBuildFastDontOverthink from './pages/the-vibe-coding-mindset-build-fast-dont-overthink';
-import Cart from './pages/Cart';
 import CRMActionQueue from './pages/CRMActionQueue';
 import CRMCompanies from './pages/CRMCompanies';
 import CRMContactDetail from './pages/CRMContactDetail';
@@ -131,7 +132,8 @@ import ThankYouAudit from './pages/ThankYouAudit';
 import ThankYouInquiry from './pages/ThankYouInquiry';
 import ThankYouSentinelPro from './pages/ThankYouSentinelPro';
 import ThankYouSession from './pages/ThankYouSession';
-import CRMActionQueue from './pages/CRMActionQueue';
+import CRMCompanies from './pages/CRMCompanies';
+import CRMContactDetail from './pages/CRMContactDetail';
 import __Layout from './Layout.jsx';
 
 
@@ -147,6 +149,8 @@ export const PAGES = {
     "AdminSEO": AdminSEO,
     "AdminVideos": AdminVideos,
     "Base44er": Base44er,
+    "CRMActionQueue": CRMActionQueue,
+    "Cart": Cart,
     "CodeQualityReviewerLP": CodeQualityReviewerLP,
     "CodeReview": CodeReview,
     "ComingSoon": ComingSoon,
@@ -199,7 +203,6 @@ export const PAGES = {
     "the-complete-guide-to-choosing-your-mvp-tech-stack": theCompleteGuideToChoosingYourMvpTechStack,
     "the-ultimate-guide-for-beginning-your-vibe-coding-journey": theUltimateGuideForBeginningYourVibeCodingJourney,
     "the-vibe-coding-mindset-build-fast-dont-overthink": theVibeCodingMindsetBuildFastDontOverthink,
-    "Cart": Cart,
     "CRMActionQueue": CRMActionQueue,
     "CRMCompanies": CRMCompanies,
     "CRMContactDetail": CRMContactDetail,
@@ -220,7 +223,8 @@ export const PAGES = {
     "ThankYouInquiry": ThankYouInquiry,
     "ThankYouSentinelPro": ThankYouSentinelPro,
     "ThankYouSession": ThankYouSession,
-    "CRMActionQueue": CRMActionQueue,
+    "CRMCompanies": CRMCompanies,
+    "CRMContactDetail": CRMContactDetail,
 }
 
 export const pagesConfig = {
