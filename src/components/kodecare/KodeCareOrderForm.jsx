@@ -332,7 +332,7 @@ function StepPlan({ formData, set, availableHours, capacityLoading }) {
 
 
 /* ─── Step 2: Customer Details ─── */
-function StepDetails({ formData, set, selectedPlan }) {
+function StepDetails({ formData, set, selectedPlan, user }) {
   const inputClass = "bg-[#0d1117] border-gray-700 text-white placeholder:text-gray-500 focus:border-red-500/50 focus:ring-red-500/20";
 
   return (
@@ -351,8 +351,8 @@ function StepDetails({ formData, set, selectedPlan }) {
 
       <div className="space-y-4">
         <div className="grid sm:grid-cols-2 gap-4">
-          <Input placeholder="Full Name *" className={inputClass} value={formData.full_name || ""} onChange={(e) => set("full_name", e.target.value)} required />
-          <Input type="email" placeholder="Email *" className={inputClass} value={formData.email || ""} onChange={(e) => set("email", e.target.value)} required />
+          <Input placeholder="Full Name *" className={inputClass} value={formData.full_name || user?.full_name || ""} onChange={(e) => set("full_name", e.target.value)} required />
+          <Input type="email" placeholder="Email *" className={inputClass} value={formData.email || user?.email || ""} onChange={(e) => set("email", e.target.value)} required />
         </div>
         <div className="grid sm:grid-cols-2 gap-4">
           <Input placeholder="Company Name" className={inputClass} value={formData.company_name || ""} onChange={(e) => set("company_name", e.target.value)} />
