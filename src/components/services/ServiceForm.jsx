@@ -1,0 +1,87 @@
+import React, { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ArrowRight, Loader2 } from "lucide-react";
+import { base44 } from "@/api/base44Client";
+import { useNavigate } from "react-router-dom";
+
+export default function ServiceForm({ title, fields, serviceType, thankYouPath, accentClass = "bg-red-600 hover:bg-red-700" }) {
+  const [formData, setFormData] = useState({});
+  const [submitting, setSubmitting] = useState(false);
+  const navigate = useNavigate();
+
+  const set = (key, val) => setFormData(prev => ({ ...prev, [key]: val }));
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setSubmitting(true);
+
+    const bodyLines = fields.map(f => `${f.label || f.name}: ${formData[f.name] || "—"}`).join("\n");
+
+    await base44.integrations.Core.SendEmail({
+      to: "will@kodeagency.us",
+      subject: `[${serviceType}] New Request — ${formData.full_name || formData.name || "Unknown"}`,
+      body: `Service: ${serviceType}\n\n${bodyLines}`
+    });
+
+    if (thankYouPath) {
+      navigate(thankYouPath);
+    }
+    setSubmitting(false);
+  };
+
+  return (
+    <section className="py-20" id="form">
+      <div className="container mx-auto px-6">
+        <div className="max-w-xl mx-auto">
+          <h2 className="text-3xl font-bold text-white text-center mb-8">{title}</h2>
+          <form onSubmit={handleSubmit} className="space-y-4 bg-[#161b22] border border-gray-800 rounded-xl p-8">
+            {fields.map((field) => {
+              const commonClass = "bg-[#0d1117] border-gray-700 text-white placeholder:text-gray-500";
+              if (field.type === "select") {
+                return (
+                  <Select key={field.name} value={formData[field.name] || ""} onValueChange={(v) => set(field.name, v)}>
+                    <SelectTrigger className={commonClass}><SelectValue placeholder={field.placeholder} /></SelectTrigger>
+                    <SelectContent>
+                      {field.options.map(opt => (
+                        <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                );
+              }
+              if (field.type === "textarea") {
+                return (
+                  <Textarea
+                    key={field.name}
+                    placeholder={field.placeholder}
+                    className={`${commonClass} min-h-[120px]`}
+                    value={formData[field.name] || ""}
+                    onChange={(e) => set(field.name, e.target.value)}
+                    required={field.required}
+                  />
+                );
+              }
+              return (
+                <Input
+                  key={field.name}
+                  type={field.type || "text"}
+                  placeholder={field.placeholder}
+                  className={commonClass}
+                  value={formData[field.name] || ""}
+                  onChange={(e) => set(field.name, e.target.value)}
+                  required={field.required}
+                />
+              );
+            })}
+            <Button type="submit" disabled={submitting} className={`w-full ${accentClass} text-white py-6 text-lg font-semibold`}>
+              {submitting ? <><Loader2 className="w-5 h-5 mr-2 animate-spin" /> Submitting...</> : <>Submit <ArrowRight className="w-5 h-5 ml-2" /></>}
+            </Button>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}
