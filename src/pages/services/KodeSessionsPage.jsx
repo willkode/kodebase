@@ -8,7 +8,7 @@ import ServiceProcess from "@/components/services/ServiceProcess";
 import ServiceBestFit from "@/components/services/ServiceBestFit";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
-import ServiceForm from "@/components/services/ServiceForm";
+import KodeSessionsOrderForm from "@/components/services/KodeSessionsOrderForm";
 
 const scrollToForm = () => document.getElementById("form")?.scrollIntoView({ behavior: "smooth" });
 
@@ -39,28 +39,6 @@ const pricingCards = [
     features: ["Save $25/hr vs hourly", "Priority scheduling", "Dedicated weekly time slots", "Ongoing project support"],
     ctaLabel: "Apply for KodeCare", onCTA: scrollToForm,
   },
-];
-
-const formFields = [
-  { name: "full_name", placeholder: "Full Name", required: true },
-  { name: "email", type: "email", placeholder: "Email Address", required: true },
-  { name: "project_name", placeholder: "Project Name" },
-  { name: "app_url", placeholder: "App URL (if applicable)" },
-  { name: "platform", placeholder: "Platform (Base44, etc.)" },
-  { name: "session_type", type: "select", placeholder: "Session Type", options: [
-    { value: "1-hour", label: "1 Hour Session ($75)" },
-    { value: "2-hour", label: "2 Hour Session ($150)" },
-    { value: "retainer", label: "KodeCare ($50/hr)" },
-  ]},
-  { name: "problem_summary", type: "textarea", placeholder: "Describe your main problem or goal for the session", required: true },
-  { name: "timezone", placeholder: "Your Timezone (e.g. CST, EST, PST)" },
-  { name: "preferred_dates", placeholder: "Preferred dates/times" },
-  { name: "urgency", type: "select", placeholder: "Urgency", options: [
-    { value: "flexible", label: "Flexible" },
-    { value: "this-week", label: "This week" },
-    { value: "asap", label: "ASAP" },
-  ]},
-  { name: "links_or_notes", type: "textarea", placeholder: "Links, screenshots, or additional notes" },
 ];
 
 export default function KodeSessionsPage() {
@@ -105,20 +83,7 @@ export default function KodeSessionsPage() {
         ]}
       />
 
-      <ServiceForm
-        title="Book a Session"
-        serviceType="Kode Sessions"
-        fields={formFields}
-        thankYouPath="/services/thank-you/session"
-        accentClass="bg-red-600 hover:bg-red-700"
-        stripeConfig={(formData) => {
-          const prices = { "1-hour": 7500, "2-hour": 15000 };
-          const labels = { "1-hour": "Kode Session — 1 Hour", "2-hour": "Kode Session — 2 Hours" };
-          const amount = prices[formData.session_type];
-          if (!amount) return null; // retainer goes through KodeCare page
-          return { service_name: labels[formData.session_type], amount_cents: amount };
-        }}
-      />
+      <KodeSessionsOrderForm />
 
       <ServiceFAQ items={[
         { q: "What can we cover in one hour?", a: "A lot. Bug fixes, architecture questions, prompt improvement, UI cleanup, or feature builds. Most people are surprised how much we get done." },
