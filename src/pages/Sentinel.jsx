@@ -66,13 +66,18 @@ export default function Sentinel() {
             Paste the prompt into your Base44 agent and Sentinel will monitor your apps for unauthorized access, privilege escalation, bulk abuse, and more.
           </motion.p>
 
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.3 }}>
+          <motion.div className="flex flex-wrap justify-center gap-4" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.3 }}>
             <a href="#get-prompt">
               <Button className="bg-red-600 hover:bg-red-500 text-white px-10 py-6 text-base font-bold uppercase tracking-wider rounded-lg shadow-lg shadow-red-500/25">
                 Get the Prompt
                 <ChevronRight className="ml-2 w-5 h-5" />
               </Button>
             </a>
+            <Link to="/services/sentinel-pro">
+              <Button variant="outline" className="border-gray-600 bg-transparent text-white hover:bg-white/5 hover:text-white px-8 py-6 text-base rounded-lg">
+                Want It Done For You?
+              </Button>
+            </Link>
           </motion.div>
         </div>
       </section>
@@ -171,6 +176,29 @@ export default function Sentinel() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Need Help? Sentinel Pro CTA */}
+      <section className="py-20 border-t border-white/5">
+        <div className="container mx-auto px-6 max-w-3xl text-center">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
+            <h2 className="text-2xl sm:text-3xl font-black uppercase mb-4">
+              <span className="text-white">Need Help? </span>
+              <span className="text-red-500">We'll Set It Up For You</span>
+            </h2>
+            <p className="text-gray-300 text-base sm:text-lg max-w-xl mx-auto mb-4 leading-relaxed">
+              Don't want to configure Sentinel yourself? With <span className="text-white font-semibold">Sentinel Pro</span>, Will handles the entire setup — custom agent configuration, security audit, entity hardening, alert routing, and more.
+            </p>
+            <p className="text-gray-400 text-sm mb-8">One-time $250 fee. Everything done for you.</p>
+            <Link to="/services/sentinel-pro">
+              <Button className="bg-red-600 hover:bg-red-500 text-white px-10 py-6 text-base font-bold uppercase tracking-wider rounded-lg shadow-lg shadow-red-500/25">
+                <Shield className="w-5 h-5 mr-2" />
+                Go Sentinel Pro
+                <ChevronRight className="ml-2 w-5 h-5" />
+              </Button>
+            </Link>
+          </motion.div>
         </div>
       </section>
 
