@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Headphones, Wrench, ShieldCheck, MonitorCheck, Briefcase, ArrowRight } from "lucide-react";
+import { Headphones, Wrench, ShieldCheck, MonitorCheck, Briefcase, Heart, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
@@ -34,6 +34,13 @@ const services = [
     accent: "blue",
   },
   {
+    icon: Heart,
+    title: "KodeCare",
+    desc: "Monthly support for development, fixes, and growth. Priority access and dedicated monthly capacity.",
+    href: "/services/kodecare",
+    accent: "pink",
+  },
+  {
     icon: Briefcase,
     title: "Hire Me",
     desc: "Need a custom build? Bring your vision and I'll architect, build, and deliver it end-to-end.",
@@ -47,6 +54,7 @@ const accentMap = {
   orange: { border: "border-orange-500/20", bg: "bg-orange-500/10", text: "text-orange-400", hoverBorder: "hover:border-orange-500/40" },
   emerald: { border: "border-emerald-500/20", bg: "bg-emerald-500/10", text: "text-emerald-400", hoverBorder: "hover:border-emerald-500/40" },
   blue: { border: "border-blue-500/20", bg: "bg-blue-500/10", text: "text-blue-400", hoverBorder: "hover:border-blue-500/40" },
+  pink: { border: "border-pink-500/20", bg: "bg-pink-500/10", text: "text-pink-400", hoverBorder: "hover:border-pink-500/40" },
   purple: { border: "border-purple-500/20", bg: "bg-purple-500/10", text: "text-purple-400", hoverBorder: "hover:border-purple-500/40" },
 };
 
