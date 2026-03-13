@@ -49,6 +49,11 @@ const navLinks = [
 ];
 
 export default function Layout({ children, currentPageName }) {
+  const [isFirstVisit] = useState(() => {
+    if (sessionStorage.getItem('kb_visited')) return false;
+    sessionStorage.setItem('kb_visited', '1');
+    return true;
+  });
   const [showPreloader, setShowPreloader] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -96,7 +101,7 @@ export default function Layout({ children, currentPageName }) {
     return (
       <HelmetProvider>
         <div className="min-h-screen bg-[#0a0e17] text-white">
-          {showPreloader && <GlitchPreloader onComplete={handlePreloaderComplete} />}
+          {showPreloader && <GlitchPreloader onComplete={handlePreloaderComplete} quick={!isFirstVisit} />}
           {children}
         </div>
       </HelmetProvider>
@@ -107,7 +112,7 @@ export default function Layout({ children, currentPageName }) {
     <HelmetProvider>
     <div className="min-h-screen bg-[#0a0e17] text-white">
       <style>{`.container { max-width: 1300px !important; }`}</style>
-      {showPreloader && <GlitchPreloader onComplete={handlePreloaderComplete} />}
+      {showPreloader && <GlitchPreloader onComplete={handlePreloaderComplete} quick={!isFirstVisit} />}
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0a0e17]/95 backdrop-blur-md border-b border-gray-800/50">
         <div className="container mx-auto px-6">
