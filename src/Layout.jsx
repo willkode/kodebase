@@ -9,7 +9,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 
 const navLinks = [
-  { name: 'Home', page: 'Home2' },
+  { name: 'Home', href: '/' },
   { 
     name: 'Learn', 
     dropdown: [
