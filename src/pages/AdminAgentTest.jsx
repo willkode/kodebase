@@ -10,7 +10,7 @@ const AGENT_ID = '69b326c6cd95d947e9419b59';
 const API_KEY = 'e1be1de9da4e4f68a10ce1d65a73a5c8';
 const BASE_URL = 'https://app.base44.com/api/agents';
 
-function AdminAgentTest() {
+export default function AdminAgentTest() {
   const [response, setResponse] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -136,7 +136,6 @@ function AdminAgentTest() {
       <div className="max-w-4xl mx-auto">
         <h1 className="text-3xl font-bold text-gray-900 mb-8">SuperAgent API Test</h1>
 
-        {/* Conversation Management */}
         <Card className="bg-white border-gray-200 p-6 mb-6">
           <h2 className="text-lg font-semibold text-gray-900 mb-4">Conversation Management</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -161,7 +160,6 @@ function AdminAgentTest() {
           </div>
         </Card>
 
-        {/* Conversation ID Input */}
         <Card className="bg-white border-gray-200 p-6 mb-6">
           <h2 className="text-lg font-semibold text-gray-900 mb-4">Specific Conversation Operations</h2>
           <div className="space-y-4">
@@ -175,21 +173,18 @@ function AdminAgentTest() {
                 className="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <Button
-                onClick={testGetConversation}
-                disabled={loading || !conversationId}
-                variant="outline"
-                className="w-full"
-              >
-                {loading ? <Loader className="w-4 h-4 mr-2 animate-spin" /> : null}
-                Get Conversation
-              </Button>
-            </div>
+            <Button
+              onClick={testGetConversation}
+              disabled={loading || !conversationId}
+              variant="outline"
+              className="w-full"
+            >
+              {loading ? <Loader className="w-4 h-4 mr-2 animate-spin" /> : null}
+              Get Conversation
+            </Button>
           </div>
         </Card>
 
-        {/* Message Operations */}
         <Card className="bg-white border-gray-200 p-6 mb-6">
           <h2 className="text-lg font-semibold text-gray-900 mb-4">Message Operations</h2>
           <div className="space-y-4">
@@ -214,7 +209,6 @@ function AdminAgentTest() {
           </div>
         </Card>
 
-        {/* Memory Operations */}
         <Card className="bg-white border-gray-200 p-6 mb-6">
           <h2 className="text-lg font-semibold text-gray-900 mb-4">Memory Operations</h2>
           <Button
@@ -228,7 +222,6 @@ function AdminAgentTest() {
           </Button>
         </Card>
 
-        {/* Debug Info */}
         <Card className="bg-slate-100 border-slate-300 p-6 mb-6">
           <h2 className="text-lg font-semibold text-slate-900 mb-4">Debug Information</h2>
           <pre className="bg-white rounded p-3 overflow-auto text-xs text-slate-700 border border-slate-200">
@@ -236,7 +229,6 @@ function AdminAgentTest() {
           </pre>
         </Card>
 
-        {/* Response Display */}
         {error && (
           <Card className="bg-red-50 border-red-200 p-6 mb-6">
             <div className="flex items-start gap-3">
@@ -268,5 +260,3 @@ function AdminAgentTest() {
     </div>
   );
 }
-
-export default AdminAgentTest;
