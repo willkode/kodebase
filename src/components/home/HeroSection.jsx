@@ -128,7 +128,7 @@ export default function HeroSection() {
               transition={{ duration: 0.7, delay: 0.4 }}
             >
               <Link to={createPageUrl("Sentinel")}>
-                <Button className="bg-red-600 hover:bg-red-500 text-white px-8 py-6 text-base font-bold uppercase tracking-wider rounded-lg transition-all">
+                <Button className="bg-red-600 hover:bg-red-500 text-white px-8 py-6 text-base font-bold uppercase tracking-wider rounded-lg transition-all shadow-none border-none">
                   Get Sentinel
                   <ChevronRight className="ml-2 w-5 h-5" />
                 </Button>
