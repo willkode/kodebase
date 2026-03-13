@@ -228,6 +228,14 @@ function AdminAgentTest() {
           </Button>
         </Card>
 
+        {/* Debug Info */}
+        <Card className="bg-slate-100 border-slate-300 p-6 mb-6">
+          <h2 className="text-lg font-semibold text-slate-900 mb-4">Debug Information</h2>
+          <pre className="bg-white rounded p-3 overflow-auto text-xs text-slate-700 border border-slate-200">
+            {JSON.stringify(debugInfo, null, 2)}
+          </pre>
+        </Card>
+
         {/* Response Display */}
         {error && (
           <Card className="bg-red-50 border-red-200 p-6 mb-6">
@@ -260,3 +268,5 @@ function AdminAgentTest() {
     </div>
   );
 }
+
+export default AdminAgentTest;
