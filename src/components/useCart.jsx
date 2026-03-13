@@ -35,11 +35,14 @@ export function useCart() {
   };
 
   const removeFromCart = (itemId) => {
-    setItems(prev => prev.filter(item => item.id !== itemId));
+    const updatedItems = items.filter(item => item.id !== itemId);
+    setItems(updatedItems);
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(updatedItems));
   };
 
   const clearCart = () => {
     setItems([]);
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify([]));
   };
 
   return {
