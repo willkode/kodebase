@@ -122,9 +122,9 @@ export default function KodeCarePage() {
       />
 
       {/* Hero support points */}
-      <section className="pb-12 -mt-4">
+      <section className="pb-6 -mt-4">
         <div className="container mx-auto px-6">
-          <div className="flex flex-wrap justify-center gap-6">
+          <div className="flex flex-wrap justify-center gap-6 mb-6">
             {[
               "Priority monthly support",
               "Dedicated time reserved each month",
@@ -135,6 +135,9 @@ export default function KodeCarePage() {
                 <span>{point}</span>
               </div>
             ))}
+          </div>
+          <div className="max-w-md mx-auto">
+            <KodeCareAvailability availableHours={availableHours} loading={loading} />
           </div>
         </div>
       </section>
