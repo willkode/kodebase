@@ -8,7 +8,7 @@ import ServiceProcess from "@/components/services/ServiceProcess";
 import ServiceBestFit from "@/components/services/ServiceBestFit";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
-import ServiceForm from "@/components/services/ServiceForm";
+import SentinelProOrderForm from "@/components/sentinel/SentinelProOrderForm";
 
 const scrollToForm = () => document.getElementById("form")?.scrollIntoView({ behavior: "smooth" });
 
@@ -52,7 +52,7 @@ export default function SentinelProPage() {
       <SEO pageName="SentinelPro" title="Sentinel Pro — Custom Setup + Security Hardening" />
 
       <SentinelProHero
-        onApply={scrollToForm}
+        onOrder={scrollToForm}
         onLearnMore={() => document.querySelector('.includes-section')?.scrollIntoView({ behavior: "smooth" })}
       />
 
@@ -82,38 +82,33 @@ export default function SentinelProPage() {
             "Email alerts configured",
             "All security issues fixed",
           ],
-          ctaLabel: "Apply for Sentinel Pro", onCTA: scrollToForm,
+          ctaLabel: "Order Sentinel Pro", onCTA: scrollToForm,
         },
       ]} />
 
       <ServiceProcess steps={[
-        { title: "Submit your application", desc: "Fill out the intake form with your app details." },
-        { title: "Will reviews your app and fit", desc: "Assessment of your app and security needs." },
-        { title: "Receive approval and next steps", desc: "If it's a fit, you'll get a detailed plan." },
-        { title: "Payment is collected", desc: "One-time payment of $250." },
-        { title: "Kickoff begins", desc: "Setup, audit, and hardening starts immediately." },
+        { title: "Place your order", desc: "Fill out the order form with your app details and pay $250." },
+        { title: "Schedule your onboarding call", desc: "Pick a 30-minute slot for a kickoff call with Will." },
+        { title: "Kickoff call", desc: "Will reviews your app, confirms the setup plan, and answers questions." },
+        { title: "Setup & hardening", desc: "Sentinel agent, console, automations, and security fixes are configured for you." },
+        { title: "Go live", desc: "Your app is protected and monitoring starts automatically." },
       ]} />
 
-      <ServiceForm
-        title="Apply for Sentinel Pro"
-        serviceType="Sentinel Pro"
-        fields={formFields}
-        thankYouPath="/services/thank-you/inquiry"
-      />
+      <SentinelProOrderForm />
 
       <ServiceFAQ items={[
         { q: "Is Sentinel Pro only for Base44?", a: "Currently yes. Sentinel is built for Base44 apps specifically." },
         { q: "Do I need Sentinel already installed?", a: "No. The entire setup is done for you as part of this package." },
-        { q: "What happens after I apply?", a: "Will reviews your application, assesses fit, and reaches out with next steps within 48 hours." },
+        { q: "What happens after I order?", a: "You'll immediately be able to schedule a 30-minute onboarding call. Will kicks off setup right after that call." },
         { q: "Is this a one-time setup or ongoing?", a: "It's a one-time setup. Once configured, Sentinel monitors automatically. You can add Kode Sessions for ongoing support." },
         { q: "Can this include a live session?", a: "The setup includes direct guidance. For ongoing live sessions, you can add Kode Sessions separately." },
       ]} />
 
       <ServiceCTA
-        headline="Want a more serious security setup for your app?"
+        headline="Ready to protect your app?"
         buttons={[
-          { label: "Apply for Sentinel Pro", onClick: scrollToForm },
-          { label: "Book a Discovery Call", onClick: () => window.location.href = "/services/kode-sessions" },
+          { label: "Order Sentinel Pro", onClick: scrollToForm },
+          { label: "Have Questions? Book a Call", onClick: () => window.location.href = "/services/kode-sessions" },
         ]}
       />
     </div>

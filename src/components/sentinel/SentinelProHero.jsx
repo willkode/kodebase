@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Shield } from "lucide-react";
 
-export default function SentinelProHero({ onApply, onLearnMore }) {
+export default function SentinelProHero({ onOrder, onLearnMore }) {
   return (
     <section className="relative pt-20 pb-16 overflow-hidden min-h-[70vh] flex items-center">
       {/* Background video — right-aligned, fades left */}
@@ -45,10 +45,10 @@ export default function SentinelProHero({ onApply, onLearnMore }) {
 
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Button
-              onClick={onApply}
+              onClick={onOrder}
               className="bg-red-600 hover:bg-red-700 text-white px-8 py-6 text-base font-semibold rounded-lg shadow-lg shadow-red-500/25"
             >
-              Apply for Sentinel Pro
+              Order Sentinel Pro
             </Button>
             <Button
               onClick={onLearnMore}
