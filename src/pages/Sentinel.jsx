@@ -74,8 +74,8 @@ export default function Sentinel() {
               </Button>
             </a>
             <Link to="/services/sentinel-pro" className="flex flex-col items-center">
-              <Button variant="outline" className="border-gray-600 bg-transparent text-white hover:bg-white/5 hover:text-white px-8 py-6 text-base rounded-lg">
-                Order Sentinel Pro
+              <Button variant="outline" className="border-red-500/60 bg-transparent text-white hover:bg-white/5 hover:text-white px-8 py-6 text-base rounded-lg">
+                Order Sentinel <span className="text-red-500">Pro</span>
               </Button>
               <span className="text-gray-400 text-xs mt-2">Custom Setup, for Custom Needs</span>
             </Link>
