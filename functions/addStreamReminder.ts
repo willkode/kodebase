@@ -14,31 +14,23 @@ Deno.serve(async (req) => {
             return Response.json({ error: 'Valid email is required' }, { status: 400 });
         }
 
-        try {
-            await mailchimp.lists.addListMember(
-                Deno.env.get("MAILCHIMP_AUDIENCE_ID"),
-                {
-                    email_address: email,
-                    status: "subscribed",
-                    tags: ["Live Stream"],
-                }
-            );
-        } catch (mcError) {
-            // If already subscribed, just add the tag
-            if (mcError.status === 400 && mcError.response?.body?.title === "Member Exists") {
-                const subscriberHash = await getMd5Hash(email.toLowerCase());
-                await mailchimp.lists.updateListMemberTags(
-                    Deno.env.get("MAILCHIMP_AUDIENCE_ID"),
-                    subscriberHash,
-                    { tags: [{ name: "Live Stream", status: "active" }] }
-                );
-            } else {
-                throw mcError;
-            }
-        }
+        const subscriberHash = await getMd5Hash(email.toLowerCase());
+        const listId = Deno.env.get("MAILCHIMP_AUDIENCE_ID");
+
+        // Use PUT (setListMember) - creates or updates
+        await mailchimp.lists.setListMember(listId, subscriberHash, {
+            email_address: email,
+            status_if_new: "subscribed",
+        });
+
+        // Add "Live Stream" tag
+        await mailchimp.lists.updateListMemberTags(listId, subscriberHash, {
+            tags: [{ name: "Live Stream", status: "active" }],
+        });
 
         return Response.json({ success: true });
     } catch (error) {
+        console.error("Mailchimp error:", JSON.stringify(error?.response?.body || error.message));
         return Response.json({ error: error.message }, { status: 500 });
     }
 });
