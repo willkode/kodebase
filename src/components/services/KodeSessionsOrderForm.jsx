@@ -78,8 +78,12 @@ export default function KodeSessionsOrderForm() {
 
   // Step 0: Select plan and pay with Stripe
   const handleSelectPlan = async (planId) => {
+    if (!user) {
+      base44.auth.redirectToLogin();
+      return;
+    }
+
     if (planId === "kodecare") {
-      // KodeCare goes to different page
       navigate("/services/kodecare");
       return;
     }
@@ -94,8 +98,8 @@ export default function KodeSessionsOrderForm() {
       await redirectToStripeCheckout({
         service_name: `Kode Session — ${plan.name}`,
         amount_cents: plan.price,
-        customer_email: formData.email || "pending",
-        customer_name: formData.full_name || "Guest",
+        customer_email: user.email,
+        customer_name: user.full_name,
         metadata: { service_type: "Kode Session", session_type: planId },
       });
     } catch (err) {
