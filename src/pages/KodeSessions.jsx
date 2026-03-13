@@ -76,7 +76,7 @@ export default function KodeSessions() {
                 <span className="bg-gradient-to-r from-purple-500 to-red-500 text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wide">Best Value</span>
               </div>
               <Calendar className="w-8 h-8 text-red-400 mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-gray-200 mb-2">Monthly Retainer</h3>
+              <h3 className="text-lg font-semibold text-gray-200 mb-2">KodeCare</h3>
               <div className="text-5xl font-bold text-white mb-2">$50</div>
               <p className="text-sm text-red-300 mb-6">per hour · 10 hr minimum / month</p>
               <ul className="space-y-2 text-left mb-6">
@@ -132,7 +132,7 @@ export default function KodeSessions() {
                   <SelectTrigger className="bg-[#0d1117] border-gray-700 text-white"><SelectValue placeholder="Session Type" /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="hourly">Hourly Session ($75/hr)</SelectItem>
-                    <SelectItem value="retainer">Monthly Retainer ($50/hr, 10hr min)</SelectItem>
+                    <SelectItem value="retainer">KodeCare ($50/hr, 10hr min)</SelectItem>
                   </SelectContent>
                 </Select>
                 <Input placeholder="Estimated Hours" type="number" min="1" className="bg-[#0d1117] border-gray-700 text-white" value={formData.hours} onChange={(e) => setFormData({ ...formData, hours: e.target.value })} required />

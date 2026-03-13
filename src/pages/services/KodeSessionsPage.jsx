@@ -35,9 +35,9 @@ const pricingCards = [
     ctaLabel: "Book 2 Hours", onCTA: scrollToForm, featured: true, badge: "Most Popular",
   },
   {
-    icon: Calendar, title: "Monthly Retainer", subtitle: "Ongoing support for active builders", price: "$50", priceNote: "per hour · 10hr minimum/month",
+    icon: Calendar, title: "KodeCare", subtitle: "Ongoing support for active builders", price: "$50", priceNote: "per hour · 10hr minimum/month",
     features: ["Save $25/hr vs hourly", "Priority scheduling", "Dedicated weekly time slots", "Ongoing project support"],
-    ctaLabel: "Apply for Retainer", onCTA: scrollToForm,
+    ctaLabel: "Apply for KodeCare", onCTA: scrollToForm,
   },
 ];
 
@@ -50,7 +50,7 @@ const formFields = [
   { name: "session_type", type: "select", placeholder: "Session Type", options: [
     { value: "1-hour", label: "1 Hour Session ($75)" },
     { value: "2-hour", label: "2 Hour Session ($150)" },
-    { value: "retainer", label: "Monthly Retainer ($50/hr)" },
+    { value: "retainer", label: "KodeCare ($50/hr)" },
   ]},
   { name: "problem_summary", type: "textarea", placeholder: "Describe your main problem or goal for the session", required: true },
   { name: "timezone", placeholder: "Your Timezone (e.g. CST, EST, PST)" },
@@ -74,10 +74,10 @@ export default function KodeSessionsPage() {
         headline="Book Live Kode Sessions With"
         highlightedText="Will Kode"
         subheadline="Share your screen, build faster, fix bugs, improve prompts, and get hands-on help with your app."
-        priceCallout="$75/hr · Monthly Retainers: $50/hr (10hr minimum)"
+        priceCallout="$75/hr · KodeCare: $50/hr (10hr minimum)"
         buttons={[
           { label: "Book a Session", onClick: scrollToForm },
-          { label: "Apply for Retainer", onClick: scrollToForm },
+          { label: "Apply for KodeCare", onClick: scrollToForm },
         ]}
       />
 
@@ -96,7 +96,7 @@ export default function KodeSessionsPage() {
 
       <ServiceProcess
         steps={[
-          { title: "Choose your session type", desc: "Pick 1 hour, 2 hours, or monthly retainer." },
+          { title: "Choose your session type", desc: "Pick 1 hour, 2 hours, or KodeCare." },
           { title: "Complete the intake form", desc: "Share your project details and goals." },
           { title: "Select an available time", desc: "You'll receive scheduling options by email." },
           { title: "Pay for the session", desc: "Payment link is sent with scheduling." },
@@ -119,7 +119,7 @@ export default function KodeSessionsPage() {
         { q: "Can you work on a live app?", a: "Yes. We can work directly on your deployed app or development environment." },
         { q: "Do I need to share my screen?", a: "Yes, screen sharing is how we work together effectively in these sessions." },
         { q: "Are sessions recorded?", a: "No. Sessions are private and not recorded unless you request it." },
-        { q: "How do retainers work?", a: "You apply, we confirm fit, then you get 10+ hours per month at the discounted rate with priority scheduling and dedicated weekly time slots." },
+        { q: "How does KodeCare work?", a: "You apply, we confirm fit, then you get 10+ hours per month at the discounted rate with priority scheduling and dedicated weekly time slots." },
       ]} />
 
       <ServiceCTA
