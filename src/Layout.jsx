@@ -444,6 +444,8 @@ export default function Layout({ children, currentPageName }) {
                 <li><Link to="/Sentinel" className="text-gray-400 hover:text-white transition-colors text-sm">Sentinel</Link></li>
               </ul>
             </div>
+          </div>
+        </div>
 
         {/* Subscribe Section */}
         <div className="pt-8 border-t border-gray-800/50">
@@ -461,18 +463,17 @@ export default function Layout({ children, currentPageName }) {
               </Button>
             </div>
           </div>
-          </div>
+        </div>
 
-          {/* Bottom */}
-          <div className="pt-8 border-t border-gray-800/50 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-gray-600 text-sm">
-              © {new Date().getFullYear()} KodeBase. All rights reserved.
-            </p>
-            <div className="flex items-center gap-6 text-sm text-gray-600">
-              <a href="#" className="hover:text-white transition-colors">Privacy</a>
-              <a href="#" className="hover:text-white transition-colors">Terms</a>
-              <a href="#" className="hover:text-white transition-colors">Cookies</a>
-            </div>
+        {/* Bottom */}
+        <div className="pt-8 border-t border-gray-800/50 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-gray-600 text-sm">
+            © {new Date().getFullYear()} KodeBase. All rights reserved.
+          </p>
+          <div className="flex items-center gap-6 text-sm text-gray-600">
+            <a href="#" className="hover:text-white transition-colors">Privacy</a>
+            <a href="#" className="hover:text-white transition-colors">Terms</a>
+            <a href="#" className="hover:text-white transition-colors">Cookies</a>
           </div>
         </div>
       </footer>
