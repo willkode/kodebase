@@ -27,7 +27,7 @@ export default function Admin() {
           {menuItems.map((item) => (
             <Link 
               key={item.name}
-              to={createPageUrl(item.page)}
+              to={item.href || createPageUrl(item.page)}
               className="bg-[#161b22] border border-gray-800 rounded-xl p-4 hover:border-red-500/50 transition-colors group"
             >
               <div className="flex items-center gap-3">
