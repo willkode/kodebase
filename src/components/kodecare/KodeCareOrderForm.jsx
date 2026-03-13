@@ -153,6 +153,34 @@ export default function KodeCareOrderForm({ availableHours, onOrderPlaced, loadi
 
   const availableDays = getNext14Days();
 
+  if (authLoading) {
+    return (
+      <section className="py-20" id="form">
+        <div className="container mx-auto px-6 flex items-center justify-center">
+          <Loader2 className="w-6 h-6 animate-spin text-red-500" />
+        </div>
+      </section>
+    );
+  }
+
+  if (!user) {
+    return (
+      <section className="py-20" id="form">
+        <div className="container mx-auto px-6">
+          <div className="max-w-2xl mx-auto">
+            <h2 className="text-3xl font-bold text-white text-center mb-3">Place a KodeCare Order</h2>
+            <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-8 text-center">
+              <p className="text-blue-300 text-sm mb-4">You must create an account to order KodeCare.</p>
+              <Button onClick={() => base44.auth.redirectToLogin()} className="bg-blue-600 hover:bg-blue-700 text-white">
+                Create Account & Sign In
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="py-20" id="form">
       <div className="container mx-auto px-6">
