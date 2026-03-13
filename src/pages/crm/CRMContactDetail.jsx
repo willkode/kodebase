@@ -136,48 +136,6 @@ export default function CRMContactDetail() {
 
           {/* Middle: Timeline */}
           <div className="lg:col-span-2 space-y-4">
-            {/* Leads */}
-            {leads.length > 0 && (
-              <div className="bg-[#111827] border border-gray-800 rounded-xl p-5">
-                <h3 className="text-gray-400 text-xs font-semibold uppercase tracking-wider mb-3">Leads</h3>
-                <div className="space-y-2">
-                  {leads.map(l => (
-                    <div key={l.id} className="flex items-center justify-between py-2 px-3 bg-white/5 rounded-lg">
-                      <div>
-                        <div className="text-white text-sm font-medium">{l.service_of_interest}</div>
-                        {l.next_action && <div className="text-gray-500 text-xs mt-0.5">Next: {l.next_action}</div>}
-                      </div>
-                      <div className="flex items-center gap-2">
-                        {l.estimated_value && <span className="text-green-400 text-xs font-medium">${l.estimated_value.toLocaleString()}</span>}
-                        <StatusBadge value={l.stage} />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Orders */}
-            {orders.length > 0 && (
-              <div className="bg-[#111827] border border-gray-800 rounded-xl p-5">
-                <h3 className="text-gray-400 text-xs font-semibold uppercase tracking-wider mb-3">Orders</h3>
-                <div className="space-y-2">
-                  {orders.map(o => (
-                    <div key={o.id} className="flex items-center justify-between py-2 px-3 bg-white/5 rounded-lg">
-                      <div>
-                        <div className="text-white text-sm font-medium">{o.service}</div>
-                        {o.promises_made && <div className="text-gray-500 text-xs mt-0.5">Promised: {o.promises_made}</div>}
-                      </div>
-                      <div className="flex items-center gap-2">
-                        {o.value && <span className="text-green-400 text-xs font-medium">${o.value.toLocaleString()}</span>}
-                        <StatusBadge value={o.status} />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
             {/* Unified Timeline */}
             <div className="bg-[#111827] border border-gray-800 rounded-xl p-5">
               <div className="flex items-center justify-between mb-3">
