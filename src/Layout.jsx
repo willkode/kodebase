@@ -150,6 +150,9 @@ export default function Layout({ children, currentPageName }) {
                     </button>
                     {openDropdown === link.name && (
                       <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-[#111827] border border-gray-700/80 rounded-xl shadow-2xl z-50 p-4 min-w-[420px]">
+                        {link.name === 'Tools' && (
+                          <div className="text-red-500 text-xs font-bold uppercase tracking-wider mb-3 px-3">All Tools are Free!</div>
+                        )}
                         <div className="grid grid-cols-2 gap-1">
                           {link.dropdown.map((item) => {
                             const Icon = item.icon;
