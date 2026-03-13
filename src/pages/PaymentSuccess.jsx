@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { createPageUrl } from '../utils';
 import { Button } from "@/components/ui/button";
-import { CheckCircle, ArrowRight } from "lucide-react";
+import { CheckCircle, ArrowRight, Home } from "lucide-react";
 
 export default function PaymentSuccess() {
   const [sessionId, setSessionId] = useState(null);
@@ -22,23 +21,24 @@ export default function PaymentSuccess() {
           
           <h1 className="text-3xl font-bold text-white mb-3">Payment Successful!</h1>
           <p className="text-gray-400 mb-8">
-            Thank you for your purchase. You now have access to all Pro features.
+            Thank you for your purchase! We've received your payment and will be in touch shortly with next steps.
           </p>
           
           {sessionId && (
-            <p className="text-xs text-gray-600 mb-6">Session ID: {sessionId}</p>
+            <p className="text-xs text-gray-600 mb-6">Reference: {sessionId.slice(0, 20)}...</p>
           )}
           
           <div className="space-y-3">
-            <Link to={createPageUrl('Home')}>
+            <Link to="/">
               <Button className="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white">
-                Go to Dashboard
-                <ArrowRight className="w-4 h-4 ml-2" />
+                <Home className="w-4 h-4 mr-2" />
+                Back to Home
               </Button>
             </Link>
-            <Link to={createPageUrl('Tools')}>
+            <Link to="/services">
               <Button variant="outline" className="w-full border-gray-700 text-gray-300 hover:bg-white/10">
-                Explore Pro Tools
+                View All Services
+                <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </Link>
           </div>
