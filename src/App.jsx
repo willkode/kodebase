@@ -38,6 +38,7 @@ import CRMOrders from '@/pages/crm/CRMOrders';
 import CRMInteractions from '@/pages/crm/CRMInteractions';
 import CRMPipeline from '@/pages/crm/CRMPipeline';
 import CRMActionQueue from '@/pages/crm/CRMActionQueue';
+import AdminAgentTest from '@/pages/AdminAgentTest';
 import { Navigate } from 'react-router-dom';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 
@@ -196,6 +197,7 @@ const AuthenticatedApp = () => {
       <Route path="/crm/interactions" element={<CRMInteractions />} />
       <Route path="/crm/pipeline" element={<CRMPipeline />} />
       <Route path="/crm/actions" element={<CRMActionQueue />} />
+      <Route path="/admin/agent-test" element={<AdminAgentTest />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
