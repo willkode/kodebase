@@ -22,29 +22,7 @@ const includes = [
   { icon: FileText, title: "Implementation Strategy", desc: "Step-by-step plan to deploy and maintain" },
 ];
 
-const formFields = [
-  { name: "full_name", placeholder: "Full Name", required: true },
-  { name: "email", type: "email", placeholder: "Email Address", required: true },
-  { name: "company_name", placeholder: "Company Name" },
-  { name: "app_name", placeholder: "App Name", required: true },
-  { name: "app_url", placeholder: "App URL", required: true },
-  { name: "app_stage", type: "select", placeholder: "App Stage", options: [
-    { value: "mvp", label: "MVP / Early" },
-    { value: "launched", label: "Launched" },
-    { value: "scaling", label: "Scaling" },
-    { value: "enterprise", label: "Enterprise" },
-  ]},
-  { name: "number_of_users", placeholder: "Approximate number of users" },
-  { name: "sensitive_entities", placeholder: "Sensitive entities (e.g. Users, Orders, Payments)" },
-  { name: "current_security_setup", type: "textarea", placeholder: "Describe your current security setup (if any)" },
-  { name: "main_goal", type: "textarea", placeholder: "What's your main goal for Sentinel Pro?", required: true },
-  { name: "timeline", type: "select", placeholder: "Timeline", options: [
-    { value: "asap", label: "ASAP" },
-    { value: "this-month", label: "This month" },
-    { value: "flexible", label: "Flexible" },
-  ]},
-  { name: "notes", type: "textarea", placeholder: "Anything else we should know?" },
-];
+
 
 export default function SentinelProPage() {
   return (
