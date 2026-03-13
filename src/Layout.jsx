@@ -373,7 +373,7 @@ export default function Layout({ children, currentPageName }) {
       {/* Footer */}
       <footer className="bg-[#080b12] border-t border-gray-800/50 pt-16 pb-8">
         <div className="container mx-auto px-6">
-          <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+          <div className="grid md:grid-cols-2 lg:grid-cols-6 gap-8 mb-12">
             {/* Brand */}
             <div className="lg:col-span-2">
               <Link to="/" className="flex items-center gap-2 mb-4">
