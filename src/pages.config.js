@@ -133,6 +133,7 @@ import ThankYouSentinelPro from './pages/ThankYouSentinelPro';
 import ThankYouSession from './pages/ThankYouSession';
 import CRMActionQueue from './pages/CRMActionQueue';
 import CRMCompanies from './pages/CRMCompanies';
+import CRMContactDetail from './pages/CRMContactDetail';
 import __Layout from './Layout.jsx';
 
 
@@ -223,6 +224,7 @@ export const PAGES = {
     "ThankYouSession": ThankYouSession,
     "CRMActionQueue": CRMActionQueue,
     "CRMCompanies": CRMCompanies,
+    "CRMContactDetail": CRMContactDetail,
 }
 
 export const pagesConfig = {
