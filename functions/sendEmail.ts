@@ -6,10 +6,13 @@ const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 Deno.serve(async (req) => {
     try {
         const base44 = createClientFromRequest(req);
-        const user = await base44.auth.me();
-
-        if (!user) {
-            return Response.json({ error: 'Unauthorized' }, { status: 401 });
+        
+        // Try to get authenticated user, but don't fail if not logged in
+        let user = null;
+        try {
+            user = await base44.auth.me();
+        } catch (e) {
+            // User not authenticated - will check via service role for Admin-only emails
         }
 
         const { to, subject, html, body, from } = await req.json();
@@ -18,12 +21,17 @@ Deno.serve(async (req) => {
             return Response.json({ error: 'to, subject, and html (or body) are required' }, { status: 400 });
         }
 
-        // Allow sending to admin, user's own email, or verified domains
+        // Allow sending to admin, user's own email (if authenticated), or verified domains
         const allowedEmails = ['will@kodeagency.us'];
         const allowedDomains = ['kodebase.us', 'kodeagency.us'];
         const recipientDomain = to.split('@')[1];
         
-        if (to !== user.email && !allowedEmails.includes(to) && !allowedDomains.includes(recipientDomain)) {
+        // Check if recipient is allowed
+        const isAllowed = allowedEmails.includes(to) || 
+                         allowedDomains.includes(recipientDomain) ||
+                         (user && to === user.email);
+        
+        if (!isAllowed) {
             return Response.json({ error: 'Recipient not allowed' }, { status: 403 });
         }
 
