@@ -270,14 +270,10 @@ export default function KodeSessionsOrderForm() {
                            }
                          `}
                        >
-                         {plan.id === "kodecare"
-                         ) : plan.id === "kodecare" ? (
-                           "Apply for KodeCare"
-                         ) : plan.id === "1-hour" ? (
-                           "Book 1 Hour"
-                         ) : (
-                           "Book 2 Hours"
-                         )}
+                         {plan.id === "kodecare" 
+                           ? "Apply for KodeCare"
+                           : "Add to Cart"
+                         }
                        </Button>
                      </div>
                    );
