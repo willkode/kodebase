@@ -13,13 +13,35 @@ import { redirectToStripeCheckout } from "@/components/services/useStripeCheckou
 export default function SentinelProOrderForm() {
   const [formData, setFormData] = useState({});
   const [submitting, setSubmitting] = useState(false);
+  const [user, setUser] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
   const navigate = useNavigate();
 
   const set = (key, val) => setFormData(prev => ({ ...prev, [key]: val }));
   const commonClass = "bg-[#0d1117] border-gray-700 text-white placeholder:text-gray-500";
 
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const currentUser = await base44.auth.me();
+        setUser(currentUser);
+      } catch (err) {
+        setUser(null);
+      } finally {
+        setAuthLoading(false);
+      }
+    };
+    checkAuth();
+  }, []);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    
+    if (!user) {
+      base44.auth.redirectToLogin();
+      return;
+    }
+
     setSubmitting(true);
 
     try {
