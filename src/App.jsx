@@ -39,6 +39,7 @@ import CRMInteractions from '@/pages/crm/CRMInteractions';
 import CRMPipeline from '@/pages/crm/CRMPipeline';
 import CRMActionQueue from '@/pages/crm/CRMActionQueue';
 import { Navigate } from 'react-router-dom';
+import GoogleAnalytics from '@/components/GoogleAnalytics';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -207,6 +208,7 @@ function App() {
     <AuthProvider>
       <QueryClientProvider client={queryClientInstance}>
         <Router>
+          <GoogleAnalytics />
           <NavigationTracker />
           <AuthenticatedApp />
         </Router>
