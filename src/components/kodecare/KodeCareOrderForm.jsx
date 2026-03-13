@@ -103,17 +103,29 @@ export default function KodeCareOrderForm({ availableHours, onOrderPlaced, loadi
   const handleSubmit = async () => {
     if (!canGoNext()) return;
     
-    if (!user) {
-      localStorage.setItem('pendingKodeCare', JSON.stringify(formData));
-      base44.auth.redirectToLogin(window.location.pathname);
-      return;
-    }
-    
     setSubmitting(true);
-
     const priceMap = { "kodecare-10": 500, "kodecare-20": 1000, "kodecare-40": 2000 };
 
     try {
+      // Add to cart with complete order details
+      addToCart({
+        serviceType: 'kodecare',
+        service_name: `KodeCare — ${selectedPlan?.name} (${selectedHours} hrs/mo)`,
+        amount_cents: priceMap[formData.plan] * 100,
+        description: `${selectedHours} hours per month`,
+        details: {
+          plan: formData.plan,
+          hours: selectedHours,
+          monthlyNeeds: formData.monthly_needs,
+          helpType: formData.help_type,
+        },
+        formData: formData,
+      });
+
+      navigate('/cart');
+      setSubmitting(false);
+      return;
+
       await base44.entities.KodeCareOrder.create({
         full_name: formData.full_name,
         email: formData.email,
