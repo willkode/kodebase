@@ -82,6 +82,16 @@ export default function Layout({ children, currentPageName }) {
     }
   }, [location?.pathname]);
 
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [mobileMenuOpen]);
+
   // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -289,7 +299,7 @@ export default function Layout({ children, currentPageName }) {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-[#0a0e17] border-t border-gray-800/50">
+          <div className="lg:hidden bg-[#0a0e17] border-t border-gray-800/50 max-h-[calc(100vh-5rem)] overflow-y-auto">
             <div className="container mx-auto px-6 py-4 space-y-3">
               {navLinks.map((link) => (
                 link.dropdown ? (
