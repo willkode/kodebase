@@ -100,6 +100,13 @@ export default function KodeCareOrderForm({ availableHours, onOrderPlaced, loadi
 
   const handleSubmit = async () => {
     if (!canGoNext()) return;
+    
+    if (!user) {
+      localStorage.setItem('pendingKodeCare', JSON.stringify(formData));
+      base44.auth.redirectToLogin(window.location.pathname);
+      return;
+    }
+    
     setSubmitting(true);
 
     const priceMap = { "kodecare-10": 500, "kodecare-20": 1000, "kodecare-40": 2000 };
