@@ -289,12 +289,12 @@ export default function KodeSessionsOrderForm() {
             // Step 1: Details form (after payment redirect)
             <>
               <h2 className="text-3xl font-bold text-white text-center mb-2">Session Details & Schedule</h2>
-              <p className="text-gray-400 text-center text-sm mb-8">Thanks for your payment! Fill in your details and pick a time.</p>
+              <p className="text-gray-400 text-center text-sm mb-8">Thanks for your payment! Confirm your details and pick a time.</p>
 
               <form onSubmit={handleSubmitDetails} className="space-y-4 bg-[#161b22] border border-gray-800 rounded-xl p-8">
                 <div className="grid grid-cols-2 gap-4">
-                  <Input placeholder="Full Name *" className={inputClass} value={formData.full_name || ""} onChange={(e) => set("full_name", e.target.value)} required />
-                  <Input type="email" placeholder="Email Address *" className={inputClass} value={formData.email || ""} onChange={(e) => set("email", e.target.value)} required />
+                  <Input placeholder="Full Name *" className={inputClass} value={formData.full_name || user?.full_name || ""} onChange={(e) => set("full_name", e.target.value)} required />
+                  <Input type="email" placeholder="Email Address *" className={inputClass} value={formData.email || user?.email || ""} onChange={(e) => set("email", e.target.value)} required />
                 </div>
 
                 <Input placeholder="Project Name" className={inputClass} value={formData.project_name || ""} onChange={(e) => set("project_name", e.target.value)} />
