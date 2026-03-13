@@ -11,6 +11,7 @@ const menuItems = [
   { name: 'Events', icon: Calendar, page: 'AdminEvents' },
   { name: 'SEO Settings', icon: Search, page: 'AdminSEO' },
   { name: 'Marketing Hub', icon: Megaphone, page: 'AdminMarketing' },
+  { name: 'CRM', icon: BarChart3, href: '/crm' },
 ];
 
 export default function Admin() {
