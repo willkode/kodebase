@@ -20,9 +20,9 @@ const QUICK_LINES = [
 
 export default function GlitchPreloader({ onComplete, quick = false }) {
   const LINES = quick ? QUICK_LINES : FULL_LINES;
-  const TOTAL_DURATION = quick ? 1000 : 4200;
-  const FADE_DURATION = quick ? 300 : 500;
-  const PROGRESS_START = quick ? 600 : 2800;
+  const TOTAL_DURATION = quick ? 500 : 2100;
+  const FADE_DURATION = quick ? 150 : 250;
+  const PROGRESS_START = quick ? 300 : 1400;
   const PROGRESS_END = TOTAL_DURATION;
   const [visibleLines, setVisibleLines] = useState([]);
   const [typedText, setTypedText] = useState("");
