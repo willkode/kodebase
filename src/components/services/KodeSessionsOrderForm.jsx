@@ -184,7 +184,8 @@ export default function KodeSessionsOrderForm() {
         form_data: formData,
       }).catch(e => console.warn('CRM intake failed (non-blocking):', e));
 
-      navigate("/services/thank-you/session");
+      // Redirect to booking details page instead
+      navigate(`/services/kode-sessions#form`);
     } catch (err) {
       console.error('Booking error:', err);
       alert('Error confirming booking. Please try again.');
