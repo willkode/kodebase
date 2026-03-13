@@ -109,18 +109,43 @@ export default function Cart() {
       <SEO pageName="Cart" title="Shopping Cart" />
       <div className="min-h-screen bg-[#0a0e17] text-white pt-24">
         <div className="container mx-auto px-6 max-w-2xl">
+          {/* Step Indicator */}
+          <div className="flex items-center justify-center gap-2 mb-12">
+            {['cart', 'intake', 'payment'].map((step, i) => (
+              <div key={step} className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${
+                  checkoutStep === step ? 'bg-red-600 text-white' : 
+                  ['cart', 'intake', 'payment'].indexOf(checkoutStep) > i ? 'bg-green-600 text-white' : 
+                  'bg-gray-700 text-gray-400'
+                }`}>
+                  {i + 1}
+                </div>
+                <span className="text-sm capitalize text-gray-400">{step}</span>
+                {i < 2 && <div className={`w-8 h-0.5 ${['cart', 'intake', 'payment'].indexOf(checkoutStep) > i ? 'bg-green-600' : 'bg-gray-700'}`} />}
+              </div>
+            ))}
+          </div>
+
           {/* Header */}
           <div className="mb-8">
             <button
-              onClick={() => navigate('/')}
+              onClick={() => {
+                if (checkoutStep !== 'cart') {
+                  setCheckoutStep('cart');
+                } else {
+                  navigate('/');
+                }
+              }}
               className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-4"
             >
               <ArrowLeft className="w-4 h-4" />
-              Continue Shopping
+              {checkoutStep === 'cart' ? 'Continue Shopping' : 'Back to Cart'}
             </button>
             <h1 className="text-4xl font-bold flex items-center gap-3">
               <ShoppingCart className="w-8 h-8 text-red-500" />
-              Shopping Cart
+              {checkoutStep === 'cart' && 'Shopping Cart'}
+              {checkoutStep === 'intake' && 'Your Details'}
+              {checkoutStep === 'payment' && 'Payment'}
             </h1>
           </div>
 
