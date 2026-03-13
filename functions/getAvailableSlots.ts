@@ -37,7 +37,7 @@ Deno.serve(async (req) => {
         end: new Date(e.end.dateTime || e.end.date)
       }));
 
-    // Generate available slots (9am-6pm, 1-hour increments)
+    // Generate available slots (9am-3pm CST, Monday-Friday, 1-hour increments)
     const available = [];
     const current = new Date(startDate);
     const end = new Date(endDate);
@@ -46,9 +46,9 @@ Deno.serve(async (req) => {
       const slotStart = new Date(current);
       const slotEnd = new Date(slotStart.getTime() + sessionMinutes * 60000);
 
-      // Skip weekends and before 9am or after 6pm
-      if (slotStart.getUTCDay() !== 0 && slotStart.getUTCDay() !== 6 && 
-          slotStart.getUTCHours() >= 9 && slotStart.getUTCHours() < 18) {
+      // Monday-Friday (1-5), 9am-3pm CST (15:00-21:00 UTC)
+      if (slotStart.getUTCDay() >= 1 && slotStart.getUTCDay() <= 5 && 
+          slotStart.getUTCHours() >= 15 && slotStart.getUTCHours() < 21) {
         
         // Check for conflicts
         const hasConflict = busySlots.some(busy => 
