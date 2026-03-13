@@ -3,7 +3,7 @@ import React, { useEffect, useState, useRef, useMemo } from "react";
 const LOGO_URL =
   "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/b0f82202f_kode-base-logo-white.png";
 
-const LINES = [
+const FULL_LINES = [
   { text: "$ ssh kodebase@launch.kodebase.us", delay: 0, typing: true },
   { text: "Connecting to kodebase.us port 443...", delay: 800, typing: false },
   { text: "Connection established.", delay: 1400, typing: false },
@@ -12,12 +12,18 @@ const LINES = [
   { text: "Loading KodeBase environment...", delay: 2800, typing: false },
 ];
 
-const TOTAL_DURATION = 4200;
-const FADE_DURATION = 500;
-const PROGRESS_START = 2800;
-const PROGRESS_END = TOTAL_DURATION;
+const QUICK_LINES = [
+  { text: "$ kodebase --resume", delay: 0, typing: true },
+  { text: "Session restored.", delay: 400, typing: false, color: "text-emerald-400" },
+  { text: "Loading...", delay: 600, typing: false },
+];
 
-export default function GlitchPreloader({ onComplete }) {
+export default function GlitchPreloader({ onComplete, quick = false }) {
+  const LINES = quick ? QUICK_LINES : FULL_LINES;
+  const TOTAL_DURATION = quick ? 1000 : 4200;
+  const FADE_DURATION = quick ? 300 : 500;
+  const PROGRESS_START = quick ? 600 : 2800;
+  const PROGRESS_END = TOTAL_DURATION;
   const [visibleLines, setVisibleLines] = useState([]);
   const [typedText, setTypedText] = useState("");
   const [progress, setProgress] = useState(0);
