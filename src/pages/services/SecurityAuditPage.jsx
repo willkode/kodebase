@@ -104,7 +104,7 @@ export default function SecurityAuditPage() {
         title="Request a Security Audit"
         serviceType="Security Audit"
         fields={formFields}
-        thankYouPath="/services/thank-you/audit"
+        bookingPath="/services/security-audit#form"
         accentClass="bg-emerald-600 hover:bg-emerald-700"
         stripeConfig={(formData) => {
           const prices = { "audit": 5000, "audit-fix": 12500 };
