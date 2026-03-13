@@ -6,6 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 import { base44 } from "@/api/base44Client";
+import { sendResendEmail } from "@/components/sendResendEmail";
 import { Loader2 } from "lucide-react";
 
 const TIME_SLOTS = [
@@ -29,7 +30,7 @@ export default function ThankYouSentinelPro() {
     e.preventDefault();
     setSubmitting(true);
 
-    await base44.integrations.Core.SendEmail({
+    await sendResendEmail({
       to: "will@kodeagency.us",
       subject: "[Sentinel Pro] Onboarding Call Scheduled",
       body: `A Sentinel Pro customer has scheduled their onboarding call.\n\nDate: ${date}\nTime: ${time}`
