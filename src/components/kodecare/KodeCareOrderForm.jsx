@@ -10,6 +10,7 @@ import { sendResendEmail } from "@/components/sendResendEmail";
 import { redirectToStripeCheckout } from "@/components/services/useStripeCheckout";
 import { motion, AnimatePresence } from "framer-motion";
 import KodeCareAvailability from "./KodeCareAvailability";
+import { useCart } from "@/components/useCart";
 
 const plans = [
   { id: "kodecare-10", name: "KodeCare 10", hours: 10, price: "$500", rate: "$50/hr", desc: "Maintenance, fixes, and small improvements" },
