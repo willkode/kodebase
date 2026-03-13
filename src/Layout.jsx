@@ -400,6 +400,7 @@ export default function Layout({ children, currentPageName }) {
                 <li><Link to="/services/kode-sessions" className="text-gray-400 hover:text-white transition-colors text-sm">Kode Sessions</Link></li>
                 <li><Link to="/services/er-service" className="text-gray-400 hover:text-white transition-colors text-sm">ER Service</Link></li>
                 <li><Link to="/services/security-audit" className="text-gray-400 hover:text-white transition-colors text-sm">Security Audit</Link></li>
+                <li><Link to="/services/sentinel-pro" className="text-gray-400 hover:text-white transition-colors text-sm">Sentinel Pro</Link></li>
                 <li><Link to="/services/kodecare" className="text-gray-400 hover:text-white transition-colors text-sm">KodeCare</Link></li>
                 <li><Link to="/services/hire-me" className="text-gray-400 hover:text-white transition-colors text-sm">Hire Me</Link></li>
               </ul>
