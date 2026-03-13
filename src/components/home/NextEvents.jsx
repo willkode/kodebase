@@ -40,7 +40,7 @@ export default function NextEvents() {
   };
 
   return (
-    <section className="bg-[#0f1923] py-16 lg:py-24">
+    <section className="bg-[#0f1923] py-8 lg:py-12">
       <div className="container mx-auto px-6">
         {/* Header */}
         <div className="flex items-center justify-between mb-10">
