@@ -189,13 +189,7 @@ export default function KodeCarePage() {
 
       <ServiceFAQ items={faqItems} />
 
-      <ServiceForm
-        title="Request KodeCare Details"
-        serviceType="KodeCare"
-        fields={formFields}
-        thankYouPath="/services/thank-you/inquiry"
-        accentClass="bg-red-600 hover:bg-red-700"
-      />
+      <KodeCareOrderForm availableHours={availableHours} onOrderPlaced={handleOrderPlaced} />
 
       {/* Book a Call section */}
       <section className="py-16 bg-[#0d1117]" id="call-section">
