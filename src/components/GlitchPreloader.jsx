@@ -5,17 +5,17 @@ const LOGO_URL =
 
 const FULL_LINES = [
   { text: "$ ssh kodebase@launch.kodebase.us", delay: 0, typing: true },
-  { text: "Connecting to kodebase.us port 443...", delay: 800, typing: false },
-  { text: "Connection established.", delay: 1400, typing: false },
-  { text: "Authenticating with public key \"willkode@kodebase\"...", delay: 1800, typing: false },
-  { text: "Authenticated.", delay: 2400, typing: false, color: "text-emerald-400" },
-  { text: "Loading KodeBase environment...", delay: 2800, typing: false },
+  { text: "Connecting to kodebase.us port 443...", delay: 400, typing: false },
+  { text: "Connection established.", delay: 700, typing: false },
+  { text: "Authenticating with public key \"willkode@kodebase\"...", delay: 900, typing: false },
+  { text: "Authenticated.", delay: 1200, typing: false, color: "text-emerald-400" },
+  { text: "Loading KodeBase environment...", delay: 1400, typing: false },
 ];
 
 const QUICK_LINES = [
   { text: "$ kodebase --resume", delay: 0, typing: true },
-  { text: "Session restored.", delay: 400, typing: false, color: "text-emerald-400" },
-  { text: "Loading...", delay: 600, typing: false },
+  { text: "Session restored.", delay: 200, typing: false, color: "text-emerald-400" },
+  { text: "Loading...", delay: 300, typing: false },
 ];
 
 export default function GlitchPreloader({ onComplete, quick = false }) {
