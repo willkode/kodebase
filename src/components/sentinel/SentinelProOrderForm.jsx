@@ -8,6 +8,7 @@ import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
 import { trackEvent } from "@/components/GoogleAnalytics";
 import { sendResendEmail } from "@/components/sendResendEmail";
+import { redirectToStripeCheckout } from "@/components/services/useStripeCheckout";
 
 export default function SentinelProOrderForm() {
   const [formData, setFormData] = useState({});
@@ -72,7 +73,15 @@ export default function SentinelProOrderForm() {
       currency: 'USD',
     });
 
-    navigate("/services/thank-you/sentinel-pro");
+    // Redirect to Stripe checkout
+    await redirectToStripeCheckout({
+      service_name: "Sentinel Pro — Custom Setup + Security Hardening",
+      amount_cents: 25000,
+      customer_email: formData.email,
+      customer_name: formData.full_name,
+      metadata: { service_type: "Sentinel Pro", app_name: formData.app_name, app_url: formData.app_url },
+    });
+    // Stripe handles redirect, no need to navigate
     setSubmitting(false);
   };
 
