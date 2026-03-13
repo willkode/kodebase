@@ -35,6 +35,19 @@ export default function KodeSessionsOrderForm() {
       try {
         const currentUser = await base44.auth.me();
         setUser(currentUser);
+        
+        // Resume pending checkout after login
+        if (currentUser) {
+          const pending = localStorage.getItem('pendingKodeSession');
+          if (pending) {
+            const data = JSON.parse(pending);
+            setSelectedPlan(data.plan);
+            setFormData(data.formData);
+            localStorage.removeItem('pendingKodeSession');
+            // Auto-submit after a brief delay
+            setTimeout(() => handleSelectPlan(data.plan), 100);
+          }
+        }
       } catch (err) {
         setUser(null);
       } finally {
