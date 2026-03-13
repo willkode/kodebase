@@ -385,22 +385,23 @@ export default function Layout({ children, currentPageName }) {
 
             {/* Links */}
             <div>
-              <h4 className="font-bold text-white mb-4">Quick Links</h4>
+              <h4 className="font-bold text-white mb-4">Learn</h4>
               <ul className="space-y-2">
-                <li><a href="#" className="text-gray-500 hover:text-white transition-colors text-sm">Home</a></li>
-                <li><a href="#" className="text-gray-500 hover:text-white transition-colors text-sm">Videos</a></li>
-                <li><a href="#" className="text-gray-500 hover:text-white transition-colors text-sm">Guides</a></li>
-                <li><a href="#" className="text-gray-500 hover:text-white transition-colors text-sm">Community</a></li>
+                <li><Link to="/Resources" className="text-gray-400 hover:text-white transition-colors text-sm">Blog</Link></li>
+                <li><Link to="/Videos" className="text-gray-400 hover:text-white transition-colors text-sm">Videos</Link></li>
+                <li><Link to="/Community" className="text-gray-400 hover:text-white transition-colors text-sm">Community</Link></li>
+                <li><Link to="/About" className="text-gray-400 hover:text-white transition-colors text-sm">About</Link></li>
               </ul>
             </div>
 
             <div>
-              <h4 className="font-bold text-white mb-4">Support</h4>
+              <h4 className="font-bold text-white mb-4">Services</h4>
               <ul className="space-y-2">
-                <li><a href="#" className="text-gray-500 hover:text-white transition-colors text-sm">Help Center</a></li>
-                <li><a href="#" className="text-gray-500 hover:text-white transition-colors text-sm">Contact Us</a></li>
-                <li><a href="#" className="text-gray-500 hover:text-white transition-colors text-sm">Privacy Policy</a></li>
-                <li><a href="#" className="text-gray-500 hover:text-white transition-colors text-sm">Terms of Service</a></li>
+                <li><Link to="/services/kode-sessions" className="text-gray-400 hover:text-white transition-colors text-sm">Kode Sessions</Link></li>
+                <li><Link to="/services/er-service" className="text-gray-400 hover:text-white transition-colors text-sm">ER Service</Link></li>
+                <li><Link to="/services/security-audit" className="text-gray-400 hover:text-white transition-colors text-sm">Security Audit</Link></li>
+                <li><Link to="/services/kodecare" className="text-gray-400 hover:text-white transition-colors text-sm">KodeCare</Link></li>
+                <li><Link to="/services/hire-me" className="text-gray-400 hover:text-white transition-colors text-sm">Hire Me</Link></li>
               </ul>
             </div>
 
@@ -411,9 +412,9 @@ export default function Layout({ children, currentPageName }) {
                 <input 
                   type="email" 
                   placeholder="Your email"
-                  className="flex-1 bg-[#1a2332] border border-gray-700 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-purple-500"
+                  className="flex-1 bg-[#1a2332] border border-gray-700 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-red-500"
                 />
-                <Button className="bg-purple-600 hover:bg-purple-700 px-4 rounded-lg">
+                <Button className="bg-red-600 hover:bg-red-700 px-4 rounded-lg">
                   <ChevronDown className="w-4 h-4 rotate-[-90deg]" />
                 </Button>
               </div>
