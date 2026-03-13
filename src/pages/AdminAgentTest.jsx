@@ -101,40 +101,109 @@ export default function AdminAgentTest() {
 
   return (
     <div className="p-6">
-      <div className="max-w-2xl mx-auto">
-        <h1 className="text-3xl font-bold text-white mb-8">SuperAgent API Test</h1>
+      <div className="max-w-4xl mx-auto">
+        <h1 className="text-3xl font-bold text-gray-900 mb-8">SuperAgent API Test</h1>
 
-        <Card className="bg-[#1a2332] border-gray-700 p-6 mb-6">
-          <h2 className="text-lg font-semibold text-white mb-4">Test Configuration</h2>
-          <div className="space-y-3 text-sm text-gray-400 mb-6">
-            <p><span className="text-gray-300 font-mono">POST</span> https://app.base44.com/api/apps/.../agents/conversations</p>
-            <p><span className="text-gray-300 font-mono">agent_name:</span> default</p>
-            <p><span className="text-gray-300 font-mono">metadata:</span> {'{}'}</p>
+        {/* Conversation Management */}
+        <Card className="bg-white border-gray-200 p-6 mb-6">
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">Conversation Management</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <Button
+              onClick={testCreateConversation}
+              disabled={loading}
+              variant="outline"
+              className="w-full"
+            >
+              {loading ? <Loader className="w-4 h-4 mr-2 animate-spin" /> : null}
+              Create Conversation
+            </Button>
+            <Button
+              onClick={testListConversations}
+              disabled={loading}
+              variant="outline"
+              className="w-full"
+            >
+              {loading ? <Loader className="w-4 h-4 mr-2 animate-spin" /> : null}
+              List Conversations
+            </Button>
           </div>
-          
+        </Card>
+
+        {/* Conversation ID Input */}
+        <Card className="bg-white border-gray-200 p-6 mb-6">
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">Specific Conversation Operations</h2>
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Conversation ID</label>
+              <input
+                type="text"
+                value={conversationId}
+                onChange={(e) => setConversationId(e.target.value)}
+                placeholder="Paste conversation ID here"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <Button
+                onClick={testGetConversation}
+                disabled={loading || !conversationId}
+                variant="outline"
+                className="w-full"
+              >
+                {loading ? <Loader className="w-4 h-4 mr-2 animate-spin" /> : null}
+                Get Conversation
+              </Button>
+            </div>
+          </div>
+        </Card>
+
+        {/* Message Operations */}
+        <Card className="bg-white border-gray-200 p-6 mb-6">
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">Message Operations</h2>
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Message Text</label>
+              <textarea
+                value={messageText}
+                onChange={(e) => setMessageText(e.target.value)}
+                placeholder="Enter your message here"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                rows="3"
+              />
+            </div>
+            <Button
+              onClick={testAddMessage}
+              disabled={loading || !conversationId || !messageText}
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+            >
+              {loading ? <Loader className="w-4 h-4 mr-2 animate-spin" /> : null}
+              Add Message
+            </Button>
+          </div>
+        </Card>
+
+        {/* Memory Operations */}
+        <Card className="bg-white border-gray-200 p-6 mb-6">
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">Memory Operations</h2>
           <Button
-            onClick={testAPI}
+            onClick={testGetMemory}
             disabled={loading}
-            className="bg-red-600 hover:bg-red-700 text-white w-full"
+            variant="outline"
+            className="w-full"
           >
-            {loading ? (
-              <>
-                <Loader className="w-4 h-4 mr-2 animate-spin" />
-                Testing...
-              </>
-            ) : (
-              'Test API Call'
-            )}
+            {loading ? <Loader className="w-4 h-4 mr-2 animate-spin" /> : null}
+            Get Memory
           </Button>
         </Card>
 
+        {/* Response Display */}
         {error && (
-          <Card className="bg-[#1a2332] border-red-500/30 p-6 mb-6">
+          <Card className="bg-red-50 border-red-200 p-6 mb-6">
             <div className="flex items-start gap-3">
-              <AlertCircle className="w-5 h-5 text-red-400 mt-0.5 shrink-0" />
+              <AlertCircle className="w-5 h-5 text-red-600 mt-0.5 shrink-0" />
               <div className="flex-1">
-                <h3 className="text-lg font-semibold text-red-400 mb-2">Error</h3>
-                <pre className="bg-[#0a0e17] rounded p-3 overflow-auto text-xs text-gray-300">
+                <h3 className="text-lg font-semibold text-red-900 mb-2">Error</h3>
+                <pre className="bg-white rounded p-3 overflow-auto text-xs text-gray-700 border border-red-200">
                   {JSON.stringify(error, null, 2)}
                 </pre>
               </div>
@@ -143,12 +212,12 @@ export default function AdminAgentTest() {
         )}
 
         {response && (
-          <Card className="bg-[#1a2332] border-green-500/30 p-6">
+          <Card className="bg-green-50 border-green-200 p-6">
             <div className="flex items-start gap-3">
-              <CheckCircle className="w-5 h-5 text-green-400 mt-0.5 shrink-0" />
+              <CheckCircle className="w-5 h-5 text-green-600 mt-0.5 shrink-0" />
               <div className="flex-1">
-                <h3 className="text-lg font-semibold text-green-400 mb-2">Success</h3>
-                <pre className="bg-[#0a0e17] rounded p-3 overflow-auto text-xs text-gray-300">
+                <h3 className="text-lg font-semibold text-green-900 mb-2">Success</h3>
+                <pre className="bg-white rounded p-3 overflow-auto text-xs text-gray-700 border border-green-200 max-h-96">
                   {JSON.stringify(response, null, 2)}
                 </pre>
               </div>
