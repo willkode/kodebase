@@ -271,6 +271,106 @@ export default function Cart() {
                 </div>
               </div>
             </div>
+          ))}
+
+          {/* Intake Form Step */}
+          {checkoutStep === 'intake' && (
+            <div className="bg-[#111827] border border-gray-800 rounded-xl p-8 max-w-xl mx-auto">
+              <h2 className="text-2xl font-bold text-white mb-6">Your Information</h2>
+              <div className="space-y-4 mb-8">
+                <Input
+                  placeholder="Full Name *"
+                  className="bg-[#0d1117] border-gray-700 text-white placeholder:text-gray-500"
+                  value={intakeData.full_name || ''}
+                  onChange={(e) => setIntakeData(prev => ({ ...prev, full_name: e.target.value }))}
+                  required
+                />
+                <Input
+                  type="email"
+                  placeholder="Email *"
+                  className="bg-[#0d1117] border-gray-700 text-white placeholder:text-gray-500"
+                  value={intakeData.email || ''}
+                  onChange={(e) => setIntakeData(prev => ({ ...prev, email: e.target.value }))}
+                  required
+                />
+                <Input
+                  placeholder="Company (optional)"
+                  className="bg-[#0d1117] border-gray-700 text-white placeholder:text-gray-500"
+                  value={intakeData.company || ''}
+                  onChange={(e) => setIntakeData(prev => ({ ...prev, company: e.target.value }))}
+                />
+                <textarea
+                  placeholder="Additional notes (optional)"
+                  className="w-full bg-[#0d1117] border border-gray-700 text-white placeholder:text-gray-500 rounded-lg p-3 min-h-[100px] focus:outline-none focus:border-red-500"
+                  value={intakeData.notes || ''}
+                  onChange={(e) => setIntakeData(prev => ({ ...prev, notes: e.target.value }))}
+                />
+              </div>
+
+              <div className="flex gap-3">
+                <Button
+                  onClick={() => setCheckoutStep('cart')}
+                  variant="outline"
+                  className="flex-1 border-gray-700 text-white hover:bg-gray-800"
+                >
+                  Back
+                </Button>
+                <Button
+                  onClick={handleIntakeSubmit}
+                  className="flex-1 bg-red-600 hover:bg-red-700 text-white py-6 font-semibold"
+                >
+                  Continue to Payment
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Payment Step */}
+          {checkoutStep === 'payment' && (
+            <div className="bg-[#111827] border border-gray-800 rounded-xl p-8 max-w-xl mx-auto">
+              <h2 className="text-2xl font-bold text-white mb-6">Payment Summary</h2>
+              
+              <div className="bg-[#0d1117] rounded-lg p-4 mb-6 space-y-3">
+                {items.map(item => (
+                  <div key={item.id} className="flex justify-between text-gray-300">
+                    <span>{item.service_name || item.serviceType}</span>
+                    <span className="font-semibold">${((item.amount_cents || 0) / 100).toFixed(2)}</span>
+                  </div>
+                ))}
+                <div className="border-t border-gray-700 pt-3 flex justify-between text-white font-bold">
+                  <span>Total</span>
+                  <span>${(total / 100).toFixed(2)}</span>
+                </div>
+              </div>
+
+              <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4 mb-6">
+                <p className="text-blue-300 text-sm">You'll be redirected to Stripe to complete your payment securely.</p>
+              </div>
+
+              <div className="flex gap-3">
+                <Button
+                  onClick={() => setCheckoutStep('intake')}
+                  variant="outline"
+                  className="flex-1 border-gray-700 text-white hover:bg-gray-800"
+                >
+                  Back
+                </Button>
+                <Button
+                  onClick={handlePayment}
+                  disabled={checkoutLoading}
+                  className="flex-1 bg-red-600 hover:bg-red-700 text-white py-6 font-semibold"
+                >
+                  {checkoutLoading ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Processing...
+                    </>
+                  ) : (
+                    'Pay Now'
+                  )}
+                </Button>
+              </div>
+            </div>
           )}
         </div>
       </div>
