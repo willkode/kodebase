@@ -28,7 +28,10 @@ export function useCart() {
       ...item,
       addedAt: new Date().toISOString(),
     };
-    setItems(prev => [...prev, newItem]);
+    const updatedItems = [...items, newItem];
+    setItems(updatedItems);
+    // Write to localStorage immediately to ensure persistence before navigation
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(updatedItems));
   };
 
   const removeFromCart = (itemId) => {
