@@ -149,7 +149,8 @@ export default function Cart() {
             </h1>
           </div>
 
-          {items.length === 0 ? (
+          {checkoutStep === 'cart' && (
+            items.length === 0 ? (
             // Empty cart
             <div className="bg-[#111827] border border-gray-800 rounded-xl p-12 text-center">
               <ShoppingCart className="w-16 h-16 text-gray-600 mx-auto mb-4" />
