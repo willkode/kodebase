@@ -143,27 +143,27 @@ export default function AdminAgentTest() {
     }
   };
 
-  const testCreateConversation = () => callAPI('POST', `/${AGENT_ID}/conversations`, { metadata: {} });
-  const testListConversations = () => callAPI('GET', `/${AGENT_ID}/conversations`);
+  const testCreateConversation = () => callAPI('POST', `/${agentId}/conversations`, { metadata: {} });
+  const testListConversations = () => callAPI('GET', `/${agentId}/conversations`);
   const testGetConversation = () => {
     if (!conversationId) {
       setError({ message: 'Please enter a conversation ID' });
       return;
     }
-    callAPI('GET', `/${AGENT_ID}/conversations/${conversationId}`);
+    callAPI('GET', `/${agentId}/conversations/${conversationId}`);
   };
   const testAddMessage = () => {
     if (!conversationId || !messageText) {
       setError({ message: 'Please enter conversation ID and message text' });
       return;
     }
-    callAPI('POST', `/${AGENT_ID}/conversations/${conversationId}/messages`, {
+    callAPI('POST', `/${agentId}/conversations/${conversationId}/messages`, {
       role: 'user',
       content: messageText,
       file_urls: []
     });
   };
-  const testGetMemory = () => callAPI('GET', `/${AGENT_ID}/memory`);
+  const testGetMemory = () => callAPI('GET', `/${agentId}/memory`);
 
   return (
     <div className="p-6">
