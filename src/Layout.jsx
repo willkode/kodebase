@@ -207,7 +207,7 @@ export default function Layout({ children, currentPageName }) {
                 ) : (
                   <Link
                     key={link.name}
-                    to={createPageUrl(link.page)}
+                    to={link.href || createPageUrl(link.page)}
                     className={`${link.highlight ? 'text-red-500 hover:text-red-400' : 'text-gray-300 hover:text-white'} transition-colors text-sm font-medium relative group`}
                   >
                     {link.name}
