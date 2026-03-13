@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronRight, MapPin, Clock, Users, ExternalLink, Video, Bell, X } from "lucide-react";
+import { MapPin, Clock, Users, ExternalLink, Video, Bell, X, Loader2, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
