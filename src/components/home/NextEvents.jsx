@@ -204,8 +204,17 @@ export default function NextEvents() {
                     placeholder="your@email.com"
                     className="w-full bg-[#0f1923] border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-500 mb-4"
                   />
-                  <Button type="submit" className="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-lg font-medium">
-                    Get Reminder
+                  {error && <p className="text-red-400 text-sm mb-3">{error}</p>}
+                  <Button 
+                    type="submit" 
+                    disabled={submitting}
+                    className="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-lg font-medium disabled:opacity-50"
+                  >
+                    {submitting ? (
+                      <><Loader2 className="w-4 h-4 animate-spin" /> Sending...</>
+                    ) : (
+                      'Get Reminder'
+                    )}
                   </Button>
                 </form>
               </>
