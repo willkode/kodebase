@@ -59,22 +59,7 @@ const pricingCards = [
   },
 ];
 
-const formFields = [
-  { name: "full_name", placeholder: "Name", required: true },
-  { name: "email", type: "email", placeholder: "Email", required: true },
-  { name: "company_name", placeholder: "Company Name" },
-  { name: "website", placeholder: "Website" },
-  { name: "monthly_needs", placeholder: "Monthly Support Needs" },
-  { name: "help_type", type: "textarea", placeholder: "What kind of help do you need?" },
-  { name: "estimated_hours", placeholder: "Estimated Hours Needed per Month" },
-  { name: "plan", type: "select", placeholder: "Preferred Starting Plan", options: [
-    { value: "kodecare-10", label: "KodeCare 10" },
-    { value: "kodecare-20", label: "KodeCare 20" },
-    { value: "kodecare-40", label: "KodeCare 40" },
-    { value: "not-sure", label: "Not sure yet" },
-  ]},
-  { name: "details", type: "textarea", placeholder: "Additional Details" },
-];
+// Form fields removed — using KodeCareOrderForm instead
 
 const faqItems = [
   { q: "What can I use my monthly hours for?", a: "You can use your monthly hours for development, bug fixes, updates, design improvements, troubleshooting, optimization, audits, planning, and ongoing support work." },
