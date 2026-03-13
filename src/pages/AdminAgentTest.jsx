@@ -115,25 +115,17 @@ export default function AdminAgentTest() {
     setResponse(null);
 
     try {
-      const url = `${baseUrl}/${agentId}/conversations`;
-      const options = {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json',
-          'api_key': apiKey
-        }
-      };
+      const result = await base44.functions.invoke('testSuperAgentConnection', {
+        baseUrl,
+        agentId,
+        apiKey
+      });
 
-      console.log('[AdminAgentTest] Testing connection:', url);
-      
-      const res = await fetch(url, options);
-      const data = await res.json();
-
-      if (!res.ok) {
-        setError({ message: 'Connection failed', status: res.status, details: data });
-      } else {
-        setResponse({ message: 'Connection successful!', status: res.status, data });
+      if (result.data.success) {
+        setResponse(result.data);
         setConnectionTested(true);
+      } else {
+        setError(result.data);
       }
     } catch (err) {
       console.error('[AdminAgentTest] Connection test error:', err);
