@@ -184,40 +184,60 @@ export default function KodeSessionsOrderForm() {
               <h2 className="text-3xl font-bold text-white text-center mb-2">Book a Kode Session</h2>
               <p className="text-gray-400 text-center text-sm mb-10">Choose your session type and pay with Stripe. We'll then collect your details and schedule the call.</p>
 
-              <div className="grid md:grid-cols-2 gap-6 mb-8">
+              <div className="grid md:grid-cols-3 gap-6 mb-8">
                 {sessionPlans.map(plan => {
-                  const Icon = plan.icon;
-                  const isSelected = selectedPlan === plan.id;
-                  return (
-                    <button
-                      key={plan.id}
-                      onClick={() => {
-                        if (plan.id === "kodecare") {
-                          navigate("/services/kodecare");
-                        } else {
-                          handleSelectPlan(plan.id);
-                        }
-                      }}
-                      disabled={submitting}
-                      className={`p-6 rounded-xl border-2 transition-all text-left
-                        ${isSelected ? "border-red-500 bg-red-500/10" : "border-gray-700 bg-[#161b22] hover:border-gray-600"}
-                        ${submitting ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}
-                      `}
-                    >
-                      <div className="flex items-start justify-between mb-3">
-                        <Icon className="w-6 h-6 text-red-500" />
-                        {isSelected && submitting && <Loader2 className="w-5 h-5 animate-spin text-red-500" />}
-                      </div>
-                      <h3 className="text-lg font-semibold text-white mb-1">{plan.name}</h3>
-                      {plan.price && (
-                        <p className="text-2xl font-bold text-white">${(plan.price / 100).toFixed(0)}</p>
-                      )}
-                      {!plan.price && (
-                        <p className="text-sm text-gray-400">Apply for monthly retainer</p>
-                      )}
-                    </button>
-                  );
-                })}
+                   const Icon = plan.icon;
+                   const isSelected = selectedPlan === plan.id;
+                   return (
+                     <div
+                       key={plan.id}
+                       className={`p-6 rounded-xl border-2 transition-all text-center
+                         ${isSelected ? "border-red-500 bg-red-500/10" : "border-gray-700 bg-[#161b22] hover:border-gray-600"}
+                       `}
+                     >
+                       <Icon className="w-8 h-8 text-red-500 mx-auto mb-4" />
+                       <h3 className="text-lg font-semibold text-white mb-2">{plan.name}</h3>
+                       {plan.price && (
+                         <>
+                           <p className="text-3xl font-bold text-white mb-1">${(plan.price / 100).toFixed(0)}</p>
+                           <p className="text-xs text-gray-400 mb-6">one-time</p>
+                         </>
+                       )}
+                       {!plan.price && (
+                         <>
+                           <p className="text-3xl font-bold text-white mb-1">$50</p>
+                           <p className="text-xs text-gray-400 mb-6">per hour · 10hr minimum/month</p>
+                         </>
+                       )}
+                       <Button
+                         onClick={() => {
+                           if (plan.id === "kodecare") {
+                             navigate("/services/kodecare");
+                           } else {
+                             handleSelectPlan(plan.id);
+                           }
+                         }}
+                         disabled={submitting && isSelected}
+                         className={`w-full py-3 font-semibold transition-all
+                           ${plan.id === "kodecare" 
+                             ? "bg-transparent border border-gray-600 text-white hover:border-gray-500 hover:bg-gray-800/50" 
+                             : "bg-red-600 hover:bg-red-700 text-white"
+                           }
+                         `}
+                       >
+                         {isSelected && submitting ? (
+                           <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Processing...</>
+                         ) : plan.id === "kodecare" ? (
+                           "Apply for KodeCare"
+                         ) : plan.id === "1-hour" ? (
+                           "Book 1 Hour"
+                         ) : (
+                           "Book 2 Hours"
+                         )}
+                       </Button>
+                     </div>
+                   );
+                 })}
               </div>
 
               <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-4 text-blue-300 text-sm">
