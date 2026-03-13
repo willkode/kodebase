@@ -30,13 +30,35 @@ export default function NextEvents() {
     setSubmitted(false);
   };
 
-  const handleSubmit = (e) => {
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => {
-      setReminderModal(null);
-      setSubmitted(false);
-    }, 2000);
+    setSubmitting(true);
+    setError('');
+    try {
+      await base44.functions.invoke('streamReminder', {
+        email,
+        event: {
+          id: reminderModal.id,
+          title: reminderModal.title,
+          date: reminderModal.date,
+          time: reminderModal.time,
+          type: reminderModal.type,
+          location: reminderModal.location,
+        }
+      });
+      setSubmitted(true);
+      setTimeout(() => {
+        setReminderModal(null);
+        setSubmitted(false);
+      }, 3000);
+    } catch (err) {
+      setError('Something went wrong. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
