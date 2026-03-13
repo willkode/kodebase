@@ -251,7 +251,7 @@ export default function Layout({ children, currentPageName }) {
                     {link.dropdown.map((item) => (
                       <Link
                         key={item.name}
-                        to={createPageUrl(item.page)}
+                        to={item.href || createPageUrl(item.page)}
                         className="block py-2 pl-4 text-gray-400 hover:text-white transition-colors"
                         onClick={() => setMobileMenuOpen(false)}
                       >
