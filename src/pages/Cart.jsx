@@ -262,18 +262,11 @@ export default function Cart() {
                   )}
 
                   <Button
-                    onClick={handleCheckout}
-                    disabled={checkoutLoading || !user || items.length === 0}
+                    onClick={handleProceedToIntake}
+                    disabled={!user || items.length === 0}
                     className="w-full bg-red-600 hover:bg-red-700 text-white py-6 text-lg font-semibold disabled:opacity-50"
                   >
-                    {checkoutLoading ? (
-                      <>
-                        <Loader2 className="w-5 h-5 mr-2 animate-spin" />
-                        Processing...
-                      </>
-                    ) : (
-                      'Proceed to Checkout'
-                    )}
+                    Proceed to Checkout
                   </Button>
                 </div>
               </div>
