@@ -112,6 +112,7 @@ import theUltimateGuideForBeginningYourVibeCodingJourney from './pages/the-ultim
 import theVibeCodingMindsetBuildFastDontOverthink from './pages/the-vibe-coding-mindset-build-fast-dont-overthink';
 import Cart from './pages/Cart';
 import CRMActionQueue from './pages/CRMActionQueue';
+import CRMActionQueue from './pages/CRMActionQueue';
 import CRMCompanies from './pages/CRMCompanies';
 import CRMContactDetail from './pages/CRMContactDetail';
 import CRMContacts from './pages/CRMContacts';
@@ -131,7 +132,8 @@ import ThankYouAudit from './pages/ThankYouAudit';
 import ThankYouInquiry from './pages/ThankYouInquiry';
 import ThankYouSentinelPro from './pages/ThankYouSentinelPro';
 import ThankYouSession from './pages/ThankYouSession';
-import CRMActionQueue from './pages/CRMActionQueue';
+import CRMCompanies from './pages/CRMCompanies';
+import CRMContactDetail from './pages/CRMContactDetail';
 import __Layout from './Layout.jsx';
 
 
@@ -201,6 +203,7 @@ export const PAGES = {
     "the-vibe-coding-mindset-build-fast-dont-overthink": theVibeCodingMindsetBuildFastDontOverthink,
     "Cart": Cart,
     "CRMActionQueue": CRMActionQueue,
+    "CRMActionQueue": CRMActionQueue,
     "CRMCompanies": CRMCompanies,
     "CRMContactDetail": CRMContactDetail,
     "CRMContacts": CRMContacts,
@@ -220,7 +223,8 @@ export const PAGES = {
     "ThankYouInquiry": ThankYouInquiry,
     "ThankYouSentinelPro": ThankYouSentinelPro,
     "ThankYouSession": ThankYouSession,
-    "CRMActionQueue": CRMActionQueue,
+    "CRMCompanies": CRMCompanies,
+    "CRMContactDetail": CRMContactDetail,
 }
 
 export const pagesConfig = {
