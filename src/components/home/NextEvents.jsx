@@ -166,10 +166,10 @@ export default function NextEvents() {
             {submitted ? (
               <div className="text-center py-8">
                 <div className="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Bell className="w-8 h-8 text-green-400" />
+                  <CheckCircle className="w-8 h-8 text-green-400" />
                 </div>
                 <h3 className="text-xl font-bold text-white mb-2">Reminder Set!</h3>
-                <p className="text-gray-400">We'll send you an email before the stream starts.</p>
+                <p className="text-gray-400">Check your inbox — we sent a calendar invite you can add to your calendar.</p>
               </div>
             ) : (
               <>
