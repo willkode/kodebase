@@ -28,6 +28,7 @@ export default function KodeSessionsOrderForm() {
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
   const navigate = useNavigate();
+  const { addToCart } = useCart();
 
   const set = (key, val) => setFormData(prev => ({ ...prev, [key]: val }));
 
