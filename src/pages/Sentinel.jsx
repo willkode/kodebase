@@ -69,14 +69,15 @@ export default function Sentinel() {
           <motion.div className="flex flex-wrap justify-center gap-4" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.3 }}>
             <a href="#get-prompt">
               <Button className="bg-red-600 hover:bg-red-500 text-white px-10 py-6 text-base font-bold uppercase tracking-wider rounded-lg shadow-lg shadow-red-500/25">
-                Get the Prompt
+                GET THE PROMPT - FREE!
                 <ChevronRight className="ml-2 w-5 h-5" />
               </Button>
             </a>
-            <Link to="/services/sentinel-pro">
-              <Button variant="outline" className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border shadow-sm h-9 border-gray-600 bg-transparent text-white hover:bg-white/5 hover:text-white px-8 py-6 text-base rounded-lg">
-                Want It Done For You?
+            <Link to="/services/sentinel-pro" className="flex flex-col items-center">
+              <Button variant="outline" className="border-gray-600 bg-transparent text-white hover:bg-white/5 hover:text-white px-8 py-6 text-base rounded-lg">
+                Order Sentinel Pro
               </Button>
+              <span className="text-gray-400 text-xs mt-2">Custom Setup, for Custom Needs</span>
             </Link>
           </motion.div>
         </div>
