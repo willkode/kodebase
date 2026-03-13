@@ -211,8 +211,8 @@ export default function KodeCarePage() {
         headline="Need consistent support each month?"
         subheadline="KodeCare gives you a simpler way to keep projects moving with reliable monthly support for development, fixes, optimization, and ongoing growth work."
         buttons={[
+          { label: "Place an Order", onClick: scrollToForm },
           { label: "Book a Call", onClick: scrollToCall },
-          { label: "Request Retainer Details", onClick: scrollToForm },
         ]}
       />
     </div>
