@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { Video, Bug, Shield, Lock, Rocket, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Video, Bug, Shield, Lock, Rocket, ArrowRight, CheckCircle2, Heart } from "lucide-react";
 import SEO from "@/components/SEO";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
@@ -13,6 +13,7 @@ const services = [
   { icon: Shield, title: "Security Audit + Fix", desc: "Security-focused review for auth, access, roles, and data exposure issues.", price: "From $50", cta: "Start Security Audit", path: "/services/security-audit", color: "emerald" },
   { icon: Lock, title: "Sentinel Pro", desc: "Custom Sentinel setup plus security hardening for serious apps.", price: "$250", cta: "Apply Now", path: "/services/sentinel-pro", color: "red" },
   { icon: Rocket, title: "Hire Me", desc: "Custom project work, advanced fixes, and scoped development.", price: "Custom Quote", cta: "Request a Quote", path: "/services/hire-me", color: "blue" },
+  { icon: Heart, title: "KodeCare", desc: "Monthly support retainers for ongoing development, fixes, and growth.", price: "From $500/mo", cta: "Learn More", path: "/services/kodecare", color: "pink" },
 ];
 
 const pricingSummary = [
@@ -24,6 +25,9 @@ const pricingSummary = [
   { name: "Security Audit + Fix", price: "$125" },
   { name: "Sentinel Pro", price: "$250" },
   { name: "Hire Me", price: "Custom Quote" },
+  { name: "KodeCare 10", price: "$500/mo" },
+  { name: "KodeCare 20", price: "$1,000/mo" },
+  { name: "KodeCare 40", price: "$2,000/mo" },
 ];
 
 const guidePairs = [
@@ -32,6 +36,7 @@ const guidePairs = [
   { need: "Concerned about security?", answer: "Security Audit + Fix", path: "/services/security-audit" },
   { need: "Want premium monitoring setup?", answer: "Sentinel Pro", path: "/services/sentinel-pro" },
   { need: "Need custom work?", answer: "Hire Me", path: "/services/hire-me" },
+  { need: "Need ongoing monthly support?", answer: "KodeCare", path: "/services/kodecare" },
 ];
 
 const faqItems = [

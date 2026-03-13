@@ -35,6 +35,22 @@ export default function ThankYouSentinelPro() {
       body: `A Sentinel Pro customer has scheduled their onboarding call.\n\nDate: ${date}\nTime: ${time}`
     });
 
+    // CRM auto-intake for the scheduling step
+    try {
+      await base44.functions.invoke('crmIntake', {
+        full_name: '',
+        email: '',
+        service_type: 'Sentinel Pro - Onboarding Call',
+        source_page: 'Sentinel Pro Thank You',
+        lead_type: 'booking',
+        urgency: 'medium',
+        notes: `Onboarding call scheduled: ${date} at ${time}`,
+        form_data: { onboarding_date: date, onboarding_time: time },
+      });
+    } catch (err) {
+      console.warn('CRM intake failed (non-blocking):', err);
+    }
+
     setScheduled(true);
     setSubmitting(false);
   };

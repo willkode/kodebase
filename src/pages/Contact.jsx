@@ -3,7 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import SEO from '../components/SEO';
-import { Mail, MessageSquare, Send, CheckCircle } from "lucide-react";
+import { Mail, MessageSquare, Send, CheckCircle, Loader2 } from "lucide-react";
+import { base44 } from "@/api/base44Client";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -14,10 +15,37 @@ export default function Contact() {
   });
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e) => {
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Handle form submission
+    setSubmitting(true);
+
+    // Send email notification
+    await base44.integrations.Core.SendEmail({
+      to: "will@kodeagency.us",
+      subject: `[Contact Form] ${formData.subject} — ${formData.name}`,
+      body: `New contact form submission\n\nName: ${formData.name}\nEmail: ${formData.email}\nSubject: ${formData.subject}\n\nMessage:\n${formData.message}`
+    });
+
+    // CRM auto-intake
+    try {
+      await base44.functions.invoke('crmIntake', {
+        full_name: formData.name,
+        email: formData.email,
+        service_type: 'General Inquiry',
+        source_page: 'Contact Page',
+        lead_type: 'inquiry',
+        urgency: 'low',
+        notes: `Subject: ${formData.subject}\n\n${formData.message}`,
+        form_data: formData,
+      });
+    } catch (err) {
+      console.warn('CRM intake failed (non-blocking):', err);
+    }
+
     setSubmitted(true);
+    setSubmitting(false);
   };
 
   return (
@@ -106,10 +134,14 @@ export default function Contact() {
                 
                 <Button 
                   type="submit"
-                  className="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white py-6 text-lg font-semibold rounded-lg"
+                  disabled={submitting}
+                  className="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white py-6 text-lg font-semibold rounded-lg disabled:opacity-50"
                 >
-                  <Send className="w-5 h-5 mr-2" />
-                  Send Message
+                  {submitting ? (
+                    <><Loader2 className="w-5 h-5 mr-2 animate-spin" /> Sending...</>
+                  ) : (
+                    <><Send className="w-5 h-5 mr-2" /> Send Message</>
+                  )}
                 </Button>
               </form>
             )}
