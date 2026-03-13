@@ -7,6 +7,7 @@ import { format } from 'date-fns';
 
 export default function NextEvents() {
   const [reminderModal, setReminderModal] = useState(null);
+  const [detailModal, setDetailModal] = useState(null);
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
