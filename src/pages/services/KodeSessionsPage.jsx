@@ -111,6 +111,13 @@ export default function KodeSessionsPage() {
         fields={formFields}
         thankYouPath="/services/thank-you/session"
         accentClass="bg-red-600 hover:bg-red-700"
+        stripeConfig={(formData) => {
+          const prices = { "1-hour": 7500, "2-hour": 15000 };
+          const labels = { "1-hour": "Kode Session — 1 Hour", "2-hour": "Kode Session — 2 Hours" };
+          const amount = prices[formData.session_type];
+          if (!amount) return null; // retainer goes through KodeCare page
+          return { service_name: labels[formData.session_type], amount_cents: amount };
+        }}
       />
 
       <ServiceFAQ items={[
