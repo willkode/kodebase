@@ -7,6 +7,7 @@ import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
 import { trackEvent } from "@/components/GoogleAnalytics";
 import { sendResendEmail } from "@/components/sendResendEmail";
+import { redirectToStripeCheckout } from "@/components/services/useStripeCheckout";
 import { motion, AnimatePresence } from "framer-motion";
 import KodeCareAvailability from "./KodeCareAvailability";
 
@@ -121,8 +122,18 @@ export default function KodeCareOrderForm({ availableHours, onOrderPlaced, loadi
     });
 
     if (onOrderPlaced) onOrderPlaced(selectedHours);
+
+    // Redirect to Stripe checkout
+    const amountCents = (priceMap[formData.plan] || 0) * 100;
+    await redirectToStripeCheckout({
+      service_name: `KodeCare — ${selectedPlan?.name} (${selectedHours} hrs/mo)`,
+      amount_cents: amountCents,
+      customer_email: formData.email,
+      customer_name: formData.full_name,
+      metadata: { service_type: "KodeCare", plan: formData.plan, hours: String(selectedHours) },
+    });
+    // Stripe handles redirect
     setSubmitting(false);
-    navigate("/services/thank-you/inquiry");
   };
 
   const availableDays = getNext14Days();
