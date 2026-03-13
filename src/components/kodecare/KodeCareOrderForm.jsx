@@ -5,6 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { ArrowRight, ArrowLeft, Loader2, AlertCircle, Check, Calendar, Clock, User, Heart } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
+import { trackEvent } from "@/components/GoogleAnalytics";
 import { motion, AnimatePresence } from "framer-motion";
 import KodeCareAvailability from "./KodeCareAvailability";
 
@@ -110,6 +111,13 @@ export default function KodeCareOrderForm({ availableHours, onOrderPlaced, loadi
     } catch (e) {
       console.warn('CRM intake failed (non-blocking):', e);
     }
+
+    trackEvent('purchase', {
+      event_category: 'service_order',
+      service_type: `KodeCare (${selectedPlan?.name})`,
+      value: priceMap[formData.plan] || 0,
+      currency: 'USD',
+    });
 
     if (onOrderPlaced) onOrderPlaced(selectedHours);
     setSubmitting(false);

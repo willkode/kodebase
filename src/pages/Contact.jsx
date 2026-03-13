@@ -5,6 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import SEO from '../components/SEO';
 import { Mail, MessageSquare, Send, CheckCircle, Loader2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import { trackEvent } from "@/components/GoogleAnalytics";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -43,6 +44,11 @@ export default function Contact() {
     } catch (err) {
       console.warn('CRM intake failed (non-blocking):', err);
     }
+
+    trackEvent('generate_lead', {
+      event_category: 'contact_form',
+      service_type: 'General Inquiry',
+    });
 
     setSubmitted(true);
     setSubmitting(false);

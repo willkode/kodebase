@@ -6,6 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { ArrowRight, Loader2, Shield } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
+import { trackEvent } from "@/components/GoogleAnalytics";
 
 export default function SentinelProOrderForm() {
   const [formData, setFormData] = useState({});
@@ -62,6 +63,13 @@ export default function SentinelProOrderForm() {
     } catch (e) {
       console.warn('CRM intake failed (non-blocking):', e);
     }
+
+    trackEvent('purchase', {
+      event_category: 'service_order',
+      service_type: 'Sentinel Pro',
+      value: 250,
+      currency: 'USD',
+    });
 
     navigate("/services/thank-you/sentinel-pro");
     setSubmitting(false);

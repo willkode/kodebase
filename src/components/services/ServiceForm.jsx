@@ -6,6 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { ArrowRight, Loader2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
+import { trackEvent } from "@/components/GoogleAnalytics";
 
 export default function ServiceForm({ title, fields, serviceType, thankYouPath, accentClass = "bg-red-600 hover:bg-red-700" }) {
   const [formData, setFormData] = useState({});
@@ -43,6 +44,12 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
     } catch (e) {
       console.warn('CRM intake failed (non-blocking):', e);
     }
+
+    trackEvent('generate_lead', {
+      event_category: 'service_form',
+      service_type: serviceType,
+      form_name: title,
+    });
 
     if (thankYouPath) {
       navigate(thankYouPath);
