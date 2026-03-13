@@ -21,17 +21,23 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
     e.preventDefault();
     setSubmitting(true);
 
-    const bodyLines = fields.map(f => `${f.label || f.name}: ${formData[f.name] || "—"}`).join("\n");
-
-    await sendResendEmail({
-      to: "will@kodeagency.us",
-      subject: `[${serviceType}] New Request — ${formData.full_name || formData.name || "Unknown"}`,
-      body: `Service: ${serviceType}\n\n${bodyLines}`
-    });
-
-    // CRM auto-intake
     try {
-      await base44.functions.invoke('crmIntake', {
+      const bodyLines = fields.map(f => `${f.label || f.name}: ${formData[f.name] || "—"}`).join("\n");
+
+      await sendResendEmail({
+        to: "will@kodeagency.us",
+        subject: `[${serviceType}] New Request — ${formData.full_name || formData.name || "Unknown"}`,
+        body: `Service: ${serviceType}\n\n${bodyLines}`
+      });
+
+      trackEvent('generate_lead', {
+        event_category: 'service_form',
+        service_type: serviceType,
+        form_name: title,
+      });
+
+      // CRM auto-intake (fire and forget)
+      base44.functions.invoke('crmIntake', {
         full_name: formData.full_name || formData.name || '',
         email: formData.email || '',
         phone: formData.phone || '',
@@ -42,36 +48,29 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
         urgency: formData.urgency === 'asap' ? 'high' : formData.urgency === 'this-week' ? 'medium' : 'low',
         notes: formData.problem_summary || formData.issue_summary || formData.project_description || formData.biggest_security_concern || '',
         form_data: formData,
-      });
-    } catch (e) {
-      console.warn('CRM intake failed (non-blocking):', e);
-    }
+      }).catch(e => console.warn('CRM intake failed (non-blocking):', e));
 
-    trackEvent('generate_lead', {
-      event_category: 'service_form',
-      service_type: serviceType,
-      form_name: title,
-    });
-
-    // If Stripe payment config is provided, redirect to checkout
-    if (stripeConfig) {
-      const resolvedConfig = typeof stripeConfig === 'function' ? stripeConfig(formData) : stripeConfig;
-      if (resolvedConfig && resolvedConfig.amount_cents) {
-        await redirectToStripeCheckout({
-          service_name: resolvedConfig.service_name || serviceType,
-          amount_cents: resolvedConfig.amount_cents,
-          customer_email: formData.email,
-          customer_name: formData.full_name || formData.name,
-          metadata: { service_type: serviceType, ...(resolvedConfig.metadata || {}) },
-        });
-        return; // Stripe redirects the page
+      // If Stripe payment config is provided, redirect to checkout
+      if (stripeConfig) {
+        const resolvedConfig = typeof stripeConfig === 'function' ? stripeConfig(formData) : stripeConfig;
+        if (resolvedConfig && resolvedConfig.amount_cents) {
+          await redirectToStripeCheckout({
+            service_name: resolvedConfig.service_name || serviceType,
+            amount_cents: resolvedConfig.amount_cents,
+            customer_email: formData.email,
+            customer_name: formData.full_name || formData.name,
+            metadata: { service_type: serviceType, ...(resolvedConfig.metadata || {}) },
+          });
+          return; // Stripe redirects the page
+        }
       }
-    }
 
-    if (thankYouPath) {
-      navigate(thankYouPath);
+      if (thankYouPath) {
+        navigate(thankYouPath);
+      }
+    } finally {
+      setSubmitting(false);
     }
-    setSubmitting(false);
   };
 
   return (

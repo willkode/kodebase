@@ -74,31 +74,40 @@ export default function KodeCareOrderForm({ availableHours, onOrderPlaced, loadi
     if (!canGoNext()) return;
     setSubmitting(true);
 
-    await base44.entities.KodeCareOrder.create({
-      full_name: formData.full_name,
-      email: formData.email,
-      company_name: formData.company_name || "",
-      website: formData.website || "",
-      plan: formData.plan,
-      hours: selectedHours,
-      monthly_needs: formData.monthly_needs || "",
-      help_type: formData.help_type || "",
-      details: formData.details || "",
-      onboarding_date: formData.onboarding_date,
-      onboarding_time: formData.onboarding_time,
-      status: "pending",
-    });
-
-    await sendResendEmail({
-      to: "will@kodeagency.us",
-      subject: `[KodeCare Order] ${formData.plan} — ${formData.full_name}`,
-      body: `New KodeCare Order\n\nName: ${formData.full_name}\nEmail: ${formData.email}\nCompany: ${formData.company_name || "—"}\nWebsite: ${formData.website || "—"}\nPlan: ${formData.plan}\nHours: ${selectedHours}\nMonthly Needs: ${formData.monthly_needs || "—"}\nHelp Type: ${formData.help_type || "—"}\nDetails: ${formData.details || "—"}\n\nOnboarding Call: ${formData.onboarding_date} at ${formData.onboarding_time} CST`
-    });
-
-    // CRM auto-intake
-    const priceMap = { "kodecare-10": 500, "kodecare-20": 1000, "kodecare-40": 2000 };
     try {
-      await base44.functions.invoke('crmIntake', {
+      await base44.entities.KodeCareOrder.create({
+        full_name: formData.full_name,
+        email: formData.email,
+        company_name: formData.company_name || "",
+        website: formData.website || "",
+        plan: formData.plan,
+        hours: selectedHours,
+        monthly_needs: formData.monthly_needs || "",
+        help_type: formData.help_type || "",
+        details: formData.details || "",
+        onboarding_date: formData.onboarding_date,
+        onboarding_time: formData.onboarding_time,
+        status: "pending",
+      });
+
+      await sendResendEmail({
+        to: "will@kodeagency.us",
+        subject: `[KodeCare Order] ${formData.plan} — ${formData.full_name}`,
+        body: `New KodeCare Order\n\nName: ${formData.full_name}\nEmail: ${formData.email}\nCompany: ${formData.company_name || "—"}\nWebsite: ${formData.website || "—"}\nPlan: ${formData.plan}\nHours: ${selectedHours}\nMonthly Needs: ${formData.monthly_needs || "—"}\nHelp Type: ${formData.help_type || "—"}\nDetails: ${formData.details || "—"}\n\nOnboarding Call: ${formData.onboarding_date} at ${formData.onboarding_time} CST`
+      });
+
+      trackEvent('purchase', {
+        event_category: 'service_order',
+        service_type: `KodeCare (${selectedPlan?.name})`,
+        value: priceMap[formData.plan] || 0,
+        currency: 'USD',
+      });
+
+      if (onOrderPlaced) onOrderPlaced(selectedHours);
+
+      // CRM auto-intake (fire and forget)
+      const priceMap = { "kodecare-10": 500, "kodecare-20": 1000, "kodecare-40": 2000 };
+      base44.functions.invoke('crmIntake', {
         full_name: formData.full_name || '',
         email: formData.email || '',
         company_name: formData.company_name || '',
@@ -109,31 +118,20 @@ export default function KodeCareOrderForm({ availableHours, onOrderPlaced, loadi
         urgency: 'medium',
         notes: formData.help_type || formData.monthly_needs || '',
         form_data: formData,
+      }).catch(e => console.warn('CRM intake failed (non-blocking):', e));
+
+      // Redirect to Stripe checkout
+      const amountCents = (priceMap[formData.plan] || 0) * 100;
+      await redirectToStripeCheckout({
+        service_name: `KodeCare — ${selectedPlan?.name} (${selectedHours} hrs/mo)`,
+        amount_cents: amountCents,
+        customer_email: formData.email,
+        customer_name: formData.full_name,
+        metadata: { service_type: "KodeCare", plan: formData.plan, hours: String(selectedHours) },
       });
-    } catch (e) {
-      console.warn('CRM intake failed (non-blocking):', e);
+    } finally {
+      setSubmitting(false);
     }
-
-    trackEvent('purchase', {
-      event_category: 'service_order',
-      service_type: `KodeCare (${selectedPlan?.name})`,
-      value: priceMap[formData.plan] || 0,
-      currency: 'USD',
-    });
-
-    if (onOrderPlaced) onOrderPlaced(selectedHours);
-
-    // Redirect to Stripe checkout
-    const amountCents = (priceMap[formData.plan] || 0) * 100;
-    await redirectToStripeCheckout({
-      service_name: `KodeCare — ${selectedPlan?.name} (${selectedHours} hrs/mo)`,
-      amount_cents: amountCents,
-      customer_email: formData.email,
-      customer_name: formData.full_name,
-      metadata: { service_type: "KodeCare", plan: formData.plan, hours: String(selectedHours) },
-    });
-    // Stripe handles redirect
-    setSubmitting(false);
   };
 
   const availableDays = getNext14Days();
