@@ -6,6 +6,8 @@ import CRMLayout from '@/components/crm/CRMLayout';
 import StatusBadge from '@/components/crm/StatusBadge';
 import ContactFormModal from '@/components/crm/ContactFormModal';
 import InteractionFormModal from '@/components/crm/InteractionFormModal';
+import RelationshipScoreCard from '@/components/crm/RelationshipScoreCard';
+import UnifiedTimeline from '@/components/crm/UnifiedTimeline';
 import { ArrowLeft, Pencil, Mail, Phone, MapPin, Clock, Star, MessageSquare, Plus, Building2, Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import moment from 'moment';
@@ -109,6 +111,8 @@ export default function CRMContactDetail() {
               {contact.source && <div className="flex items-center gap-2 text-sm"><Globe className="w-4 h-4 text-gray-500" /><span className="text-gray-300">Source: {contact.source}</span></div>}
             </div>
 
+            <RelationshipScoreCard contact={contact} interactions={interactions} leads={leads} orders={orders} />
+
             {contact.pinned_priorities && (
               <div className="bg-[#111827] border border-gray-800 rounded-xl p-5">
                 <h3 className="text-gray-400 text-xs font-semibold uppercase tracking-wider mb-2">What Matters to Them</h3>
@@ -174,35 +178,15 @@ export default function CRMContactDetail() {
               </div>
             )}
 
-            {/* Interactions */}
+            {/* Unified Timeline */}
             <div className="bg-[#111827] border border-gray-800 rounded-xl p-5">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-gray-400 text-xs font-semibold uppercase tracking-wider">Interaction Timeline</h3>
+                <h3 className="text-gray-400 text-xs font-semibold uppercase tracking-wider">Activity Timeline</h3>
                 <Button onClick={() => setShowInteraction(true)} size="sm" variant="ghost" className="text-gray-400 hover:text-white h-7 gap-1">
-                  <Plus className="w-3 h-3" /> Add
+                  <Plus className="w-3 h-3" /> Log
                 </Button>
               </div>
-              {interactions.length === 0 ? (
-                <p className="text-gray-600 text-sm py-4">No interactions logged yet.</p>
-              ) : (
-                <div className="space-y-3">
-                  {interactions.map(i => (
-                    <div key={i.id} className="flex gap-3 py-2 border-b border-gray-800/50 last:border-0">
-                      <div className={`w-2 h-2 rounded-full mt-2 shrink-0 ${i.is_meaningful ? 'bg-amber-400' : 'bg-gray-600'}`} />
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 mb-0.5">
-                          <StatusBadge value={i.type} />
-                          <StatusBadge value={i.sentiment} />
-                          {i.is_meaningful && <span className="text-amber-400 text-xs">★ Meaningful</span>}
-                        </div>
-                        <p className="text-gray-300 text-sm">{i.summary}</p>
-                        {i.outcome && <p className="text-gray-500 text-xs mt-1">Outcome: {i.outcome}</p>}
-                        <p className="text-gray-600 text-xs mt-1">{moment(i.created_date).fromNow()}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
+              <UnifiedTimeline interactions={interactions} leads={leads} orders={orders} />
             </div>
           </div>
         </div>
