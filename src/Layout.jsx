@@ -110,10 +110,10 @@ export default function Layout({ children, currentPageName }) {
   if (currentPageName === 'ComingSoon') {
     return (
       <HelmetProvider>
-        <div className="min-h-screen bg-[#0a0e17] text-white">
+        <>
           {showPreloader && <GlitchPreloader onComplete={handlePreloaderComplete} quick={!isFirstVisit} />}
           {children}
-        </div>
+        </>
       </HelmetProvider>
     );
   }
