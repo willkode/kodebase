@@ -14,6 +14,8 @@ export default function Cart() {
   const [authLoading, setAuthLoading] = useState(true);
   const [formData, setFormData] = useState({ full_name: '', email: '' });
   const [checkoutLoading, setCheckoutLoading] = useState(false);
+  const [checkoutStep, setCheckoutStep] = useState('cart'); // 'cart', 'intake', 'payment', 'booking'
+  const [intakeData, setIntakeData] = useState({});
 
   useEffect(() => {
     const checkAuth = async () => {

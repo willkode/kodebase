@@ -51,6 +51,7 @@ import APILibrary from './pages/APILibrary';
 import APILibraryLP from './pages/APILibraryLP';
 import About from './pages/About';
 import Admin from './pages/Admin';
+import AdminAgentTest from './pages/AdminAgentTest';
 import AdminBlogPosts from './pages/AdminBlogPosts';
 import AdminEvents from './pages/AdminEvents';
 import AdminMarketing from './pages/AdminMarketing';
@@ -62,9 +63,13 @@ import CodeReview from './pages/CodeReview';
 import ComingSoon from './pages/ComingSoon';
 import Community from './pages/Community';
 import Contact from './pages/Contact';
+import CustomProject from './pages/CustomProject';
 import Dashboard from './pages/Dashboard';
+import ERService from './pages/ERService';
 import HireMe from './pages/HireMe';
 import Home from './pages/Home';
+import Home2 from './pages/Home2';
+import KodeSessions from './pages/KodeSessions';
 import MVPMap from './pages/MVPMap';
 import MVPMapper from './pages/MVPMapper';
 import MVPMapperLP from './pages/MVPMapperLP';
@@ -84,6 +89,10 @@ import PromptLabs from './pages/PromptLabs';
 import PromptStudio from './pages/PromptStudio';
 import Resources from './pages/Resources';
 import ResourcesLP from './pages/ResourcesLP';
+import SecurityAudit from './pages/SecurityAudit';
+import Sentinel from './pages/Sentinel';
+import SentinelConsole from './pages/SentinelConsole';
+import SentinelPro from './pages/SentinelPro';
 import Settings from './pages/Settings';
 import Spaces from './pages/Spaces';
 import SpacesLP from './pages/SpacesLP';
@@ -101,6 +110,27 @@ import howToCreateYourFirstMvpRoadmap from './pages/how-to-create-your-first-mvp
 import theCompleteGuideToChoosingYourMvpTechStack from './pages/the-complete-guide-to-choosing-your-mvp-tech-stack';
 import theUltimateGuideForBeginningYourVibeCodingJourney from './pages/the-ultimate-guide-for-beginning-your-vibe-coding-journey';
 import theVibeCodingMindsetBuildFastDontOverthink from './pages/the-vibe-coding-mindset-build-fast-dont-overthink';
+import Cart from './pages/Cart';
+import CRMActionQueue from './pages/CRMActionQueue';
+import CRMCompanies from './pages/CRMCompanies';
+import CRMContactDetail from './pages/CRMContactDetail';
+import CRMContacts from './pages/CRMContacts';
+import CRMDashboard from './pages/CRMDashboard';
+import CRMInteractions from './pages/CRMInteractions';
+import CRMLeads from './pages/CRMLeads';
+import CRMOrders from './pages/CRMOrders';
+import CRMPipeline from './pages/CRMPipeline';
+import ERServicePage from './pages/ERServicePage';
+import HireMePage from './pages/HireMePage';
+import KodeCarePage from './pages/KodeCarePage';
+import KodeSessionsPage from './pages/KodeSessionsPage';
+import SecurityAuditPage from './pages/SecurityAuditPage';
+import SentinelProPage from './pages/SentinelProPage';
+import ServicesHub from './pages/ServicesHub';
+import ThankYouAudit from './pages/ThankYouAudit';
+import ThankYouInquiry from './pages/ThankYouInquiry';
+import ThankYouSentinelPro from './pages/ThankYouSentinelPro';
+import ThankYouSession from './pages/ThankYouSession';
 import __Layout from './Layout.jsx';
 
 
@@ -109,6 +139,7 @@ export const PAGES = {
     "APILibraryLP": APILibraryLP,
     "About": About,
     "Admin": Admin,
+    "AdminAgentTest": AdminAgentTest,
     "AdminBlogPosts": AdminBlogPosts,
     "AdminEvents": AdminEvents,
     "AdminMarketing": AdminMarketing,
@@ -120,9 +151,13 @@ export const PAGES = {
     "ComingSoon": ComingSoon,
     "Community": Community,
     "Contact": Contact,
+    "CustomProject": CustomProject,
     "Dashboard": Dashboard,
+    "ERService": ERService,
     "HireMe": HireMe,
     "Home": Home,
+    "Home2": Home2,
+    "KodeSessions": KodeSessions,
     "MVPMap": MVPMap,
     "MVPMapper": MVPMapper,
     "MVPMapperLP": MVPMapperLP,
@@ -142,6 +177,10 @@ export const PAGES = {
     "PromptStudio": PromptStudio,
     "Resources": Resources,
     "ResourcesLP": ResourcesLP,
+    "SecurityAudit": SecurityAudit,
+    "Sentinel": Sentinel,
+    "SentinelConsole": SentinelConsole,
+    "SentinelPro": SentinelPro,
     "Settings": Settings,
     "Spaces": Spaces,
     "SpacesLP": SpacesLP,
@@ -159,6 +198,27 @@ export const PAGES = {
     "the-complete-guide-to-choosing-your-mvp-tech-stack": theCompleteGuideToChoosingYourMvpTechStack,
     "the-ultimate-guide-for-beginning-your-vibe-coding-journey": theUltimateGuideForBeginningYourVibeCodingJourney,
     "the-vibe-coding-mindset-build-fast-dont-overthink": theVibeCodingMindsetBuildFastDontOverthink,
+    "Cart": Cart,
+    "CRMActionQueue": CRMActionQueue,
+    "CRMCompanies": CRMCompanies,
+    "CRMContactDetail": CRMContactDetail,
+    "CRMContacts": CRMContacts,
+    "CRMDashboard": CRMDashboard,
+    "CRMInteractions": CRMInteractions,
+    "CRMLeads": CRMLeads,
+    "CRMOrders": CRMOrders,
+    "CRMPipeline": CRMPipeline,
+    "ERServicePage": ERServicePage,
+    "HireMePage": HireMePage,
+    "KodeCarePage": KodeCarePage,
+    "KodeSessionsPage": KodeSessionsPage,
+    "SecurityAuditPage": SecurityAuditPage,
+    "SentinelProPage": SentinelProPage,
+    "ServicesHub": ServicesHub,
+    "ThankYouAudit": ThankYouAudit,
+    "ThankYouInquiry": ThankYouInquiry,
+    "ThankYouSentinelPro": ThankYouSentinelPro,
+    "ThankYouSession": ThankYouSession,
 }
 
 export const pagesConfig = {
