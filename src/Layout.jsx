@@ -32,11 +32,12 @@ const navLinks = [
   { 
     name: 'Services', 
     dropdown: [
-      { name: 'Kode Sessions', page: 'KodeSessions' },
-      { name: 'ER Service', page: 'ERService' },
-      { name: 'Security Audit', page: 'SecurityAudit' },
-      { name: 'Sentinel Pro', page: 'SentinelPro' },
-      { name: 'Hire Me', page: 'CustomProject' },
+      { name: 'All Services', href: '/services' },
+      { name: 'Kode Sessions', href: '/services/kode-sessions' },
+      { name: 'ER Service', href: '/services/er-service' },
+      { name: 'Security Audit + Fix', href: '/services/security-audit' },
+      { name: 'Sentinel Pro', href: '/services/sentinel-pro' },
+      { name: 'Hire Me', href: '/services/hire-me' },
     ]
   },
   { name: 'Community', page: 'Community' },
