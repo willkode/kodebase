@@ -126,6 +126,13 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
           <form onSubmit={handleSubmit} className="space-y-4 bg-[#161b22] border border-gray-800 rounded-xl p-8" disabled={!user}>
             {fields.map((field) => {
               const commonClass = "bg-[#0d1117] border-gray-700 text-white placeholder:text-gray-500";
+              // Auto-fill from user data if field name matches
+              const autoFilledValue = (() => {
+                if (field.name === "full_name") return formData[field.name] || user?.full_name || "";
+                if (field.name === "email") return formData[field.name] || user?.email || "";
+                return formData[field.name] || "";
+              })();
+
               if (field.type === "select") {
                 return (
                   <Select key={field.name} value={formData[field.name] || ""} onValueChange={(v) => set(field.name, v)}>
@@ -144,7 +151,7 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
                     key={field.name}
                     placeholder={field.placeholder}
                     className={`${commonClass} min-h-[120px]`}
-                    value={formData[field.name] || ""}
+                    value={autoFilledValue}
                     onChange={(e) => set(field.name, e.target.value)}
                     required={field.required}
                   />
@@ -156,7 +163,7 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
                   type={field.type || "text"}
                   placeholder={field.placeholder}
                   className={commonClass}
-                  value={formData[field.name] || ""}
+                  value={autoFilledValue}
                   onChange={(e) => set(field.name, e.target.value)}
                   required={field.required}
                 />
