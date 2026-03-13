@@ -113,7 +113,7 @@ export default function ERServicePage() {
         title="Request an Audit"
         serviceType="ER Service"
         fields={formFields}
-        thankYouPath="/services/thank-you/audit"
+        bookingPath="/services/er-service#form"
         stripeConfig={(formData) => {
           const prices = { "audit": 5000, "audit-fix": 12500 };
           const labels = { "audit": "ER Service — Audit Only", "audit-fix": "ER Service — Audit + Fix" };
