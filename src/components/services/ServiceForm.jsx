@@ -7,6 +7,7 @@ import { ArrowRight, Loader2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
 import { trackEvent } from "@/components/GoogleAnalytics";
+import { sendResendEmail } from "@/components/sendResendEmail";
 
 export default function ServiceForm({ title, fields, serviceType, thankYouPath, accentClass = "bg-red-600 hover:bg-red-700" }) {
   const [formData, setFormData] = useState({});
@@ -21,7 +22,7 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
 
     const bodyLines = fields.map(f => `${f.label || f.name}: ${formData[f.name] || "—"}`).join("\n");
 
-    await base44.integrations.Core.SendEmail({
+    await sendResendEmail({
       to: "will@kodeagency.us",
       subject: `[${serviceType}] New Request — ${formData.full_name || formData.name || "Unknown"}`,
       body: `Service: ${serviceType}\n\n${bodyLines}`

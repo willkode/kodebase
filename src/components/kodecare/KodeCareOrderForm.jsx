@@ -6,6 +6,7 @@ import { ArrowRight, ArrowLeft, Loader2, AlertCircle, Check, Calendar, Clock, Us
 import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
 import { trackEvent } from "@/components/GoogleAnalytics";
+import { sendResendEmail } from "@/components/sendResendEmail";
 import { motion, AnimatePresence } from "framer-motion";
 import KodeCareAvailability from "./KodeCareAvailability";
 
@@ -87,7 +88,7 @@ export default function KodeCareOrderForm({ availableHours, onOrderPlaced, loadi
       status: "pending",
     });
 
-    await base44.integrations.Core.SendEmail({
+    await sendResendEmail({
       to: "will@kodeagency.us",
       subject: `[KodeCare Order] ${formData.plan} — ${formData.full_name}`,
       body: `New KodeCare Order\n\nName: ${formData.full_name}\nEmail: ${formData.email}\nCompany: ${formData.company_name || "—"}\nWebsite: ${formData.website || "—"}\nPlan: ${formData.plan}\nHours: ${selectedHours}\nMonthly Needs: ${formData.monthly_needs || "—"}\nHelp Type: ${formData.help_type || "—"}\nDetails: ${formData.details || "—"}\n\nOnboarding Call: ${formData.onboarding_date} at ${formData.onboarding_time} CST`

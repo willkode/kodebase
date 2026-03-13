@@ -7,6 +7,7 @@ import { ArrowRight, Loader2, Shield } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
 import { trackEvent } from "@/components/GoogleAnalytics";
+import { sendResendEmail } from "@/components/sendResendEmail";
 
 export default function SentinelProOrderForm() {
   const [formData, setFormData] = useState({});
@@ -40,7 +41,7 @@ export default function SentinelProOrderForm() {
       fulfillment_status: "pending",
     });
 
-    await base44.integrations.Core.SendEmail({
+    await sendResendEmail({
       to: "will@kodeagency.us",
       subject: `[Sentinel Pro] New Order — ${formData.full_name}`,
       body: `New Sentinel Pro order!\n\nName: ${formData.full_name}\nEmail: ${formData.email}\nCompany: ${formData.company_name || "—"}\nApp: ${formData.app_name} (${formData.app_url})\nStage: ${formData.app_stage || "—"}\nUsers: ${formData.number_of_users || "—"}\nSensitive Entities: ${formData.sensitive_entities || "—"}\nCurrent Security: ${formData.current_security_setup || "—"}\nMain Goal: ${formData.main_goal || "—"}`

@@ -6,6 +6,7 @@ import SEO from '../components/SEO';
 import { Mail, MessageSquare, Send, CheckCircle, Loader2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { trackEvent } from "@/components/GoogleAnalytics";
+import { sendResendEmail } from "@/components/sendResendEmail";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -22,8 +23,8 @@ export default function Contact() {
     e.preventDefault();
     setSubmitting(true);
 
-    // Send email notification
-    await base44.integrations.Core.SendEmail({
+    // Send email notification via Resend
+    await sendResendEmail({
       to: "will@kodeagency.us",
       subject: `[Contact Form] ${formData.subject} — ${formData.name}`,
       body: `New contact form submission\n\nName: ${formData.name}\nEmail: ${formData.email}\nSubject: ${formData.subject}\n\nMessage:\n${formData.message}`
