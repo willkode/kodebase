@@ -341,7 +341,7 @@ export default function Cart() {
               <div className="flex gap-3">
                 <Button
                   onClick={() => setCheckoutStep('cart')}
-                  className="flex-1 bg-transparent border border-red-500 text-red-500 hover:bg-red-500/10"
+                  className="flex-1 bg-transparent border border-red-500 text-red-500 hover:bg-red-500/10 py-6 font-semibold"
                 >
                   Back
                 </Button>
@@ -352,14 +352,14 @@ export default function Cart() {
                   Continue to Payment
                 </Button>
               </div>
-            </div>
-          )}
+              </div>
+              )}
 
-          {/* Payment Step */}
-          {checkoutStep === 'payment' && (
-            <div className="bg-[#111827] border border-gray-800 rounded-xl p-8 max-w-xl mx-auto">
+              {/* Payment Step */}
+              {checkoutStep === 'payment' && (
+              <div className="bg-[#111827] border border-gray-800 rounded-xl p-8 max-w-xl mx-auto">
               <h2 className="text-2xl font-bold text-white mb-6">Payment Summary</h2>
-              
+
               <div className="bg-[#0d1117] rounded-lg p-4 mb-6 space-y-3">
                 {items.map(item => (
                   <div key={item.id} className="flex justify-between text-gray-300">
@@ -380,7 +380,7 @@ export default function Cart() {
               <div className="flex gap-3">
                 <Button
                   onClick={() => setCheckoutStep('intake')}
-                  className="flex-1 bg-transparent border border-red-500 text-red-500 hover:bg-red-500/10"
+                  className="flex-1 bg-transparent border border-red-500 text-red-500 hover:bg-red-500/10 py-6 font-semibold"
                 >
                   Back
                 </Button>
