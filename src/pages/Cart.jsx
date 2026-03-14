@@ -77,6 +77,26 @@ export default function Cart() {
       return;
     }
 
+    // Admin bypass
+    if (user.role === 'admin' && adminBypassCode === 'admin') {
+      // Skip Stripe and mark as complete
+      const item = items[0];
+      await base44.entities.CRMOrder.create({
+        contact_name: intakeData.full_name || user.full_name,
+        contact_email: intakeData.email || user.email,
+        company: intakeData.company || '',
+        order_type: item.serviceType,
+        service_name: item.service_name || item.serviceType,
+        amount: item.amount_cents / 100,
+        status: 'completed',
+        notes: intakeData.notes || '',
+        package: item.description || '',
+      });
+      clearCart();
+      navigate('/PaymentSuccess');
+      return;
+    }
+
     setCheckoutLoading(true);
 
     try {
