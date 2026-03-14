@@ -2,9 +2,11 @@ import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
 import { Button } from "@/components/ui/button";
-import { Search, Clock, ArrowRight, BookOpen, Calendar, Zap } from "lucide-react";
+import { Search, Clock, ArrowRight, BookOpen, Calendar, Zap, Loader2 } from "lucide-react";
+import { base44 } from "@/api/base44Client";
+import { useQuery } from "@tanstack/react-query";
 
-const categories = ['All', 'Tutorials', 'Guides', 'Case Studies', 'Tips & Tricks'];
+const categories = ['All', 'Tutorials', 'Guides', 'Case Studies', 'Tips & Tricks', 'UX Design', 'App Features', 'Admin', 'Email', 'Database', 'Security', 'Production', 'AI', 'Debugging', 'Performance', 'SEO', 'Integrations', 'Growth', 'Refactoring', 'QA', 'Analytics', 'UI/UX', 'Backend'];
 
 const posts = [
   {
