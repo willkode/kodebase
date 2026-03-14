@@ -23,7 +23,7 @@ const sessionIncludes = [
   { icon: Users, title: "Screen-share Teaching", desc: "Learn while we build" },
 ];
 
-const pricingCards = [
+const sessionCards = [
   {
     icon: Clock, title: "1 Hour Session", subtitle: "Quick fixes and focused guidance", price: "$75", priceNote: "one-time",
     features: ["60 minutes live", "Screen share + live coding", "Bug triage or focused build", "Follow-up notes"],
@@ -33,11 +33,6 @@ const pricingCards = [
     icon: Video, title: "2 Hour Session", subtitle: "Deeper building and debugging", price: "$150", priceNote: "one-time",
     features: ["120 minutes live", "Feature builds + debugging", "Workflow setup", "Priority follow-up"],
     ctaLabel: "Book 2 Hours", onCTA: scrollToForm, featured: true, badge: "Most Popular",
-  },
-  {
-    icon: Calendar, title: "KodeCare", subtitle: "Ongoing support for active builders", price: "$50", priceNote: "per hour · 10hr minimum/month",
-    features: ["Save $25/hr vs hourly", "Priority scheduling", "Dedicated weekly time slots", "Ongoing project support"],
-    ctaLabel: "Apply for KodeCare", onCTA: scrollToForm,
   },
 ];
 
