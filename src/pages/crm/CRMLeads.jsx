@@ -71,7 +71,7 @@ export default function CRMLeads() {
                 </thead>
                 <tbody>
                   {leads.map(l => (
-                    <tr key={l.id} className="border-b border-gray-800/50 hover:bg-white/5 transition-colors">
+                    <tr key={l.id} className="border-b border-gray-800/50 hover:bg-white/5 transition-colors cursor-pointer" onClick={() => setSelectedLead(l)}>
                       <td className="px-4 py-3">
                         <div className="text-white font-medium">{l.contact_name || 'Unknown'}</div>
                         {l.company_name && <div className="text-gray-500 text-xs">{l.company_name}</div>}
