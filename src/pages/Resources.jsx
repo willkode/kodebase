@@ -289,9 +289,14 @@ export default function Resources() {
           </div>
 
           {/* Posts Grid */}
+          {isLoading && (
+            <div className="flex items-center justify-center py-12">
+              <Loader2 className="w-6 h-6 animate-spin text-red-500" />
+            </div>
+          )}
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredPosts.filter(p => !p.featured).map(post => (
-              <Link key={post.id} to={createPageUrl(post.slug || 'Resources')} onClick={() => window.scrollTo(0, 0)} className="bg-[#1a2332] rounded-xl overflow-hidden border border-gray-800 hover:border-red-500/50 transition-colors group cursor-pointer block">
+            {filteredPosts.filter(p => !p.featured && !p.series).map(post => (
+              <Link key={post.id} to={post.isDb ? `/BlogPostDetail?slug=${post.slug}` : createPageUrl(post.slug || 'Resources')} onClick={() => window.scrollTo(0, 0)} className="bg-[#1a2332] rounded-xl overflow-hidden border border-gray-800 hover:border-red-500/50 transition-colors group cursor-pointer block">
                 <div className="relative overflow-hidden">
                   <img 
                     src={post.image} 
