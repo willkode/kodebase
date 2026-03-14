@@ -120,6 +120,21 @@ export default function Layout({ children, currentPageName }) {
 
   return (
     <HelmetProvider>
+    <Helmet>
+      <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+      <script>
+        {`window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "adef2f40-e856-416d-832e-27a665deeae5",
+      safari_web_id: "web.onesignal.auto.1150f274-be67-4412-813c-e6f1ba6adf3e",
+      notifyButton: {
+        enable: true,
+      },
+    });
+  });`}
+      </script>
+    </Helmet>
     <div className="min-h-screen bg-[#0a0e17] text-white">
       <style>{`.container { max-width: 1300px !important; }`}</style>
       {showPreloader && <GlitchPreloader onComplete={handlePreloaderComplete} quick={!isFirstVisit} />}
