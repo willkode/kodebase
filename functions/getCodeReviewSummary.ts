@@ -118,12 +118,12 @@ Deno.serve(async (req) => {
     });
 
     // Get latest URL scan run for this project
-    const urlScanRuns = await base44.entities.CodeReviewRun.filter(
+    const urlScanRunsForRepo = await base44.entities.CodeReviewRun.filter(
       { project_id, repo_id: 'url_scan' },
       '-created_date',
       1
     );
-    const urlScanRun = urlScanRuns[0] || null;
+    const urlScanRun = urlScanRunsForRepo[0] || null;
 
     let url_scan_issue_counts = { critical: 0, major: 0, minor: 0, total: 0 };
     if (urlScanRun) {
