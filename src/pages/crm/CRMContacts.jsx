@@ -131,6 +131,14 @@ export default function CRMContacts() {
         onSave={handleSave}
         contact={editing}
       />
+
+      <ContactDetailModal
+        open={!!selectedContact}
+        onClose={() => setSelectedContact(null)}
+        contact={selectedContact}
+        onEdit={() => { setEditing(selectedContact); setShowForm(true); }}
+        onDelete={() => { deleteMut.mutate(selectedContact.id); setSelectedContact(null); }}
+      />
     </CRMLayout>
   );
 }
