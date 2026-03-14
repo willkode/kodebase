@@ -25,6 +25,8 @@ const includes = [
 export default function SentinelProPage() {
   const navigate = useNavigate();
 
+  const scrollToPricing = () => document.querySelector('.pricing-section')?.scrollIntoView({ behavior: "smooth" });
+
   const handleAddToCart = () => {
     const serviceData = {
       service: "sentinel-pro",
@@ -41,7 +43,7 @@ export default function SentinelProPage() {
       <SEO pageName="SentinelPro" title="Sentinel Pro — Custom Setup + Security Hardening" />
 
       <SentinelProHero
-        onOrder={handleAddToCart}
+        onOrder={scrollToPricing}
         onLearnMore={() => document.querySelector('.includes-section')?.scrollIntoView({ behavior: "smooth" })}
       />
 
@@ -57,23 +59,25 @@ export default function SentinelProPage() {
         "Founders wanting proactive security",
       ]} />
 
-      <ServicePricingCards cards={[
-        {
-          icon: Shield, title: "Sentinel Pro Package", price: "$250", priceNote: "one-time fee",
-          badge: "All-In-One", featured: true,
-          features: [
-            "Full security audit of your app",
-            "Custom Sentinel agent setup",
-            "Console app configured for you",
-            "Protected entities defined",
-            "Entity automations wired up",
-            "Allowlists & ignore rules set",
-            "Email alerts configured",
-            "All security issues fixed",
-          ],
-          ctaLabel: "Order Sentinel Pro", onCTA: handleAddToCart,
-        },
-      ]} />
+      <div className="pricing-section">
+        <ServicePricingCards cards={[
+          {
+            icon: Shield, title: "Sentinel Pro Package", price: "$250", priceNote: "one-time fee",
+            badge: "All-In-One", featured: true,
+            features: [
+              "Full security audit of your app",
+              "Custom Sentinel agent setup",
+              "Console app configured for you",
+              "Protected entities defined",
+              "Entity automations wired up",
+              "Allowlists & ignore rules set",
+              "Email alerts configured",
+              "All security issues fixed",
+            ],
+             ctaLabel: "Order Sentinel Pro", onCTA: handleAddToCart,
+          },
+        ]} />
+      </div>
 
       <ServiceProcess steps={[
         { title: "Place your order", desc: "Fill out the order form with your app details and pay $250." },
@@ -94,9 +98,9 @@ export default function SentinelProPage() {
       <ServiceCTA
         headline="Ready to protect your app?"
         buttons={[
-            { label: "Order Sentinel Pro", onClick: handleAddToCart },
-            { label: "Have Questions? Book a Call", onClick: () => window.location.href = "/services/kode-sessions" },
-          ]}
+          { label: "Order Sentinel Pro", onClick: scrollToPricing },
+          { label: "Have Questions? Book a Call", onClick: () => window.location.href = "/services/kode-sessions" },
+        ]}
       />
     </div>
   );

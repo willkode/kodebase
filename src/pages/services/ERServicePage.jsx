@@ -33,6 +33,8 @@ const checkItems = [
 export default function ERServicePage() {
   const navigate = useNavigate();
 
+  const scrollToPricing = () => document.querySelector('.pricing-section')?.scrollIntoView({ behavior: "smooth" });
+
   const handleAddToCart = (packageType) => {
     const serviceData = {
       service: "er-service",
@@ -56,8 +58,8 @@ export default function ERServicePage() {
         subheadline="I scan your app, identify issues, and deliver a report with prompts to fix them."
         priceCallout="Audit Only — $50  |  Audit + Fix — $125"
         buttons={[
-          { label: "Start Audit", onClick: () => handleAddToCart("audit") },
-          { label: "Order Audit + Fix", onClick: () => handleAddToCart("audit-fix") },
+          { label: "Start Audit", onClick: scrollToPricing },
+          { label: "Order Audit + Fix", onClick: scrollToPricing },
         ]}
       />
 
@@ -78,7 +80,8 @@ export default function ERServicePage() {
         </div>
       </section>
 
-      <ServicePricingCards cards={[
+      <div className="pricing-section">
+        <ServicePricingCards cards={[
         {
           icon: FileText, title: "Audit Only", subtitle: "Report + prompts", price: "$50", priceNote: "one-time",
           features: ["Complete app review", "All issues identified", "Detailed report", "Copy-paste fix prompts", "Recommended next steps"],
@@ -90,6 +93,7 @@ export default function ERServicePage() {
           ctaLabel: "Buy Audit + Fix", onCTA: () => handleAddToCart("audit-fix"), featured: true, badge: "Most Popular",
         },
       ]} />
+      </div>
 
       <ServiceProcess steps={[
         { title: "Choose your package", desc: "Audit Only or Audit + Fix." },
@@ -111,8 +115,8 @@ export default function ERServicePage() {
       <ServiceCTA
         headline="Need a second set of expert eyes on your app?"
         buttons={[
-          { label: "Start Audit", onClick: () => handleAddToCart("audit") },
-          { label: "Buy Audit + Fix", onClick: () => handleAddToCart("audit-fix") },
+          { label: "Start Audit", onClick: scrollToPricing },
+          { label: "Buy Audit + Fix", onClick: scrollToPricing },
         ]}
       />
     </div>

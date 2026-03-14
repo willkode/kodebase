@@ -25,6 +25,8 @@ const focusAreas = [
 export default function SecurityAuditPage() {
   const navigate = useNavigate();
 
+  const scrollToPricing = () => document.querySelector('.pricing-section')?.scrollIntoView({ behavior: "smooth" });
+
   const handleAddToCart = (packageType) => {
     const serviceData = {
       service: "security-audit",
@@ -63,18 +65,20 @@ export default function SecurityAuditPage() {
         "Builders getting ready to launch",
       ]} />
 
-      <ServicePricingCards cards={[
-        {
-          icon: Eye, title: "Security Audit", subtitle: "Report + prompts", price: "$50", priceNote: "one-time",
-          features: ["RLS & permission review", "Auth flow analysis", "Data exposure check", "Vulnerability report", "Fix prompts included"],
-          ctaLabel: "Buy Security Audit", onCTA: () => handleAddToCart("audit"),
-        },
-        {
-          icon: Lock, title: "Security Audit + Fix", subtitle: "Report + remediation", price: "$125", priceNote: "one-time",
-          features: ["Everything in Security Audit", "All vulnerabilities patched", "RLS rules fixed", "Verified secure after fix"],
-          ctaLabel: "Buy Security Audit + Fix", onCTA: () => handleAddToCart("audit-fix"), featured: true, badge: "Recommended",
-        },
-      ]} />
+      <div className="pricing-section">
+        <ServicePricingCards cards={[
+          {
+            icon: Eye, title: "Security Audit", subtitle: "Report + prompts", price: "$50", priceNote: "one-time",
+            features: ["RLS & permission review", "Auth flow analysis", "Data exposure check", "Vulnerability report", "Fix prompts included"],
+            ctaLabel: "Buy Security Audit", onCTA: () => handleAddToCart("audit"),
+          },
+          {
+            icon: Lock, title: "Security Audit + Fix", subtitle: "Report + remediation", price: "$125", priceNote: "one-time",
+            features: ["Everything in Security Audit", "All vulnerabilities patched", "RLS rules fixed", "Verified secure after fix"],
+            ctaLabel: "Buy Security Audit + Fix", onCTA: () => handleAddToCart("audit-fix"), featured: true, badge: "Recommended",
+          },
+        ]} />
+      </div>
 
       <ServiceProcess steps={[
         { title: "Choose your package", desc: "Security Audit or Security Audit + Fix." },
@@ -96,8 +100,8 @@ export default function SecurityAuditPage() {
       <ServiceCTA
         headline="Lock down your app before problems grow."
         buttons={[
-          { label: "Start Security Audit", onClick: () => handleAddToCart("audit") },
-          { label: "Get Audit + Fix", onClick: () => handleAddToCart("audit-fix") },
+          { label: "Start Security Audit", onClick: scrollToPricing },
+          { label: "Get Audit + Fix", onClick: scrollToPricing },
         ]}
       />
     </div>

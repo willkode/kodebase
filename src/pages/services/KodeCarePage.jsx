@@ -77,6 +77,8 @@ export default function KodeCarePage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
+  const scrollToPricing = () => document.querySelector('.pricing-section')?.scrollIntoView({ behavior: "smooth" });
+
   const handleAddToCart = (plan) => {
     const prices = { "kodecare-10": 500, "kodecare-20": 1000, "kodecare-40": 2000 };
     const labels = { "kodecare-10": "KodeCare 10", "kodecare-20": "KodeCare 20", "kodecare-40": "KodeCare 40" };
@@ -180,7 +182,9 @@ export default function KodeCarePage() {
         ]}
       />
 
-      <ServicePricingCards cards={getPricingCards(handleAddToCart)} />
+      <div className="pricing-section">
+        <ServicePricingCards cards={getPricingCards(handleAddToCart)} />
+      </div>
 
       {/* Pricing notes */}
       <section className="pb-16 -mt-8">
@@ -222,7 +226,7 @@ export default function KodeCarePage() {
         headline="Need consistent support each month?"
         subheadline="KodeCare gives you a simpler way to keep projects moving with reliable monthly support for development, fixes, optimization, and ongoing growth work."
         buttons={[
-          { label: "Place an Order", onClick: () => handleAddToCart("kodecare-20") },
+          { label: "Place an Order", onClick: scrollToPricing },
           { label: "Book a Call", onClick: scrollToCall },
         ]}
       />
