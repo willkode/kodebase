@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { createPageUrl } from '../utils';
+import { createPageUrl } from '@/utils';
 import { FileText, Video, Search, Calendar, Users, ChevronDown, ChevronUp, Megaphone, BarChart3 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { UserManagement } from "@/components/admin/UserManagement";
