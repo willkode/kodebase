@@ -95,11 +95,11 @@ export default function CRMContacts() {
                 </thead>
                 <tbody>
                   {filtered.map(c => (
-                    <tr key={c.id} className="border-b border-gray-800/50 hover:bg-white/5 transition-colors">
+                    <tr key={c.id} className="border-b border-gray-800/50 hover:bg-white/5 transition-colors cursor-pointer" onClick={() => setSelectedContact(c)}>
                       <td className="px-4 py-3">
-                        <Link to={`/crm/contacts/${c.id}`} className="text-white font-medium hover:text-red-400 transition-colors">
+                        <div className="text-white font-medium hover:text-red-400 transition-colors">
                           {c.full_name || c.first_name}
-                        </Link>
+                        </div>
                         {c.title && <div className="text-gray-500 text-xs">{c.title}</div>}
                       </td>
                       <td className="px-4 py-3 text-gray-400 hidden md:table-cell">{c.email}</td>
