@@ -38,7 +38,6 @@ import Cart from '@/pages/Cart';
 import BlogPostDetail from '@/pages/BlogPostDetail';
 import { Navigate } from 'react-router-dom';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
-import OneSignalInit from '@/components/OneSignalInit';
 
 // Import all other pages
 import About from '@/pages/About';
@@ -260,7 +259,6 @@ function App() {
       <QueryClientProvider client={queryClientInstance}>
         <Router>
           <GoogleAnalytics />
-          <OneSignalInit />
           <NavigationTracker />
           <AuthenticatedApp />
         </Router>
