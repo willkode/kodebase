@@ -21,6 +21,36 @@ Deno.serve(async (req) => {
       );
     }
 
+    // URL allowlist: only allow known safe API hosts
+    const ALLOWED_HOSTS = [
+      'api.superagent.sh',
+      'app.superagent.sh',
+      'api.base44.com',
+      'localhost',
+    ];
+
+    try {
+      const parsedUrl = new URL(baseUrl);
+      if (!ALLOWED_HOSTS.includes(parsedUrl.hostname)) {
+        return Response.json(
+          { error: `Host "${parsedUrl.hostname}" is not allowed. Allowed hosts: ${ALLOWED_HOSTS.join(', ')}` },
+          { status: 400 }
+        );
+      }
+      // Block non-HTTPS in production (allow localhost for dev)
+      if (parsedUrl.protocol !== 'https:' && parsedUrl.hostname !== 'localhost') {
+        return Response.json(
+          { error: 'Only HTTPS URLs are allowed' },
+          { status: 400 }
+        );
+      }
+    } catch {
+      return Response.json(
+        { error: 'Invalid URL provided for baseUrl' },
+        { status: 400 }
+      );
+    }
+
     const url = `${baseUrl}/${agentId}/conversations`;
     const options = {
       method: 'GET',
