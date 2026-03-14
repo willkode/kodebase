@@ -8,7 +8,7 @@ import ServiceProcess from "@/components/services/ServiceProcess";
 import ServiceBestFit from "@/components/services/ServiceBestFit";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
-import ServiceForm from "@/components/services/ServiceForm";
+import ERServiceOrderForm from "@/components/services/ERServiceOrderForm";
 
 const scrollToForm = () => document.getElementById("form")?.scrollIntoView({ behavior: "smooth" });
 
@@ -30,26 +30,6 @@ const checkItems = [
   { title: "Workflow Gaps", desc: "Missing steps or incomplete user flows" },
   { title: "Permissions Issues", desc: "RLS rules and access control problems" },
   { title: "Performance Concerns", desc: "Slow loading, redundant queries, heavy pages" },
-];
-
-const formFields = [
-  { name: "full_name", placeholder: "Full Name", required: true },
-  { name: "email", type: "email", placeholder: "Email Address", required: true },
-  { name: "app_name", placeholder: "App Name", required: true },
-  { name: "app_url", placeholder: "App URL", required: true },
-  { name: "platform", placeholder: "Platform (Base44, etc.)" },
-  { name: "selected_package", type: "select", placeholder: "Select Package", options: [
-    { value: "audit", label: "Audit Only ($50)" },
-    { value: "audit-fix", label: "Audit + Fix ($125)" },
-  ]},
-  { name: "issue_summary", type: "textarea", placeholder: "Describe known issues or what feels off", required: true },
-  { name: "focus_area", placeholder: "Any specific focus area? (e.g. security, UI, performance)" },
-  { name: "has_test_login", type: "select", placeholder: "Can you provide test login?", options: [
-    { value: "yes", label: "Yes" },
-    { value: "no", label: "No" },
-    { value: "maybe", label: "Maybe — need to discuss" },
-  ]},
-  { name: "screenshots_or_notes", type: "textarea", placeholder: "Screenshots, links, or additional notes" },
 ];
 
 export default function ERServicePage() {
@@ -109,19 +89,7 @@ export default function ERServicePage() {
         { title: "Get your report", desc: "Detailed findings with fix prompts delivered." },
       ]} />
 
-      <ServiceForm
-        title="Request an Audit"
-        serviceType="ER Service"
-        fields={formFields}
-        bookingPath="/services/er-service#form"
-        stripeConfig={(formData) => {
-          const prices = { "audit": 5000, "audit-fix": 12500 };
-          const labels = { "audit": "ER Service — Audit Only", "audit-fix": "ER Service — Audit + Fix" };
-          const amount = prices[formData.selected_package];
-          if (!amount) return null;
-          return { service_name: labels[formData.selected_package], amount_cents: amount };
-        }}
-      />
+      <ERServiceOrderForm />
 
       <ServiceFAQ items={[
         { q: "What kinds of apps do you audit?", a: "Primarily Base44 apps, but I can review apps on other platforms too. Just share the details." },
