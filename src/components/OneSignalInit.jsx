@@ -18,7 +18,6 @@ export default function OneSignalInit() {
         notifyButton: {
           enable: true,
         },
-        serviceWorkerParam: { scope: '/' },
       });
     });
   }, []);
