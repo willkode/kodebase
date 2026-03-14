@@ -81,16 +81,36 @@ export default function Cart() {
     if (user.role === 'admin' && adminBypassCode === 'admin') {
       // Skip Stripe and mark as complete
       const item = items[0];
+      
+      // Create or find contact
+      const contactEmail = intakeData.email || user.email;
+      let contactId;
+      const existingContacts = await base44.entities.CRMContact.filter({ email: contactEmail });
+      
+      if (existingContacts.length > 0) {
+        contactId = existingContacts[0].id;
+      } else {
+        const newContact = await base44.entities.CRMContact.create({
+          first_name: (intakeData.full_name || user.full_name).split(' ')[0],
+          last_name: (intakeData.full_name || user.full_name).split(' ').slice(1).join(' ') || '',
+          full_name: intakeData.full_name || user.full_name,
+          email: contactEmail,
+          company_name: intakeData.company || '',
+          status: 'client',
+        });
+        contactId = newContact.id;
+      }
+      
       await base44.entities.CRMOrder.create({
+        contact_id: contactId,
         contact_name: intakeData.full_name || user.full_name,
-        contact_email: intakeData.email || user.email,
-        company: intakeData.company || '',
+        company_name: intakeData.company || '',
         order_type: item.serviceType,
-        service_name: item.service_name || item.serviceType,
-        amount: item.amount_cents / 100,
+        service: item.service_name || item.serviceType,
+        value: item.amount_cents / 100,
         status: 'completed',
         notes: intakeData.notes || '',
-        package: item.description || '',
+        fulfillment_stage: item.description || '',
       });
       clearCart();
       navigate('/PaymentSuccess');
