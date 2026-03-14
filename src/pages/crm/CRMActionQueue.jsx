@@ -176,6 +176,13 @@ export default function CRMActionQueue() {
           </div>
         )}
       </div>
+
+      <ActionDetailModal
+        open={!!selectedAction}
+        onClose={() => setSelectedAction(null)}
+        action={selectedAction}
+        onDismiss={selectedAction?.onDismiss}
+      />
     </CRMLayout>
   );
 }
