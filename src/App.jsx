@@ -92,7 +92,7 @@ import WorkflowApp from '@/pages/WorkflowApp';
 const Pages = {
   About, Admin, AdminBlogPosts, AdminEvents, AdminMarketing, AdminSEO, AdminVideos,
   APILibrary, APILibraryLP, Base44er, CodeQualityReviewerLP, CodeReview, ComingSoon,
-  Community, Contact, Dashboard, HireMe, MVPMap, MVPMapper, MVPMapperLP, MVPStudioLP,
+  Community, Contact, Dashboard, MVPMap, MVPMapper, MVPMapperLP, MVPStudioLP,
   MVPVault, MVPWizard, PaymentCancelled, PaymentSuccess, ProjectOverview, Projects,
   PromptAnalytics, PromptAnalyzer, PromptAnalyzerLP, PromptEngine, PromptGeneratorLP,
   PromptLabs, PromptStudio, Resources, ResourcesLP, Settings, Spaces, SpacesLP,
@@ -136,11 +136,7 @@ const AuthenticatedApp = () => {
           <Home2 />
         </LayoutWrapper>
       } />
-      <Route path="/Home" element={
-        <LayoutWrapper currentPageName="Home">
-          <Home />
-        </LayoutWrapper>
-      } />
+      <Route path="/Home" element={<Navigate to="/" replace />} />
       {Object.entries(Pages).map(([path, Page]) => (
         <Route
           key={path}
@@ -163,31 +159,12 @@ const AuthenticatedApp = () => {
         </LayoutWrapper>
       } />
       <Route path="/Home2" element={<Navigate to="/" replace />} />
-      <Route path="/KodeSessions" element={
-        <LayoutWrapper currentPageName="KodeSessions">
-          <KodeSessions />
-        </LayoutWrapper>
-      } />
-      <Route path="/ERService" element={
-        <LayoutWrapper currentPageName="ERService">
-          <ERService />
-        </LayoutWrapper>
-      } />
-      <Route path="/SecurityAudit" element={
-        <LayoutWrapper currentPageName="SecurityAudit">
-          <SecurityAudit />
-        </LayoutWrapper>
-      } />
-      <Route path="/SentinelPro" element={
-        <LayoutWrapper currentPageName="SentinelPro">
-          <SentinelPro />
-        </LayoutWrapper>
-      } />
-      <Route path="/CustomProject" element={
-        <LayoutWrapper currentPageName="CustomProject">
-          <CustomProject />
-        </LayoutWrapper>
-      } />
+      <Route path="/KodeSessions" element={<Navigate to="/services/kode-sessions" replace />} />
+      <Route path="/ERService" element={<Navigate to="/services/er-service" replace />} />
+      <Route path="/SecurityAudit" element={<Navigate to="/services/security-audit" replace />} />
+      <Route path="/SentinelPro" element={<Navigate to="/services/sentinel-pro" replace />} />
+      <Route path="/CustomProject" element={<Navigate to="/services/hire-me" replace />} />
+      <Route path="/HireMe" element={<Navigate to="/services/hire-me" replace />} />
       <Route path="/services" element={
         <LayoutWrapper currentPageName="Services">
           <ServicesHub />
