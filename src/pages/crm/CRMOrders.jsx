@@ -93,6 +93,14 @@ export default function CRMOrders() {
       </div>
 
       <OrderFormModal open={showForm} onClose={() => { setShowForm(false); setEditing(null); }} onSave={handleSave} order={editing} contacts={contacts} />
+
+      <OrderDetailModal
+        open={!!selectedOrder}
+        onClose={() => setSelectedOrder(null)}
+        order={selectedOrder}
+        onEdit={() => { setEditing(selectedOrder); setShowForm(true); }}
+        onDelete={() => { deleteMut.mutate(selectedOrder.id); setSelectedOrder(null); }}
+      />
     </CRMLayout>
   );
 }
