@@ -97,6 +97,14 @@ export default function CRMLeads() {
       </div>
 
       <LeadFormModal open={showForm} onClose={() => { setShowForm(false); setEditing(null); }} onSave={handleSave} lead={editing} contacts={contacts} />
+
+      <LeadDetailModal
+        open={!!selectedLead}
+        onClose={() => setSelectedLead(null)}
+        lead={selectedLead}
+        onEdit={() => { setEditing(selectedLead); setShowForm(true); }}
+        onDelete={() => { deleteMut.mutate(selectedLead.id); setSelectedLead(null); }}
+      />
     </CRMLayout>
   );
 }
