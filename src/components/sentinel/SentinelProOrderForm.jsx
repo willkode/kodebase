@@ -8,7 +8,7 @@ import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
 import { trackEvent } from "@/components/GoogleAnalytics";
 import { sendResendEmail } from "@/components/sendResendEmail";
-import { redirectToStripeCheckout } from "@/components/services/useStripeCheckout";
+import { useCart } from "@/components/useCart";
 
 export default function SentinelProOrderForm() {
   const [formData, setFormData] = useState({});
@@ -16,6 +16,7 @@ export default function SentinelProOrderForm() {
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
   const navigate = useNavigate();
+  const { addToCart } = useCart();
 
   const set = (key, val) => setFormData(prev => ({ ...prev, [key]: val }));
   const commonClass = "bg-[#0d1117] border-gray-700 text-white placeholder:text-gray-500";
@@ -95,14 +96,19 @@ export default function SentinelProOrderForm() {
         form_data: formData,
       }).catch(e => console.warn('CRM intake failed (non-blocking):', e));
 
-      // Redirect to Stripe checkout
-      await redirectToStripeCheckout({
+      // Add to cart and navigate
+      addToCart({
+        serviceType: 'sentinel-pro',
         service_name: "Sentinel Pro — Custom Setup + Security Hardening",
         amount_cents: 25000,
-        customer_email: user.email,
-        customer_name: user.full_name,
-        metadata: { service_type: "Sentinel Pro", app_name: formData.app_name, app_url: formData.app_url },
+        description: "Custom Sentinel setup + security hardening",
+        details: {
+          app_name: formData.app_name,
+          app_url: formData.app_url,
+          company: formData.company_name,
+        },
       });
+      navigate('/cart');
     } finally {
       setSubmitting(false);
     }

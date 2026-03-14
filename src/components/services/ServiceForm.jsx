@@ -8,7 +8,7 @@ import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
 import { trackEvent } from "@/components/GoogleAnalytics";
 import { sendResendEmail } from "@/components/sendResendEmail";
-import { redirectToStripeCheckout } from "@/components/services/useStripeCheckout";
+import { useCart } from "@/components/useCart";
 
 export default function ServiceForm({ title, fields, serviceType, thankYouPath, accentClass = "bg-red-600 hover:bg-red-700", stripeConfig, bookingPath }) {
   const [formData, setFormData] = useState({});
@@ -16,6 +16,7 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
   const navigate = useNavigate();
+  const { addToCart } = useCart();
 
   const set = (key, val) => setFormData(prev => ({ ...prev, [key]: val }));
 
@@ -85,25 +86,24 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
         form_data: formData,
       }).catch(e => console.warn('CRM intake failed (non-blocking):', e));
 
-      // If Stripe payment config is provided, redirect to checkout
+      // If Stripe payment config is provided, add to cart
       if (stripeConfig) {
         const resolvedConfig = typeof stripeConfig === 'function' ? stripeConfig(formData) : stripeConfig;
         if (resolvedConfig && resolvedConfig.amount_cents) {
-          await redirectToStripeCheckout({
+          addToCart({
+            serviceType,
             service_name: resolvedConfig.service_name || serviceType,
             amount_cents: resolvedConfig.amount_cents,
-            customer_email: user.email,
-            customer_name: user.full_name,
-            metadata: { service_type: serviceType, ...(resolvedConfig.metadata || {}) },
+            description: resolvedConfig.service_name || serviceType,
+            details: { ...formData },
           });
-          return; // Stripe redirects the page
+          navigate('/cart');
+          return;
         }
       }
 
-      // Navigate to booking path if provided (after payment)
-      if (bookingPath) {
-        navigate(bookingPath);
-      } else if (thankYouPath) {
+      // Navigate to thank you path if no payment
+      if (thankYouPath) {
         navigate(thankYouPath);
       }
     } finally {
