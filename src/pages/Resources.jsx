@@ -6,7 +6,7 @@ import { Search, Clock, ArrowRight, BookOpen, Calendar, Zap, Loader2 } from "luc
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 
-const categories = ['All', 'Tutorials', 'Guides', 'Case Studies', 'Tips & Tricks', 'UX Design', 'App Features', 'Admin', 'Email', 'Database', 'Security', 'Production', 'AI', 'Debugging', 'Performance', 'SEO', 'Integrations', 'Growth', 'Refactoring', 'QA', 'Analytics', 'UI/UX', 'Backend'];
+const STATIC_CATEGORIES = ['Tutorials', 'Guides', 'Case Studies', 'Tips & Tricks'];
 
 const posts = [
   {
@@ -161,6 +161,16 @@ export default function Resources() {
     const matchesSearch = post.title.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   }), [activeCategory, searchQuery, allPosts]);
+
+  // Build dynamic categories from all posts
+  const categories = useMemo(() => {
+    const catSet = new Set(STATIC_CATEGORIES);
+    dbPostsMapped.forEach(p => {
+      if (p.category) catSet.add(p.category);
+      if (p.categories) p.categories.forEach(c => catSet.add(c));
+    });
+    return ['All', ...Array.from(catSet).sort()];
+  }, [dbPostsMapped]);
 
   const featuredPost = posts.find(p => p.featured);
 
