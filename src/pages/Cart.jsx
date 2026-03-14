@@ -16,6 +16,7 @@ export default function Cart() {
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [checkoutStep, setCheckoutStep] = useState('cart'); // 'cart', 'intake', 'payment', 'booking'
   const [intakeData, setIntakeData] = useState({});
+  const [adminBypassCode, setAdminBypassCode] = useState('');
 
   useEffect(() => {
     // Check if a service was added via sessionStorage from a service page
