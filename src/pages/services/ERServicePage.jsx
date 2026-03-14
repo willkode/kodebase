@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import { Bug, Shield, Code, Wrench, FileText, Search, AlertTriangle, Layers, CheckCircle2 } from "lucide-react";
 import SEO from "@/components/SEO";
 import ServiceHero from "@/components/services/ServiceHero";
@@ -8,9 +9,6 @@ import ServiceProcess from "@/components/services/ServiceProcess";
 import ServiceBestFit from "@/components/services/ServiceBestFit";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
-import ERServiceOrderForm from "@/components/services/ERServiceOrderForm";
-
-const scrollToForm = () => document.getElementById("form")?.scrollIntoView({ behavior: "smooth" });
 
 const includes = [
   { icon: Search, title: "App Review", desc: "Complete walkthrough of your entire app" },
@@ -33,6 +31,19 @@ const checkItems = [
 ];
 
 export default function ERServicePage() {
+  const navigate = useNavigate();
+
+  const handleAddToCart = (packageType) => {
+    const serviceData = {
+      service: "er-service",
+      package: packageType,
+      title: packageType === "audit" ? "ER Service Audit" : "ER Service Audit + Fix",
+      price: packageType === "audit" ? 50 : 125,
+    };
+    sessionStorage.setItem("serviceToOrder", JSON.stringify(serviceData));
+    navigate("/cart");
+  };
+
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
       <SEO pageName="ERService" title="ER Service — Fast App Audit + Fix Prompts" />
@@ -45,8 +56,8 @@ export default function ERServicePage() {
         subheadline="I scan your app, identify issues, and deliver a report with prompts to fix them."
         priceCallout="Audit Only — $50  |  Audit + Fix — $125"
         buttons={[
-          { label: "Start Audit", onClick: scrollToForm },
-          { label: "Order Audit + Fix", onClick: scrollToForm },
+          { label: "Start Audit", onClick: () => handleAddToCart("audit") },
+          { label: "Order Audit + Fix", onClick: () => handleAddToCart("audit-fix") },
         ]}
       />
 
@@ -71,25 +82,23 @@ export default function ERServicePage() {
         {
           icon: FileText, title: "Audit Only", subtitle: "Report + prompts", price: "$50", priceNote: "one-time",
           features: ["Complete app review", "All issues identified", "Detailed report", "Copy-paste fix prompts", "Recommended next steps"],
-          ctaLabel: "Buy Audit", onCTA: scrollToForm,
+          ctaLabel: "Buy Audit", onCTA: () => handleAddToCart("audit"),
         },
         {
           icon: Wrench, title: "Audit + Fix", subtitle: "Report + direct fix implementation", price: "$125", priceNote: "one-time",
           features: ["Everything in Audit Only", "Will fixes all issues found", "Same-day turnaround", "Verified working after fix"],
-          ctaLabel: "Buy Audit + Fix", onCTA: scrollToForm, featured: true, badge: "Most Popular",
+          ctaLabel: "Buy Audit + Fix", onCTA: () => handleAddToCart("audit-fix"), featured: true, badge: "Most Popular",
         },
       ]} />
 
       <ServiceProcess steps={[
         { title: "Choose your package", desc: "Audit Only or Audit + Fix." },
-        { title: "Fill out the intake form", desc: "Share your app details and known issues." },
-        { title: "Submit your app details", desc: "Provide URL and optional login access." },
-        { title: "Pay", desc: "Payment link sent after submission." },
-        { title: "Receive confirmation", desc: "Audit begins immediately." },
+        { title: "Add to cart", desc: "Select your package and proceed to checkout." },
+        { title: "Complete intake form", desc: "Share your app details and known issues." },
+        { title: "Schedule intake call", desc: "Pick a time for the initial review call." },
+        { title: "Audit begins", desc: "Will reviews your app and identifies all issues." },
         { title: "Get your report", desc: "Detailed findings with fix prompts delivered." },
       ]} />
-
-      <ERServiceOrderForm />
 
       <ServiceFAQ items={[
         { q: "What kinds of apps do you audit?", a: "Primarily Base44 apps, but I can review apps on other platforms too. Just share the details." },
@@ -102,8 +111,8 @@ export default function ERServicePage() {
       <ServiceCTA
         headline="Need a second set of expert eyes on your app?"
         buttons={[
-          { label: "Start Audit", onClick: scrollToForm },
-          { label: "Buy Audit + Fix", onClick: scrollToForm },
+          { label: "Start Audit", onClick: () => handleAddToCart("audit") },
+          { label: "Buy Audit + Fix", onClick: () => handleAddToCart("audit-fix") },
         ]}
       />
     </div>
