@@ -9,13 +9,32 @@ import SEO from '@/components/SEO';
 
 export default function Cart() {
   const navigate = useNavigate();
-  const { items, removeFromCart, clearCart } = useCart();
+  const { items, addToCart, removeFromCart, clearCart } = useCart();
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [formData, setFormData] = useState({ full_name: '', email: '' });
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [checkoutStep, setCheckoutStep] = useState('cart'); // 'cart', 'intake', 'payment', 'booking'
   const [intakeData, setIntakeData] = useState({});
+
+  useEffect(() => {
+    // Check if a service was added via sessionStorage from a service page
+    const pending = sessionStorage.getItem("serviceToOrder");
+    if (pending) {
+      try {
+        const data = JSON.parse(pending);
+        addToCart({
+          serviceType: data.service,
+          service_name: data.title,
+          amount_cents: (data.price || 0) * 100,
+          description: data.package,
+        });
+      } catch (e) {
+        console.error("Failed to parse serviceToOrder:", e);
+      }
+      sessionStorage.removeItem("serviceToOrder");
+    }
+  }, []);
 
   useEffect(() => {
     const checkAuth = async () => {
