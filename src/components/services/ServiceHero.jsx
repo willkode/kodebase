@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 
 export default function ServiceHero({ badge, badgeIcon: BadgeIcon, headline, highlightedText, subheadline, priceCallout, buttons }) {
   return (
-    <section className="relative pt-20 pb-16 overflow-hidden">
+    <section className="relative pt-20 pb-16 overflow-hidden min-h-[60vh] flex items-center">
       <div className="absolute top-20 left-10 w-72 h-72 bg-red-600/20 rounded-full blur-[120px]" />
       <div className="absolute bottom-20 right-20 w-96 h-96 bg-orange-500/10 rounded-full blur-[150px]" />
       <div className="container mx-auto px-6 relative">

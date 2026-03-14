@@ -2,7 +2,7 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { Shield, Eye, Lock, Monitor, Bell, Wrench, Server, FileText } from "lucide-react";
 import SEO from "@/components/SEO";
-import SentinelProHero from "@/components/sentinel/SentinelProHero";
+import ServiceHero from "@/components/services/ServiceHero";
 import ServiceIncludes from "@/components/services/ServiceIncludes";
 import ServicePricingCards from "@/components/services/ServicePricingCards";
 import ServiceProcess from "@/components/services/ServiceProcess";
@@ -42,9 +42,17 @@ export default function SentinelProPage() {
     <div className="min-h-screen bg-[#0a0e17] text-white">
       <SEO pageName="SentinelPro" title="Sentinel Pro — Custom Setup + Security Hardening" />
 
-      <SentinelProHero
-        onOrder={scrollToPricing}
-        onLearnMore={() => document.querySelector('.includes-section')?.scrollIntoView({ behavior: "smooth" })}
+      <ServiceHero
+        badge="Premium Security Package"
+        badgeIcon={Shield}
+        headline="Sentinel Pro Setup +"
+        highlightedText="Security Hardening"
+        subheadline="Custom Sentinel setup, app review, and security guidance for builders who need serious protection."
+        priceCallout="$250 one-time fee"
+        buttons={[
+          { label: "Order Sentinel Pro", onClick: scrollToPricing },
+          { label: "See What's Included", onClick: () => document.querySelector('.includes-section')?.scrollIntoView({ behavior: "smooth" }) },
+        ]}
       />
 
       <div className="includes-section">
