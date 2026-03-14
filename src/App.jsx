@@ -4,11 +4,11 @@ import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import VisualEditAgent from '@/lib/VisualEditAgent'
 import NavigationTracker from '@/lib/NavigationTracker'
-import { pagesConfig } from './pages.config'
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
+import Layout from './layout';
 import Sentinel from '@/pages/Sentinel';
 import SentinelConsole from '@/pages/SentinelConsole';
 import Home from '@/pages/Home';
@@ -43,9 +43,67 @@ import Cart from '@/pages/Cart';
 import { Navigate } from 'react-router-dom';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 
-const { Pages, Layout, mainPage } = pagesConfig;
-const mainPageKey = mainPage ?? Object.keys(Pages)[0];
-const MainPage = mainPageKey ? Pages[mainPageKey] : <></>;
+// Import all other pages
+import About from '@/pages/About';
+import Admin from '@/pages/Admin';
+import AdminBlogPosts from '@/pages/AdminBlogPosts';
+import AdminEvents from '@/pages/AdminEvents';
+import AdminMarketing from '@/pages/AdminMarketing';
+import AdminSEO from '@/pages/AdminSEO';
+import AdminVideos from '@/pages/AdminVideos';
+import APILibrary from '@/pages/APILibrary';
+import APILibraryLP from '@/pages/APILibraryLP';
+import Base44er from '@/pages/Base44er';
+import CodeQualityReviewerLP from '@/pages/CodeQualityReviewerLP';
+import CodeReview from '@/pages/CodeReview';
+import ComingSoon from '@/pages/ComingSoon';
+import Community from '@/pages/Community';
+import Contact from '@/pages/Contact';
+import Dashboard from '@/pages/Dashboard';
+import HireMe from '@/pages/HireMe';
+import MVPMap from '@/pages/MVPMap';
+import MVPMapper from '@/pages/MVPMapper';
+import MVPMapperLP from '@/pages/MVPMapperLP';
+import MVPStudioLP from '@/pages/MVPStudioLP';
+import MVPVault from '@/pages/MVPVault';
+import MVPWizard from '@/pages/MVPWizard';
+import PaymentCancelled from '@/pages/PaymentCancelled';
+import PaymentSuccess from '@/pages/PaymentSuccess';
+import ProjectOverview from '@/pages/ProjectOverview';
+import Projects from '@/pages/Projects';
+import PromptAnalytics from '@/pages/PromptAnalytics';
+import PromptAnalyzer from '@/pages/PromptAnalyzer';
+import PromptAnalyzerLP from '@/pages/PromptAnalyzerLP';
+import PromptEngine from '@/pages/PromptEngine';
+import PromptGeneratorLP from '@/pages/PromptGeneratorLP';
+import PromptLabs from '@/pages/PromptLabs';
+import PromptStudio from '@/pages/PromptStudio';
+import Resources from '@/pages/Resources';
+import ResourcesLP from '@/pages/ResourcesLP';
+import Settings from '@/pages/Settings';
+import Spaces from '@/pages/Spaces';
+import SpacesLP from '@/pages/SpacesLP';
+import TaskBoard from '@/pages/TaskBoard';
+import Tasks from '@/pages/Tasks';
+import TasksLP from '@/pages/TasksLP';
+import TemplateImprovement from '@/pages/TemplateImprovement';
+import Tools from '@/pages/Tools';
+import UIGenerator from '@/pages/UIGenerator';
+import UIGeneratorLP from '@/pages/UIGeneratorLP';
+import Videos from '@/pages/Videos';
+import WorkflowApp from '@/pages/WorkflowApp';
+
+// Manual pages config
+const Pages = {
+  About, Admin, AdminBlogPosts, AdminEvents, AdminMarketing, AdminSEO, AdminVideos,
+  APILibrary, APILibraryLP, Base44er, CodeQualityReviewerLP, CodeReview, ComingSoon,
+  Community, Contact, Dashboard, HireMe, MVPMap, MVPMapper, MVPMapperLP, MVPStudioLP,
+  MVPVault, MVPWizard, PaymentCancelled, PaymentSuccess, ProjectOverview, Projects,
+  PromptAnalytics, PromptAnalyzer, PromptAnalyzerLP, PromptEngine, PromptGeneratorLP,
+  PromptLabs, PromptStudio, Resources, ResourcesLP, Settings, Spaces, SpacesLP,
+  TaskBoard, Tasks, TasksLP, TemplateImprovement, Tools, UIGenerator, UIGeneratorLP,
+  Videos, WorkflowApp
+};
 
 const LayoutWrapper = ({ children, currentPageName }) => Layout ?
   <Layout currentPageName={currentPageName}>{children}</Layout>
