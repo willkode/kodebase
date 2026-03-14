@@ -9,22 +9,9 @@ const benefits = [
   { icon: Heart, title: "Support", description: "Share your work and get feedback" },
 ];
 
+const DISCORD_INVITE_URL = "https://discord.com/invite/cwEv93EwBA";
+
 export default function Community() {
-  const [email, setEmail] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!email) return;
-    
-    setIsSubmitting(true);
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-  };
-
   return (
     <div className="bg-[#0a0e17] min-h-screen">
       <section className="relative pt-20 pb-24 overflow-hidden">
@@ -50,42 +37,19 @@ export default function Community() {
             </h1>
 
             <p className="text-gray-400 text-lg md:text-xl mb-10 max-w-2xl mx-auto">
-              Connect with 2,000+ vibe coders, get help from Will Kode, and access exclusive resources. 
-              Enter your email to receive an invite to our Discord server.
+              Connect with 2,000+ vibe coders, get help from Will Kode, and access exclusive resources.
+              Join our Discord server — it's free and open to everyone.
             </p>
 
-            {/* Email Form */}
-            {!isSubmitted ? (
-              <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto mb-12">
-                <Input
-                  type="email"
-                  placeholder="Enter your email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  className="flex-1 bg-[#1a2332] border-gray-700 text-white placeholder-gray-500 h-12 focus:border-[#5865F2]"
-                />
-                <Button 
-                  type="submit" 
-                  disabled={isSubmitting}
-                  className="bg-[#5865F2] hover:bg-[#4752C4] text-white h-12 px-8 font-semibold"
-                >
-                  {isSubmitting ? (
-                    <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Sending...</>
-                  ) : (
-                    'Get Invite'
-                  )}
+            {/* Direct Discord Link */}
+            <div className="flex justify-center mb-12">
+              <a href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
+                <Button className="bg-[#5865F2] hover:bg-[#4752C4] text-white h-14 px-10 text-lg font-semibold gap-2">
+                  <ExternalLink className="w-5 h-5" />
+                  Join the Discord
                 </Button>
-              </form>
-            ) : (
-              <div className="bg-green-500/10 border border-green-500/30 rounded-xl p-6 max-w-md mx-auto mb-12">
-                <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-4" />
-                <h3 className="text-xl font-semibold text-white mb-2">Check Your Inbox!</h3>
-                <p className="text-gray-400">
-                  We've sent a Discord invite link to <span className="text-white">{email}</span>
-                </p>
-              </div>
-            )}
+              </a>
+            </div>
 
             {/* Member count */}
             <div className="flex items-center justify-center gap-2 text-gray-400 mb-16">
