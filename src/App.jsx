@@ -268,7 +268,7 @@ function App() {
                   await OneSignal.init({
                     appId: "adef2f40-e856-416d-832e-27a665deeae5",
                     safari_web_id: "web.onesignal.auto.1150f274-be67-4412-813c-e6f1ba6adf3e",
-                    serviceWorkerPath: "/functions/oneSignalSDKWorker",
+                    serviceWorkerPath: "/OneSignalSDKWorker.js",
                     serviceWorkerParam: { scope: "/" },
                     notifyButton: {
                       enable: true,
