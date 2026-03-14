@@ -246,11 +246,7 @@ const AuthenticatedApp = () => {
           <BlogPostDetail />
         </LayoutWrapper>
       } />
-      <Route path="/OneSignalSDKWorkerjs" element={
-        <LayoutWrapper currentPageName="OneSignalSDKWorkerjs">
-          <OneSignalSDKWorkerjs />
-        </LayoutWrapper>
-      } />
+      <Route path="/OneSignalSDKWorkerjs" element={<OneSignalSDKWorkerjs />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
     </ErrorBoundary>
