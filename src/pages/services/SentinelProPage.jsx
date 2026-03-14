@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import { Shield, Eye, Lock, Monitor, Bell, Wrench, Server, FileText } from "lucide-react";
 import SEO from "@/components/SEO";
 import SentinelProHero from "@/components/sentinel/SentinelProHero";
@@ -8,9 +9,6 @@ import ServiceProcess from "@/components/services/ServiceProcess";
 import ServiceBestFit from "@/components/services/ServiceBestFit";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
-import SentinelProOrderForm from "@/components/sentinel/SentinelProOrderForm";
-
-const scrollToForm = () => document.getElementById("form")?.scrollIntoView({ behavior: "smooth" });
 
 const includes = [
   { icon: Shield, title: "Sentinel Setup Guidance", desc: "Complete agent configuration tailored to your app" },
@@ -30,19 +28,20 @@ export default function SentinelProPage() {
   const handleAddToCart = () => {
     const serviceData = {
       service: "sentinel-pro",
-      package: "monthly",
-      title: "Sentinel Pro",
-      price: 29,
+      package: "setup",
+      title: "Sentinel Pro Setup",
+      price: 250,
     };
     sessionStorage.setItem("serviceToOrder", JSON.stringify(serviceData));
     navigate("/cart");
   };
+
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
       <SEO pageName="SentinelPro" title="Sentinel Pro — Custom Setup + Security Hardening" />
 
       <SentinelProHero
-        onOrder={scrollToForm}
+        onOrder={handleAddToCart}
         onLearnMore={() => document.querySelector('.includes-section')?.scrollIntoView({ behavior: "smooth" })}
       />
 
@@ -72,7 +71,7 @@ export default function SentinelProPage() {
             "Email alerts configured",
             "All security issues fixed",
           ],
-          ctaLabel: "Order Sentinel Pro", onCTA: scrollToForm,
+          ctaLabel: "Order Sentinel Pro", onCTA: handleAddToCart,
         },
       ]} />
 
@@ -95,9 +94,9 @@ export default function SentinelProPage() {
       <ServiceCTA
         headline="Ready to protect your app?"
         buttons={[
-          { label: "Order Sentinel Pro", onClick: scrollToForm },
-          { label: "Have Questions? Book a Call", onClick: () => window.location.href = "/services/kode-sessions" },
-        ]}
+            { label: "Order Sentinel Pro", onClick: handleAddToCart },
+            { label: "Have Questions? Book a Call", onClick: () => window.location.href = "/services/kode-sessions" },
+          ]}
       />
     </div>
   );
