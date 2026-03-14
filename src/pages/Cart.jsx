@@ -398,6 +398,16 @@ export default function Cart() {
                 <p className="text-blue-300 text-sm">You'll be redirected to Stripe to complete your payment securely.</p>
               </div>
 
+              {user?.role === 'admin' && (
+                <Input
+                  type="password"
+                  placeholder="Admin bypass code"
+                  className="bg-[#0d1117] border-gray-700 text-white placeholder:text-gray-500 mb-6"
+                  value={adminBypassCode}
+                  onChange={(e) => setAdminBypassCode(e.target.value)}
+                />
+              )}
+
               <div className="flex gap-3">
                 <Button
                   onClick={() => setCheckoutStep('intake')}
