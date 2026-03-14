@@ -131,7 +131,7 @@ export default function KodeCarePage() {
         headline="KodeCare"
         subheadline="Monthly support for development, fixes, and growth. Get ongoing support for updates, improvements, troubleshooting, strategy, and technical execution without hiring a full in-house team."
         buttons={[
-          { label: "Place an Order", onClick: () => handleAddToCart("kodecare-20") },
+          { label: "View Pricing", onClick: scrollToPricing },
           { label: "Book a Call", onClick: scrollToCall },
         ]}
       />
