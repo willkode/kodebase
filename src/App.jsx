@@ -36,7 +36,6 @@ import CRMActionQueue from '@/pages/crm/CRMActionQueue';
 import AdminAgentTest from '@/pages/AdminAgentTest';
 import Cart from '@/pages/Cart';
 import BlogPostDetail from '@/pages/BlogPostDetail';
-import OneSignalSDKWorkerjs from '@/pages/OneSignalSDKWorkerjs';
 import { Navigate } from 'react-router-dom';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 
@@ -246,7 +245,7 @@ const AuthenticatedApp = () => {
           <BlogPostDetail />
         </LayoutWrapper>
       } />
-      <Route path="/OneSignalSDKWorkerjs" element={<OneSignalSDKWorkerjs />} />
+
       <Route path="*" element={<PageNotFound />} />
     </Routes>
     </ErrorBoundary>
