@@ -328,8 +328,7 @@ export default function Cart() {
               <div className="flex gap-3">
                 <Button
                   onClick={() => setCheckoutStep('cart')}
-                  variant="outline"
-                  className="flex-1 border-gray-700 text-white hover:bg-gray-800"
+                  className="flex-1 bg-transparent border border-red-500 text-red-500 hover:bg-red-500/10"
                 >
                   Back
                 </Button>
@@ -368,8 +367,7 @@ export default function Cart() {
               <div className="flex gap-3">
                 <Button
                   onClick={() => setCheckoutStep('intake')}
-                  variant="outline"
-                  className="flex-1 border-gray-700 text-white hover:bg-gray-800"
+                  className="flex-1 bg-transparent border border-red-500 text-red-500 hover:bg-red-500/10"
                 >
                   Back
                 </Button>
