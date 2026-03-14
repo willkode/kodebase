@@ -90,25 +90,7 @@ export default function KodeSessionsOrderForm() {
     }
   };
 
-  // Step 0: Select plan and add to cart
-  const handleSelectPlan = (planId) => {
-    const plan = sessionPlans.find(p => p.id === planId);
-    
-    if (planId === "kodecare") {
-      navigate("/services/kodecare");
-      return;
-    }
-
-    // Add to cart and navigate
-    addToCart({
-      serviceType: 'kode-session',
-      service_name: `Kode Session — ${plan.name}`,
-      amount_cents: plan.price,
-      description: plan.name,
-      details: { type: planId, price: `$${(plan.price / 100).toFixed(2)}` },
-    });
-    navigate('/cart');
-  };
+  // Note: handleSelectPlan logic is now inlined in the onClick handler to avoid state stacking
 
   // Step 1: Details form after payment
   const handleSubmitDetails = async (e) => {
