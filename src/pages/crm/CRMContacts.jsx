@@ -9,10 +9,12 @@ import ContactFormModal from '@/components/crm/ContactFormModal';
 import { Users, Plus, Search, Trash2, Pencil } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import ContactDetailModal from '@/components/crm/ContactDetailModal';
 
 export default function CRMContacts() {
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState(null);
+  const [selectedContact, setSelectedContact] = useState(null);
   const [search, setSearch] = useState('');
   const qc = useQueryClient();
 
