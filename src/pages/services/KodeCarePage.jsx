@@ -17,7 +17,6 @@ import KodeCareCommonRequests from "@/components/kodecare/KodeCareCommonRequests
 import KodeCareAvailability from "@/components/kodecare/KodeCareAvailability";
 import KodeCareOrderForm from "@/components/kodecare/KodeCareOrderForm";
 
-const scrollToForm = () => document.getElementById("form")?.scrollIntoView({ behavior: "smooth" });
 const scrollToCall = () => document.getElementById("call-section")?.scrollIntoView({ behavior: "smooth" });
 
 const planHoursMap = { "kodecare-10": 10, "kodecare-20": 20, "kodecare-40": 40 };

@@ -10,8 +10,6 @@ import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
 import ERServiceOrderForm from "@/components/services/ERServiceOrderForm";
 
-const scrollToForm = () => document.getElementById("form")?.scrollIntoView({ behavior: "smooth" });
-
 const includes = [
   { icon: Search, title: "App Review", desc: "Complete walkthrough of your entire app" },
   { icon: Bug, title: "Issue Discovery", desc: "Every bug and problem identified" },

@@ -10,8 +10,6 @@ import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
 import SentinelProOrderForm from "@/components/sentinel/SentinelProOrderForm";
 
-const scrollToForm = () => document.getElementById("form")?.scrollIntoView({ behavior: "smooth" });
-
 const includes = [
   { icon: Shield, title: "Sentinel Setup Guidance", desc: "Complete agent configuration tailored to your app" },
   { icon: Monitor, title: "Monitored Entity Review", desc: "Identify and configure protected entities" },
