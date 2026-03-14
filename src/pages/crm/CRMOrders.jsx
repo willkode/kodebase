@@ -7,10 +7,12 @@ import EmptyState from '@/components/crm/EmptyState';
 import OrderFormModal from '@/components/crm/OrderFormModal';
 import { ShoppingCart, Plus, Trash2, Pencil } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import OrderDetailModal from '@/components/crm/OrderDetailModal';
 
 export default function CRMOrders() {
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState(null);
+  const [selectedOrder, setSelectedOrder] = useState(null);
   const qc = useQueryClient();
 
   const { data: orders = [], isLoading } = useQuery({
