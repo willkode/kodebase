@@ -7,10 +7,12 @@ import StatusBadge from '@/components/crm/StatusBadge';
 import { Zap, Check, Clock, AlertTriangle, Target, MessageSquare, Calendar, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import moment from 'moment';
+import ActionDetailModal from '@/components/crm/ActionDetailModal';
 
 export default function CRMActionQueue() {
   const qc = useQueryClient();
   const [filter, setFilter] = useState('all'); // all, interactions, leads
+  const [selectedAction, setSelectedAction] = useState(null);
 
   const { data: interactions = [] } = useQuery({
     queryKey: ['crm-interactions-followup'],
