@@ -56,7 +56,44 @@ export default function KodeSessionsPage() {
 
       <ServiceIncludes title="What Happens in a Kode Session" items={sessionIncludes} />
 
-      <ServicePricingCards cards={pricingCards} />
+      <ServicePricingCards cards={sessionCards} />
+
+      {/* KodeCare Feature Card */}
+      <section className="pb-16 -mt-8">
+        <div className="container mx-auto px-6">
+          <div className="max-w-3xl mx-auto">
+            <div className="relative rounded-2xl p-8 md:p-10 bg-gradient-to-br from-red-600/10 to-orange-600/5 border border-red-500/20">
+              <div className="flex flex-col md:flex-row md:items-center gap-8">
+                <div className="flex-1">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-10 h-10 rounded-xl bg-red-500/20 flex items-center justify-center">
+                      <Heart className="w-5 h-5 text-red-400" />
+                    </div>
+                    <h3 className="text-xl font-bold text-white">KodeCare</h3>
+                    <span className="bg-red-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wide">Save 33%</span>
+                  </div>
+                  <p className="text-gray-300 mb-4">Ongoing monthly support for active builders. Get dedicated weekly time slots, priority scheduling, and continuous project guidance — all at a reduced hourly rate.</p>
+                  <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-400">
+                    <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-green-400" /> $50/hr (vs $75)</span>
+                    <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-green-400" /> 10hr minimum/month</span>
+                    <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-green-400" /> Priority scheduling</span>
+                    <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-green-400" /> Dedicated weekly slots</span>
+                  </div>
+                </div>
+                <div className="flex flex-col items-center md:items-end gap-2 shrink-0">
+                  <div className="text-4xl font-bold text-white">$50<span className="text-lg font-normal text-gray-400">/hr</span></div>
+                  <p className="text-xs text-gray-500">10hr minimum/month</p>
+                  <a href="/services/kodecare">
+                    <Button className="mt-2 bg-white/10 border border-white/20 text-white hover:bg-white/20 px-8 py-5 text-base font-semibold">
+                      Learn More
+                    </Button>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <ServiceBestFit items={[
         "Founders building MVPs",
