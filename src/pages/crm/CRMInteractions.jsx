@@ -71,6 +71,13 @@ export default function CRMInteractions() {
       </div>
 
       <InteractionFormModal open={showForm} onClose={() => setShowForm(false)} onSave={d => createMut.mutateAsync(d)} contacts={contacts} />
+
+      <InteractionDetailModal
+        open={!!selectedInteraction}
+        onClose={() => setSelectedInteraction(null)}
+        interaction={selectedInteraction}
+        onDelete={() => { deleteMut.mutate(selectedInteraction.id); setSelectedInteraction(null); }}
+      />
     </CRMLayout>
   );
 }
