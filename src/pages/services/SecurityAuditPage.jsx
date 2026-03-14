@@ -9,6 +9,7 @@ import ServiceBestFit from "@/components/services/ServiceBestFit";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
 
+const scrollToForm = () => document.getElementById("form")?.scrollIntoView({ behavior: "smooth" });
 
 const focusAreas = [
   { icon: Lock, title: "Role Enforcement", desc: "Admin, user, and custom role checks" },
