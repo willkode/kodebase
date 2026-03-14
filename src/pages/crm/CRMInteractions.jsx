@@ -8,9 +8,11 @@ import InteractionFormModal from '@/components/crm/InteractionFormModal';
 import { MessageSquare, Plus, Trash2, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import moment from 'moment';
+import InteractionDetailModal from '@/components/crm/InteractionDetailModal';
 
 export default function CRMInteractions() {
   const [showForm, setShowForm] = useState(false);
+  const [selectedInteraction, setSelectedInteraction] = useState(null);
   const qc = useQueryClient();
 
   const { data: interactions = [], isLoading } = useQuery({
