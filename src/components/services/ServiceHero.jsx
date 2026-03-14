@@ -15,10 +15,10 @@ export default function ServiceHero({ badge, badgeIcon: BadgeIcon, headline, hig
               <span className="text-sm text-gray-300">{badge}</span>
             </div>
           )}
-          <h1 className="text-4xl md:text-6xl font-black uppercase mb-6">
-            <span className="text-white">{headline}</span>
+          <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white">
+            {headline}{" "}
             {highlightedText && (
-              <span className="text-red-500 ml-2">{highlightedText}</span>
+              <span className="bg-gradient-to-r from-red-400 to-orange-400 bg-clip-text text-transparent">{highlightedText}</span>
             )}
           </h1>
           <p className="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto mb-6 leading-relaxed">
@@ -34,8 +34,8 @@ export default function ServiceHero({ badge, badgeIcon: BadgeIcon, headline, hig
                   key={i}
                   onClick={btn.onClick}
                   className={i === 0
-                    ? "bg-red-600 hover:bg-red-500 text-white px-8 py-6 text-base font-bold uppercase tracking-wider rounded-lg shadow-lg shadow-red-500/25"
-                    : "border border-red-500/60 bg-transparent text-white hover:bg-red-500/10 px-8 py-6 text-base font-bold uppercase tracking-wider rounded-lg"
+                    ? "bg-red-600 hover:bg-red-700 text-white px-8 py-6 text-base font-semibold rounded-lg shadow-lg shadow-red-500/25"
+                    : "bg-white/10 border border-white/20 text-white hover:bg-white/20 px-8 py-6 text-base font-semibold rounded-lg"
                   }
                 >
                   {btn.label}
