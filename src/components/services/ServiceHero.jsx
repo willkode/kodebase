@@ -25,7 +25,7 @@ export default function ServiceHero({ badge, badgeIcon: BadgeIcon, headline, hig
             {subheadline}
           </p>
           {priceCallout && (
-            <p className="text-gray-200 text-base mb-8 font-medium">{priceCallout}</p>
+            <p className="text-base mb-8 font-medium"><span className="bg-white/10 border border-white/10 rounded-full px-4 py-1.5 text-red-400">{priceCallout}</span></p>
           )}
           {buttons && (
             <div className="flex flex-wrap items-center justify-center gap-4">
