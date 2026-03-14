@@ -110,7 +110,8 @@ export default function KodeCarePage() {
       <ServiceHero
         badge="Monthly Support Retainer"
         badgeIcon={Heart}
-        headline="KodeCare"
+        headline=""
+        highlightedText="KodeCare"
         subheadline="Monthly support for development, fixes, and growth. Get ongoing help with updates, improvements, troubleshooting, and technical execution — without hiring a full in-house team."
         priceCallout="$50/hr · 10hr minimum/month · Priority scheduling"
         buttons={[
