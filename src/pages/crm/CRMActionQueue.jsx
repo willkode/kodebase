@@ -138,7 +138,7 @@ export default function CRMActionQueue() {
             {filteredItems.map(item => {
               const Icon = item.icon;
               return (
-                <div key={item.id} className={`flex items-start gap-3 p-4 border rounded-xl transition-colors ${item.bgColor}`}>
+                <div key={item.id} className={`flex items-start gap-3 p-4 border rounded-xl transition-colors cursor-pointer hover:border-current ${item.bgColor}`} onClick={() => setSelectedAction(item)}>
                   <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-gray-800/50`}>
                     <Icon className={`w-4 h-4 ${item.color}`} />
                   </div>
