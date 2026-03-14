@@ -58,9 +58,9 @@ export default function KodeSessionsPage() {
       <ServiceHero
         badge="Live 1-on-1 Sessions"
         badgeIcon={Video}
-        headline="Book Live Kode Sessions With"
+        headline="Kode Sessions with"
         highlightedText="Will Kode"
-        subheadline="Share your screen, build faster, fix bugs, improve prompts, and get hands-on help with your app."
+        subheadline="Live screen-share sessions where I build, code, debug, patch, and fix your app — hands-on, in real time."
         priceCallout="$75/hr · KodeCare: $50/hr (10hr minimum)"
         buttons={[
           { label: "View Pricing", onClick: scrollToPricing },
