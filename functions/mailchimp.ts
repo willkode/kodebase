@@ -1,4 +1,4 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.4';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.20';
 import mailchimp from 'npm:@mailchimp/mailchimp_marketing';
 
 mailchimp.setConfig({
