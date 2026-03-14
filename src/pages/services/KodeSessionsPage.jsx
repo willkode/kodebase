@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import { Video, Clock, Calendar, Zap, Code, Bug, Wrench, Shield, Monitor, Sparkles, Users, Star, Heart, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
@@ -9,9 +10,6 @@ import ServiceProcess from "@/components/services/ServiceProcess";
 import ServiceBestFit from "@/components/services/ServiceBestFit";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
-import KodeSessionsOrderForm from "@/components/services/KodeSessionsOrderForm";
-
-const scrollToForm = () => document.getElementById("form")?.scrollIntoView({ behavior: "smooth" });
 
 const sessionIncludes = [
   { icon: Bug, title: "Live Debugging", desc: "Fix bugs together in real time" },
@@ -24,20 +22,35 @@ const sessionIncludes = [
   { icon: Users, title: "Screen-share Teaching", desc: "Learn while we build" },
 ];
 
-const sessionCards = [
-  {
-    icon: Clock, title: "1 Hour Session", subtitle: "Quick fixes and focused guidance", price: "$75", priceNote: "one-time",
-    features: ["60 minutes live", "Screen share + live coding", "Bug triage or focused build", "Follow-up notes"],
-    ctaLabel: "Book 1 Hour", onCTA: scrollToForm,
-  },
-  {
-    icon: Video, title: "2 Hour Session", subtitle: "Deeper building and debugging", price: "$150", priceNote: "one-time",
-    features: ["120 minutes live", "Feature builds + debugging", "Workflow setup", "Priority follow-up"],
-    ctaLabel: "Book 2 Hours", onCTA: scrollToForm, featured: true, badge: "Most Popular",
-  },
-];
-
 export default function KodeSessionsPage() {
+  const navigate = useNavigate();
+
+  const handleAddToCart = (pkg) => {
+    const prices = { "1hr": 75, "2hr": 150 };
+    const titles = { "1hr": "1 Hour Kode Session", "2hr": "2 Hour Kode Session" };
+    sessionStorage.setItem("serviceToOrder", JSON.stringify({
+      service: "kode-session",
+      package: pkg,
+      title: titles[pkg],
+      price: prices[pkg],
+    }));
+    navigate("/cart");
+  };
+
+  const scrollToPricing = () => document.querySelector('.pricing-section')?.scrollIntoView({ behavior: "smooth" });
+
+  const sessionCards = [
+    {
+      icon: Clock, title: "1 Hour Session", subtitle: "Quick fixes and focused guidance", price: "$75", priceNote: "one-time",
+      features: ["60 minutes live", "Screen share + live coding", "Bug triage or focused build", "Follow-up notes"],
+      ctaLabel: "Add to Cart", onCTA: () => handleAddToCart("1hr"),
+    },
+    {
+      icon: Video, title: "2 Hour Session", subtitle: "Deeper building and debugging", price: "$150", priceNote: "one-time",
+      features: ["120 minutes live", "Feature builds + debugging", "Workflow setup", "Priority follow-up"],
+      ctaLabel: "Add to Cart", onCTA: () => handleAddToCart("2hr"), featured: true, badge: "Most Popular",
+    },
+  ];
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
       <SEO pageName="KodeSessions" title="Kode Sessions — Live 1-on-1 with Will Kode" />
@@ -50,14 +63,16 @@ export default function KodeSessionsPage() {
         subheadline="Share your screen, build faster, fix bugs, improve prompts, and get hands-on help with your app."
         priceCallout="$75/hr · KodeCare: $50/hr (10hr minimum)"
         buttons={[
-          { label: "Book a Session", onClick: scrollToForm },
-          { label: "Apply for KodeCare", onClick: scrollToForm },
+          { label: "View Pricing", onClick: scrollToPricing },
+          { label: "Apply for KodeCare", onClick: () => navigate("/services/kodecare") },
         ]}
       />
 
       <ServiceIncludes title="What Happens in a Kode Session" items={sessionIncludes} />
 
-      <ServicePricingCards cards={sessionCards} />
+      <div className="pricing-section">
+        <ServicePricingCards cards={sessionCards} />
+      </div>
 
       {/* KodeCare Feature Card */}
       <section className="pb-16 -mt-8">
@@ -116,7 +131,14 @@ export default function KodeSessionsPage() {
         ]}
       />
 
-      <KodeSessionsOrderForm />
+      {/* Post-payment note */}
+      <section className="pb-12 -mt-4">
+        <div className="container mx-auto px-6 max-w-3xl">
+          <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl px-6 py-4 text-center">
+            <p className="text-blue-300 text-sm">After payment, you'll complete your details and we'll schedule your session.</p>
+          </div>
+        </div>
+      </section>
 
       <ServiceFAQ items={[
         { q: "What can we cover in one hour?", a: "A lot. Bug fixes, architecture questions, prompt improvement, UI cleanup, or feature builds. Most people are surprised how much we get done." },
@@ -130,8 +152,8 @@ export default function KodeSessionsPage() {
       <ServiceCTA
         headline="Book your session and get unstuck faster."
         buttons={[
-          { label: "Book 1 Hour", onClick: scrollToForm },
-          { label: "Book 2 Hours", onClick: scrollToForm },
+          { label: "Book 1 Hour", onClick: () => handleAddToCart("1hr") },
+          { label: "Book 2 Hours", onClick: () => handleAddToCart("2hr") },
         ]}
       />
     </div>
