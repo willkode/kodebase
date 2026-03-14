@@ -65,6 +65,24 @@ Deno.serve(async (req) => {
         }
 
         const session = await response.json();
+
+        // Create a ServiceOrder record to track this payment
+        try {
+            await base44.asServiceRole.entities.ServiceOrder.create({
+                service_type: metadata?.service_type || service_name,
+                package_name: service_name,
+                full_name: customer_name || user.full_name || '',
+                email: customer_email || user.email,
+                price: amount_cents / 100,
+                stripe_session_id: session.id,
+                payment_status: 'pending',
+                fulfillment_status: 'pending',
+                notes: metadata ? JSON.stringify(metadata) : '',
+            });
+        } catch (orderErr) {
+            console.error('Failed to create ServiceOrder (non-blocking):', orderErr.message);
+        }
+
         return Response.json({ url: session.url });
     } catch (error) {
         return Response.json({ error: error.message }, { status: 500 });
