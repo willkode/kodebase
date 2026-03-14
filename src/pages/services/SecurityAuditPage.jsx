@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import { Shield, Lock, Eye, AlertTriangle, UserX, Database, Code, Server } from "lucide-react";
 import SEO from "@/components/SEO";
 import ServiceHero from "@/components/services/ServiceHero";
@@ -8,8 +9,7 @@ import ServiceProcess from "@/components/services/ServiceProcess";
 import ServiceBestFit from "@/components/services/ServiceBestFit";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
-
-const scrollToForm = () => document.getElementById("form")?.scrollIntoView({ behavior: "smooth" });
+import AddToCartButton from "@/components/services/AddToCartButton";
 
 const focusAreas = [
   { icon: Lock, title: "Role Enforcement", desc: "Admin, user, and custom role checks" },
@@ -23,6 +23,19 @@ const focusAreas = [
 ];
 
 export default function SecurityAuditPage() {
+  const navigate = useNavigate();
+
+  const handleAddToCart = (packageType) => {
+    const serviceData = {
+      service: "security-audit",
+      package: packageType,
+      title: packageType === "audit" ? "Security Audit" : "Security Audit + Fix",
+      price: packageType === "audit" ? 50 : 125,
+    };
+    sessionStorage.setItem("serviceToOrder", JSON.stringify(serviceData));
+    navigate("/cart");
+  };
+
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
       <SEO pageName="SecurityAudit" title="Security Audit + Fix for Vibe-Coded Apps" />
@@ -35,8 +48,8 @@ export default function SecurityAuditPage() {
         subheadline="Find auth, access, role, and data exposure issues before they become real problems."
         priceCallout="Security Audit — $50  |  Security Audit + Fix — $125"
         buttons={[
-          { label: "Start Security Audit", onClick: scrollToForm },
-          { label: "Get Audit + Fix", onClick: scrollToForm },
+          { label: "Start Security Audit", onClick: () => handleAddToCart("audit") },
+          { label: "Get Audit + Fix", onClick: () => handleAddToCart("audit-fix") },
         ]}
       />
 
@@ -54,12 +67,12 @@ export default function SecurityAuditPage() {
         {
           icon: Eye, title: "Security Audit", subtitle: "Report + prompts", price: "$50", priceNote: "one-time",
           features: ["RLS & permission review", "Auth flow analysis", "Data exposure check", "Vulnerability report", "Fix prompts included"],
-          ctaLabel: "Buy Security Audit", onCTA: scrollToForm,
+          ctaLabel: "Buy Security Audit", onCTA: () => handleAddToCart("audit"),
         },
         {
           icon: Lock, title: "Security Audit + Fix", subtitle: "Report + remediation", price: "$125", priceNote: "one-time",
           features: ["Everything in Security Audit", "All vulnerabilities patched", "RLS rules fixed", "Verified secure after fix"],
-          ctaLabel: "Buy Security Audit + Fix", onCTA: scrollToForm, featured: true, badge: "Recommended",
+          ctaLabel: "Buy Security Audit + Fix", onCTA: () => handleAddToCart("audit-fix"), featured: true, badge: "Recommended",
         },
       ]} />
 
@@ -83,8 +96,8 @@ export default function SecurityAuditPage() {
       <ServiceCTA
         headline="Lock down your app before problems grow."
         buttons={[
-          { label: "Start Security Audit", onClick: scrollToForm },
-          { label: "Get Audit + Fix", onClick: scrollToForm },
+          { label: "Start Security Audit", onClick: () => handleAddToCart("audit") },
+          { label: "Get Audit + Fix", onClick: () => handleAddToCart("audit-fix") },
         ]}
       />
     </div>

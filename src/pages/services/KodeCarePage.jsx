@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Heart, Clock, Zap, Calendar, Code, Settings, Compass, Wrench, CheckCircle2 } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
@@ -15,7 +16,6 @@ import KodeCareComparison from "@/components/kodecare/KodeCareComparison";
 import KodeCarePriority from "@/components/kodecare/KodeCarePriority";
 import KodeCareCommonRequests from "@/components/kodecare/KodeCareCommonRequests";
 import KodeCareAvailability from "@/components/kodecare/KodeCareAvailability";
-import KodeCareOrderForm from "@/components/kodecare/KodeCareOrderForm";
 
 const scrollToCall = () => document.getElementById("call-section")?.scrollIntoView({ behavior: "smooth" });
 
@@ -40,21 +40,21 @@ const includesItems = [
   },
 ];
 
-const pricingCards = [
+const getPricingCards = (handleAddToCart) => [
   {
     title: "KodeCare 10", subtitle: "10 hours per month", price: "$500", priceNote: "/month",
     features: ["10 dedicated hours", "Priority scheduling", "Ongoing support access", "Best for maintenance, fixes, and small improvements"],
-    ctaLabel: "Order Now", onCTA: scrollToForm,
+    ctaLabel: "Order Now", onCTA: () => handleAddToCart("kodecare-10"),
   },
   {
     title: "KodeCare 20", subtitle: "20 hours per month", price: "$1,000", priceNote: "/month",
     features: ["20 dedicated hours", "Priority scheduling", "Better continuity", "Best for recurring support and active projects"],
-    ctaLabel: "Order Now", onCTA: scrollToForm, featured: true, badge: "Most Popular",
+    ctaLabel: "Order Now", onCTA: () => handleAddToCart("kodecare-20"), featured: true, badge: "Most Popular",
   },
   {
     title: "KodeCare 40", subtitle: "40 hours per month", price: "$2,000", priceNote: "/month",
     features: ["40 dedicated hours", "Top priority access", "Deepest continuity", "Best for consistent execution and deeper support"],
-    ctaLabel: "Order Now", onCTA: scrollToForm,
+    ctaLabel: "Order Now", onCTA: () => handleAddToCart("kodecare-40"),
   },
 ];
 
@@ -74,7 +74,21 @@ const faqItems = [
 ];
 
 export default function KodeCarePage() {
+  const navigate = useNavigate();
   const queryClient = useQueryClient();
+
+  const handleAddToCart = (plan) => {
+    const prices = { "kodecare-10": 500, "kodecare-20": 1000, "kodecare-40": 2000 };
+    const labels = { "kodecare-10": "KodeCare 10", "kodecare-20": "KodeCare 20", "kodecare-40": "KodeCare 40" };
+    const serviceData = {
+      service: "kodecare",
+      package: plan,
+      title: labels[plan],
+      price: prices[plan],
+    };
+    sessionStorage.setItem("serviceToOrder", JSON.stringify(serviceData));
+    navigate("/cart");
+  };
 
   // Load capacity
   const { data: capacityList, isLoading: loadingCapacity } = useQuery({
@@ -115,7 +129,7 @@ export default function KodeCarePage() {
         headline="KodeCare"
         subheadline="Monthly support for development, fixes, and growth. Get ongoing support for updates, improvements, troubleshooting, strategy, and technical execution without hiring a full in-house team."
         buttons={[
-          { label: "Place an Order", onClick: scrollToForm },
+          { label: "Place an Order", onClick: () => handleAddToCart("kodecare-20") },
           { label: "Book a Call", onClick: scrollToCall },
         ]}
       />
@@ -166,7 +180,7 @@ export default function KodeCarePage() {
         ]}
       />
 
-      <ServicePricingCards cards={pricingCards} />
+      <ServicePricingCards cards={getPricingCards(handleAddToCart)} />
 
       {/* Pricing notes */}
       <section className="pb-16 -mt-8">
@@ -188,8 +202,6 @@ export default function KodeCarePage() {
 
       <ServiceFAQ items={faqItems} />
 
-      <KodeCareOrderForm availableHours={availableHours} onOrderPlaced={handleOrderPlaced} loading={loading} />
-
       {/* Book a Call section */}
       <section className="py-16 bg-[#0d1117]" id="call-section">
         <div className="container mx-auto px-6 max-w-xl text-center">
@@ -210,7 +222,7 @@ export default function KodeCarePage() {
         headline="Need consistent support each month?"
         subheadline="KodeCare gives you a simpler way to keep projects moving with reliable monthly support for development, fixes, optimization, and ongoing growth work."
         buttons={[
-          { label: "Place an Order", onClick: scrollToForm },
+          { label: "Place an Order", onClick: () => handleAddToCart("kodecare-20") },
           { label: "Book a Call", onClick: scrollToCall },
         ]}
       />

@@ -25,6 +25,18 @@ const includes = [
 
 
 export default function SentinelProPage() {
+  const navigate = useNavigate();
+
+  const handleAddToCart = () => {
+    const serviceData = {
+      service: "sentinel-pro",
+      package: "monthly",
+      title: "Sentinel Pro",
+      price: 29,
+    };
+    sessionStorage.setItem("serviceToOrder", JSON.stringify(serviceData));
+    navigate("/cart");
+  };
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
       <SEO pageName="SentinelPro" title="Sentinel Pro — Custom Setup + Security Hardening" />
@@ -71,8 +83,6 @@ export default function SentinelProPage() {
         { title: "Setup & hardening", desc: "Sentinel agent, console, automations, and security fixes are configured for you." },
         { title: "Go live", desc: "Your app is protected and monitoring starts automatically." },
       ]} />
-
-      <SentinelProOrderForm />
 
       <ServiceFAQ items={[
         { q: "Is Sentinel Pro only for Base44?", a: "Currently yes. Sentinel is built for Base44 apps specifically." },
