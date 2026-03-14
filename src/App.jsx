@@ -9,7 +9,7 @@ import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
-import Layout from '@/layout.jsx';
+import Layout from '@/layout';
 import Sentinel from '@/pages/Sentinel';
 import SentinelConsole from '@/pages/SentinelConsole';
 import Home from '@/pages/Home';
