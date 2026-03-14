@@ -260,6 +260,7 @@ function App() {
       <QueryClientProvider client={queryClientInstance}>
         <Router>
           <GoogleAnalytics />
+          <OneSignalInit />
           <NavigationTracker />
           <AuthenticatedApp />
         </Router>
