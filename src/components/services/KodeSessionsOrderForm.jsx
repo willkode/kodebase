@@ -47,8 +47,6 @@ export default function KodeSessionsOrderForm() {
             setSelectedPlan(data.plan);
             setFormData(data.formData);
             localStorage.removeItem('pendingKodeSession');
-            // Auto-submit after a brief delay
-            setTimeout(() => handleSelectPlan(data.plan), 100);
           }
         }
       } catch (err) {
