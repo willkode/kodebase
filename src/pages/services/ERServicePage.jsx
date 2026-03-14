@@ -36,11 +36,13 @@ export default function ERServicePage() {
   const scrollToPricing = () => document.querySelector('.pricing-section')?.scrollIntoView({ behavior: "smooth" });
 
   const handleAddToCart = (packageType) => {
+    const prices = { "audit": 50, "audit-fix": 125 };
+    const titles = { "audit": "ER Service Audit", "audit-fix": "ER Service Audit + Fix" };
     const serviceData = {
       service: "er-service",
       package: packageType,
-      title: packageType === "audit" ? "ER Service Audit" : "ER Service Audit + Fix",
-      price: packageType === "audit" ? 50 : 125,
+      title: titles[packageType],
+      price: prices[packageType],
     };
     sessionStorage.setItem("serviceToOrder", JSON.stringify(serviceData));
     navigate("/cart");
