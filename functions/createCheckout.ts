@@ -59,8 +59,9 @@ Deno.serve(async (req) => {
         });
 
         if (!response.ok) {
-            const error = await response.text();
-            throw new Error(`Stripe API error: ${error}`);
+            const errorText = await response.text();
+            console.error('Stripe API error:', errorText);
+            return Response.json({ error: 'Payment service error. Please try again.' }, { status: 502 });
         }
 
         const session = await response.json();
