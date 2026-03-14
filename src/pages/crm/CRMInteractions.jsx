@@ -46,7 +46,7 @@ export default function CRMInteractions() {
         ) : (
           <div className="space-y-3">
             {interactions.map(i => (
-              <div key={i.id} className="bg-[#111827] border border-gray-800 rounded-xl p-4 hover:border-gray-700 transition-colors">
+              <div key={i.id} className="bg-[#111827] border border-gray-800 rounded-xl p-4 hover:border-gray-700 transition-colors cursor-pointer" onClick={() => setSelectedInteraction(i)}>
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1 flex-wrap">
