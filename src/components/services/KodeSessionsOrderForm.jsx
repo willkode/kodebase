@@ -257,7 +257,15 @@ export default function KodeSessionsOrderForm() {
                            if (plan.id === "kodecare") {
                              navigate("/services/kodecare");
                            } else {
-                             handleSelectPlan(plan.id);
+                             setSelectedPlan(plan.id);
+                             addToCart({
+                               serviceType: 'kode-session',
+                               service_name: `Kode Session — ${plan.name}`,
+                               amount_cents: plan.price,
+                               description: plan.name,
+                               details: { type: plan.id, price: `$${(plan.price / 100).toFixed(2)}` },
+                             });
+                             navigate('/cart');
                            }
                          }}
                          disabled={submitting && isSelected}
