@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import GlitchPreloader from '@/components/GlitchPreloader';
-import { HelmetProvider } from 'react-helmet-async';
+import { HelmetProvider, Helmet } from 'react-helmet-async';
 import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from './utils';
 import { Search, Menu, X, ChevronDown, ArrowRight, Map, SearchCode, Sparkles, Terminal, BookOpen, Shield, Video, FileText, MonitorCheck, Headphones, Wrench, ShieldCheck, Users, Briefcase, Heart } from 'lucide-react';
