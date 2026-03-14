@@ -11,6 +11,7 @@ const BG_IMAGE_URL =
 
 export default function ComingSoon() {
   const [email, setEmail] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [glitching, setGlitching] = useState(false);
   const [error, setError] = useState("");
@@ -30,7 +31,7 @@ export default function ComingSoon() {
     setError("");
     setGlitching(true);
 
-    const res = await base44.functions.invoke("comingSoonSubscribe", { email });
+    const res = await base44.functions.invoke("comingSoonSubscribe", { email, website: honeypot });
 
     if (res.data?.success) {
       setTimeout(() => {
@@ -130,6 +131,17 @@ export default function ComingSoon() {
                     onSubmit={handleSubmit}
                     className="border border-white/10 bg-black/40 p-2 backdrop-blur-sm"
                   >
+                    {/* Honeypot field - hidden from real users, bots fill it */}
+                    <input
+                      type="text"
+                      name="website"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      style={{ position: 'absolute', left: '-9999px', opacity: 0, height: 0, width: 0 }}
+                      aria-hidden="true"
+                    />
                     <div className="flex flex-col gap-2 sm:flex-row">
                       <input
                         type="email"
