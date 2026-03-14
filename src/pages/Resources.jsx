@@ -269,68 +269,87 @@ export default function Resources() {
             </div>
           </div>
 
-          {/* Search & Filter */}
-          <div className="flex flex-col md:flex-row gap-4 mb-8">
-            <div className="relative flex-1">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
-              <input
-                type="text"
-                placeholder="Search articles..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-[#1a2332] border border-gray-700 rounded-lg pl-12 pr-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-500"
-              />
-            </div>
-            <div className="flex gap-2 overflow-x-auto pb-2">
-              {categories.map(category => (
-                <button
-                  key={category}
-                  onClick={() => setActiveCategory(category)}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
-                    activeCategory === category
-                      ? 'bg-red-600 text-white'
-                      : 'bg-[#1a2332] text-gray-400 hover:text-white'
-                  }`}
-                >
-                  {category}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Posts Grid */}
-          {isLoading && (
-            <div className="flex items-center justify-center py-12">
-              <Loader2 className="w-6 h-6 animate-spin text-red-500" />
-            </div>
-          )}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredPosts.filter(p => !p.featured && !p.series).map(post => (
-              <Link key={post.id} to={post.isDb ? `/BlogPostDetail?slug=${post.slug}` : createPageUrl(post.slug || 'Resources')} onClick={() => window.scrollTo(0, 0)} className="bg-[#1a2332] rounded-xl overflow-hidden border border-gray-800 hover:border-red-500/50 transition-colors group cursor-pointer block">
-                <div className="relative overflow-hidden">
-                  <img 
-                    src={post.image} 
-                    alt={post.title}
-                    className="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-300"
+          {/* Main content area with sidebar */}
+          <div className="flex flex-col lg:flex-row gap-8">
+            {/* Left Sidebar - Search & Categories */}
+            <aside className="lg:w-60 shrink-0">
+              <div className="lg:sticky lg:top-24 space-y-5">
+                {/* Search */}
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+                  <input
+                    type="text"
+                    placeholder="Search articles..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full bg-[#1a2332] border border-gray-700 rounded-lg pl-10 pr-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-red-500"
                   />
-                  <div className="absolute top-3 left-3">
-                    <span className="bg-[#0a0e17]/80 text-red-400 text-xs px-3 py-1 rounded-full">
-                      {post.category}
-                    </span>
+                </div>
+
+                {/* Category Tags */}
+                <div>
+                  <h3 className="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-3">Categories</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {categories.map(category => (
+                      <button
+                        key={category}
+                        onClick={() => setActiveCategory(category)}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors border ${
+                          activeCategory === category
+                            ? 'bg-red-600 text-white border-red-600'
+                            : 'bg-[#1a2332] text-gray-400 border-gray-700/50 hover:text-white hover:border-gray-600'
+                        }`}
+                      >
+                        {category}
+                      </button>
+                    ))}
                   </div>
                 </div>
-                <div className="p-5">
-                  <h3 className="font-semibold text-white group-hover:text-red-400 transition-colors line-clamp-2 mb-2">
-                    {post.title}
-                  </h3>
-                  <p className="text-gray-500 text-sm line-clamp-2 mb-4">{post.excerpt}</p>
-                  <div className="flex items-center justify-between text-gray-500 text-xs">
-                    <span>{post.date}</span>
-                    <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {post.readTime}</span>
-                  </div>
+              </div>
+            </aside>
+
+            {/* Right - Posts Grid */}
+            <div className="flex-1 min-w-0">
+              {isLoading && (
+                <div className="flex items-center justify-center py-12">
+                  <Loader2 className="w-6 h-6 animate-spin text-red-500" />
                 </div>
-              </Link>
-            ))}
+              )}
+              <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                {filteredPosts.filter(p => !p.featured && !p.series).map(post => (
+                  <Link key={post.id} to={post.isDb ? `/BlogPostDetail?slug=${post.slug}` : createPageUrl(post.slug || 'Resources')} onClick={() => window.scrollTo(0, 0)} className="bg-[#1a2332] rounded-xl overflow-hidden border border-gray-800 hover:border-red-500/50 transition-colors group cursor-pointer block">
+                    <div className="relative overflow-hidden">
+                      <img 
+                        src={post.image} 
+                        alt={post.title}
+                        className="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                      <div className="absolute top-3 left-3">
+                        <span className="bg-[#0a0e17]/80 text-red-400 text-xs px-3 py-1 rounded-full">
+                          {post.category}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-5">
+                      <h3 className="font-semibold text-white group-hover:text-red-400 transition-colors line-clamp-2 mb-2">
+                        {post.title}
+                      </h3>
+                      <p className="text-gray-500 text-sm line-clamp-2 mb-4">{post.excerpt}</p>
+                      <div className="flex items-center justify-between text-gray-500 text-xs">
+                        <span>{post.date}</span>
+                        <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {post.readTime}</span>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+              {!isLoading && filteredPosts.filter(p => !p.featured && !p.series).length === 0 && (
+                <div className="text-center py-16 text-gray-500">
+                  <p className="text-lg">No articles found</p>
+                  <p className="text-sm mt-1">Try a different search or category</p>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </section>
