@@ -131,11 +131,36 @@ export default function Resources() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const filteredPosts = useMemo(() => posts.filter(post => {
-    const matchesCategory = activeCategory === 'All' || post.category === activeCategory;
+  const { data: dbPosts = [], isLoading } = useQuery({
+    queryKey: ['blogPosts'],
+    queryFn: () => base44.entities.BlogPost.filter({ status: 'published' }, '-created_date'),
+  });
+
+  // Convert DB posts to the same shape as hardcoded posts
+  const dbPostsMapped = useMemo(() => dbPosts.map(p => ({
+    id: p.id,
+    title: p.title,
+    excerpt: p.excerpt || p.content?.substring(0, 150) + '...',
+    image: p.featured_image,
+    category: p.categories?.[0] || 'Guides',
+    categories: p.categories || [],
+    author: p.author || 'Will Kode',
+    date: new Date(p.created_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+    readTime: p.read_time || '5 min read',
+    slug: p.slug,
+    isDb: true,
+  })), [dbPosts]);
+
+  // Merge hardcoded + DB posts, DB posts first
+  const allPosts = useMemo(() => [...dbPostsMapped, ...posts], [dbPostsMapped]);
+
+  const filteredPosts = useMemo(() => allPosts.filter(post => {
+    const matchesCategory = activeCategory === 'All' 
+      || post.category === activeCategory 
+      || (post.categories && post.categories.includes(activeCategory));
     const matchesSearch = post.title.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
-  }), [activeCategory, searchQuery]);
+  }), [activeCategory, searchQuery, allPosts]);
 
   const featuredPost = posts.find(p => p.featured);
 
