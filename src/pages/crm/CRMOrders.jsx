@@ -68,7 +68,7 @@ export default function CRMOrders() {
                 </thead>
                 <tbody>
                   {orders.map(o => (
-                    <tr key={o.id} className="border-b border-gray-800/50 hover:bg-white/5 transition-colors">
+                    <tr key={o.id} className="border-b border-gray-800/50 hover:bg-white/5 transition-colors cursor-pointer" onClick={() => setSelectedOrder(o)}>
                       <td className="px-4 py-3">
                         <div className="text-white font-medium">{o.contact_name || 'Unknown'}</div>
                         {o.company_name && <div className="text-gray-500 text-xs">{o.company_name}</div>}
