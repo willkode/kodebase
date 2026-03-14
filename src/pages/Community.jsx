@@ -1,7 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Users, MessageCircle, Zap, Heart, CheckCircle, Loader2 } from "lucide-react";
+import { Users, MessageCircle, Zap, Heart, ExternalLink } from "lucide-react";
 
 const benefits = [
   { icon: MessageCircle, title: "Real-time Help", description: "Get answers from Will and the community" },
