@@ -34,7 +34,10 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
             setFormData(data);
             localStorage.removeItem('pendingCheckout');
             // Auto-submit after a brief delay to ensure state is updated
-            setTimeout(() => handleSubmit(), 100);
+            setTimeout(() => {
+              const fakeEvent = { preventDefault: () => {} };
+              handleSubmit(fakeEvent);
+            }, 100);
           }
         }
       } catch (err) {
