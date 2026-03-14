@@ -7,10 +7,12 @@ import EmptyState from '@/components/crm/EmptyState';
 import LeadFormModal from '@/components/crm/LeadFormModal';
 import { Target, Plus, Trash2, Pencil } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import LeadDetailModal from '@/components/crm/LeadDetailModal';
 
 export default function CRMLeads() {
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState(null);
+  const [selectedLead, setSelectedLead] = useState(null);
   const qc = useQueryClient();
 
   const { data: leads = [], isLoading } = useQuery({
