@@ -35,6 +35,7 @@ import CRMPipeline from '@/pages/crm/CRMPipeline';
 import CRMActionQueue from '@/pages/crm/CRMActionQueue';
 import AdminAgentTest from '@/pages/AdminAgentTest';
 import Cart from '@/pages/Cart';
+import BlogPostDetail from '@/pages/BlogPostDetail';
 import { Navigate } from 'react-router-dom';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 
@@ -237,6 +238,11 @@ const AuthenticatedApp = () => {
       <Route path="/cart" element={
         <LayoutWrapper currentPageName="Cart">
           <Cart />
+        </LayoutWrapper>
+      } />
+      <Route path="/BlogPostDetail" element={
+        <LayoutWrapper currentPageName="BlogPostDetail">
+          <BlogPostDetail />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />
