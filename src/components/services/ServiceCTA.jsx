@@ -16,8 +16,8 @@ export default function ServiceCTA({ headline, subheadline, buttons }) {
                 key={i}
                 onClick={btn.onClick}
                 className={i === 0
-                  ? "bg-red-600 hover:bg-red-700 text-white px-8 py-6 text-base font-semibold rounded-lg shadow-lg shadow-red-500/25"
-                  : "bg-white/10 border border-white/20 text-white hover:bg-white/20 px-8 py-6 text-base font-semibold rounded-lg"
+                  ? "bg-red-600 hover:bg-red-500 text-white px-8 py-6 text-base font-bold uppercase tracking-wide rounded-lg shadow-lg shadow-red-500/25"
+                  : "border-red-500/60 bg-transparent text-white hover:bg-white/5 hover:text-white px-8 py-6 text-base font-semibold rounded-lg border"
                 }
               >
                 {btn.label}

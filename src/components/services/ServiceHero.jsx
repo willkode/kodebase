@@ -31,15 +31,15 @@ export default function ServiceHero({ badge, badgeIcon: BadgeIcon, headline, hig
             <div className="flex flex-wrap items-center justify-center gap-4">
               {buttons.map((btn, i) => (
                 <Button
-                  key={i}
-                  onClick={btn.onClick}
-                  className={i === 0
-                    ? "bg-red-600 hover:bg-red-700 text-white px-8 py-6 text-base font-semibold rounded-lg shadow-lg shadow-red-500/25"
-                    : "bg-white/10 border border-white/20 text-white hover:bg-white/20 px-8 py-6 text-base font-semibold rounded-lg"
-                  }
-                >
-                  {btn.label}
-                </Button>
+                   key={i}
+                   onClick={btn.onClick}
+                   className={i === 0
+                     ? "bg-red-600 hover:bg-red-500 text-white px-8 py-6 text-base font-bold uppercase tracking-wide rounded-lg shadow-lg shadow-red-500/25"
+                     : "border-red-500/60 bg-transparent text-white hover:bg-white/5 hover:text-white px-8 py-6 text-base font-semibold rounded-lg border"
+                   }
+                 >
+                   {btn.label}
+                 </Button>
               ))}
             </div>
           )}
