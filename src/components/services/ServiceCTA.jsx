@@ -8,7 +8,7 @@ export default function ServiceCTA({ headline, subheadline, buttons }) {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-red-600/10 rounded-full blur-3xl" />
       <div className="container mx-auto px-6 relative">
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">{headline}</h2>
+          <h2 className="text-3xl md:text-4xl font-black uppercase text-white mb-4">{headline}</h2>
           {subheadline && <p className="text-gray-300 text-lg mb-8">{subheadline}</p>}
           <div className="flex flex-wrap items-center justify-center gap-4">
             {buttons.map((btn, i) => (
