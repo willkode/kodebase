@@ -107,6 +107,8 @@ export default function Resources() {
   }, [dbPostsMapped]);
 
   // Calculate category counts
+  const featuredPost = allPosts.filter(p => !p.series)[0];
+
   const categoryCounts = useMemo(() => {
     const counts = {};
     counts['All'] = allPosts.filter(p => !p.series).length - 1;
