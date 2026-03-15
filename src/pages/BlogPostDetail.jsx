@@ -1,15 +1,16 @@
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Clock, Calendar, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ReactMarkdown from 'react-markdown';
 import SEO from '@/components/SEO';
 
 export default function BlogPostDetail() {
+  const { slug: paramSlug } = useParams();
   const urlParams = new URLSearchParams(window.location.search);
-  const slug = urlParams.get('slug');
+  const slug = paramSlug || urlParams.get('slug');
 
   const { data: posts = [], isLoading } = useQuery({
     queryKey: ['blogPost', slug],

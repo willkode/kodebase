@@ -335,8 +335,12 @@ export default function Resources() {
                 </div>
               )}
               <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">
-                {filteredPosts.filter(p => !p.featured && !p.series).map(post => (
-                  <Link key={post.id} to={post.isDb ? `/BlogPostDetail?slug=${post.slug}` : createPageUrl(post.slug || 'Resources')} onClick={() => window.scrollTo(0, 0)} className="bg-[#1a2332] rounded-xl overflow-hidden border border-gray-800 hover:border-red-500/50 transition-colors group cursor-pointer block">
+                {filteredPosts.filter(p => !p.featured && !p.series).map(post => {
+                  const postUrl = post.isDb 
+                    ? `/resources/${(post.category || 'guides').toLowerCase().replace(/\s+&\s+/g, '-and-').replace(/\s+/g, '-')}/${post.slug}`
+                    : createPageUrl(post.slug || 'Resources');
+                  return (
+                  <Link key={post.id} to={postUrl} onClick={() => window.scrollTo(0, 0)} className="bg-[#1a2332] rounded-xl overflow-hidden border border-gray-800 hover:border-red-500/50 transition-colors group cursor-pointer block">
                     <div className="relative overflow-hidden">
                       <img 
                         src={post.image} 
@@ -360,7 +364,8 @@ export default function Resources() {
                       </div>
                     </div>
                   </Link>
-                ))}
+                  );
+                })}
               </div>
               {!isLoading && filteredPosts.filter(p => !p.featured && !p.series).length === 0 && (
                 <div className="text-center py-16 text-gray-500">

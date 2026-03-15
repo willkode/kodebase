@@ -246,6 +246,11 @@ const AuthenticatedApp = () => {
           <BlogPostDetail />
         </LayoutWrapper>
       } />
+      <Route path="/resources/:category/:slug" element={
+        <LayoutWrapper currentPageName="BlogPostDetail">
+          <BlogPostDetail />
+        </LayoutWrapper>
+      } />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
     </ErrorBoundary>
