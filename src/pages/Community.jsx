@@ -44,11 +44,10 @@ export default function Community() {
               </div>
 
               <h1
-                className="text-5xl md:text-7xl font-black uppercase leading-none mb-6"
+                className="text-5xl md:text-7xl font-black leading-tight mb-6"
                 style={{ fontFamily: '"Saira Semi Condensed", sans-serif' }}
               >
-                <span className="text-white">Build Together.</span>
-                <br />
+                <span className="text-white">Build Together. </span>
                 <span className="text-[#5865F2]">Grow Together.</span>
               </h1>
 
