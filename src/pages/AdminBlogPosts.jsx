@@ -6,7 +6,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, Plus, Pencil, Trash2, Eye, Loader2 } from 'lucide-react';
+import { ArrowLeft, Plus, Pencil, Trash2, Eye, Loader2, Upload } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -25,11 +25,16 @@ const defaultCategoryOptions = ['Guides', 'Tutorials', 'Tips & Tricks', 'Case St
 
 export default function AdminBlogPosts() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isImportModalOpen, setIsImportModalOpen] = useState(false);
   const [editingPost, setEditingPost] = useState(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [categoryOptions, setCategoryOptions] = useState(defaultCategoryOptions);
   const [newCategory, setNewCategory] = useState('');
   const [showAddCategory, setShowAddCategory] = useState(false);
+  const [jsonInput, setJsonInput] = useState('');
+  const [importCategory, setImportCategory] = useState('Guides');
+  const [importStatus, setImportStatus] = useState('draft');
+  const [isImporting, setIsImporting] = useState(false);
   const [formData, setFormData] = useState({
     title: '',
     categories: [],
@@ -187,6 +192,44 @@ Return ONLY the HTML content for the article body (not including title or metada
     }));
   };
 
+  const handleBulkImport = async () => {
+    setIsImporting(true);
+    try {
+      const data = JSON.parse(jsonInput);
+      const items = Array.isArray(data) ? data : [data];
+      
+      const importedPosts = [];
+      for (const item of items) {
+        const slug = generateSlug(item.title || 'untitled');
+        const postData = {
+          title: item.title || 'Untitled',
+          slug,
+          categories: [importCategory],
+          tags: item.tags || [],
+          content: item.content || '',
+          excerpt: item.excerpt || '',
+          prompt: item.prompt || '',
+          featured_image: item.featured_image || item.image || '',
+          read_time: item.read_time || item.readTime || '',
+          status: importStatus,
+          author: 'Will Kode'
+        };
+        
+        const created = await base44.entities.BlogPost.create(postData);
+        importedPosts.push(created);
+      }
+      
+      queryClient.invalidateQueries({ queryKey: ['blogPosts'] });
+      setIsImportModalOpen(false);
+      setJsonInput('');
+      alert(`Successfully imported ${importedPosts.length} post(s)!`);
+    } catch (error) {
+      alert(`Import failed: ${error.message}`);
+    } finally {
+      setIsImporting(false);
+    }
+  };
+
   return (
     <div className="bg-[#0a0e17] min-h-screen py-12">
       <div className="container mx-auto px-6">
@@ -197,10 +240,16 @@ Return ONLY the HTML content for the article body (not including title or metada
             </Link>
             <h1 className="text-3xl font-bold text-white">Blog Posts</h1>
           </div>
-          <Button onClick={() => openModal()} className="bg-red-600 hover:bg-red-700 text-white">
-            <Plus className="w-4 h-4 mr-2" />
-            New Post
-          </Button>
+          <div className="flex gap-2">
+            <Button onClick={() => setIsImportModalOpen(true)} variant="outline" className="border-gray-700 text-gray-300 hover:text-white hover:bg-white/5">
+              <Upload className="w-4 h-4 mr-2" />
+              Bulk Import JSON
+            </Button>
+            <Button onClick={() => openModal()} className="bg-red-600 hover:bg-red-700 text-white">
+              <Plus className="w-4 h-4 mr-2" />
+              New Post
+            </Button>
+          </div>
         </div>
 
         {isLoading ? (
@@ -278,6 +327,85 @@ Return ONLY the HTML content for the article body (not including title or metada
             </table>
           </div>
         )}
+
+        <Dialog open={isImportModalOpen} onOpenChange={setIsImportModalOpen}>
+          <DialogContent className="bg-[#1a2332] border-gray-800 text-white max-w-2xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>Bulk Import Blog Posts from JSON</DialogTitle>
+            </DialogHeader>
+            
+            <div className="space-y-4 mt-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">JSON Data</label>
+                <p className="text-xs text-gray-500 mb-2">
+                  Paste an array of posts or a single post object. Supported fields: title, content, excerpt, tags, featured_image, read_time, prompt
+                </p>
+                <Textarea
+                  value={jsonInput}
+                  onChange={(e) => setJsonInput(e.target.value)}
+                  placeholder={`[\n  {\n    "title": "My Post Title",\n    "content": "<p>Post content...</p>",\n    "excerpt": "Brief summary",\n    "tags": ["tag1", "tag2"],\n    "featured_image": "https://...",\n    "read_time": "5 min read"\n  }\n]`}
+                  className="bg-[#0a0e17] border-gray-700 text-white min-h-[300px] font-mono text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">Category (applies to all)</label>
+                <Select value={importCategory} onValueChange={setImportCategory}>
+                  <SelectTrigger className="bg-[#0a0e17] border-gray-700 text-white">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="bg-[#1a2332] border-gray-700">
+                    {categoryOptions.map(cat => (
+                      <SelectItem key={cat} value={cat}>{cat}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">Status (applies to all)</label>
+                <Select value={importStatus} onValueChange={setImportStatus}>
+                  <SelectTrigger className="bg-[#0a0e17] border-gray-700 text-white">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="bg-[#1a2332] border-gray-700">
+                    <SelectItem value="draft">Draft</SelectItem>
+                    <SelectItem value="published">Published</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="flex justify-end gap-3 pt-4">
+                <Button 
+                  type="button" 
+                  variant="ghost" 
+                  onClick={() => setIsImportModalOpen(false)} 
+                  className="text-gray-400"
+                  disabled={isImporting}
+                >
+                  Cancel
+                </Button>
+                <Button 
+                  onClick={handleBulkImport} 
+                  className="bg-red-600 hover:bg-red-700 text-white"
+                  disabled={isImporting || !jsonInput.trim()}
+                >
+                  {isImporting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Importing...
+                    </>
+                  ) : (
+                    <>
+                      <Upload className="w-4 h-4 mr-2" />
+                      Import Posts
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
 
         <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
           <DialogContent className="bg-[#1a2332] border-gray-800 text-white max-w-2xl max-h-[90vh] overflow-y-auto">
