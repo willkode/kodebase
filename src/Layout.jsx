@@ -435,15 +435,23 @@ export default function Layout({ children, currentPageName }) {
             </div>
 
             <div>
-              <h4 className="font-bold text-white mb-4">Tools</h4>
-              <ul className="space-y-2">
-                <li><Link to="/MVPMapper" className="text-gray-400 hover:text-white transition-colors text-sm">MVP Mapper</Link></li>
-                <li><Link to="/CodeReview" className="text-gray-400 hover:text-white transition-colors text-sm">Code Review</Link></li>
-                <li><Link to="/PromptAnalyzer" className="text-gray-400 hover:text-white transition-colors text-sm">Prompt Analyzer</Link></li>
-                <li><Link to="/PromptEngine" className="text-gray-400 hover:text-white transition-colors text-sm">Prompt Engine</Link></li>
-                <li><Link to="/APILibrary" className="text-gray-400 hover:text-white transition-colors text-sm">API Library</Link></li>
-                <li><Link to="/Sentinel" className="text-gray-400 hover:text-white transition-colors text-sm">Sentinel</Link></li>
-              </ul>
+            <h4 className="font-bold text-white mb-4">Tools</h4>
+            <ul className="space-y-2">
+              <li><Link to="/MVPMapper" className="text-gray-400 hover:text-white transition-colors text-sm">MVP Mapper</Link></li>
+              <li><Link to="/CodeReview" className="text-gray-400 hover:text-white transition-colors text-sm">Code Review</Link></li>
+              <li><Link to="/PromptAnalyzer" className="text-gray-400 hover:text-white transition-colors text-sm">Prompt Analyzer</Link></li>
+              <li><Link to="/PromptEngine" className="text-gray-400 hover:text-white transition-colors text-sm">Prompt Engine</Link></li>
+              <li><Link to="/APILibrary" className="text-gray-400 hover:text-white transition-colors text-sm">API Library</Link></li>
+              <li><Link to="/Sentinel" className="text-gray-400 hover:text-white transition-colors text-sm">Sentinel</Link></li>
+            </ul>
+            </div>
+
+            <div>
+            <h4 className="font-bold text-white mb-4">Admin</h4>
+            <ul className="space-y-2">
+              <li><Link to="/crm" className="text-gray-400 hover:text-white transition-colors text-sm">CRM Dashboard</Link></li>
+              <li><Link to="/opportunities" className="text-gray-400 hover:text-white transition-colors text-sm">Opportunities</Link></li>
+            </ul>
             </div>
           </div>
         </div>
