@@ -1,87 +1,158 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Youtube, Code2, Users, Zap } from 'lucide-react';
+import { ArrowRight, Users, MessageSquare, Zap, Award, ChevronRight, Code, TrendingUp, Bot, Target, Rocket } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
+const values = [
+  {
+    icon: Users,
+    title: "Developer-First",
+    description: "Built by developers, for developers. We understand your workflow and challenges."
+  },
+  {
+    icon: MessageSquare,
+    title: "Community Driven",
+    description: "Your feedback shapes our platform. We grow together as a community."
+  },
+  {
+    icon: Zap,
+    title: "Speed & Efficiency",
+    description: "Tools designed to accelerate your development process, not slow it down."
+  },
+  {
+    icon: Award,
+    title: "Quality First",
+    description: "Every feature is tested and refined to meet professional standards."
+  }
+];
+
+const expertise = [
+  { icon: TrendingUp, label: "Growth & SEO" },
+  { icon: Code, label: "Full-Stack Dev" },
+  { icon: Bot, label: "AI & Automation" },
+  { icon: Target, label: "Infrastructure" },
+  { icon: Rocket, label: "Base44 Partner" }
+];
+
+const coreSkills = [
+  { category: "Infrastructure & Security", items: "Linux/Windows, DNS, firewalls, SSL/TLS, IAM/RBAC, backups, monitoring" },
+  { category: "AI & Automation", items: "Base44 agents, prompts, retrieval, task orchestration, internal tools" },
+  { category: "Cloud & Edge", items: "Cloudflare Workers/D1/KV/R2, serverless functions, cron, webhooks" },
+  { category: "Software", items: "JavaScript/TypeScript, Node/Deno, Python, REST APIs, Stripe/Paddle, PostgreSQL" },
+];
+
 export default function AboutWillKode() {
-  const stats = [
-    { icon: Code2, label: 'Years Coding', value: '30+' },
-    { icon: Zap, label: 'Apps Built', value: '130+' },
-    { icon: Users, label: 'Community', value: '10K+' },
-    { icon: Youtube, label: 'Videos', value: '500+' },
-  ];
-
   return (
-    <section className="py-20 bg-[#0a0e17] relative overflow-hidden">
-      {/* Background gradients */}
-      <div className="absolute top-20 left-10 w-72 h-72 bg-red-600/20 rounded-full blur-[120px]" />
-      <div className="absolute bottom-20 right-20 w-96 h-96 bg-rose-500/15 rounded-full blur-[150px]" />
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left - Image */}
-          <div className="relative">
-            <div className="absolute -inset-4 bg-gradient-to-r from-red-600/20 to-orange-600/20 rounded-2xl blur-xl" />
-            <div className="relative bg-[#1a2332] border border-gray-800 rounded-2xl overflow-hidden">
-              <img
-                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/7feb47fe7_kode-base-logo-white.png"
-                alt="Will Kode"
-                className="w-full aspect-square object-cover"
-              />
+    <div className="bg-[#0a0e17]">
+      {/* Values Section */}
+      <section className="py-16 lg:py-24 bg-[#0f1923]">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center gap-2 text-red-400 text-sm font-medium mb-3">
+              <span className="w-8 h-[2px] bg-red-400"></span>
+              OUR VALUES
+              <span className="w-8 h-[2px] bg-red-400"></span>
             </div>
+            <h2 className="text-3xl lg:text-4xl font-bold text-white">
+              What drives us every day
+            </h2>
           </div>
 
-          {/* Right - Content */}
-          <div>
-            <div className="inline-flex items-center gap-2 bg-red-600/20 border border-red-500/30 rounded-full px-4 py-2 mb-6">
-              <Users className="w-4 h-4 text-red-400" />
-              <span className="text-sm text-red-300">Meet Your Host</span>
-            </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {values.map((value, index) => (
+              <div 
+                key={index}
+                className="bg-[#1a2332] border border-gray-800 rounded-xl p-6 hover:border-red-500/50 transition-all group"
+              >
+                <div className="w-12 h-12 bg-red-500/20 rounded-lg flex items-center justify-center mb-4 group-hover:bg-red-500/30 transition-colors">
+                  <value.icon className="w-6 h-6 text-red-400" />
+                </div>
+                <h3 className="text-lg font-bold text-white mb-2">{value.title}</h3>
+                <p className="text-gray-500 text-sm">{value.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-              About Will Kode
-            </h2>
+      {/* About Will Kode Section */}
+      <section className="py-16 lg:py-24">
+        <div className="container mx-auto px-6">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Image */}
+            <div className="relative">
+              <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-red-900/30 to-rose-900/30 border border-red-500/20">
+                <img 
+                  src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/1939ee83c_Gemini_Generated_Image_7at8du7at8du7at8.png"
+                  alt="Will Kode"
+                  className="w-full aspect-square object-cover object-top"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0e17] via-transparent to-transparent"></div>
+              </div>
+              
+              {/* Decorative elements */}
+              <div className="absolute -top-3 -left-3 w-6 h-6 border-t-2 border-l-2 border-red-400"></div>
+              <div className="absolute -bottom-3 -right-3 w-6 h-6 border-b-2 border-r-2 border-rose-400"></div>
 
-            <p className="text-gray-400 text-lg leading-relaxed mb-6">
-              A 30-year veteran developer who's built 130+ apps and is passionate about teaching the next generation of builders. Will believes in the power of "vibe coding" – building fast, shipping often, and learning from real-world experience.
-            </p>
-
-            <p className="text-gray-400 text-lg leading-relaxed mb-8">
-              Through KodeBase, Will shares his expertise in AI-assisted development, prompt engineering, and rapid app building. Whether you're a complete beginner or an experienced developer, you'll find practical guidance and tools to accelerate your journey.
-            </p>
-
-            {/* Stats Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
-              {stats.map((stat, idx) => {
-                const Icon = stat.icon;
-                return (
-                  <div key={idx} className="bg-[#1a2332] border border-gray-800 rounded-xl p-4 text-center">
-                    <div className="w-10 h-10 bg-red-600/20 rounded-lg flex items-center justify-center mx-auto mb-2">
-                      <Icon className="w-5 h-5 text-red-400" />
+              {/* Expertise badges */}
+              <div className="absolute bottom-6 left-6 right-6">
+                <div className="flex flex-wrap gap-2">
+                  {expertise.map((item, index) => (
+                    <div 
+                      key={index}
+                      className="bg-[#0a0e17]/90 backdrop-blur-sm border border-gray-700 rounded-full px-3 py-1.5 flex items-center gap-2"
+                    >
+                      <item.icon className="w-3 h-3 text-red-400" />
+                      <span className="text-xs text-gray-300">{item.label}</span>
                     </div>
-                    <div className="text-2xl font-bold text-white mb-1">{stat.value}</div>
-                    <div className="text-xs text-gray-500">{stat.label}</div>
-                  </div>
-                );
-              })}
+                  ))}
+                </div>
+              </div>
             </div>
 
-            <div className="flex flex-wrap gap-4">
+            {/* Content */}
+            <div className="space-y-6">
+              <div className="inline-flex items-center gap-2 text-red-400 text-sm font-medium">
+                <span className="w-8 h-[2px] bg-red-400"></span>
+                ABOUT WILL KODE
+              </div>
+              
+              <h2 className="text-3xl lg:text-4xl font-bold text-white leading-tight">
+                Senior IT & AI Leader
+                <span className="block text-red-400">Base44 Partner & Moderator</span>
+              </h2>
+
+              <div className="space-y-4 text-gray-400 leading-relaxed">
+                <p>
+                  30+ years running servers, networks, and software projects from planning to production. Built and led teams, owned uptime and security, and delivered full-stack apps and automation.
+                </p>
+                
+                <p>
+                  The last 3 years focused on AI workflows and Base44: partner, trusted moderator, and builder of AI-assisted apps including agents, automations, client portals, payments, and edge deployments.
+                </p>
+
+                <div className="bg-[#1a2332] border border-gray-800 rounded-lg p-4">
+                  <p className="text-sm text-gray-500 mb-3">Core Skills:</p>
+                  <div className="space-y-3">
+                    {coreSkills.map((skill, index) => (
+                      <div key={index}>
+                        <p className="text-sm text-white font-medium">{skill.category}</p>
+                        <p className="text-xs text-gray-500">{skill.items}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
               <Link to="/About">
                 <Button className="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg">
-                  Learn More <ArrowRight className="w-4 h-4 ml-2" />
+                  View Full Profile <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </Link>
-              <a href="https://www.youtube.com/@kodebaseofficial" target="_blank" rel="noopener noreferrer">
-                <Button variant="outline" className="border-gray-700 text-gray-300 hover:bg-white/5 px-6 py-3 rounded-lg">
-                  <Youtube className="w-4 h-4 mr-2" />
-                  Watch on YouTube
-                </Button>
-              </a>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
