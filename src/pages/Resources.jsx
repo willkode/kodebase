@@ -106,7 +106,7 @@ export default function Resources() {
     return ['All', ...Array.from(catSet).sort()];
   }, [dbPostsMapped]);
 
-  // Calculate category counts
+  // Calculate featured post and category counts
   const featuredPost = allPosts.filter(p => !p.series)[0];
 
   const categoryCounts = useMemo(() => {
@@ -122,8 +122,6 @@ export default function Resources() {
     });
     return counts;
   }, [allPosts, categories, featuredPost]);
-
-  const featuredPost = allPosts.filter(p => !p.series)[0];
 
   return (
     <div className="bg-[#0a0e17] min-h-screen">
