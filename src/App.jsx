@@ -89,6 +89,7 @@ import UIGenerator from '@/pages/UIGenerator';
 import UIGeneratorLP from '@/pages/UIGeneratorLP';
 import Videos from '@/pages/Videos';
 import WorkflowApp from '@/pages/WorkflowApp';
+import OpportunityDashboard from '@/pages/OpportunityDashboard';
 
 // Manual pages config
 const Pages = {
@@ -234,6 +235,11 @@ const AuthenticatedApp = () => {
       <Route path="/admin/agent-test" element={
         <LayoutWrapper currentPageName="AdminAgentTest">
           <AdminAgentTest />
+        </LayoutWrapper>
+      } />
+      <Route path="/opportunities" element={
+        <LayoutWrapper currentPageName="OpportunityDashboard">
+          <OpportunityDashboard />
         </LayoutWrapper>
       } />
       <Route path="/cart" element={
