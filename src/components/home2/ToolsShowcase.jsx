@@ -24,16 +24,13 @@ export default function ToolsShowcase() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <div className="flex items-center justify-center gap-3 mb-3">
-            <h2
-              className="text-3xl sm:text-4xl font-black uppercase"
-              style={{ fontFamily: '"Saira Semi Condensed", sans-serif' }}
-            >
-              <span className="text-white">Builder </span>
-              <span className="text-red-500">Tools</span>
-            </h2>
-            <span className="bg-green-500 text-white text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Free</span>
-          </div>
+          <h2
+            className="text-3xl sm:text-4xl font-black uppercase mb-3"
+            style={{ fontFamily: '"Saira Semi Condensed", sans-serif' }}
+          >
+            <span className="text-white">Builder </span>
+            <span className="text-red-500">Tools</span>
+          </h2>
           <p className="text-gray-400 text-sm sm:text-base max-w-lg mx-auto">
             Everything you need to plan, build, secure, and optimize your Base44 apps.
           </p>
