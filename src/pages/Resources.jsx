@@ -306,7 +306,7 @@ export default function Resources() {
                 <div>
                   <h3 className="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-3">Categories</h3>
                   <div className="flex flex-col gap-2">
-                    {categories.map(category => (
+                    {categories.filter(cat => cat === 'All' || (categoryCounts[cat] || 0) > 0).map(category => (
                       <button
                         key={category}
                         onClick={() => setActiveCategory(category)}
