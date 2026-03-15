@@ -80,7 +80,7 @@ const posts = [
     title: "10 Prompt Engineering Tips for Developers",
     excerpt: "Master the art of writing effective prompts to get better results from AI coding assistants.",
     image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&h=400&fit=crop",
-    category: "Tips & Tricks",
+    category: "Guides",
     author: "Will Kode",
     date: "Nov 22, 2024",
     readTime: "8 min read"
@@ -90,7 +90,7 @@ const posts = [
     title: "Building Your First SaaS: A Step-by-Step Tutorial",
     excerpt: "From idea to launch, learn how to build and deploy your first SaaS application using AI-assisted development.",
     image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop",
-    category: "Tutorials",
+    category: "Guides",
     author: "Will Kode",
     date: "Nov 18, 2024",
     readTime: "15 min read"
@@ -100,7 +100,7 @@ const posts = [
     title: "How I Built 130+ Apps: Lessons Learned",
     excerpt: "Insights and strategies from three decades of software development and what it takes to ship consistently.",
     image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop",
-    category: "Case Studies",
+    category: "Guides",
     author: "Will Kode",
     date: "Nov 15, 2024",
     readTime: "10 min read"
@@ -120,7 +120,7 @@ const posts = [
     title: "Essential AI Tools for Modern Development",
     excerpt: "A curated list of the best AI tools that every developer should have in their toolkit.",
     image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=400&fit=crop",
-    category: "Tips & Tricks",
+    category: "Guides",
     author: "Will Kode",
     date: "Nov 5, 2024",
     readTime: "6 min read"
