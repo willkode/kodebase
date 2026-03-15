@@ -169,31 +169,32 @@ export default function Resources() {
           )}
 
           {/* Newsletter Signup */}
-          <div className="mb-12 bg-gradient-to-br from-red-600/10 via-orange-600/10 to-rose-600/10 border border-red-500/20 rounded-2xl p-8 md:p-10">
-            <div className="max-w-2xl mx-auto text-center">
-              <div className="w-16 h-16 bg-gradient-to-br from-red-600 to-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-red-500/20">
-                <BookOpen className="w-8 h-8 text-white" />
+          <div className="mb-12 bg-[#1a2332] border border-gray-800 rounded-2xl p-6 md:p-8 max-h-[250px] flex items-center">
+            <div className="w-full max-w-3xl mx-auto">
+              <div className="flex items-center gap-6">
+                <div className="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center shrink-0">
+                  <BookOpen className="w-6 h-6 text-gray-400" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-xl font-bold text-white mb-2">
+                    Never Miss a Resource
+                  </h3>
+                  <p className="text-gray-400 text-sm mb-4">
+                    Get the latest guides and tutorials delivered to your inbox.
+                  </p>
+                  <form className="flex gap-3">
+                    <input 
+                      type="email" 
+                      placeholder="Enter your email"
+                      className="flex-1 bg-[#0a0e17] border border-gray-700 rounded-lg px-4 h-11 text-white placeholder-gray-500 focus:outline-none focus:border-gray-600"
+                      required
+                    />
+                    <Button type="submit" className="bg-gray-700 hover:bg-gray-600 text-white px-6 h-11 rounded-lg font-medium">
+                      Subscribe
+                    </Button>
+                  </form>
+                </div>
               </div>
-              <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
-                Never Miss a Resource
-              </h3>
-              <p className="text-gray-400 mb-6">
-                Get the latest guides, tutorials, and tips delivered straight to your inbox. Join 1,000+ builders staying ahead.
-              </p>
-              <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-                <input 
-                  type="email" 
-                  placeholder="Enter your email"
-                  className="flex-1 bg-[#1a2332] border border-gray-700 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-500"
-                  required
-                />
-                <Button type="submit" className="bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-700 hover:to-orange-700 text-white px-8 py-3 rounded-lg font-medium shadow-lg shadow-red-500/20">
-                  Subscribe
-                </Button>
-              </form>
-              <p className="text-gray-500 text-xs mt-4">
-                No spam. Unsubscribe anytime.
-              </p>
             </div>
           </div>
 
