@@ -7,6 +7,7 @@ import WhyKodeBase from "@/components/home2/WhyKodeBase";
 import Home2CTA from "@/components/home2/Home2CTA";
 import NextEvents from "@/components/home/NextEvents";
 import RecentContent from "@/components/home2/RecentContent";
+import SentinelSpotlight from "@/components/home2/SentinelSpotlight";
 
 export default function Home2() {
   return (
@@ -14,6 +15,7 @@ export default function Home2() {
       <SEO pageName="Home2" />
       <HeroSection />
       <NextEvents />
+      <SentinelSpotlight />
       <ServicesShowcase />
       <ToolsShowcase />
       <WhyKodeBase />
