@@ -146,7 +146,7 @@ export default function AboutWillKode() {
 
               <Link to="/About">
                 <Button className="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg">
-                  View Full Profile <ArrowRight className="w-4 h-4 ml-2" />
+                  Learn More About Will Kode <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </Link>
             </div>
