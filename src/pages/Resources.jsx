@@ -289,12 +289,12 @@ export default function Resources() {
                 {/* Category Tags */}
                 <div>
                   <h3 className="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-3">Categories</h3>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-col gap-2">
                     {categories.map(category => (
                       <button
                         key={category}
                         onClick={() => setActiveCategory(category)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors border ${
+                        className={`px-3 py-1.5 rounded-lg text-xs font-medium text-left transition-colors border ${
                           activeCategory === category
                             ? 'bg-red-600 text-white border-red-600'
                             : 'bg-[#1a2332] text-gray-400 border-gray-700/50 hover:text-white hover:border-gray-600'
