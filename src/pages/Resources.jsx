@@ -162,7 +162,7 @@ export default function Resources() {
     return matchesCategory && matchesSearch;
   }), [activeCategory, searchQuery, allPosts]);
 
-  // Build dynamic categories from all posts
+  // Build dynamic categories from all posts with counts
   const categories = useMemo(() => {
     const catSet = new Set(STATIC_CATEGORIES);
     dbPostsMapped.forEach(p => {
@@ -171,6 +171,22 @@ export default function Resources() {
     });
     return ['All', ...Array.from(catSet).sort()];
   }, [dbPostsMapped]);
+
+  // Calculate category counts
+  const categoryCounts = useMemo(() => {
+    const counts = {};
+    counts['All'] = allPosts.filter(p => !p.featured && !p.series).length;
+    categories.forEach(cat => {
+      if (cat !== 'All') {
+        counts[cat] = allPosts.filter(p => 
+          !p.featured && 
+          !p.series && 
+          (p.category === cat || (p.categories && p.categories.includes(cat)))
+        ).length;
+      }
+    });
+    return counts;
+  }, [allPosts, categories]);
 
   const featuredPost = posts.find(p => p.featured);
 
@@ -294,13 +310,16 @@ export default function Resources() {
                       <button
                         key={category}
                         onClick={() => setActiveCategory(category)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-medium text-left transition-colors border ${
+                        className={`px-3 py-1.5 rounded-lg text-xs font-medium text-left transition-colors border flex items-center justify-between ${
                           activeCategory === category
                             ? 'bg-red-600 text-white border-red-600'
                             : 'bg-[#1a2332] text-gray-400 border-gray-700/50 hover:text-white hover:border-gray-600'
                         }`}
                       >
-                        {category}
+                        <span>{category}</span>
+                        <span className={`text-xs ${activeCategory === category ? 'text-white/80' : 'text-gray-500'}`}>
+                          {categoryCounts[category] || 0}
+                        </span>
                       </button>
                     ))}
                   </div>
