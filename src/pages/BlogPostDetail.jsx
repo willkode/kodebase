@@ -59,131 +59,51 @@ export default function BlogPostDetail() {
     <div className="min-h-screen bg-[#0a0e17]">
       <SEO pageName={post.title} title={post.title} description={post.excerpt} image={post.featured_image} />
 
-      {/* Hero Section */}
-      <div className="relative">
-        {/* Background glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-red-600/8 rounded-full blur-[150px] pointer-events-none" />
+      <div className="container mx-auto px-6 py-8 max-w-3xl">
+        <Link to="/Resources" className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-6">
+          <ArrowLeft className="w-4 h-4" />
+          Back to Resources
+        </Link>
 
-        <div className="relative container mx-auto px-6 pt-8 pb-4 max-w-4xl">
-          {/* Back nav */}
-          <Link to="/Resources" className="inline-flex items-center gap-2 text-gray-500 hover:text-white transition-colors mb-8 text-sm group">
-            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
-            Back to Resources
-          </Link>
+        {post.featured_image && (
+          <img
+            src={post.featured_image}
+            alt={post.title}
+            className="w-full rounded-lg mb-6"
+          />
+        )}
 
-          {/* Categories */}
-          <div className="flex flex-wrap items-center gap-2 mb-5">
-            {post.categories?.map(cat => (
-              <span key={cat} className="bg-red-600/15 text-red-400 text-xs font-semibold px-3 py-1 rounded-full border border-red-500/20">
+        {post.categories?.length > 0 && (
+          <div className="flex flex-wrap gap-2 mb-4">
+            {post.categories.map(cat => (
+              <span key={cat} className="bg-red-600/20 text-red-400 text-xs px-2 py-1 rounded">
                 {cat}
               </span>
             ))}
           </div>
+        )}
 
-          {/* Title */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white leading-tight tracking-tight mb-6">
-            {post.title}
-          </h1>
+        <h1 className="text-3xl md:text-4xl font-bold text-white mb-4">
+          {post.title}
+        </h1>
 
-          {/* Excerpt */}
-          {post.excerpt && (
-            <p className="text-gray-400 text-lg leading-relaxed mb-6 max-w-3xl">
-              {post.excerpt}
-            </p>
-          )}
-
-          {/* Meta bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 py-5 border-y border-gray-800/60">
-            <div className="flex flex-wrap items-center gap-5 text-sm text-gray-400">
-              {post.author && (
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-red-600 to-orange-500 flex items-center justify-center text-white text-xs font-bold">
-                    {post.author.charAt(0)}
-                  </div>
-                  <div>
-                    <span className="text-white font-medium text-sm">{post.author}</span>
-                  </div>
-                </div>
-              )}
-              <span className="flex items-center gap-1.5 text-gray-500">
-                <Calendar className="w-3.5 h-3.5" />
-                {new Date(post.created_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
-              </span>
-              {post.read_time && (
-                <span className="flex items-center gap-1.5 text-gray-500">
-                  <Clock className="w-3.5 h-3.5" /> {post.read_time}
-                </span>
-              )}
-            </div>
-            <button onClick={handleShare} className="flex items-center gap-1.5 text-gray-500 hover:text-white transition-colors text-sm px-3 py-1.5 rounded-lg hover:bg-white/5 border border-gray-800">
-              <Share2 className="w-3.5 h-3.5" /> Share
-            </button>
-          </div>
+        <div className="flex items-center gap-4 text-sm text-gray-400 mb-8 pb-6 border-b border-gray-800">
+          {post.author && <span>{post.author}</span>}
+          <span>{new Date(post.created_date).toLocaleDateString()}</span>
+          {post.read_time && <span>{post.read_time}</span>}
         </div>
-      </div>
 
-      {/* Featured Image */}
-      {post.featured_image && (
-        <div className="container mx-auto px-6 max-w-4xl mt-8">
-          <div className="rounded-2xl overflow-hidden border border-gray-800/50 shadow-2xl shadow-black/30">
-            <img
-              src={post.featured_image}
-              alt={post.title}
-              className="w-full aspect-video object-cover"
-            />
-          </div>
-        </div>
-      )}
-
-      {/* Article Content */}
-      <div className="container mx-auto px-6 max-w-4xl">
-        <article className="py-10 md:py-14">
+        <article className="mb-12">
           <BlogMarkdownRenderer content={post.content} />
         </article>
 
-        {/* Tags */}
         {post.tags?.length > 0 && (
-          <div className="pb-10 border-t border-gray-800/60 pt-8">
-            <p className="text-xs uppercase tracking-wider text-gray-600 font-semibold mb-3">Tags</p>
-            <div className="flex flex-wrap gap-2">
-              {post.tags.map(tag => (
-                <span key={tag} className="bg-[#111827] text-gray-400 text-xs px-3 py-1.5 rounded-lg border border-gray-800 hover:border-gray-700 transition-colors">
-                  #{tag}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Related Posts */}
-        {relatedPosts.length > 0 && (
-          <div className="border-t border-gray-800/60 pt-12 pb-16">
-            <div className="flex items-center gap-3 mb-8">
-              <BookOpen className="w-5 h-5 text-red-500" />
-              <h2 className="text-xl font-bold text-white">Keep Reading</h2>
-            </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {relatedPosts.map(rp => {
-                const cat = rp.categories?.[0] || 'guides';
-                const catSlug = cat.toLowerCase().replace(/\s+&\s+/g, '-and-').replace(/\s+/g, '-');
-                const url = `/resources/${catSlug}/${rp.slug}`;
-                return (
-                  <Link key={rp.id} to={url} className="group bg-[#111827] rounded-xl border border-gray-800 overflow-hidden hover:border-gray-700 transition-all hover:shadow-lg hover:shadow-black/20">
-                    {rp.featured_image && (
-                      <div className="overflow-hidden">
-                        <img src={rp.featured_image} alt={rp.title} className="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-300" />
-                      </div>
-                    )}
-                    <div className="p-4">
-                      <h3 className="text-white font-semibold text-sm leading-snug group-hover:text-red-400 transition-colors line-clamp-2 mb-2">
-                        {rp.title}
-                      </h3>
-                      <span className="text-gray-600 text-xs">{rp.read_time || '5 min read'}</span>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
+          <div className="flex flex-wrap gap-2 pt-8 border-t border-gray-800">
+            {post.tags.map(tag => (
+              <span key={tag} className="bg-gray-800 text-gray-400 text-xs px-2 py-1 rounded">
+                #{tag}
+              </span>
+            ))}
           </div>
         )}
       </div>
