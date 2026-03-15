@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import GlitchTransition from "@/components/GlitchTransition";
 import CyberGlitchHeadline from "@/components/coming-soon/CyberGlitchHeadline";
@@ -10,12 +11,17 @@ const BG_IMAGE_URL =
   "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/a9e2f3b9d_unnamed1.jpg";
 
 export default function ComingSoon() {
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [glitching, setGlitching] = useState(false);
   const [error, setError] = useState("");
   const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    navigate("/");
+  }, [navigate]);
 
   useEffect(() => {
     const mql = window.matchMedia("(min-width: 1024px)");
