@@ -6,6 +6,7 @@ import ToolsShowcase from "@/components/home2/ToolsShowcase";
 import WhyKodeBase from "@/components/home2/WhyKodeBase";
 import Home2CTA from "@/components/home2/Home2CTA";
 import NextEvents from "@/components/home/NextEvents";
+import RecentContent from "@/components/home2/RecentContent";
 
 export default function Home2() {
   return (
@@ -16,6 +17,7 @@ export default function Home2() {
       <ServicesShowcase />
       <ToolsShowcase />
       <WhyKodeBase />
+      <RecentContent />
       <Home2CTA />
     </div>
   );
