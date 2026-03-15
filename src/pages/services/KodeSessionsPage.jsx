@@ -68,7 +68,29 @@ export default function KodeSessionsPage() {
         ]}
       />
 
-      <ServiceIncludes title="What Happens in a Kode Session" items={sessionIncludes} />
+      <section className="py-20 border-t border-white/5">
+        <div className="container mx-auto px-6">
+          <h2 className="text-2xl sm:text-3xl font-black uppercase text-center mb-4">
+            <span className="text-white">What Happens in a </span>
+            <span className="text-red-500">Kode Session</span>
+          </h2>
+          <p className="text-gray-400 text-center max-w-2xl mx-auto mb-12">
+            Each session focuses on your highest-impact needs. We scope the work together at the start.
+          </p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
+            {sessionIncludes.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.title} className="bg-[#0f1524] border border-white/5 rounded-xl p-5 hover:border-red-500/30 transition-colors">
+                  <Icon className="w-6 h-6 text-red-400 mb-3" />
+                  <h3 className="text-white font-bold text-sm mb-2">{item.title}</h3>
+                  <p className="text-gray-400 text-xs leading-relaxed">{item.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
       <div className="pricing-section">
         <ServicePricingCards cards={sessionCards} />
