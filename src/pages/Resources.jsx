@@ -8,124 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 
 const STATIC_CATEGORIES = ['Tutorials', 'Guides', 'Case Studies', 'Tips & Tricks'];
 
-const posts = [
-  {
-    id: 0,
-    title: "The Ultimate Guide for Beginning Your Vibe Coding Journey",
-    excerpt: "Everything you need to know about MVPs, why they matter, and why skipping this step is the #1 killer of beginner projects.",
-    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=500&fit=crop",
-    category: "Guides",
-    author: "Will Kode",
-    date: "Nov 29, 2024",
-    readTime: "25 min read",
-    featured: true,
-    slug: "the-ultimate-guide-for-beginning-your-vibe-coding-journey",
-    series: "30 Day Vibe Coding Challenge",
-    day: 1
-  },
-  {
-    id: 1,
-    title: "The Vibe Coding Mindset — Build Fast, Don't Overthink",
-    excerpt: "The mental operating system behind every great builder. Learn why speed matters and how to kill overthinking.",
-    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=500&fit=crop",
-    category: "Guides",
-    author: "Will Kode",
-    date: "Nov 30, 2024",
-    readTime: "20 min read",
-    slug: "the-vibe-coding-mindset-build-fast-dont-overthink",
-    series: "30 Day Vibe Coding Challenge",
-    day: 2
-  },
-  {
-    id: 7,
-    title: "Picking Your Platform — Why Base44 Is the Best Choice for Beginners",
-    excerpt: "Compare Base44, Lovable, Replit, and custom stacks. Learn which platform helps you build your MVP fastest with the least friction.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=500&fit=crop",
-    category: "Guides",
-    author: "Will Kode",
-    date: "Dec 1, 2024",
-    readTime: "25 min read",
-    slug: "the-complete-guide-to-choosing-your-mvp-tech-stack",
-    series: "30 Day Vibe Coding Challenge",
-    day: 3
-  },
-  {
-    id: 8,
-    title: "How to Create Your First MVP Roadmap — The Simple 3-Step System",
-    excerpt: "The Crystal-Clear Plan That Helps Beginners Build Fast, Stay Focused, and Actually Launch.",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=500&fit=crop",
-    category: "Guides",
-    author: "Will Kode",
-    date: "Dec 2, 2024",
-    readTime: "20 min read",
-    slug: "how-to-create-your-first-mvp-roadmap",
-    series: "30 Day Vibe Coding Challenge",
-    day: 4
-  },
-  {
-    id: 9,
-    title: "Essential Tools Every New Builder Should Have (The KodeBase Builder Toolkit)",
-    excerpt: "The Complete Beginner-Friendly, ADHD-Safe, No-Jargon Guide to Building Fast, Smooth, and Organized.",
-    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&h=500&fit=crop",
-    category: "Tools",
-    author: "Will Kode",
-    date: "Dec 3, 2024",
-    readTime: "25 min read",
-    slug: "essential-tools-every-new-builder-should-have",
-    series: "30 Day Vibe Coding Challenge",
-    day: 5
-  },
-  {
-    id: 2,
-    title: "10 Prompt Engineering Tips for Developers",
-    excerpt: "Master the art of writing effective prompts to get better results from AI coding assistants.",
-    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/f21c7ec21_generated_image.png",
-    category: "Guides",
-    author: "Will Kode",
-    date: "Nov 22, 2024",
-    readTime: "8 min read"
-  },
-  {
-    id: 3,
-    title: "Building Your First SaaS: A Step-by-Step Tutorial",
-    excerpt: "From idea to launch, learn how to build and deploy your first SaaS application using AI-assisted development.",
-    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/7efcea2ed_generated_image.png",
-    category: "Guides",
-    author: "Will Kode",
-    date: "Nov 18, 2024",
-    readTime: "15 min read"
-  },
-  {
-    id: 4,
-    title: "How I Built 130+ Apps: Lessons Learned",
-    excerpt: "Insights and strategies from three decades of software development and what it takes to ship consistently.",
-    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/3dafe2b38_generated_image.png",
-    category: "Guides",
-    author: "Will Kode",
-    date: "Nov 15, 2024",
-    readTime: "10 min read"
-  },
-  {
-    id: 5,
-    title: "Marketing Strategies for Indie Developers",
-    excerpt: "Proven marketing techniques to grow your user base without a massive budget.",
-    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/903e1ed29_generated_image.png",
-    category: "Guides",
-    author: "Will Kode",
-    date: "Nov 10, 2024",
-    readTime: "9 min read"
-  },
-  {
-    id: 6,
-    title: "Essential AI Tools for Modern Development",
-    excerpt: "A curated list of the best AI tools that every developer should have in their toolkit.",
-    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/53964d33a_generated_image.png",
-    category: "Guides",
-    author: "Will Kode",
-    date: "Nov 5, 2024",
-    readTime: "6 min read"
-  }
-];
+// Note: hardcoded posts are now replaced by database posts
 
 export default function Resources() {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -151,8 +34,8 @@ export default function Resources() {
     isDb: true,
   })), [dbPosts]);
 
-  // Merge hardcoded + DB posts, DB posts first
-  const allPosts = useMemo(() => [...dbPostsMapped, ...posts], [dbPostsMapped]);
+  // Use only DB posts now
+  const allPosts = useMemo(() => dbPostsMapped, [dbPostsMapped]);
 
   const filteredPosts = useMemo(() => allPosts.filter(post => {
     const matchesCategory = activeCategory === 'All' 
@@ -188,7 +71,7 @@ export default function Resources() {
     return counts;
   }, [allPosts, categories]);
 
-  const featuredPost = posts.find(p => p.featured);
+  const featuredPost = allPosts[0]; // Use first DB post as featured
 
   return (
     <div className="bg-[#0a0e17] min-h-screen">
