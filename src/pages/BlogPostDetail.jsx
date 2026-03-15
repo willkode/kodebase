@@ -81,7 +81,11 @@ export default function BlogPostDetail() {
         </div>
 
         <article className="prose prose-invert prose-lg max-w-none prose-headings:text-white prose-p:text-gray-300 prose-a:text-red-400 prose-strong:text-white prose-code:bg-[#1a2332] prose-code:text-red-300 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-pre:bg-[#1a2332] prose-pre:border prose-pre:border-gray-800 prose-li:text-gray-300 prose-blockquote:border-red-500 prose-blockquote:text-gray-400 prose-hr:border-gray-800">
-          <ReactMarkdown>{post.content || ''}</ReactMarkdown>
+          {post.content && post.content.trim().startsWith('<') ? (
+            <div dangerouslySetInnerHTML={{ __html: post.content }} />
+          ) : (
+            <ReactMarkdown>{post.content || ''}</ReactMarkdown>
+          )}
         </article>
 
         {post.tags?.length > 0 && (
