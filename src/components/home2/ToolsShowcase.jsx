@@ -46,12 +46,13 @@ export default function ToolsShowcase() {
               transition={{ duration: 0.5, delay: i * 0.08 }}
             >
               <Link to={createPageUrl(tool.page)}>
-                <div className={`group bg-[#111827] border ${tool.border} rounded-xl p-6 h-full hover:bg-[#151d2e] transition-all cursor-pointer`}>
-                  <div className={`w-10 h-10 rounded-lg ${tool.bg} flex items-center justify-center mb-4`}>
-                    <tool.icon className={`w-5 h-5 ${tool.color}`} />
-                  </div>
-                  <h3 className="text-white font-bold text-base mb-2 group-hover:text-red-400 transition-colors">{tool.name}</h3>
-                  <p className="text-gray-500 text-sm leading-relaxed">{tool.desc}</p>
+                <div className={`group bg-[#111827] border ${tool.border} rounded-xl p-6 h-full hover:bg-[#151d2e] transition-all cursor-pointer relative`}>
+                 <span className="absolute top-3 right-3 text-xs font-bold text-green-400 bg-green-500/10 border border-green-500/20 px-2 py-0.5 rounded-full">FREE</span>
+                 <div className={`w-10 h-10 rounded-lg ${tool.bg} flex items-center justify-center mb-4`}>
+                   <tool.icon className={`w-5 h-5 ${tool.color}`} />
+                 </div>
+                 <h3 className="text-white font-bold text-base mb-2 group-hover:text-red-400 transition-colors">{tool.name}</h3>
+                 <p className="text-gray-500 text-sm leading-relaxed">{tool.desc}</p>
                 </div>
               </Link>
             </motion.div>
