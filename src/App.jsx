@@ -92,6 +92,7 @@ import WorkflowApp from '@/pages/WorkflowApp';
 import OpportunityDashboard from '@/pages/OpportunityDashboard';
 import PromptLibrary from '@/pages/PromptLibrary';
 import PromptDetail from '@/pages/PromptDetail';
+import SuperAgent from '@/pages/learn/SuperAgent';
 
 // Manual pages config
 const Pages = {
@@ -252,6 +253,11 @@ const AuthenticatedApp = () => {
       <Route path="/prompts/:slug" element={
         <LayoutWrapper currentPageName="PromptDetail">
           <PromptDetail />
+        </LayoutWrapper>
+      } />
+      <Route path="/learn/superagent" element={
+        <LayoutWrapper currentPageName="SuperAgent">
+          <SuperAgent />
         </LayoutWrapper>
       } />
       <Route path="/cart" element={
