@@ -21,7 +21,7 @@ export default function PromptLibrary() {
   }, [search, activeCategory]);
 
   const featured = filtered.filter(p => p.featured);
-  const regular = filtered.filter(p => !p.featured);
+  const regular = filtered.filter(p => !p.featured).sort((a, b) => b.id - a.id);
 
   const handleCopy = (e, id, text) => {
     e.preventDefault();
