@@ -396,6 +396,7 @@ Provide the full analysis in the exact report format above based on the data I s
     title: 'Base44 RLS Audit + Fix Prompt',
     category: 'Security',
     featured: true,
+    featured_image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/4013bf697_3mn3c4n2q8og1.png',
     description: 'Audit every entity in your app for missing RLS, bad CRUD permissions, ownership issues, role escalation risks, cross-tenant leaks, and frontend-only security — then fix everything found.',
     instructions: `**Audit Every Entity Before You Go Live**
 
