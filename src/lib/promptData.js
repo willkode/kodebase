@@ -382,6 +382,86 @@ Provide the full analysis in the exact report format above based on the data I s
     tags: ['automation', 'workflow', 'backend'],
   },
   {
+    id: 8,
+    slug: 'multi-tenant-rbac-framework',
+    title: 'Multi-Tenant / Role-Based Access Control Framework',
+    category: 'Security',
+    description: 'Building an app where different users should see different data? This framework covers role-based access, RLS in Base44, and the AI prompts to implement it correctly the first time.',
+    prompt: `Multi-Tenant / Role-Based Access Control Framework
+
+The problem
+You have admins who see everything, regular users who see only their data, and maybe managers who see their team's data. Implementing this wrong means users see data they shouldn't — or can't see data they need.
+
+Access control is the hardest thing to retrofit. Do it right from the start.
+
+---
+
+The 3 Access Patterns in Base44
+
+• Everyone sees everything (public data — no RLS needed)
+• Users see only their own data (RLS enabled — records filtered by created_by)
+• Role-based (admins see all, regular users see their own — requires role checks)
+
+---
+
+Step 1: Map Your Access Requirements
+
+I'm building a Base44 app with the following user roles: [list your roles]. 
+For each entity in my app, tell me which roles should be able to:
+- Create records
+- Read records (all? or only their own?)
+- Update records
+- Delete records
+
+Present this as a permission matrix table.
+
+---
+
+Step 2: Implement RLS for User-Scoped Data
+
+RLS in Base44 means users automatically only see records where created_by matches their user ID.
+
+I want to enable RLS on my [entity name] entity so users only see their own records. 
+1. What changes do I need to make in the Base44 dashboard?
+2. What frontend code needs to change (if any)?
+3. Are there any admin pages that need to bypass RLS to see all records?
+Walk me through each step.
+
+---
+
+Step 3: Implement Role-Based UI
+
+My app has two roles: [admin] and [user]. Implement role-based UI so:
+- Admins see [list admin-only features]
+- Regular users only see [list user features]
+- Admin-only features are hidden (not just disabled) for regular users
+- The role is read from the User entity's role field
+
+Apply this to: [list the pages/components that need role checks]
+
+---
+
+Step 4: Audit for Access Control Gaps
+
+Review my app for access control vulnerabilities. Check:
+1. Are there any pages accessible to unauthenticated users that shouldn't be?
+2. Are there any admin pages that a regular user could navigate to by guessing the URL?
+3. Are there any API calls that don't check the user's role before returning data?
+
+For each gap found, give me the fix.
+
+---
+
+Quick Cheat Sheet
+
+• RLS = automatic row filtering by created_by (enable in Base44 entity settings)
+• Admin bypass: Use service role or admin check in your queries
+• Never trust the frontend for security — always enforce on the data layer
+• Test as a regular user — log out of admin and try to access restricted pages
+• Best model: Opus for access logic — it reasons through permissions carefully`,
+    tags: ['security', 'rls', 'rbac', 'multi-tenant', 'access-control', 'roles'],
+  },
+  {
     id: 6,
     slug: 'ai-agent-system-prompt',
     title: 'AI Agent System Prompt',
