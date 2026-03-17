@@ -145,6 +145,11 @@ export default function PromptLibrary() {
               to={`/prompts/${p.slug}`}
               className="bg-[#1a2332] border border-gray-800 rounded-xl overflow-hidden hover:border-red-500/40 transition-colors group block"
             >
+              {p.featured_image && (
+                <div className="h-40 overflow-hidden">
+                  <img src={p.featured_image} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                </div>
+              )}
               <div className="p-6">
                 <div className="flex items-start justify-between gap-3 mb-3">
                   <div>

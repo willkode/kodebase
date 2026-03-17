@@ -350,6 +350,7 @@ Provide the full analysis in the exact report format above based on the data I s
     slug: 'admin-dashboard-design-framework',
     title: 'Admin Dashboard Design Framework',
     category: 'App Building',
+    featured_image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/73b9481be_generated_image.png',
     description: 'Your admin panel is probably an afterthought. This framework gives you a repeatable way to design and build a proper admin dashboard in Base44 — one that shows you exactly what\'s happening in your app.',
     prompt: `Admin Dashboard Design Framework
 
@@ -433,6 +434,7 @@ Quick Cheat Sheet
     slug: 'multi-tenant-rbac-framework',
     title: 'Multi-Tenant / Role-Based Access Control Framework',
     category: 'Security',
+    featured_image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/925fa06c6_generated_image.png',
     description: 'Building an app where different users should see different data? This framework covers role-based access, RLS in Base44, and the AI prompts to implement it correctly the first time.',
     prompt: `Multi-Tenant / Role-Based Access Control Framework
 
@@ -1075,6 +1077,7 @@ Format it as a checklist I can copy into a GitHub issue.`,
     title: 'Base44 Advanced Error Logging and Debugging Prompt',
     category: 'Debugging',
     featured: false,
+    featured_image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/73352309c_generated_image.png',
     description: 'Adds advanced error logging and debugging tools to your app so issues are easier to catch, trace, and fix. It improves console logging, captures frontend and backend errors, tracks failed requests, and gives developers better visibility into what went wrong and where.',
     instructions: 'Use the Sonnet model for this task. Review the existing app structure first, then add a centralized logging system, better error handling, failed request tracking, and reusable debugging utilities without breaking current functionality. Keep the implementation modular, safe for production, and easy for developers to use.',
     prompt: `You are a senior full-stack debugging and observability engineer.
@@ -1253,6 +1256,7 @@ Do the implementation now.`,
     slug: 'desktop-ui-audit-fix-guide',
     title: 'Base44 Desktop UI Audit + Fix Guide',
     category: 'UI',
+    featured_image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/55ca95722_generated_image.png',
     description: 'If your Base44 app looks "fine" on mobile but messy on desktop (weird padding, inconsistent margins, text cut off, overflow, buttons unreadable, tables broken), this guide gives you a single desktop UI audit prompt + a simple workflow to fix the entire app without redesigning it or breaking mobile.',
     instructions: `**What this prompt is for**
 Use this when your desktop UI has any of these problems:
