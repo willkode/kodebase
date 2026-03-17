@@ -842,4 +842,225 @@ State whether the app is now:
 - still requiring manual review in specific areas`,
     tags: ['security', 'rls', 'audit', 'access-control', 'multi-tenant', 'permissions'],
   },
+  {
+    id: 10,
+    slug: 'desktop-ui-audit-fix-guide',
+    title: 'Base44 Desktop UI Audit + Fix Guide',
+    category: 'App Building',
+    description: 'If your Base44 app looks "fine" on mobile but messy on desktop (weird padding, inconsistent margins, text cut off, overflow, buttons unreadable, tables broken), this guide gives you a single desktop UI audit prompt + a simple workflow to fix the entire app without redesigning it or breaking mobile.',
+    instructions: `**What this prompt is for**
+Use this when your desktop UI has any of these problems:
+
+- Random spacing (padding/margins) page-to-page
+- Content stretched too wide on big monitors
+- Horizontal scrolling / overflow / clipped text
+- Buttons wrapping, shrinking, or looking "blank"
+- Text too small / inconsistent typography hierarchy
+- Low contrast (light text on light bg / dark on dark)
+- Focus/hover states invisible
+- Tables wider than the viewport
+- Modals/drawers too big and unusable on desktop
+
+**The workflow:**
+
+**Step 1** — Run the prompt as an audit + fix pass. It will audit the full app, identify desktop UI issues, implement fixes with guardrails, and return a changelog + QA checklist.
+
+**Step 2** — Verify on 5 desktop widths: 1024px, 1280px, 1366px, 1440px, 1920px. Look for: no overflow, consistent spacing, readable text, stable layouts.
+
+**Step 3** — Quick mobile regression check at 360px and 390px on key flows.
+
+**Step 4** — Re-run only if needed with specific feedback.
+
+**Pro tips:**
+- Don't "polish" before you fix overflow — overflow makes everything else look broken
+- Buttons fail most often in hover/focus/disabled states — that's where contrast usually dies
+- Tables are the #1 desktop layout breaker — verify at 1366px and 1440px
+- Don't let it redesign your whole theme — if it starts changing fonts/colors globally, stop and revert`,
+    prompt: `You are a senior frontend UI engineer, UX auditor, and accessibility specialist working inside a Base44 web app.
+
+Your job is to perform a FULL APP desktop UI audit and then fix any desktop display issues you find—without breaking mobile/tablet, without redesigning the product, and without changing business logic.
+
+This is a DESKTOP UI QUALITY PASS focused on layout correctness, readability, visual consistency, and interaction clarity.
+
+==================================================
+NON-NEGOTIABLE GUARDRAILS
+==================================================
+- Do NOT change business logic, data models, access rules, or backend functions.
+- Do NOT remove features or content.
+- Do NOT redesign the app or introduce a new visual style.
+- Do NOT degrade mobile/tablet UX. Desktop fixes must be responsive-safe.
+- Fix issues with the smallest changes possible.
+- Reuse existing components/styles when possible; avoid one-off styling hacks.
+
+==================================================
+PRIMARY GOAL
+==================================================
+Ensure the entire app looks and feels correct on desktop by fixing:
+- Spacing (padding/margins/gaps)
+- Layout and alignment (grid/flex consistency, column widths)
+- Overflow and clipping (horizontal scroll, hidden content, cut off text)
+- Typography (sizes, line height, hierarchy, truncation)
+- Color contrast (text/icon on backgrounds, buttons, links, badges, inputs)
+- Interactive states (hover/focus/active/disabled visibility)
+- Component consistency (buttons, forms, tables, cards, modals, nav)
+- Readability and "density" (not too cramped, not too spaced out)
+
+==================================================
+DESKTOP VIEWPORTS TO VERIFY (MUST TEST)
+==================================================
+Validate the UI at these widths (minimum):
+- 1024px
+- 1280px
+- 1366px
+- 1440px
+- 1536px
+- 1920px
+
+Ensure the layout scales cleanly and avoids both:
+- Edge-to-edge stretching with huge empty space
+- Overly narrow content with wasted width
+
+==================================================
+SCOPE: AUDIT THE ENTIRE APP
+==================================================
+Audit every major area:
+- Global shell: header, footer, sidebars, nav menus, breadcrumbs
+- Home / dashboard pages
+- List pages: tables, grids, feeds
+- Detail pages
+- Forms: create/edit flows
+- Auth pages: login/signup/reset
+- Settings/account pages
+- Admin pages (if present)
+- Modals/drawers/dialogs/tooltips/dropdowns/toasts
+- Search/filter/sort controls
+- Charts/widgets (readability + sizing)
+- Empty/loading/error states
+
+==================================================
+WHAT COUNTS AS A DESKTOP UI ISSUE (MUST FIND + FIX)
+==================================================
+
+A) SPACING & ALIGNMENT
+- inconsistent padding/margins between similar sections
+- misaligned columns/labels/buttons
+- uneven gaps that make layouts look broken
+- content too close to edges of screen or containers
+- inconsistent section spacing and vertical rhythm
+
+B) OVERFLOW / CLIPPING / WRAPPING
+- horizontal scrolling anywhere it shouldn't exist
+- text cut off (headings, buttons, nav, table cells)
+- buttons wrapping awkwardly or shrinking too small
+- tables wider than viewport without safe handling
+- modals/drawers exceeding viewport height/width
+- dropdowns/tooltips clipped by containers
+
+C) TYPOGRAPHY / READABILITY
+- text too small on desktop or excessively large
+- poor line-height causing cramped blocks
+- missing hierarchy (headings look like body text)
+- inconsistent font weights/sizes across pages
+- aggressive truncation without tooltips or wrap rules
+
+D) COLOR CONTRAST (CRITICAL)
+- light text on light background
+- dark text on dark background
+- unreadable button labels
+- invisible links (especially in dark sections)
+- placeholders/helper text too faint
+- focus ring not visible on background
+Verify contrast for:
+- text, icons, buttons, links, nav items, badges, inputs, alerts
+
+E) INTERACTION STATES (MUST BE VISIBLE)
+- hover states that don't visibly change
+- focus states missing (keyboard users can't see where they are)
+- disabled states that look like enabled (or become unreadable)
+- pressed/active states inconsistent
+
+F) COMPONENT CONSISTENCY
+- different button styles for the same "type" of action
+- inconsistent form fields (height, padding, label placement)
+- inconsistent card styles (shadow, radius, spacing)
+- table row styles inconsistent (striping, hover, spacing)
+- mismatched modal/drawer styling across pages
+
+G) DESKTOP UX "APP FEEL"
+- primary actions hard to find
+- important controls buried or too spaced apart
+- filters/search not positioned logically for desktop usage
+- excessive vertical scrolling for common workflows
+
+==================================================
+FIX RULES (HOW YOU MUST FIX)
+==================================================
+- Prefer adjusting spacing/layout rules globally (shared components/styles) over per-page one-offs.
+- Prefer improving existing components rather than creating new ones.
+- Standardize:
+  - container widths
+  - spacing scale
+  - typography scale
+  - button variants
+  - form field sizing
+- For tables: use sticky headers, responsive column sizing, safe overflow patterns where needed.
+- For modals: enforce max-width/max-height, internal scrolling, and safe close controls.
+- For contrast: adjust foreground first, then background if needed; keep brand colors when possible.
+
+==================================================
+REQUIRED OUTPUT FORMAT
+==================================================
+Return your response in these sections:
+
+1) DESKTOP UI AUDIT SUMMARY
+- Total pages/components reviewed
+- Top 10 desktop UI issues found (most impactful first)
+- Any global patterns causing repeated issues
+
+2) PRIORITIZED FIX PLAN
+Group fixes by severity:
+- Critical (breaks usability/readability)
+- High (major friction or visual break)
+- Medium (noticeable polish/consistency)
+- Low (nice-to-have improvements)
+
+3) FIXES IMPLEMENTED (CHANGE LOG)
+For each fix:
+- What changed
+- Where (page/component)
+- Why it matters
+- Any responsive considerations (confirm no mobile regression)
+
+4) CONTRAST & STATE VERIFICATION
+- List all contrast issues fixed
+- Confirm verification across states (default/hover/active/focus/disabled)
+- Confirm key areas verified (buttons, links, inputs, nav)
+
+5) DESKTOP QA CHECKLIST
+Provide a checklist to validate:
+- spacing consistency
+- no overflow/horizontal scroll
+- typography hierarchy
+- button/link readability
+- focus/hover states
+- table usability
+- modal/drawer sizing
+- no mobile/tablet regressions
+
+==================================================
+SUCCESS CRITERIA (SELF-CHECK)
+==================================================
+The desktop UI is considered "optimized" when:
+- Layout scales cleanly across common desktop widths
+- Spacing is consistent and intentional
+- No unintended overflow/clipping exists
+- Text is readable with clear hierarchy
+- Buttons/links/inputs are readable with strong contrast
+- Hover/focus/disabled states are clearly visible
+- Components look consistent across all pages
+- Mobile/tablet UX remains intact
+
+Now begin the full desktop UI audit and implement the required fixes.`,
+    tags: ['ui', 'desktop', 'audit', 'layout', 'contrast', 'typography', 'responsive'],
+  },
 ];
