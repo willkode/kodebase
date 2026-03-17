@@ -10,9 +10,22 @@ export function useCart() {
     const saved = localStorage.getItem(CART_STORAGE_KEY);
     if (saved) {
       try {
-        setItems(JSON.parse(saved));
+        const parsed = JSON.parse(saved);
+        // Filter out invalid items (missing amount_cents or service_name)
+        const validItems = parsed.filter(item => 
+          item && 
+          (item.service_name || item.serviceType) && 
+          typeof item.amount_cents === 'number' && 
+          item.amount_cents > 0
+        );
+        setItems(validItems);
+        // Clean up localStorage if we filtered out invalid items
+        if (validItems.length !== parsed.length) {
+          localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(validItems));
+        }
       } catch (e) {
         console.error('Failed to load cart:', e);
+        localStorage.removeItem(CART_STORAGE_KEY);
       }
     }
   }, []);
