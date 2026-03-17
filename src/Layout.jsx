@@ -3,7 +3,7 @@ import GlitchPreloader from '@/components/GlitchPreloader';
 import { HelmetProvider, Helmet } from 'react-helmet-async';
 import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from './utils';
-import { Search, Menu, X, ChevronDown, ArrowRight, Map, SearchCode, Sparkles, Terminal, BookOpen, Shield, Video, FileText, MonitorCheck, Headphones, Wrench, ShieldCheck, Users, Briefcase, Heart, Library } from 'lucide-react';
+import { Search, Menu, X, ChevronDown, ArrowRight, Map, SearchCode, Sparkles, Terminal, BookOpen, Shield, Video, FileText, MonitorCheck, Headphones, Wrench, ShieldCheck, Users, Briefcase, Heart, Library, Bot } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
@@ -17,6 +17,7 @@ const navLinks = [
       { name: 'Videos', page: 'Videos', icon: Video, desc: 'Watch & learn' },
       { name: 'Guides', page: 'Resources', icon: BookOpen, desc: 'Step-by-step guides' },
       { name: 'Prompt Library', href: '/PromptLibrary', icon: Library, desc: 'Expert prompts by Will Kode', isNew: true },
+      { name: 'SuperAgent', href: '/learn/superagent', icon: Bot, desc: 'Base44 AI Agent overview', isB44: true },
     ]
   },
   { 
@@ -184,6 +185,7 @@ export default function Layout({ children, currentPageName }) {
                                   <div className="text-sm font-medium text-gray-200 group-hover:text-white transition-colors flex items-center gap-2">
                                     {item.name}
                                     {item.isNew && <span className="text-[10px] font-bold uppercase bg-red-500 text-white px-1.5 py-0.5 rounded-full leading-none">New</span>}
+                                    {item.isB44 && <span className="text-[10px] font-bold uppercase bg-orange-500 text-white px-1.5 py-0.5 rounded-full leading-none">B44</span>}
                                   </div>
                                   {item.desc && <div className="text-xs text-gray-500 mt-0.5">{item.desc}</div>}
                                 </div>
