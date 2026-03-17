@@ -425,15 +425,7 @@ Quick Cheat Sheet
 • Best model: Opus for access logic — it reasons through permissions carefully`,
     tags: ['security', 'rls', 'rbac', 'multi-tenant', 'access-control', 'roles'],
   },
-  {
-    id: 6,
-    slug: 'ai-agent-system-prompt',
-    title: 'AI Agent System Prompt',
-    category: 'Agents',
-    description: 'Create a well-structured system prompt for a Base44 AI agent with tools and guardrails.',
-    prompt: `Create a system prompt for an AI agent with the following specifications:\n\nAgent Name: [NAME]\nPurpose: [WHAT IT DOES]\nEntities it can access: [LIST ENTITIES]\nAllowed operations: [create/read/update/delete]\n\nThe system prompt should include:\n1. Clear role definition\n2. Behavioral guidelines\n3. Response format instructions\n4. Safety guardrails (what NOT to do)\n5. Example interactions\n6. Error handling instructions`,
-    tags: ['agents', 'system-prompt', 'ai'],
-  },
+
   {
     id: 7,
     slug: 'base44-rls-audit-fix',
