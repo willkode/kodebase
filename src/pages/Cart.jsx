@@ -128,6 +128,15 @@ export default function Cart() {
 
     try {
       const item = items[0]; // Process first item
+      
+      // Validate item has required fields
+      if (!item.service_name && !item.serviceType) {
+        throw new Error('Service name is missing');
+      }
+      if (!item.amount_cents || item.amount_cents <= 0) {
+        throw new Error('Invalid price');
+      }
+      
       const { redirectToStripeCheckout } = await import('@/components/services/useStripeCheckout');
       
       // Create or find contact
