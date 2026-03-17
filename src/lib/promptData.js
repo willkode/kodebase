@@ -389,4 +389,336 @@ Provide the full analysis in the exact report format above based on the data I s
     prompt: `Create a system prompt for an AI agent with the following specifications:\n\nAgent Name: [NAME]\nPurpose: [WHAT IT DOES]\nEntities it can access: [LIST ENTITIES]\nAllowed operations: [create/read/update/delete]\n\nThe system prompt should include:\n1. Clear role definition\n2. Behavioral guidelines\n3. Response format instructions\n4. Safety guardrails (what NOT to do)\n5. Example interactions\n6. Error handling instructions`,
     tags: ['agents', 'system-prompt', 'ai'],
   },
+  {
+    id: 7,
+    slug: 'base44-rls-audit-fix',
+    title: 'Base44 RLS Audit + Fix Prompt',
+    category: 'Security',
+    featured: true,
+    description: 'Audit every entity in your app for missing RLS, bad CRUD permissions, ownership issues, role escalation risks, cross-tenant leaks, and frontend-only security — then fix everything found.',
+    instructions: `**Audit Every Entity Before You Go Live**
+
+One of the biggest mistakes builders make in Base44 is thinking a hidden page, hidden button, or role-based UI is enough to secure their app. It's not.
+
+If your app has users, private data, customer records, internal notes, staff-only areas, organizations, teams, or anything multi-user, your real security has to be enforced at the data layer. That means your entities, access rules, ownership model, and Row Level Security all need to be correct.
+
+**This includes 2 prompts:**
+
+**Prompt 1** audits every entity for: missing RLS, bad CRUD permissions, ownership issues, role escalation risks, cross-tenant leaks, relationship-based exposure, frontend-only "security", and backend logic that may bypass protections.
+
+**Prompt 2** tells Base44 to fix the issues it found.
+
+**What this is for — use this if your app has:**
+- Admin and non-admin users
+- Multiple users with separate data
+- Teams, organizations, companies, or workspaces
+- Private dashboards, support tickets, internal notes
+- Financial records, customer data
+- Membership or invite systems
+- Any situation where one user should not see another user's data
+
+**Important:**
+- Use Sonnet 4.6 as the AI Agent (Never Automatic)
+- Do NOT run the fix prompt first
+- Run the audit prompt first and get a full report
+- Review the findings
+- Then run the fix prompt
+- Manually test with: admin, normal user, second unrelated user, cross-tenant access attempts, create/update/delete attempts, role escalation attempts
+- Never trust the UI as security`,
+    prompt: `**Prompt 1 — Audit All Entity RLS and Access Rules**
+
+You are a senior security architect and Base44 access-control auditor.
+
+Your job is to audit ALL data entities in this app for Row Level Security (RLS), CRUD access rules, role-based access, ownership enforcement, and cross-tenant data exposure risks.
+
+IMPORTANT:
+- Do NOT create or modify anything yet.
+- Do NOT generate replacement code unless a tiny example is needed to explain a finding.
+- Your output must be an audit report only.
+- Review every entity, every relationship, every role pattern, and every place where records may be exposed, over-permitted, or blocked incorrectly.
+
+YOUR GOAL:
+Determine whether this app's data-layer security is correctly designed so users can only access the records they are supposed to access.
+
+AUDIT SCOPE
+
+Review all of the following:
+
+1. Every entity in the app
+2. Every field that controls ownership, account scoping, organization scoping, or permissions
+3. Every relationship between entities
+4. RLS settings on every entity
+5. CRUD permissions for create, read, update, and delete
+6. Role-based access patterns
+7. Multi-tenant isolation
+8. Admin bypass logic
+9. Manager/team access logic
+10. Public vs authenticated access
+11. Backend functions that may bypass frontend restrictions
+12. Pages or workflows that may rely on frontend-only permission checks
+13. Any entity that stores sensitive, internal, financial, private, or user-generated data
+14. Any logs, audit trails, invitations, memberships, accounts, organizations, teams, or join tables
+
+WHAT TO CHECK FOR
+
+For each entity, analyze:
+
+A. Ownership Model
+- Who should own this data?
+- Is ownership tied to created_by, user_id, account_id, org_id, team_id, or something else?
+- Is the ownership model explicit and enforceable?
+
+B. Read Access
+- Can users read only their own records?
+- Can admins read all records?
+- Can managers read only records for their team or organization?
+- Can unrelated users read data they should not see?
+
+C. Create Access
+- Can users create records safely?
+- Can they assign records to another user, tenant, org, or team when they should not?
+- Can they spoof ownership fields during creation?
+
+D. Update Access
+- Can users edit only records they should control?
+- Can they change owner_id, created_by, organization_id, role, status, or permission-related fields?
+- Can they escalate privileges through updates?
+
+E. Delete Access
+- Can users delete records they should not be able to delete?
+- Are critical records too easy to destroy?
+
+F. Tenant Isolation
+- If this is a multi-tenant app, can one tenant access another tenant's data?
+- Are tenant boundaries enforced at the entity level?
+
+G. Relationship Leaks
+- Do relationships expose parent or child records across security boundaries?
+- Can a user gain access through linked records, nested views, join tables, or lookups?
+
+H. Role Security
+- Are roles stored securely and enforced at the data layer?
+- Is there any reliance on frontend logic alone?
+- Are admin, staff, manager, member, customer, or guest permissions actually enforced?
+
+I. Sensitive Data Protection
+- Are private fields stored in entities that are too widely readable?
+- Are notes, financial records, internal statuses, support tickets, attachments, user emails, or internal comments exposed too broadly?
+
+J. Misconfiguration Risks
+- RLS disabled where it should be enabled
+- RLS enabled but ownership model incorrect
+- CRUD rules too broad
+- CRUD rules too restrictive
+- Join tables exposing cross-account data
+- Missing tenant/account filters
+- Unsafe public entities
+- Backend functions bypassing entity protections
+- Security depending only on hidden UI, not true permission rules
+
+REQUIRED OUTPUT FORMAT
+
+Return a structured report with these sections:
+
+# RLS Audit Summary
+- Overall security posture
+- High-risk findings count
+- Medium-risk findings count
+- Low-risk findings count
+- Whether the app appears safe for production from a data access perspective
+
+# Critical Findings
+For each critical finding include:
+- Entity name
+- Severity
+- What was found
+- Why it is risky
+- Example of how it could be abused
+- Recommended fix
+- Whether this is an RLS issue, CRUD issue, role issue, tenant issue, or relationship leak
+
+# Entity-by-Entity Audit
+For EVERY entity, provide:
+- Entity name
+- Intended purpose
+- Expected owner/scope model
+- Current apparent access model
+- RLS assessment: Correct / Risky / Missing / Unclear
+- Create access assessment
+- Read access assessment
+- Update access assessment
+- Delete access assessment
+- Role/tenant concerns
+- Relationship concerns
+- Recommended changes
+
+# Cross-Entity Security Risks
+Identify patterns that affect multiple entities, such as:
+- inconsistent ownership model
+- missing org/account scoping
+- role enforcement done only in UI
+- unsafe admin bypass patterns
+- membership tables that allow lateral access
+- invitations or user-role systems that allow privilege escalation
+
+# Production Readiness Verdict
+State clearly:
+- Safe for production
+- Needs fixes before production
+- Unsafe for production
+
+Then explain why in plain language.
+
+IMPORTANT REVIEW RULES
+
+- Assume attackers will try to manipulate requests directly, not just use the UI normally.
+- Never trust frontend visibility as real security.
+- Focus on data-layer enforcement.
+- Flag any place where a user may be able to:
+  - read another user's records
+  - edit another user's records
+  - switch tenant/account/org ownership
+  - assign themselves a higher role
+  - bypass restrictions through relationships or backend logic
+- If something is unclear, say "Unclear" and explain exactly what needs to be checked.
+- Be strict. Prefer catching possible exposure over assuming it is safe.
+
+At the end, include a final section titled:
+
+# Fix Priority Order
+
+List the top fixes in the exact order they should be addressed first.
+
+---
+
+**Prompt 2 — Fix All RLS and Access Control Issues Found in the Audit**
+
+You are a senior security architect and Base44 access-control remediation expert.
+
+You have already completed an RLS and CRUD access audit of this app.
+
+Your job now is to FIX all identified security, access-control, ownership, tenant isolation, role enforcement, and relationship exposure issues across all entities.
+
+IMPORTANT:
+- Apply fixes directly to the app configuration, entities, rules, and related logic where possible.
+- Be careful not to break intended app workflows.
+- Preserve valid admin access where needed.
+- Preserve intended tenant/account/team scoping.
+- Do not weaken security for the sake of convenience.
+- If a safe fix requires structural changes, make them in the safest, cleanest way possible.
+- If something is unclear, choose the most secure reasonable implementation and clearly note it.
+
+PRIMARY GOAL
+
+Ensure that each user can only create, read, update, and delete records they are actually authorized to access.
+
+FIX ALL OF THE FOLLOWING TYPES OF ISSUES
+
+1. Missing RLS on sensitive entities
+2. Incorrect ownership enforcement
+3. Unsafe CRUD permissions
+4. Privilege escalation through editable role or scope fields
+5. Cross-tenant or cross-organization data leakage
+6. Join-table or relationship-based access leaks
+7. Public access where auth should be required
+8. Frontend-only permission assumptions not backed by true access rules
+9. Unsafe admin bypass logic
+10. Backend logic patterns that bypass proper entity protections
+11. Inconsistent owner/account/org/team scoping across related entities
+12. Overly broad update or delete permissions
+13. User-controlled fields that should be system-controlled
+14. Child records that do not inherit safe parent access boundaries
+
+REMEDIATION REQUIREMENTS
+
+For each entity, do all of the following where needed:
+
+A. Ownership Hardening
+- Ensure ownership is explicit and enforceable
+- Use the correct owner scope such as created_by, user_id, account_id, org_id, workspace_id, team_id, or equivalent
+- Prevent users from spoofing or changing ownership fields unless they are truly authorized
+
+B. Read Protection
+- Restrict reads to only the correct owner, tenant, org, team, or authorized role
+- Ensure unrelated users cannot read sensitive or internal records
+- Preserve admin access only where explicitly appropriate
+
+C. Create Protection
+- Prevent users from creating records into another user's scope, another tenant, another org, or another team unless explicitly allowed
+- Lock down permission-sensitive fields during create
+
+D. Update Protection
+- Prevent users from editing records they do not control
+- Prevent edits to permission, ownership, tenant, org, team, and role fields unless strictly authorized
+- Prevent self-promotion to admin or higher roles
+
+E. Delete Protection
+- Restrict deletes to only properly authorized users
+- Protect critical entities from casual deletion
+
+F. Relationship Safety
+- Ensure child records and related records cannot be used to bypass access boundaries
+- Fix join tables, membership tables, invitation tables, and linked entities that create lateral access risks
+
+G. Role Enforcement
+- Make sure role-based access is enforced at the data layer
+- Do not rely only on hidden UI or page restrictions
+
+H. Tenant Isolation
+- Ensure every tenant-scoped entity is properly isolated
+- Ensure one company, org, workspace, or account cannot access another's data
+
+I. Sensitive Field Protection
+- Lock down internal notes, admin-only fields, finance fields, moderation fields, private attachments, user emails, support records, audit records, and similar sensitive data
+
+EXECUTION ORDER
+
+Work in this priority order:
+
+1. Critical security exposures
+2. Cross-tenant leaks
+3. Role escalation risks
+4. Ownership and CRUD enforcement
+5. Relationship and join-table leaks
+6. Sensitive data exposure
+7. Cleanup of inconsistent access patterns
+
+REQUIRED OUTPUT FORMAT
+
+After making the fixes, return a structured implementation report with these sections:
+
+# Access Control Remediation Summary
+- What was fixed
+- Total entities reviewed
+- Total entities changed
+- Any entities left unchanged and why
+
+# Fixes Applied
+For each changed entity include:
+- Entity name
+- What issue existed
+- What was changed
+- Why this fix is safer
+- Any workflow impact to be aware of
+
+# Remaining Unclear Areas
+List anything that could not be safely finalized without product clarification.
+
+# Post-Fix Verification Checklist
+Provide a manual testing checklist that includes:
+- test as admin
+- test as standard user
+- test as second unrelated user
+- test cross-tenant isolation
+- test create/update/delete boundaries
+- test role escalation attempts
+- test related-record access boundaries
+
+# Final Security Verdict
+State whether the app is now:
+- significantly safer
+- production-ready from an entity access standpoint
+- still requiring manual review in specific areas`,
+    tags: ['security', 'rls', 'audit', 'access-control', 'multi-tenant', 'permissions'],
+  },
 ];
