@@ -346,6 +346,89 @@ Provide the full analysis in the exact report format above based on the data I s
     tags: ['security', 'audit', 'code-review', 'scanner', 'report'],
   },
   {
+    id: 9,
+    slug: 'admin-dashboard-design-framework',
+    title: 'Admin Dashboard Design Framework',
+    category: 'App Building',
+    description: 'Your admin panel is probably an afterthought. This framework gives you a repeatable way to design and build a proper admin dashboard in Base44 — one that shows you exactly what\'s happening in your app.',
+    prompt: `Admin Dashboard Design Framework
+
+The problem
+Most Base44 admin dashboards are just a list of entity records. That's fine to start — but as the app grows, you need visibility into what's actually happening: Who signed up? What's breaking? Where's the bottleneck?
+
+A good admin dashboard makes you 10x faster at running and improving your app.
+
+---
+
+The 5 Sections Every Admin Dashboard Needs
+
+• Key metrics — the numbers that tell you if the app is healthy
+• Recent activity — what just happened (new signups, recent actions)
+• Alerts — things that need your attention right now
+• User management — quick access to user records
+• Quick actions — the 3-5 things you do most as an admin
+
+---
+
+Step 1: Define Your Key Metrics
+
+My Base44 app does [describe what it does]. I need an admin dashboard. 
+What are the 5 most important metrics I should show at the top of my admin dashboard? 
+For each metric, tell me:
+1. What it measures
+2. Which entity/field it comes from
+3. How to calculate it
+4. What a "good" vs "concerning" value looks like
+
+---
+
+Step 2: Build the Metrics Cards
+
+Build a metrics section at the top of my admin dashboard with these 5 cards:
+1. [Metric name] — count of [entity] where [condition]
+2. [Metric name] — sum of [field] from [entity]
+3. [Metric name] — count of [entity] created in the last 30 days
+4. [Metric name] — count of [entity] where status = "[value]"
+5. [Metric name] — [describe calculation]
+
+Each card should show the current value, and the change vs. last period (if calculable).
+
+---
+
+Step 3: Recent Activity Feed
+
+Add a "Recent Activity" section to my admin dashboard showing the last 20 events across my app. 
+Include:
+- New user signups
+- [Key action 1 in your app]
+- [Key action 2 in your app]
+
+For each event show: what happened, who did it, when, and a link to view the related record.
+
+---
+
+Step 4: Alert System
+
+Add an alerts section to my admin dashboard that flags:
+1. Any [entity] records with status = "[problem status]" for more than 24 hours
+2. Any users who signed up more than 7 days ago but never completed [key action]
+3. [Custom alert based on your app's business logic]
+
+Show each alert with a description and a link to take action. 
+Dismissed alerts should not reappear until conditions change.
+
+---
+
+Quick Cheat Sheet
+
+• Top of dashboard: Always the 3-5 metrics that tell you if things are healthy
+• Below that: Recent activity (what just happened)
+• Admin-only: Gate the entire admin section by user role
+• Best first metric: Total active users + trend
+• Best model: Sonnet or Opus for planning the full dashboard, Sonnet for building`,
+    tags: ['admin', 'dashboard', 'metrics', 'app-building'],
+  },
+  {
     id: 8,
     slug: 'multi-tenant-rbac-framework',
     title: 'Multi-Tenant / Role-Based Access Control Framework',
