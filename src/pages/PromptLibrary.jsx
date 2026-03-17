@@ -1,60 +1,11 @@
 import React, { useState, useMemo } from 'react';
-import { Search, BookOpen, Copy, Check, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Search, BookOpen, Copy, Check, Sparkles, Star, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
+import { PROMPTS } from '@/lib/promptData';
 
 const CATEGORIES = ['All', 'App Building', 'Debugging', 'Security', 'Prompting', 'Workflow', 'Agents'];
-
-const PROMPTS = [
-  {
-    id: 1,
-    title: 'Base44 App Scaffold',
-    category: 'App Building',
-    description: 'Generate a complete Base44 app structure with entities, pages, and routing in one prompt.',
-    prompt: `Build me a Base44 app called [APP NAME]. It should have the following:\n\nEntities:\n- [Entity 1] with fields: [fields]\n- [Entity 2] with fields: [fields]\n\nPages:\n- Dashboard: show summary stats\n- [Entity 1] List: filterable table with CRUD\n- [Entity 2] List: filterable table with CRUD\n\nUse a dark theme with sidebar navigation. Make it mobile-responsive. Add proper RLS so only admin users can manage data.`,
-    tags: ['base44', 'scaffold', 'starter'],
-  },
-  {
-    id: 2,
-    title: 'Bug Fixer Prompt',
-    category: 'Debugging',
-    description: 'Paste your error and get a structured debugging response with root cause and fix.',
-    prompt: `I have a bug in my Base44 app. Here's the error:\n\n[PASTE ERROR HERE]\n\nHere's the relevant code:\n\n[PASTE CODE HERE]\n\nPlease:\n1. Identify the root cause\n2. Explain why it's happening\n3. Give me the exact fix (code)\n4. Suggest how to prevent this in the future`,
-    tags: ['debugging', 'errors', 'fix'],
-  },
-  {
-    id: 3,
-    title: 'Security Audit Prompt',
-    category: 'Security',
-    description: 'Run a comprehensive security review on your entity schema and RLS rules.',
-    prompt: `Review the following entity schema and RLS configuration for security vulnerabilities:\n\n[PASTE ENTITY JSON HERE]\n\nCheck for:\n1. Missing RLS rules (any entity readable/writable by all users)\n2. Privilege escalation paths (can a user modify their own role?)\n3. Cross-tenant data leaks\n4. Sensitive fields exposed without protection\n5. Missing required fields that could allow junk data\n\nFor each issue found, provide:\n- Severity (Critical/High/Medium/Low)\n- Description\n- Recommended fix with corrected JSON`,
-    tags: ['security', 'rls', 'audit'],
-  },
-  {
-    id: 4,
-    title: 'Prompt Optimizer',
-    category: 'Prompting',
-    description: 'Take any rough prompt and transform it into a structured, high-quality instruction.',
-    prompt: `Take the following rough prompt and improve it:\n\n[PASTE YOUR PROMPT HERE]\n\nImprove it by:\n1. Adding clear structure and formatting\n2. Being specific about expected output format\n3. Adding constraints and guardrails\n4. Including examples if helpful\n5. Removing ambiguity\n\nReturn the improved prompt in a copy-paste ready format.`,
-    tags: ['meta', 'optimization', 'quality'],
-  },
-  {
-    id: 5,
-    title: 'Workflow Automation Builder',
-    category: 'Workflow',
-    description: 'Design a complete automation workflow with triggers, steps, and error handling.',
-    prompt: `Design an automation workflow for the following use case:\n\n[DESCRIBE YOUR USE CASE]\n\nInclude:\n1. Trigger (what starts the workflow)\n2. Step-by-step actions\n3. Data transformations needed\n4. Error handling for each step\n5. Notification/alert configuration\n6. Retry policy\n\nFormat as a numbered workflow with clear inputs and outputs for each step.`,
-    tags: ['automation', 'workflow', 'backend'],
-  },
-  {
-    id: 6,
-    title: 'AI Agent System Prompt',
-    category: 'Agents',
-    description: 'Create a well-structured system prompt for a Base44 AI agent with tools and guardrails.',
-    prompt: `Create a system prompt for an AI agent with the following specifications:\n\nAgent Name: [NAME]\nPurpose: [WHAT IT DOES]\nEntities it can access: [LIST ENTITIES]\nAllowed operations: [create/read/update/delete]\n\nThe system prompt should include:\n1. Clear role definition\n2. Behavioral guidelines\n3. Response format instructions\n4. Safety guardrails (what NOT to do)\n5. Example interactions\n6. Error handling instructions`,
-    tags: ['agents', 'system-prompt', 'ai'],
-  },
-];
 
 export default function PromptLibrary() {
   const [search, setSearch] = useState('');
@@ -69,7 +20,12 @@ export default function PromptLibrary() {
     });
   }, [search, activeCategory]);
 
-  const handleCopy = (id, text) => {
+  const featured = filtered.filter(p => p.featured);
+  const regular = filtered.filter(p => !p.featured);
+
+  const handleCopy = (e, id, text) => {
+    e.preventDefault();
+    e.stopPropagation();
     navigator.clipboard.writeText(text);
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 2000);
@@ -127,37 +83,90 @@ export default function PromptLibrary() {
         <p className="text-xs text-gray-500 mt-3">{filtered.length} prompt{filtered.length !== 1 ? 's' : ''} found</p>
       </div>
 
-      {/* Prompt Cards */}
+      {/* Featured Prompts */}
+      {featured.length > 0 && (
+        <div className="container mx-auto px-6 mb-10">
+          {featured.map(p => (
+            <Link
+              key={p.id}
+              to={`/PromptDetail?id=${p.id}`}
+              className="block bg-gradient-to-br from-yellow-500/5 to-red-500/5 border border-yellow-500/30 rounded-2xl p-6 md:p-8 hover:border-yellow-500/50 transition-colors group"
+            >
+              <div className="flex items-start justify-between gap-4 mb-4">
+                <div>
+                  <div className="flex items-center gap-2 mb-3">
+                    <span className="text-xs font-bold text-yellow-400 bg-yellow-500/10 border border-yellow-500/30 px-2.5 py-1 rounded-full flex items-center gap-1">
+                      <Star className="w-3 h-3" /> Featured
+                    </span>
+                    <span className="text-xs font-medium text-red-400 bg-red-500/10 px-2 py-1 rounded">{p.category}</span>
+                  </div>
+                  <h3 className="text-xl md:text-2xl font-bold text-white group-hover:text-yellow-300 transition-colors">{p.title}</h3>
+                </div>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={(e) => handleCopy(e, p.id, p.prompt)}
+                  className="text-gray-400 hover:text-white shrink-0"
+                >
+                  {copiedId === p.id ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
+                </Button>
+              </div>
+              <p className="text-gray-300 mb-4">{p.description}</p>
+              {p.instructions && (
+                <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg px-4 py-3 mb-4">
+                  <p className="text-blue-200 text-sm"><span className="font-semibold text-blue-300">Instructions:</span> {p.instructions}</p>
+                </div>
+              )}
+              <div className="flex items-center justify-between">
+                <div className="flex flex-wrap gap-2">
+                  {p.tags.map(tag => (
+                    <span key={tag} className="text-[10px] text-gray-500 bg-gray-800 px-2 py-0.5 rounded">#{tag}</span>
+                  ))}
+                </div>
+                <span className="text-sm text-gray-400 group-hover:text-white flex items-center gap-1 transition-colors">
+                  View Full Prompt <ChevronRight className="w-4 h-4" />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      )}
+
+      {/* Regular Prompt Cards */}
       <div className="container mx-auto px-6 pb-20">
         <div className="grid md:grid-cols-2 gap-6">
-          {filtered.map(p => (
-            <div key={p.id} className="bg-[#1a2332] border border-gray-800 rounded-xl overflow-hidden hover:border-red-500/40 transition-colors">
+          {regular.map(p => (
+            <Link
+              key={p.id}
+              to={`/PromptDetail?id=${p.id}`}
+              className="bg-[#1a2332] border border-gray-800 rounded-xl overflow-hidden hover:border-red-500/40 transition-colors group block"
+            >
               <div className="p-6">
                 <div className="flex items-start justify-between gap-3 mb-3">
                   <div>
                     <span className="text-xs font-medium text-red-400 bg-red-500/10 px-2 py-1 rounded">{p.category}</span>
-                    <h3 className="text-lg font-bold text-white mt-2">{p.title}</h3>
+                    <h3 className="text-lg font-bold text-white mt-2 group-hover:text-red-400 transition-colors">{p.title}</h3>
                   </div>
                   <Button
                     size="sm"
                     variant="ghost"
-                    onClick={() => handleCopy(p.id, p.prompt)}
+                    onClick={(e) => handleCopy(e, p.id, p.prompt)}
                     className="text-gray-400 hover:text-white shrink-0"
                   >
                     {copiedId === p.id ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
                   </Button>
                 </div>
                 <p className="text-sm text-gray-400 mb-4">{p.description}</p>
-                <pre className="bg-[#0a0e17] border border-gray-800 rounded-lg p-4 text-xs text-gray-300 whitespace-pre-wrap max-h-48 overflow-y-auto font-mono leading-relaxed">
-                  {p.prompt}
-                </pre>
-                <div className="flex flex-wrap gap-2 mt-4">
-                  {p.tags.map(tag => (
-                    <span key={tag} className="text-[10px] text-gray-500 bg-gray-800 px-2 py-0.5 rounded">#{tag}</span>
-                  ))}
+                <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap gap-2">
+                    {p.tags.map(tag => (
+                      <span key={tag} className="text-[10px] text-gray-500 bg-gray-800 px-2 py-0.5 rounded">#{tag}</span>
+                    ))}
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-gray-600 group-hover:text-red-400 transition-colors" />
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 

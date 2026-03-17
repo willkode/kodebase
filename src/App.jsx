@@ -91,6 +91,7 @@ import Videos from '@/pages/Videos';
 import WorkflowApp from '@/pages/WorkflowApp';
 import OpportunityDashboard from '@/pages/OpportunityDashboard';
 import PromptLibrary from '@/pages/PromptLibrary';
+import PromptDetail from '@/pages/PromptDetail';
 
 // Manual pages config
 const Pages = {
@@ -246,6 +247,11 @@ const AuthenticatedApp = () => {
       <Route path="/PromptLibrary" element={
         <LayoutWrapper currentPageName="PromptLibrary">
           <PromptLibrary />
+        </LayoutWrapper>
+      } />
+      <Route path="/PromptDetail" element={
+        <LayoutWrapper currentPageName="PromptDetail">
+          <PromptDetail />
         </LayoutWrapper>
       } />
       <Route path="/cart" element={
