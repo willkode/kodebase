@@ -85,7 +85,7 @@ export default function PromptLibrary() {
 
       {/* Featured Prompts */}
       {featured.length > 0 && (
-        <div className="container mx-auto px-6 mb-10">
+        <div className="container mx-auto px-6 mb-10 space-y-6">
           {featured.map(p => (
             <Link
               key={p.id}
