@@ -33,31 +33,57 @@ export default function PromptDetail() {
     <div className="min-h-screen bg-[#0a0e17]">
       <SEO title={`${prompt.title} — Prompt Library`} description={prompt.description} />
 
-      <div className="container mx-auto px-6 pt-8 pb-20 max-w-4xl">
-        <Link to="/PromptLibrary" className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-8">
-          <ArrowLeft className="w-4 h-4" /> Back to Prompt Library
-        </Link>
-
-        {/* Featured Image */}
-        {prompt.featured_image && (
-          <div className="rounded-2xl overflow-hidden border border-gray-800 mb-8">
-            <img src={prompt.featured_image} alt={prompt.title} className="w-full object-cover" />
+      {/* Hero Section with Background Image */}
+      {prompt.featured_image ? (
+        <div
+          className="relative w-full overflow-hidden"
+          style={{ maxHeight: '500px', minHeight: '300px', height: '50vw' }}
+        >
+          <img
+            src={prompt.featured_image}
+            alt={prompt.title}
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0e17] via-[#0a0e17]/70 to-transparent" />
+          <div className="absolute inset-0 flex flex-col justify-end">
+            <div className="container mx-auto px-6 max-w-4xl pb-8">
+              <Link to="/PromptLibrary" className="inline-flex items-center gap-2 text-gray-300 hover:text-white transition-colors mb-6">
+                <ArrowLeft className="w-4 h-4" /> Back to Prompt Library
+              </Link>
+              <div className="flex flex-wrap items-center gap-2 mb-3">
+                <span className="text-xs font-medium text-red-300 bg-red-500/20 backdrop-blur-sm px-2.5 py-1 rounded">{prompt.category}</span>
+                {prompt.featured && (
+                  <span className="text-xs font-bold text-yellow-300 bg-yellow-500/20 backdrop-blur-sm border border-yellow-500/30 px-2.5 py-1 rounded-full flex items-center gap-1">
+                    <Star className="w-3 h-3" /> Featured
+                  </span>
+                )}
+              </div>
+              <h1 className="text-3xl md:text-4xl font-bold text-white drop-shadow-lg">{prompt.title}</h1>
+            </div>
           </div>
-        )}
-
-        {/* Header */}
-        <div className="mb-8">
-          <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="text-xs font-medium text-red-400 bg-red-500/10 px-2.5 py-1 rounded">{prompt.category}</span>
-            {prompt.featured && (
-              <span className="text-xs font-bold text-yellow-400 bg-yellow-500/10 border border-yellow-500/30 px-2.5 py-1 rounded-full flex items-center gap-1">
-                <Star className="w-3 h-3" /> Featured
-              </span>
-            )}
-          </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-white mb-4">{prompt.title}</h1>
-          <p className="text-gray-400 text-lg leading-relaxed">{prompt.description}</p>
         </div>
+      ) : (
+        <div className="container mx-auto px-6 pt-8 max-w-4xl">
+          <Link to="/PromptLibrary" className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-8">
+            <ArrowLeft className="w-4 h-4" /> Back to Prompt Library
+          </Link>
+          <div className="mb-8">
+            <div className="flex flex-wrap items-center gap-2 mb-4">
+              <span className="text-xs font-medium text-red-400 bg-red-500/10 px-2.5 py-1 rounded">{prompt.category}</span>
+              {prompt.featured && (
+                <span className="text-xs font-bold text-yellow-400 bg-yellow-500/10 border border-yellow-500/30 px-2.5 py-1 rounded-full flex items-center gap-1">
+                  <Star className="w-3 h-3" /> Featured
+                </span>
+              )}
+            </div>
+            <h1 className="text-3xl md:text-4xl font-bold text-white mb-4">{prompt.title}</h1>
+          </div>
+        </div>
+      )}
+
+      <div className="container mx-auto px-6 pb-20 max-w-4xl">
+        {/* Description */}
+        <p className="text-gray-400 text-lg leading-relaxed mt-6 mb-8">{prompt.description}</p>
 
         {/* Instructions */}
         {prompt.instructions && (
