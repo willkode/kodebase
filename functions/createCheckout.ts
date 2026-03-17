@@ -36,6 +36,7 @@ Deno.serve(async (req) => {
             'mode': 'payment',
             'success_url': `${origin}/PaymentSuccess?session_id={CHECKOUT_SESSION_ID}`,
             'cancel_url': `${origin}/PaymentCancelled`,
+            'allow_promotion_codes': 'true',
             'metadata[user_id]': user.id,
             'metadata[user_email]': user.email,
             'metadata[customer_name]': customer_name || user.full_name || '',
