@@ -138,7 +138,7 @@ export default function PromptLibrary() {
 
       {/* Regular Prompt Cards */}
       <div className="container mx-auto px-6 pb-20">
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {regular.map(p => (
             <Link
               key={p.id}
