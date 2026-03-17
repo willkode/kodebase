@@ -846,7 +846,7 @@ State whether the app is now:
     id: 11,
     slug: 'mobile-optimization-guide',
     title: 'Base44 Mobile Optimization Guide (Prompts + Step-by-Step Workflow)',
-    category: 'App Building',
+    category: 'UI',
     featured: false,
     featured_image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/aab9db04f_generated_image.png',
     description: 'If your Base44 app "works" on mobile but feels off — tiny text, awkward spacing, broken layouts, bad buttons, slow loading — this guide gives you a repeatable workflow + prompts to fix everything without breaking desktop.',
@@ -1073,7 +1073,7 @@ Format it as a checklist I can copy into a GitHub issue.`,
     id: 10,
     slug: 'desktop-ui-audit-fix-guide',
     title: 'Base44 Desktop UI Audit + Fix Guide',
-    category: 'App Building',
+    category: 'UI',
     description: 'If your Base44 app looks "fine" on mobile but messy on desktop (weird padding, inconsistent margins, text cut off, overflow, buttons unreadable, tables broken), this guide gives you a single desktop UI audit prompt + a simple workflow to fix the entire app without redesigning it or breaking mobile.',
     instructions: `**What this prompt is for**
 Use this when your desktop UI has any of these problems:
