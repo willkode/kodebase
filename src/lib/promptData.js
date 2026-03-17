@@ -1070,6 +1070,185 @@ Format it as a checklist I can copy into a GitHub issue.`,
     tags: ['mobile', 'optimization', 'responsive', 'performance', 'accessibility', 'ux'],
   },
   {
+    id: 12,
+    slug: 'advanced-error-logging-debugging',
+    title: 'Base44 Advanced Error Logging and Debugging Prompt',
+    category: 'Debugging',
+    featured: false,
+    description: 'Adds advanced error logging and debugging tools to your app so issues are easier to catch, trace, and fix. It improves console logging, captures frontend and backend errors, tracks failed requests, and gives developers better visibility into what went wrong and where.',
+    instructions: 'Use the Sonnet model for this task. Review the existing app structure first, then add a centralized logging system, better error handling, failed request tracking, and reusable debugging utilities without breaking current functionality. Keep the implementation modular, safe for production, and easy for developers to use.',
+    prompt: `You are a senior full-stack debugging and observability engineer.
+
+Your task is to add advanced error logging, debugging, and issue visibility across this entire app without breaking existing functionality.
+
+GOAL
+
+Improve the app so errors are easier to catch, inspect, trace, and fix during development and production.
+
+WHAT TO ADD
+
+1. Global frontend error capture
+- Add a global error handling system for:
+  - runtime JavaScript errors
+  - unhandled promise rejections
+  - component render failures
+  - failed async requests
+- Make sure errors are captured with:
+  - message
+  - stack trace
+  - file/module if available
+  - route/page
+  - timestamp
+  - current user id if available
+  - browser/device info if available
+  - related entity id, record id, or action context if available
+
+2. Console logging improvements
+- Add structured console logging helpers instead of random console.log calls
+- Support:
+  - info
+  - warn
+  - error
+  - debug
+- Format logs clearly so they are easy to scan in browser dev tools
+- Include context objects with each log
+- In development, logs should be verbose
+- In production, only important logs and errors should appear in console
+
+3. Reusable logger utility
+- Create a centralized logging utility the whole app can use
+- It should support calls like:
+  - logInfo()
+  - logWarn()
+  - logError()
+  - logDebug()
+- It should accept:
+  - message
+  - error object
+  - metadata/context object
+- Normalize unknown errors into a safe readable format
+
+4. API and backend function error logging
+- Wrap all backend/server functions, actions, and async calls in proper try/catch handling
+- Log:
+  - input payload summary
+  - user id
+  - endpoint or function name
+  - failure reason
+  - stack trace if available
+- Return safe user-friendly error messages to the UI
+- Do NOT expose raw internal errors directly to end users
+
+5. Failed request tracking
+- Add logging for failed network requests and failed entity operations
+- Capture:
+  - request type
+  - entity name
+  - operation type
+  - request payload summary
+  - response status
+  - error body if safe
+- Make these visible in console and in the internal error log system
+
+6. Error boundary / UI fallback
+- Add a reusable UI error boundary so a broken component does not crash the entire app
+- Show a clean fallback message to the user
+- Include a developer-friendly expandable debug section in development mode
+- Log the component crash using the shared logger
+
+7. Debug mode support
+- Add a debug mode that can be toggled on/off
+- Debug mode should:
+  - increase logging detail
+  - show extra diagnostics
+  - expose recent app events
+  - help trace app state changes
+- Debug mode can be controlled by:
+  - environment flag
+  - local storage flag
+  - query param if appropriate
+
+8. Recent error history
+- Create a lightweight in-app error history store for recent issues
+- Keep the most recent errors in memory and optionally local storage
+- Include:
+  - timestamp
+  - severity
+  - message
+  - stack
+  - route
+  - source
+  - metadata
+- Limit history size so it does not grow forever
+
+9. Developer debug panel
+- Add a hidden or admin-only debug panel that shows:
+  - recent errors
+  - warnings
+  - failed requests
+  - last important app events
+  - current route
+  - current user
+  - environment info
+- Make it easy to copy error details for troubleshooting
+- This should help when users report bugs
+
+10. Context-aware logging
+- Whenever possible, attach context like:
+  - current page
+  - current user
+  - selected organization/workspace/account
+  - current entity name
+  - record id
+  - action being performed
+- The goal is to make logs actionable, not generic
+
+11. Safe production behavior
+- Keep logging helpful but safe in production
+- Avoid exposing secrets, tokens, passwords, or sensitive data in logs
+- Redact sensitive fields automatically
+- Avoid noisy spam logging loops
+
+12. Developer comments
+- Add clear comments where needed so future developers understand:
+  - where errors are captured
+  - how logging works
+  - how to enable debug mode
+  - where to inspect recent error history
+
+IMPORTANT RULES
+
+- Do not remove existing business logic unless required for stability
+- Do not break current flows
+- Reuse existing app patterns where possible
+- Keep the implementation clean and modular
+- Prefer centralized utilities over duplicated logic
+- Make minimal UI changes except for error fallback and optional debug tools
+- If a better architecture is needed, implement it cleanly
+
+DELIVERABLES
+
+After making the changes, provide:
+
+1. Summary of what was added
+2. Files created or updated
+3. How debug mode is enabled
+4. How to inspect recent errors
+5. Example of how developers should use the new logger
+6. Any remaining limitations
+
+BONUS IF APPROPRIATE
+
+If the app structure supports it, also add:
+- correlation/request ids for tracing related logs
+- performance timing logs for slow actions
+- automatic breadcrumbs for important user actions before a crash
+- optional future hook for sending logs to an external monitoring service later
+
+Do the implementation now.`,
+    tags: ['debugging', 'error-logging', 'observability', 'developer-tools', 'error-handling'],
+  },
+  {
     id: 10,
     slug: 'desktop-ui-audit-fix-guide',
     title: 'Base44 Desktop UI Audit + Fix Guide',
