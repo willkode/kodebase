@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, BookOpen, Copy, Check, Sparkles, Star, ChevronRight } from 'lucide-react';
+import { Search, BookOpen, Copy, Check, Sparkles, Star, ChevronRight, Calendar } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
 import { PROMPTS } from '@/lib/promptData';
@@ -22,6 +22,13 @@ export default function PromptLibrary() {
 
   const featured = filtered.filter(p => p.featured);
   const regular = filtered.filter(p => !p.featured).sort((a, b) => b.id - a.id);
+  const newestRegularId = regular.length > 0 ? regular[0].id : null;
+
+  const formatDate = (dateStr) => {
+    if (!dateStr) return null;
+    const d = new Date(dateStr + 'T00:00:00');
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  };
 
   const handleCopy = (e, id, text) => {
     e.preventDefault();
@@ -119,6 +126,12 @@ export default function PromptLibrary() {
                     </Button>
                   </div>
                   <p className="text-gray-300 mb-4">{p.description}</p>
+                  {p.published && (
+                    <div className="flex items-center gap-1.5 text-xs text-gray-500 mb-3">
+                      <Calendar className="w-3 h-3" />
+                      {formatDate(p.published)}
+                    </div>
+                  )}
                   <div className="flex items-center justify-between">
                     <div className="flex flex-wrap gap-2">
                       {p.tags.slice(0, 4).map(tag => (
@@ -139,44 +152,65 @@ export default function PromptLibrary() {
       {/* Regular Prompt Cards */}
       <div className="container mx-auto px-6 pb-20">
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {regular.map(p => (
-            <Link
-              key={p.id}
-              to={`/prompts/${p.slug}`}
-              className="bg-[#1a2332] border border-gray-800 rounded-xl overflow-hidden hover:border-red-500/40 transition-colors group block"
-            >
-              {p.featured_image && (
-                <div className="h-40 overflow-hidden">
-                  <img src={p.featured_image} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-                </div>
-              )}
-              <div className="p-6">
-                <div className="flex items-start justify-between gap-3 mb-3">
-                  <div>
-                    <span className="text-xs font-medium text-red-400 bg-red-500/10 px-2 py-1 rounded">{p.category}</span>
-                    <h3 className="text-lg font-bold text-white mt-2 group-hover:text-red-400 transition-colors">{p.title}</h3>
+          {regular.map(p => {
+            const isNewest = p.id === newestRegularId;
+            return (
+              <Link
+                key={p.id}
+                to={`/prompts/${p.slug}`}
+                className={`bg-[#1a2332] rounded-xl overflow-hidden transition-colors group block border ${
+                  isNewest
+                    ? 'border-green-500/60 hover:border-green-400'
+                    : 'border-gray-800 hover:border-red-500/40'
+                }`}
+              >
+                {p.featured_image && (
+                  <div className="h-40 overflow-hidden relative">
+                    <img src={p.featured_image} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                    {isNewest && (
+                      <span className="absolute top-3 left-3 text-[10px] font-bold uppercase bg-green-500 text-white px-2.5 py-1 rounded-full tracking-wider">New</span>
+                    )}
                   </div>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    onClick={(e) => handleCopy(e, p.id, p.prompt)}
-                    className="text-gray-400 hover:text-white shrink-0"
-                  >
-                    {copiedId === p.id ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
-                  </Button>
-                </div>
-                <p className="text-sm text-gray-400 mb-4">{p.description}</p>
-                <div className="flex items-center justify-between">
-                  <div className="flex flex-wrap gap-2">
-                    {p.tags.map(tag => (
-                      <span key={tag} className="text-[10px] text-gray-500 bg-gray-800 px-2 py-0.5 rounded">#{tag}</span>
-                    ))}
+                )}
+                {isNewest && !p.featured_image && (
+                  <div className="px-6 pt-4">
+                    <span className="text-[10px] font-bold uppercase bg-green-500 text-white px-2.5 py-1 rounded-full tracking-wider">New</span>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-gray-600 group-hover:text-red-400 transition-colors" />
+                )}
+                <div className="p-6">
+                  <div className="flex items-start justify-between gap-3 mb-3">
+                    <div>
+                      <span className="text-xs font-medium text-red-400 bg-red-500/10 px-2 py-1 rounded">{p.category}</span>
+                      <h3 className="text-lg font-bold text-white mt-2 group-hover:text-red-400 transition-colors">{p.title}</h3>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={(e) => handleCopy(e, p.id, p.prompt)}
+                      className="text-gray-400 hover:text-white shrink-0"
+                    >
+                      {copiedId === p.id ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
+                    </Button>
+                  </div>
+                  <p className="text-sm text-gray-400 mb-3">{p.description}</p>
+                  {p.published && (
+                    <div className="flex items-center gap-1.5 text-xs text-gray-500 mb-3">
+                      <Calendar className="w-3 h-3" />
+                      {formatDate(p.published)}
+                    </div>
+                  )}
+                  <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap gap-2">
+                      {p.tags.slice(0, 4).map(tag => (
+                        <span key={tag} className="text-[10px] text-gray-500 bg-gray-800 px-2 py-0.5 rounded">#{tag}</span>
+                      ))}
+                    </div>
+                    <ChevronRight className="w-4 h-4 text-gray-600 group-hover:text-red-400 transition-colors" />
+                  </div>
                 </div>
-              </div>
-            </Link>
-          ))}
+              </Link>
+            );
+          })}
         </div>
 
         {filtered.length === 0 && (
