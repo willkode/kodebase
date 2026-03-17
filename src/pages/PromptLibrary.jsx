@@ -89,7 +89,7 @@ export default function PromptLibrary() {
           {featured.map(p => (
             <Link
               key={p.id}
-              to={`/PromptDetail?id=${p.id}`}
+              to={`/prompts/${p.slug}`}
               className="block bg-gradient-to-br from-yellow-500/5 to-red-500/5 border border-yellow-500/30 rounded-2xl p-6 md:p-8 hover:border-yellow-500/50 transition-colors group"
             >
               <div className="flex items-start justify-between gap-4 mb-4">
