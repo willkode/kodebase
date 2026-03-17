@@ -98,6 +98,7 @@ export default function CRMOrders() {
         open={!!selectedOrder}
         onClose={() => setSelectedOrder(null)}
         order={selectedOrder}
+        contacts={contacts}
         onEdit={() => { setEditing(selectedOrder); setShowForm(true); }}
         onDelete={() => { deleteMut.mutate(selectedOrder.id); setSelectedOrder(null); }}
       />

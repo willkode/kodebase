@@ -1,12 +1,14 @@
 import React from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { X, Edit2, Trash2, Calendar } from 'lucide-react';
+import { X, Edit2, Trash2, Calendar, Mail, Phone, MapPin, Briefcase, MessageCircle, User } from 'lucide-react';
 import StatusBadge from './StatusBadge';
 import moment from 'moment';
 
-export default function OrderDetailModal({ open, onClose, order, onEdit, onDelete }) {
+export default function OrderDetailModal({ open, onClose, order, contacts = [], onEdit, onDelete }) {
   if (!order) return null;
+
+  const contact = order.contact_id ? contacts.find(c => c.id === order.contact_id) : null;
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
@@ -21,18 +23,51 @@ export default function OrderDetailModal({ open, onClose, order, onEdit, onDelet
         </DialogHeader>
 
         <div className="space-y-6">
-          {/* Contact & Company */}
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="text-gray-500 text-xs font-medium uppercase">Contact</label>
-              <p className="text-white font-medium mt-1">{order.contact_name}</p>
-            </div>
-            {order.company_name && (
-              <div>
-                <label className="text-gray-500 text-xs font-medium uppercase">Company</label>
-                <p className="text-gray-300 mt-1">{order.company_name}</p>
+          {/* Contact Details */}
+          <div className="bg-[#0d1117] border border-gray-800 rounded-xl p-4">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center">
+                <User className="w-4 h-4 text-gray-400" />
               </div>
-            )}
+              <div>
+                <p className="text-white font-medium">{contact?.full_name || order.contact_name || 'Unknown'}</p>
+                {contact?.title && <p className="text-gray-500 text-xs">{contact.title}</p>}
+              </div>
+              {order.company_name && (
+                <span className="ml-auto text-xs text-gray-500 bg-gray-800 px-2 py-1 rounded">{order.company_name}</span>
+              )}
+            </div>
+            <div className="grid grid-cols-2 gap-3 text-sm">
+              {contact?.email && (
+                <div className="flex items-center gap-2 text-gray-300">
+                  <Mail className="w-3.5 h-3.5 text-gray-500" />
+                  <a href={`mailto:${contact.email}`} className="hover:text-white transition-colors truncate">{contact.email}</a>
+                </div>
+              )}
+              {contact?.phone && (
+                <div className="flex items-center gap-2 text-gray-300">
+                  <Phone className="w-3.5 h-3.5 text-gray-500" />
+                  <a href={`tel:${contact.phone}`} className="hover:text-white transition-colors">{contact.phone}</a>
+                </div>
+              )}
+              {(contact?.city || contact?.country) && (
+                <div className="flex items-center gap-2 text-gray-300">
+                  <MapPin className="w-3.5 h-3.5 text-gray-500" />
+                  <span>{[contact.city, contact.country].filter(Boolean).join(', ')}</span>
+                </div>
+              )}
+              {contact?.preferred_contact_method && (
+                <div className="flex items-center gap-2 text-gray-300">
+                  <MessageCircle className="w-3.5 h-3.5 text-gray-500" />
+                  <span className="capitalize">Prefers {contact.preferred_contact_method}</span>
+                </div>
+              )}
+              {contact?.timezone && (
+                <div className="flex items-center gap-2 text-gray-400 text-xs col-span-2">
+                  <span>Timezone: {contact.timezone}</span>
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Order Details */}
