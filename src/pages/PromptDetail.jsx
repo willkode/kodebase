@@ -80,6 +80,33 @@ export default function PromptDetail() {
           </pre>
         </div>
 
+        {/* Security Audit Promo — shown on base44-rls-audit-fix */}
+        {prompt.slug === 'base44-rls-audit-fix' && (
+          <div className="bg-gradient-to-br from-emerald-600/10 to-cyan-500/10 border border-emerald-500/30 rounded-2xl p-8 mb-8">
+            <div className="flex items-start gap-4">
+              <div className="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center shrink-0">
+                <Star className="w-6 h-6 text-emerald-400" />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-xl font-bold text-white mb-2">Want a Professional Security Audit?</h3>
+                <p className="text-gray-300 mb-4 leading-relaxed">
+                  This prompt is a great start — but if you want a <strong className="text-white">full expert-led security audit</strong> of your entire app, Will Kode offers a comprehensive Security Audit + Fix service. Every entity, every rule, every backend function — reviewed and hardened by a 30-year developer.
+                </p>
+                <ul className="text-sm text-gray-400 space-y-1.5 mb-6">
+                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-400" /> Full RLS, CRUD, and role-based access audit</li>
+                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-400" /> Backend function & integration security review</li>
+                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-400" /> All issues fixed — not just reported</li>
+                </ul>
+                <Link to="/services/security-audit">
+                  <button className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-3 rounded-lg transition-colors">
+                    Get a Full Security Audit <ArrowRight className="w-4 h-4" />
+                  </button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* ER Service Promo — shown on code-quality-scanner-report */}
         {prompt.slug === 'code-quality-scanner-report' && (
           <div className="bg-gradient-to-br from-red-600/10 to-orange-500/10 border border-red-500/30 rounded-2xl p-8 mb-8">
