@@ -1083,7 +1083,7 @@ Format it as a checklist I can copy into a GitHub issue.`,
     category: 'Debugging',
     featured: false,
     published: '2026-03-17',
-    featured_image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/73352309c_generated_image.png',
+    featured_image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/1ec211c9f_generated_image.png',
     description: 'Adds advanced error logging and debugging tools to your app so issues are easier to catch, trace, and fix. It improves console logging, captures frontend and backend errors, tracks failed requests, and gives developers better visibility into what went wrong and where.',
     instructions: 'Use the Sonnet model for this task. Review the existing app structure first, then add a centralized logging system, better error handling, failed request tracking, and reusable debugging utilities without breaking current functionality. Keep the implementation modular, safe for production, and easy for developers to use.',
     prompt: `You are a senior full-stack debugging and observability engineer.
