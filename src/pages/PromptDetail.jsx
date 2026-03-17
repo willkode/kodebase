@@ -48,7 +48,7 @@ export default function PromptDetail() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0a0e17] via-[#0a0e17]/70 to-transparent" />
           <div className="absolute inset-0 flex flex-col justify-end">
-            <div className="container mx-auto px-6 max-w-4xl pb-8">
+            <div className="container mx-auto px-6 max-w-6xl pb-8">
               <Link to="/PromptLibrary" className="inline-flex items-center gap-2 text-gray-300 hover:text-white transition-colors mb-6">
                 <ArrowLeft className="w-4 h-4" /> Back to Prompt Library
               </Link>
@@ -65,7 +65,7 @@ export default function PromptDetail() {
           </div>
         </div>
       ) : (
-        <div className="container mx-auto px-6 pt-8 max-w-4xl">
+        <div className="container mx-auto px-6 pt-8 max-w-6xl">
           <Link to="/PromptLibrary" className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-8">
             <ArrowLeft className="w-4 h-4" /> Back to Prompt Library
           </Link>
