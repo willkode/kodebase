@@ -160,59 +160,54 @@ export default function PromptDetail() {
           </div>
         )}
 
-        {/* Services CTA — shown on advanced-error-logging-debugging */}
-        {prompt.slug === 'advanced-error-logging-debugging' && (
-          <div className="bg-gradient-to-br from-purple-600/10 to-blue-500/10 border border-purple-500/30 rounded-2xl p-8 mb-8">
-            <h3 className="text-xl font-bold text-white mb-2">Need Hands-On Expert Help?</h3>
-            <p className="text-gray-300 mb-8 leading-relaxed">
-              This prompt sets up advanced logging — but if your app has deeper issues, broken flows, or you want ongoing support, Will Kode has you covered.
-            </p>
+        {/* Services CTA — all prompt pages */}
+        <div className="bg-gradient-to-br from-purple-600/10 to-blue-500/10 border border-purple-500/30 rounded-2xl p-8 mb-8">
+          <h3 className="text-xl font-bold text-white mb-2">Need Hands-On Expert Help?</h3>
+          <p className="text-gray-300 mb-8 leading-relaxed">
+            Want a pro developer to help you build, fix, or maintain your app? Will Kode has you covered.
+          </p>
 
-            <div className="grid md:grid-cols-3 gap-4">
-              {/* ER Service */}
-              <div className="bg-[#0d1117] border border-gray-800 rounded-xl p-5 flex flex-col">
-                <div className="w-10 h-10 rounded-lg bg-red-500/20 flex items-center justify-center mb-3">
-                  <Wrench className="w-5 h-5 text-red-400" />
-                </div>
-                <h4 className="text-base font-semibold text-white mb-1.5">ER Service</h4>
-                <p className="text-xs text-gray-400 mb-4 flex-1">Fast-turnaround emergency repair. We diagnose and fix critical bugs, broken logic, and security issues so your app works again.</p>
-                <Link to="/services/er-service">
-                  <button className="w-full inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-medium text-sm px-4 py-2.5 rounded-lg transition-colors">
-                    Get Emergency Fix <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </Link>
+          <div className="grid md:grid-cols-3 gap-4">
+            <div className="bg-[#0d1117] border border-gray-800 rounded-xl p-5 flex flex-col">
+              <div className="w-10 h-10 rounded-lg bg-red-500/20 flex items-center justify-center mb-3">
+                <Wrench className="w-5 h-5 text-red-400" />
               </div>
+              <h4 className="text-base font-semibold text-white mb-1.5">ER Service</h4>
+              <p className="text-xs text-gray-400 mb-4 flex-1">Fast-turnaround emergency repair. We diagnose and fix critical bugs, broken logic, and security issues so your app works again.</p>
+              <Link to="/services/er-service">
+                <button className="w-full inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-medium text-sm px-4 py-2.5 rounded-lg transition-colors">
+                  Get Emergency Fix <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </Link>
+            </div>
 
-              {/* Kode Sessions */}
-              <div className="bg-[#0d1117] border border-gray-800 rounded-xl p-5 flex flex-col">
-                <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center mb-3">
-                  <Headphones className="w-5 h-5 text-blue-400" />
-                </div>
-                <h4 className="text-base font-semibold text-white mb-1.5">Kode Sessions</h4>
-                <p className="text-xs text-gray-400 mb-4 flex-1">1-on-1 live sessions with Will Kode. Walk through your code, debug together, get architecture advice, or learn how to build smarter.</p>
-                <Link to="/services/kode-sessions">
-                  <button className="w-full inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm px-4 py-2.5 rounded-lg transition-colors">
-                    Book a Session <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </Link>
+            <div className="bg-[#0d1117] border border-gray-800 rounded-xl p-5 flex flex-col">
+              <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center mb-3">
+                <Headphones className="w-5 h-5 text-blue-400" />
               </div>
+              <h4 className="text-base font-semibold text-white mb-1.5">Kode Sessions</h4>
+              <p className="text-xs text-gray-400 mb-4 flex-1">1-on-1 live sessions with Will Kode. Walk through your code, debug together, get architecture advice, or learn how to build smarter.</p>
+              <Link to="/services/kode-sessions">
+                <button className="w-full inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm px-4 py-2.5 rounded-lg transition-colors">
+                  Book a Session <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </Link>
+            </div>
 
-              {/* KodeCare */}
-              <div className="bg-[#0d1117] border border-gray-800 rounded-xl p-5 flex flex-col">
-                <div className="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center mb-3">
-                  <Heart className="w-5 h-5 text-purple-400" />
-                </div>
-                <h4 className="text-base font-semibold text-white mb-1.5">KodeCare</h4>
-                <p className="text-xs text-gray-400 mb-4 flex-1">Ongoing monthly support retainer. Bug fixes, feature help, code reviews, and priority access — all handled by a pro developer.</p>
-                <Link to="/services/kodecare">
-                  <button className="w-full inline-flex items-center justify-center gap-2 bg-purple-600 hover:bg-purple-700 text-white font-medium text-sm px-4 py-2.5 rounded-lg transition-colors">
-                    Learn About KodeCare <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </Link>
+            <div className="bg-[#0d1117] border border-gray-800 rounded-xl p-5 flex flex-col">
+              <div className="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center mb-3">
+                <Heart className="w-5 h-5 text-purple-400" />
               </div>
+              <h4 className="text-base font-semibold text-white mb-1.5">KodeCare</h4>
+              <p className="text-xs text-gray-400 mb-4 flex-1">Ongoing monthly support retainer. Bug fixes, feature help, code reviews, and priority access — all handled by a pro developer.</p>
+              <Link to="/services/kodecare">
+                <button className="w-full inline-flex items-center justify-center gap-2 bg-purple-600 hover:bg-purple-700 text-white font-medium text-sm px-4 py-2.5 rounded-lg transition-colors">
+                  Learn About KodeCare <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </Link>
             </div>
           </div>
-        )}
+        </div>
 
         {/* Tags */}
         <div className="flex flex-wrap gap-2">
