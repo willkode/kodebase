@@ -55,6 +55,13 @@ export default function Cart() {
   }, []);
 
   const handleProceedToIntake = () => {
+    if (user && !intakeData.full_name && !intakeData.email) {
+      setIntakeData(prev => ({
+        ...prev,
+        full_name: user.full_name || '',
+        email: user.email || '',
+      }));
+    }
     setCheckoutStep('intake');
   };
 
