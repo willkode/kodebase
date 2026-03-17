@@ -1,6 +1,7 @@
 export const PROMPTS = [
   {
     id: 1,
+    slug: 'base44-app-scaffold',
     title: 'Base44 App Scaffold',
     category: 'App Building',
     description: 'Generate a complete Base44 app structure with entities, pages, and routing in one prompt.',
@@ -9,6 +10,7 @@ export const PROMPTS = [
   },
   {
     id: 2,
+    slug: 'code-quality-scanner-report',
     title: 'Code Quality Scanner + Report',
     category: 'Security',
     featured: true,
@@ -353,6 +355,7 @@ Provide the full analysis in the exact report format above based on the data I s
   },
   {
     id: 3,
+    slug: 'security-audit-prompt',
     title: 'Security Audit Prompt',
     category: 'Security',
     description: 'Run a comprehensive security review on your entity schema and RLS rules.',
@@ -361,6 +364,7 @@ Provide the full analysis in the exact report format above based on the data I s
   },
   {
     id: 4,
+    slug: 'prompt-optimizer',
     title: 'Prompt Optimizer',
     category: 'Prompting',
     description: 'Take any rough prompt and transform it into a structured, high-quality instruction.',
@@ -369,6 +373,7 @@ Provide the full analysis in the exact report format above based on the data I s
   },
   {
     id: 5,
+    slug: 'workflow-automation-builder',
     title: 'Workflow Automation Builder',
     category: 'Workflow',
     description: 'Design a complete automation workflow with triggers, steps, and error handling.',
@@ -377,6 +382,7 @@ Provide the full analysis in the exact report format above based on the data I s
   },
   {
     id: 6,
+    slug: 'ai-agent-system-prompt',
     title: 'AI Agent System Prompt',
     category: 'Agents',
     description: 'Create a well-structured system prompt for a Base44 AI agent with tools and guardrails.',

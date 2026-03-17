@@ -1,14 +1,13 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Copy, Check, Sparkles, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
 import { PROMPTS } from '@/lib/promptData';
 
 export default function PromptDetail() {
-  const urlParams = new URLSearchParams(window.location.search);
-  const id = parseInt(urlParams.get('id'));
-  const prompt = PROMPTS.find(p => p.id === id);
+  const { slug } = useParams();
+  const prompt = PROMPTS.find(p => p.slug === slug);
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {

@@ -138,7 +138,7 @@ export default function PromptLibrary() {
           {regular.map(p => (
             <Link
               key={p.id}
-              to={`/PromptDetail?id=${p.id}`}
+              to={`/prompts/${p.slug}`}
               className="bg-[#1a2332] border border-gray-800 rounded-xl overflow-hidden hover:border-red-500/40 transition-colors group block"
             >
               <div className="p-6">

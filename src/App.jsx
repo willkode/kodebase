@@ -249,7 +249,7 @@ const AuthenticatedApp = () => {
           <PromptLibrary />
         </LayoutWrapper>
       } />
-      <Route path="/PromptDetail" element={
+      <Route path="/prompts/:slug" element={
         <LayoutWrapper currentPageName="PromptDetail">
           <PromptDetail />
         </LayoutWrapper>
