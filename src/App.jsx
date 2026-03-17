@@ -90,6 +90,7 @@ import UIGeneratorLP from '@/pages/UIGeneratorLP';
 import Videos from '@/pages/Videos';
 import WorkflowApp from '@/pages/WorkflowApp';
 import OpportunityDashboard from '@/pages/OpportunityDashboard';
+import PromptLibrary from '@/pages/PromptLibrary';
 
 // Manual pages config
 const Pages = {
@@ -240,6 +241,11 @@ const AuthenticatedApp = () => {
       <Route path="/opportunities" element={
         <LayoutWrapper currentPageName="OpportunityDashboard">
           <OpportunityDashboard />
+        </LayoutWrapper>
+      } />
+      <Route path="/PromptLibrary" element={
+        <LayoutWrapper currentPageName="PromptLibrary">
+          <PromptLibrary />
         </LayoutWrapper>
       } />
       <Route path="/cart" element={
