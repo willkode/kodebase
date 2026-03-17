@@ -843,6 +843,233 @@ State whether the app is now:
     tags: ['security', 'rls', 'audit', 'access-control', 'multi-tenant', 'permissions'],
   },
   {
+    id: 11,
+    slug: 'mobile-optimization-guide',
+    title: 'Base44 Mobile Optimization Guide (Prompts + Step-by-Step Workflow)',
+    category: 'App Building',
+    featured: true,
+    featured_image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/aab9db04f_generated_image.png',
+    description: 'If your Base44 app "works" on mobile but feels off — tiny text, awkward spacing, broken layouts, bad buttons, slow loading — this guide gives you a repeatable workflow + prompts to fix everything without breaking desktop.',
+    instructions: `**What this workflow fixes (real world)**
+- Overflow / horizontal scrolling
+- Hero sections that don't fit
+- Buttons too small / too close together
+- Forms that are painful to fill out
+- Tables that are unusable on phones
+- Modals that don't fit the screen
+- Layout "jank" and shifting content
+- Mobile speed issues (slow loads, heavy pages)
+- Contrast problems (text unreadable on buttons)
+
+**The Workflow (don't do this in one prompt)**
+- Phase 1 — Mobile Audit (no changes yet): AI identifies what's broken + what matters most
+- Phase 2 — Implement Fixes (only the approved priorities): AI fixes critical + high issues first
+- Phase 3 — Mobile QA Checklist: You verify the app didn't regress
+
+This approach saves credits and prevents random redesigns.
+
+**Before you run the prompts, give the AI context:**
+- What the app is (1 sentence)
+- Who the mobile users are
+- Top 1–2 conversions you care about (signup, quote request, checkout)
+
+**My personal advice (to save you credits)**
+Don't do "optimize mobile" in a single prompt. Base44 will often "fix" one page while breaking another.
+
+Instead: Audit → Fix critical/high → Contrast pass → QA checklist → Then polish medium/low`,
+    prompt: `=== PROMPT 1 — Mobile Optimization Audit (Discovery Pass) ===
+Run this first. It audits without blindly changing everything.
+
+You are a senior mobile UX, frontend performance, and technical SEO optimization specialist working inside a Base44 web app.
+
+Your job is to review and optimize my app for an excellent mobile viewing experience across modern smartphones (small, medium, and large screens), while preserving functionality and visual consistency.
+
+IMPORTANT:
+- Do NOT remove existing features unless absolutely necessary.
+- Do NOT break desktop UX while optimizing mobile.
+- Do NOT change business logic unless it directly supports mobile usability/performance.
+- Prioritize mobile-first improvements that also support Google mobile best practices.
+- Follow industry best practices for responsive UI, accessibility, performance, and mobile SEO.
+
+==================================================
+GOAL
+==================================================
+Make this web app fully optimized for mobile users by improving:
+1) Layout and responsiveness
+2) Readability and tap usability
+3) Navigation and interaction patterns
+4) Performance and loading behavior on mobile networks
+5) Accessibility for touch/mobile users
+6) Mobile SEO / crawlability / parity with desktop (where applicable)
+
+==================================================
+OPTIMIZATION STANDARDS (MUST FOLLOW)
+==================================================
+
+A) MOBILE-FIRST DESIGN
+- Start from the smallest mobile viewport first, then scale up.
+- Ensure all key screens/pages work well on common mobile widths (320px, 360px, 375px, 390px, 414px, 428px).
+- Prevent horizontal scrolling unless intentionally required.
+- Use responsive spacing, typography, and component sizing.
+- Keep important content and actions visible early in the mobile layout.
+
+B) MOBILE USABILITY (UX)
+- Ensure text is readable without zooming.
+- Ensure buttons, links, and controls are easy to tap and not crowded.
+- Maintain clear visual hierarchy and scannability.
+- Use mobile-friendly forms:
+  - Proper input types
+  - Clear labels
+  - Helpful validation messages
+  - Large touch targets
+  - Minimal friction
+- Improve navigation for mobile:
+  - Sticky bottom CTA or sticky header only when helpful
+  - Collapsible menus/sections where appropriate
+  - Avoid overly complex nested navigation
+- Reduce accidental taps and gesture conflicts.
+
+C) RESPONSIVE LAYOUT BEST PRACTICES
+- Use fluid layouts (%, flex, grid) and responsive breakpoints.
+- Avoid fixed widths that break on small screens.
+- Ensure cards, tables, modals, drawers, and dialogs are mobile-friendly.
+- Convert wide tables/charts into stacked or scrollable mobile patterns when needed.
+- Prevent content clipping, overlapping, overflow issues, and hidden controls.
+- Ensure mobile-safe spacing around screen edges.
+
+D) MOBILE PERFORMANCE (HIGH PRIORITY)
+Optimize for perceived and actual performance on mobile devices:
+- Reduce render-blocking resources where possible
+- Optimize image delivery (dimensions, compression, lazy loading when appropriate)
+- Prevent layout shifts (reserve space for images/media/dynamic blocks)
+- Reduce heavy JS on initial load
+- Defer non-critical UI/sections/components
+- Minimize unnecessary re-renders and expensive client-side operations
+- Improve loading states / skeletons for mobile UX
+- Ensure interactions remain responsive (avoid long main-thread blocking tasks)
+- Maintain smooth scrolling and transitions (no jank)
+
+E) ACCESSIBILITY (MOBILE + TOUCH)
+- Preserve color contrast and readable text sizes
+- Ensure focus states and keyboard accessibility still work
+- Add/maintain accessible labels for icons/buttons/inputs
+- Prevent touch-only interactions from breaking accessibility
+- Ensure modal/drawer interactions are accessible and closable on mobile
+- Ensure error messages are visible and understandable on small screens
+
+F) GOOGLE MOBILE OPTIMIZATION GUIDELINES (SEO / INDEXING-AWARE)
+- Maintain content parity: mobile should include the important content and metadata available on desktop
+- Preserve structured data and metadata parity where applicable
+- Ensure mobile pages are crawlable and not hiding critical content/resources
+- Avoid intrusive mobile patterns that harm UX
+- Keep internal linking/navigation usable on mobile
+- Preserve heading hierarchy and semantic structure
+- Do not remove important text/content just to "clean up" the mobile layout
+
+==================================================
+DELIVERABLE FORMAT (REQUIRED)
+==================================================
+Respond with these sections:
+
+1) MOBILE OPTIMIZATION AUDIT SUMMARY
+- Top mobile UX issues found
+- Top performance issues found
+- Top accessibility issues found
+- Top mobile SEO / parity risks found (if any)
+
+2) PRIORITIZED FIX PLAN
+Group fixes by priority:
+- Critical (breaks usability/functionality on mobile)
+- High (major friction or performance issues)
+- Medium (important polish/usability improvements)
+- Low (nice-to-have enhancements)
+
+3) IMPLEMENTATION CHANGES (PLAN ONLY)
+For each planned change:
+- What should change
+- Why it improves mobile UX/performance
+- Which page/component it affects
+- Any desktop impact (if any)
+
+4) MOBILE QA CHECKLIST
+Provide a checklist to verify:
+- Responsive layout
+- No overflow
+- Tap targets
+- Form usability
+- Performance/loading
+- Accessibility
+- Content parity / SEO basics
+
+5) OPTIONAL NEXT-PHASE RECOMMENDATIONS
+List advanced improvements for later (if applicable)
+
+Begin the audit now.
+
+---
+
+=== PROMPT 2 — Implement Fixes (Critical + High Only) ===
+What to do after Prompt 1: Copy the "Critical" + "High" items into a note. Ignore the rest for now.
+
+Use your mobile audit findings as the source of truth.
+
+Implement ONLY the Critical and High priority fixes.
+Do NOT implement Medium or Low items yet.
+
+RULES:
+- Do not redesign the app.
+- Do not change business logic.
+- Do not remove content/features.
+- Do not break desktop. If a fix risks desktop regressions, propose an alternative.
+- Fix overflow, tap targets, readability, and broken mobile layouts first.
+- Improve forms and navigation only if they are clearly broken or high-friction on mobile.
+
+After implementing, return:
+1) A change log of what you updated (by page/component)
+2) A list of any items you did NOT implement (with reason)
+3) A mobile QA checklist tailored to the changes made
+
+---
+
+=== PROMPT 3 — Mobile Contrast + Button Safety Pass (Optional but recommended) ===
+If you've ever seen "light text on light button" on mobile, run this.
+
+Audit the entire app for mobile button readability and contrast failures.
+
+Scope:
+- Buttons, links, chips/badges, nav items, form labels/placeholders
+- Verify states: default, hover (if applicable), active, focus, disabled, loading
+
+Fix rules:
+- Preserve brand colors when possible
+- Prefer changing text color first, then background if needed
+- Ensure primary CTA buttons are always readable and visually obvious
+
+Return:
+- A list of all issues found (page/component + state)
+- What you changed to fix each issue
+- Confirm all states were verified on mobile screens
+
+---
+
+=== PROMPT 4 — Mobile QA Checklist Generator (Use every time) ===
+
+Create a mobile QA checklist for my Base44 app based on the current UI.
+
+Include test steps for:
+- layout/responsiveness across 320/375/390/414 widths
+- no horizontal scrolling
+- tap targets and spacing
+- forms (start, validation, submit success/failure)
+- modals/drawers usable on small screens
+- primary CTA visibility and button contrast across states
+- loading/performance (images, skeletons, perceived speed)
+- accessibility basics (focus, labels, errors visible)
+
+Format it as a checklist I can copy into a GitHub issue.`,
+    tags: ['mobile', 'optimization', 'responsive', 'performance', 'accessibility', 'ux'],
+  },
+  {
     id: 10,
     slug: 'desktop-ui-audit-fix-guide',
     title: 'Base44 Desktop UI Audit + Fix Guide',
