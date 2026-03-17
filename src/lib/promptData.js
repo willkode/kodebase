@@ -847,7 +847,7 @@ State whether the app is now:
     slug: 'mobile-optimization-guide',
     title: 'Base44 Mobile Optimization Guide (Prompts + Step-by-Step Workflow)',
     category: 'App Building',
-    featured: true,
+    featured: false,
     featured_image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/aab9db04f_generated_image.png',
     description: 'If your Base44 app "works" on mobile but feels off — tiny text, awkward spacing, broken layouts, bad buttons, slow loading — this guide gives you a repeatable workflow + prompts to fix everything without breaking desktop.',
     instructions: `**What this workflow fixes (real world)**
