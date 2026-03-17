@@ -1,14 +1,5 @@
 export const PROMPTS = [
   {
-    id: 1,
-    slug: 'base44-app-scaffold',
-    title: 'Base44 App Scaffold',
-    category: 'App Building',
-    description: 'Generate a complete Base44 app structure with entities, pages, and routing in one prompt.',
-    prompt: `Build me a Base44 app called [APP NAME]. It should have the following:\n\nEntities:\n- [Entity 1] with fields: [fields]\n- [Entity 2] with fields: [fields]\n\nPages:\n- Dashboard: show summary stats\n- [Entity 1] List: filterable table with CRUD\n- [Entity 2] List: filterable table with CRUD\n\nUse a dark theme with sidebar navigation. Make it mobile-responsive. Add proper RLS so only admin users can manage data.`,
-    tags: ['base44', 'scaffold', 'starter'],
-  },
-  {
     id: 2,
     slug: 'code-quality-scanner-report',
     title: 'Code Quality Scanner + Report',
@@ -353,33 +344,6 @@ Also list what would be needed to fully validate behavior (e.g., test users, API
 
 Provide the full analysis in the exact report format above based on the data I share next.`,
     tags: ['security', 'audit', 'code-review', 'scanner', 'report'],
-  },
-  {
-    id: 3,
-    slug: 'security-audit-prompt',
-    title: 'Security Audit Prompt',
-    category: 'Security',
-    description: 'Run a comprehensive security review on your entity schema and RLS rules.',
-    prompt: `Review the following entity schema and RLS configuration for security vulnerabilities:\n\n[PASTE ENTITY JSON HERE]\n\nCheck for:\n1. Missing RLS rules (any entity readable/writable by all users)\n2. Privilege escalation paths (can a user modify their own role?)\n3. Cross-tenant data leaks\n4. Sensitive fields exposed without protection\n5. Missing required fields that could allow junk data\n\nFor each issue found, provide:\n- Severity (Critical/High/Medium/Low)\n- Description\n- Recommended fix with corrected JSON`,
-    tags: ['security', 'rls', 'audit'],
-  },
-  {
-    id: 4,
-    slug: 'prompt-optimizer',
-    title: 'Prompt Optimizer',
-    category: 'Prompting',
-    description: 'Take any rough prompt and transform it into a structured, high-quality instruction.',
-    prompt: `Take the following rough prompt and improve it:\n\n[PASTE YOUR PROMPT HERE]\n\nImprove it by:\n1. Adding clear structure and formatting\n2. Being specific about expected output format\n3. Adding constraints and guardrails\n4. Including examples if helpful\n5. Removing ambiguity\n\nReturn the improved prompt in a copy-paste ready format.`,
-    tags: ['meta', 'optimization', 'quality'],
-  },
-  {
-    id: 5,
-    slug: 'workflow-automation-builder',
-    title: 'Workflow Automation Builder',
-    category: 'Workflow',
-    description: 'Design a complete automation workflow with triggers, steps, and error handling.',
-    prompt: `Design an automation workflow for the following use case:\n\n[DESCRIBE YOUR USE CASE]\n\nInclude:\n1. Trigger (what starts the workflow)\n2. Step-by-step actions\n3. Data transformations needed\n4. Error handling for each step\n5. Notification/alert configuration\n6. Retry policy\n\nFormat as a numbered workflow with clear inputs and outputs for each step.`,
-    tags: ['automation', 'workflow', 'backend'],
   },
   {
     id: 8,
