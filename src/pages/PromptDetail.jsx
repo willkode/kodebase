@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Copy, Check, Sparkles, Star, Wrench, ArrowRight, Headphones, Heart } from 'lucide-react';
+import ReactMarkdown from 'react-markdown';
 import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
 import { PROMPTS } from '@/lib/promptData';
@@ -89,7 +90,18 @@ export default function PromptDetail() {
         {prompt.instructions && (
           <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-6 mb-8">
             <h2 className="text-sm font-bold text-blue-300 uppercase tracking-wider mb-3">Instructions</h2>
-            <p className="text-blue-200 text-sm leading-relaxed">{prompt.instructions}</p>
+            <ReactMarkdown
+              className="text-blue-200 text-sm leading-relaxed prose prose-sm prose-invert max-w-none
+                [&_strong]:text-white [&_strong]:font-semibold
+                [&_ul]:list-disc [&_ul]:ml-4 [&_ul]:mt-2 [&_ul]:space-y-1
+                [&_ol]:list-decimal [&_ol]:ml-4 [&_ol]:mt-2 [&_ol]:space-y-1
+                [&_li]:text-blue-200
+                [&_p]:mb-3 [&_p:last-child]:mb-0
+                [&_h2]:text-base [&_h2]:font-bold [&_h2]:text-blue-100 [&_h2]:mt-4 [&_h2]:mb-2
+                [&_h3]:text-sm [&_h3]:font-bold [&_h3]:text-blue-100 [&_h3]:mt-3 [&_h3]:mb-1"
+            >
+              {prompt.instructions}
+            </ReactMarkdown>
           </div>
         )}
 
