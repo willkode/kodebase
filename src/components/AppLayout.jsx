@@ -184,6 +184,7 @@ export default function AppLayout({ children, currentPageName }) {
                                   <div className="text-sm font-medium text-gray-200 group-hover:text-white transition-colors flex items-center gap-2">
                                     {item.name}
                                     {item.isNew && <span className="text-[10px] font-bold uppercase bg-red-500 text-white px-1.5 py-0.5 rounded-full leading-none">New</span>}
+                                    {item.isB44 && <span className="text-[10px] font-bold uppercase bg-orange-500 text-white px-1.5 py-0.5 rounded-full leading-none">B44</span>}
                                   </div>
                                   {item.desc && <div className="text-xs text-gray-500 mt-0.5">{item.desc}</div>}
                                 </div>
