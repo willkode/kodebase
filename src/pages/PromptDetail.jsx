@@ -5,6 +5,7 @@ import ReactMarkdown from 'react-markdown';
 import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
 import { PROMPTS } from '@/lib/promptData';
+import PromptDetailSidebar from '@/components/prompt/PromptDetailSidebar';
 
 export default function PromptDetail() {
   const { slug } = useParams();
@@ -82,7 +83,10 @@ export default function PromptDetail() {
         </div>
       )}
 
-      <div className="container mx-auto px-6 pb-20 max-w-4xl">
+      <div className="container mx-auto px-6 pb-20 max-w-6xl">
+        <div className="flex flex-col lg:flex-row gap-8">
+        {/* Main Content */}
+        <div className="flex-1 min-w-0">
         {/* Description */}
         <p className="text-gray-400 text-lg leading-relaxed mt-6 mb-8">{prompt.description}</p>
 
@@ -200,6 +204,15 @@ export default function PromptDetail() {
           {prompt.tags.map(tag => (
             <span key={tag} className="text-xs text-gray-500 bg-gray-800 px-3 py-1 rounded-full">#{tag}</span>
           ))}
+        </div>
+        </div>
+
+        {/* Right Sidebar */}
+        <aside className="w-full lg:w-72 xl:w-80 shrink-0">
+          <div className="lg:sticky lg:top-24">
+            <PromptDetailSidebar />
+          </div>
+        </aside>
         </div>
       </div>
     </div>
