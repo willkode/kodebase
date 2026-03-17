@@ -58,7 +58,6 @@ import AdminMarketing from './pages/AdminMarketing';
 import AdminSEO from './pages/AdminSEO';
 import AdminVideos from './pages/AdminVideos';
 import Base44er from './pages/Base44er';
-import BlogPostDetail from './pages/BlogPostDetail';
 import Cart from './pages/Cart';
 import CodeQualityReviewerLP from './pages/CodeQualityReviewerLP';
 import CodeReview from './pages/CodeReview';
@@ -78,7 +77,6 @@ import MVPMapperLP from './pages/MVPMapperLP';
 import MVPStudioLP from './pages/MVPStudioLP';
 import MVPVault from './pages/MVPVault';
 import MVPWizard from './pages/MVPWizard';
-import OpportunityDashboard from './pages/OpportunityDashboard';
 import PaymentCancelled from './pages/PaymentCancelled';
 import PaymentSuccess from './pages/PaymentSuccess';
 import ProjectOverview from './pages/ProjectOverview';
@@ -86,11 +84,9 @@ import Projects from './pages/Projects';
 import PromptAnalytics from './pages/PromptAnalytics';
 import PromptAnalyzer from './pages/PromptAnalyzer';
 import PromptAnalyzerLP from './pages/PromptAnalyzerLP';
-import PromptDetail from './pages/PromptDetail';
 import PromptEngine from './pages/PromptEngine';
 import PromptGeneratorLP from './pages/PromptGeneratorLP';
 import PromptLabs from './pages/PromptLabs';
-import PromptLibrary from './pages/PromptLibrary';
 import PromptStudio from './pages/PromptStudio';
 import Resources from './pages/Resources';
 import ResourcesLP from './pages/ResourcesLP';
@@ -150,7 +146,6 @@ export const PAGES = {
     "AdminSEO": AdminSEO,
     "AdminVideos": AdminVideos,
     "Base44er": Base44er,
-    "BlogPostDetail": BlogPostDetail,
     "Cart": Cart,
     "CodeQualityReviewerLP": CodeQualityReviewerLP,
     "CodeReview": CodeReview,
@@ -170,7 +165,6 @@ export const PAGES = {
     "MVPStudioLP": MVPStudioLP,
     "MVPVault": MVPVault,
     "MVPWizard": MVPWizard,
-    "OpportunityDashboard": OpportunityDashboard,
     "PaymentCancelled": PaymentCancelled,
     "PaymentSuccess": PaymentSuccess,
     "ProjectOverview": ProjectOverview,
@@ -178,11 +172,9 @@ export const PAGES = {
     "PromptAnalytics": PromptAnalytics,
     "PromptAnalyzer": PromptAnalyzer,
     "PromptAnalyzerLP": PromptAnalyzerLP,
-    "PromptDetail": PromptDetail,
     "PromptEngine": PromptEngine,
     "PromptGeneratorLP": PromptGeneratorLP,
     "PromptLabs": PromptLabs,
-    "PromptLibrary": PromptLibrary,
     "PromptStudio": PromptStudio,
     "Resources": Resources,
     "ResourcesLP": ResourcesLP,
@@ -230,7 +222,7 @@ export const PAGES = {
 }
 
 export const pagesConfig = {
-    mainPage: "Home2",
+    mainPage: "ComingSoon",
     Pages: PAGES,
     Layout: __Layout,
 };

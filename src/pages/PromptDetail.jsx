@@ -133,6 +133,32 @@ export default function PromptDetail() {
           </div>
         )}
 
+        {/* ER Service Promo — shown on code-quality-scanner-report */}
+        {prompt.slug === 'code-quality-scanner-report' && (
+          <div className="bg-gradient-to-br from-red-600/10 to-orange-500/10 border border-red-500/30 rounded-2xl p-8 mb-8">
+            <div className="flex items-start gap-4">
+              <div className="w-12 h-12 rounded-xl bg-red-500/20 flex items-center justify-center shrink-0">
+                <Wrench className="w-6 h-6 text-red-400" />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-xl font-bold text-white mb-2">Need Expert Help Fixing the Issues?</h3>
+                <p className="text-gray-300 mb-4 leading-relaxed">
+                  Run the scanner, get your report — then let Will Kode fix every issue found. The <strong className="text-white">ER Service</strong> is a fast-turnaround, expert repair session where we go through your audit results and resolve critical bugs, security gaps, and broken logic so your app is production-ready.
+                </p>
+                <ul className="text-sm text-gray-400 space-y-1.5 mb-6">
+                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-400" /> Same-day or next-day turnaround</li>
+                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-400" /> Security fixes, logic repairs, and architecture cleanup</li>
+                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-400" /> Handled by a 30-year professional developer</li>
+                </ul>
+                <Link to="/services/er-service">
+                  <button className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-3 rounded-lg transition-colors">
+                    Get Your App Fixed <ArrowRight className="w-4 h-4" />
+                  </button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Services CTA — all prompt pages */}
         <div className="bg-gradient-to-br from-purple-600/10 to-blue-500/10 border border-purple-500/30 rounded-2xl p-8 mb-8">
