@@ -14,6 +14,7 @@ export const PROMPTS = [
     title: 'Code Quality Scanner + Report',
     category: 'Security',
     featured: true,
+    featured_image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/4d843a591_code-scanner-prompt.jpg',
     description: 'An advanced prompt that performs a complete scan of your app\'s entire code base, reports back all issues, and solves 99% of all issues reported by users.',
     instructions: 'Copy the prompt and let it run using Sonnet 4.6 AI model. Once done, tell it to fix all issues.',
     prompt: `You are an expert code reviewer, application auditor, and security analyst analyzing a live Base44 application.

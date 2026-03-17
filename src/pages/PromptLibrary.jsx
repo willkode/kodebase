@@ -90,42 +90,46 @@ export default function PromptLibrary() {
             <Link
               key={p.id}
               to={`/prompts/${p.slug}`}
-              className="block bg-gradient-to-br from-yellow-500/5 to-red-500/5 border border-yellow-500/30 rounded-2xl p-6 md:p-8 hover:border-yellow-500/50 transition-colors group"
+              className="block bg-gradient-to-br from-yellow-500/5 to-red-500/5 border border-yellow-500/30 rounded-2xl overflow-hidden hover:border-yellow-500/50 transition-colors group"
             >
-              <div className="flex items-start justify-between gap-4 mb-4">
-                <div>
-                  <div className="flex items-center gap-2 mb-3">
-                    <span className="text-xs font-bold text-yellow-400 bg-yellow-500/10 border border-yellow-500/30 px-2.5 py-1 rounded-full flex items-center gap-1">
-                      <Star className="w-3 h-3" /> Featured
-                    </span>
-                    <span className="text-xs font-medium text-red-400 bg-red-500/10 px-2 py-1 rounded">{p.category}</span>
+              <div className={`${p.featured_image ? 'grid md:grid-cols-2' : ''}`}>
+                {p.featured_image && (
+                  <div className="relative">
+                    <img src={p.featured_image} alt={p.title} className="w-full h-full object-cover min-h-[200px]" />
                   </div>
-                  <h3 className="text-xl md:text-2xl font-bold text-white group-hover:text-yellow-300 transition-colors">{p.title}</h3>
+                )}
+                <div className="p-6 md:p-8 flex flex-col justify-center">
+                  <div className="flex items-start justify-between gap-4 mb-4">
+                    <div>
+                      <div className="flex items-center gap-2 mb-3">
+                        <span className="text-xs font-bold text-yellow-400 bg-yellow-500/10 border border-yellow-500/30 px-2.5 py-1 rounded-full flex items-center gap-1">
+                          <Star className="w-3 h-3" /> Featured
+                        </span>
+                        <span className="text-xs font-medium text-red-400 bg-red-500/10 px-2 py-1 rounded">{p.category}</span>
+                      </div>
+                      <h3 className="text-xl md:text-2xl font-bold text-white group-hover:text-yellow-300 transition-colors">{p.title}</h3>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={(e) => handleCopy(e, p.id, p.prompt)}
+                      className="text-gray-400 hover:text-white shrink-0"
+                    >
+                      {copiedId === p.id ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
+                    </Button>
+                  </div>
+                  <p className="text-gray-300 mb-4">{p.description}</p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap gap-2">
+                      {p.tags.slice(0, 4).map(tag => (
+                        <span key={tag} className="text-[10px] text-gray-500 bg-gray-800 px-2 py-0.5 rounded">#{tag}</span>
+                      ))}
+                    </div>
+                    <span className="text-sm text-gray-400 group-hover:text-white flex items-center gap-1 transition-colors">
+                      View Full Prompt <ChevronRight className="w-4 h-4" />
+                    </span>
+                  </div>
                 </div>
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  onClick={(e) => handleCopy(e, p.id, p.prompt)}
-                  className="text-gray-400 hover:text-white shrink-0"
-                >
-                  {copiedId === p.id ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
-                </Button>
-              </div>
-              <p className="text-gray-300 mb-4">{p.description}</p>
-              {p.instructions && (
-                <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg px-4 py-3 mb-4">
-                  <p className="text-blue-200 text-sm"><span className="font-semibold text-blue-300">Instructions:</span> {p.instructions}</p>
-                </div>
-              )}
-              <div className="flex items-center justify-between">
-                <div className="flex flex-wrap gap-2">
-                  {p.tags.map(tag => (
-                    <span key={tag} className="text-[10px] text-gray-500 bg-gray-800 px-2 py-0.5 rounded">#{tag}</span>
-                  ))}
-                </div>
-                <span className="text-sm text-gray-400 group-hover:text-white flex items-center gap-1 transition-colors">
-                  View Full Prompt <ChevronRight className="w-4 h-4" />
-                </span>
               </div>
             </Link>
           ))}

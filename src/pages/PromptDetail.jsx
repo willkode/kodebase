@@ -38,6 +38,13 @@ export default function PromptDetail() {
           <ArrowLeft className="w-4 h-4" /> Back to Prompt Library
         </Link>
 
+        {/* Featured Image */}
+        {prompt.featured_image && (
+          <div className="rounded-2xl overflow-hidden border border-gray-800 mb-8">
+            <img src={prompt.featured_image} alt={prompt.title} className="w-full object-cover" />
+          </div>
+        )}
+
         {/* Header */}
         <div className="mb-8">
           <div className="flex flex-wrap items-center gap-2 mb-4">
