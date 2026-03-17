@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
 import { PROMPTS } from '@/lib/promptData';
 
-const CATEGORIES = ['All', 'App Building', 'Debugging', 'Security', 'Prompting', 'Workflow', 'Agents'];
+const CATEGORIES = ['All', 'App Building', 'UI', 'Debugging', 'Security', 'Prompting', 'Workflow', 'Agents'];
 
 export default function PromptLibrary() {
   const [search, setSearch] = useState('');
