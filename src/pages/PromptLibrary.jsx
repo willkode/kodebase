@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Search, BookOpen, Copy, Check, Sparkles, Star, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
-import { PROMPTS } from '@/lib/promptData';
+import { PROMPTS } from '@/components/promptData';
 
 const CATEGORIES = ['All', 'App Building', 'Debugging', 'Security', 'Prompting', 'Workflow', 'Agents'];
 

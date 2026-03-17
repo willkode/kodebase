@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Copy, Check, Sparkles, Star, Wrench, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
-import { PROMPTS } from '@/lib/promptData';
+import { PROMPTS } from '@/components/promptData';
 
 export default function PromptDetail() {
   const { slug } = useParams();
