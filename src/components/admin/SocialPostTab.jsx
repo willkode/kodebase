@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Send, Clock, Sparkles, Twitter, Linkedin, Plus, Trash2, Edit3,
-  CheckCircle2, XCircle, CalendarClock, Loader2, RefreshCw, AlertTriangle
+  CheckCircle2, XCircle, CalendarClock, Loader2, RefreshCw, AlertTriangle, ImagePlus, X as XIcon
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -45,6 +45,8 @@ export default function SocialPostTab() {
   const [content, setContent] = useState("");
   const [platforms, setPlatforms] = useState(["twitter", "linkedin"]);
   const [aiTopic, setAiTopic] = useState("");
+  const [imageUrl, setImageUrl] = useState("");
+  const [generatingImage, setGeneratingImage] = useState(false);
 
   const { data: posts = [], isLoading } = useQuery({
     queryKey: ["social-posts"],
@@ -61,6 +63,7 @@ export default function SocialPostTab() {
     setContent("");
     setPlatforms(["twitter", "linkedin"]);
     setAiTopic("");
+    setImageUrl("");
     setEditingPost(null);
     setShowCompose(false);
   };
@@ -80,23 +83,32 @@ export default function SocialPostTab() {
       ].filter(Boolean).join(" and ");
 
       const result = await base44.integrations.Core.InvokeLLM({
-        prompt: `You are a social media expert for KodeBase, a platform where vibe coders learn to build apps with AI. The brand voice is approachable, developer-friendly, knowledgeable, and slightly edgy.
-
-Write a social media post about: ${aiTopic}
-
-Target platforms: ${platformContext}
-
-${twitterSelected && linkedinSelected ? "Write ONE post that works well on both platforms. Keep it under 280 characters so it fits Twitter." : ""}
-${twitterSelected && !linkedinSelected ? "Write for Twitter. Must be under 280 characters. Punchy and engaging." : ""}
-${!twitterSelected && linkedinSelected ? "Write for LinkedIn. Professional but approachable. Can be longer." : ""}
-
-Return ONLY the post text, nothing else. No quotes around it.`,
+        prompt: `You are a social media expert for KodeBase, a platform where vibe coders learn to build apps with AI. The brand voice is approachable, developer-friendly, knowledgeable, and slightly edgy.\n\nWrite a social media post about: ${aiTopic}\n\nTarget platforms: ${platformContext}\n\n${twitterSelected && linkedinSelected ? "Write ONE post that works well on both platforms. Keep it under 280 characters so it fits Twitter." : ""}\n${twitterSelected && !linkedinSelected ? "Write for Twitter. Must be under 280 characters. Punchy and engaging." : ""}\n${!twitterSelected && linkedinSelected ? "Write for LinkedIn. Professional but approachable. Can be longer." : ""}\n\nReturn ONLY the post text, nothing else. No quotes around it.`,
       });
       setContent(result);
+
+      // Auto-generate image after content is generated
+      await handleGenerateImage(result, aiTopic);
     } catch (err) {
       toast.error("Failed to generate post");
     } finally {
       setGenerating(false);
+    }
+  };
+
+  const handleGenerateImage = async (postContent, topic) => {
+    setGeneratingImage(true);
+    try {
+      const textForPrompt = postContent || content;
+      const topicForPrompt = topic || aiTopic;
+      const { url } = await base44.integrations.Core.GenerateImage({
+        prompt: `Create a professional, eye-catching social media graphic for KodeBase (a platform for AI app builders and vibe coders). The image should be modern, tech-themed with dark tones, neon accents, and clean design. Topic: ${topicForPrompt || textForPrompt}. Style: sleek digital art, suitable for Twitter and LinkedIn posts. No text overlays.`,
+      });
+      setImageUrl(url);
+    } catch (err) {
+      toast.error("Failed to generate image");
+    } finally {
+      setGeneratingImage(false);
     }
   };
 
@@ -109,6 +121,7 @@ Return ONLY the post text, nothing else. No quotes around it.`,
         await base44.entities.SocialPost.update(editingPost.id, {
           content: content.trim(),
           platforms,
+          image_url: imageUrl || editingPost.image_url || "",
           source_type: editingPost.source_type || "manual",
         });
         toast.success("Post updated");
@@ -116,6 +129,7 @@ Return ONLY the post text, nothing else. No quotes around it.`,
         await base44.entities.SocialPost.create({
           content: content.trim(),
           platforms,
+          image_url: imageUrl || "",
           status: "draft",
           source_type: aiTopic ? "ai_generated" : "manual",
         });
@@ -204,6 +218,7 @@ The time should be within the next 7 days at a peak engagement window.`,
   const handleEdit = (post) => {
     setContent(post.content);
     setPlatforms(post.platforms || []);
+    setImageUrl(post.image_url || "");
     setEditingPost(post);
     setShowCompose(true);
   };
@@ -303,6 +318,29 @@ The time should be within the next 7 days at a peak engagement window.`,
               </div>
             </div>
 
+            {/* Image */}
+            <div>
+              <Label className="text-sm text-gray-300 mb-2 block">Post Image</Label>
+              {imageUrl ? (
+                <div className="relative rounded-lg overflow-hidden border border-gray-700">
+                  <img src={imageUrl} alt="Post image" className="w-full h-40 object-cover" />
+                  <div className="absolute top-2 right-2 flex gap-1">
+                    <Button size="sm" variant="ghost" onClick={() => handleGenerateImage()} disabled={generatingImage} className="bg-black/60 hover:bg-black/80 text-white h-7 px-2 text-xs gap-1">
+                      {generatingImage ? <Loader2 className="w-3 h-3 animate-spin" /> : <RefreshCw className="w-3 h-3" />} Regen
+                    </Button>
+                    <Button size="sm" variant="ghost" onClick={() => setImageUrl("")} className="bg-black/60 hover:bg-black/80 text-white h-7 w-7 p-0">
+                      <XIcon className="w-3 h-3" />
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                <Button onClick={() => handleGenerateImage()} disabled={generatingImage || !content.trim()} variant="outline" className="w-full border-gray-700 text-gray-300 bg-transparent hover:bg-white/5 gap-2">
+                  {generatingImage ? <Loader2 className="w-4 h-4 animate-spin" /> : <ImagePlus className="w-4 h-4" />}
+                  {generatingImage ? "Generating..." : "Generate Image"}
+                </Button>
+              )}
+            </div>
+
             {/* Platforms */}
             <div>
               <Label className="text-sm text-gray-300 mb-2 block">Platforms</Label>
@@ -371,6 +409,11 @@ function SocialPostCard({ post, posting, onApprove, onSchedule, onPostNow, onEdi
               <span className="text-xs text-purple-400 flex items-center gap-1"><Sparkles className="w-3 h-3" /> AI</span>
             )}
           </div>
+
+          {/* Image */}
+          {post.image_url && (
+            <img src={post.image_url} alt="Post image" className="w-full h-32 object-cover rounded-lg mb-2" />
+          )}
 
           {/* Content */}
           <p className="text-sm text-gray-200 whitespace-pre-wrap break-words">{post.content}</p>
