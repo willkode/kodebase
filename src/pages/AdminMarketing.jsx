@@ -128,7 +128,6 @@ export default function AdminMarketing() {
       return;
     }
 
-    // Validate all drafts have required fields
     setApproveProgress({ total: drafts.length, processed: 0, results: [], status: "validating", skippedCount: 0 });
 
     const incomplete = drafts.filter((p) => !p.title || !p.description || !p.category);
@@ -143,12 +142,10 @@ export default function AdminMarketing() {
       return;
     }
 
-    // Process each prompt
     setApprovingAll(true);
     const results = [];
     let processed = 0;
 
-    // Initialize results as pending
     setApproveProgress({
       total: drafts.length,
       processed: 0,
@@ -199,6 +196,47 @@ export default function AdminMarketing() {
   const stats = getStats();
   const items = getItems();
   const isLoading = blogsLoading || videosLoading || eventsLoading || promptsLoading;
+
+  const renderContent = () => {
+    if (activeTab === "social") {
+      return <SocialPostTab />;
+    }
+    if (isLoading) {
+      return (
+        <div className="flex items-center justify-center py-20">
+          <div className="w-8 h-8 border-2 border-red-500 border-t-transparent rounded-full animate-spin" />
+        </div>
+      );
+    }
+    if (items.length === 0) {
+      return (
+        <div className="text-center py-20 bg-[#161b22] border border-gray-800 rounded-xl">
+          <MessageSquare className="w-12 h-12 text-gray-600 mx-auto mb-4" />
+          <h3 className="text-lg font-semibold text-white mb-2">No content found</h3>
+          <p className="text-gray-400 text-sm">
+            {statusFilter !== "all"
+              ? "Try changing the status filter."
+              : "Ask Mr Kode to create some content for you!"}
+          </p>
+        </div>
+      );
+    }
+    return (
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        {items.map((item) => (
+          <ContentReviewCard
+            key={item.id}
+            item={item}
+            type={activeTab}
+            onApprove={handleApprove}
+            onReject={handleReject}
+            onDelete={handleDelete}
+            onEdit={handleEdit}
+          />
+        ))}
+      </div>
+    );
+  };
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white py-12">
@@ -268,58 +306,28 @@ export default function AdminMarketing() {
                   {approvingAll ? "Approving..." : "Approve All"}
                 </Button>
               )}
-            <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="w-40 bg-[#161b22] border-gray-800 text-white">
-                <Filter className="w-4 h-4 mr-2 text-gray-400" />
-                <SelectValue placeholder="All Statuses" />
-              </SelectTrigger>
-              <SelectContent className="bg-[#161b22] border-gray-700">
-                <SelectItem value="all" className="text-white">All Statuses</SelectItem>
-                <SelectItem value="draft" className="text-white">Draft</SelectItem>
-                <SelectItem value="published" className="text-white">Published</SelectItem>
-                {activeTab === "event" && (
-                  <>
-                    <SelectItem value="upcoming" className="text-white">Upcoming</SelectItem>
-                    <SelectItem value="completed" className="text-white">Completed</SelectItem>
-                    <SelectItem value="cancelled" className="text-white">Cancelled</SelectItem>
-                  </>
-                )}
-              </SelectContent>
-            </Select>
+              <Select value={statusFilter} onValueChange={setStatusFilter}>
+                <SelectTrigger className="w-40 bg-[#161b22] border-gray-800 text-white">
+                  <Filter className="w-4 h-4 mr-2 text-gray-400" />
+                  <SelectValue placeholder="All Statuses" />
+                </SelectTrigger>
+                <SelectContent className="bg-[#161b22] border-gray-700">
+                  <SelectItem value="all" className="text-white">All Statuses</SelectItem>
+                  <SelectItem value="draft" className="text-white">Draft</SelectItem>
+                  <SelectItem value="published" className="text-white">Published</SelectItem>
+                  {activeTab === "event" && (
+                    <>
+                      <SelectItem value="upcoming" className="text-white">Upcoming</SelectItem>
+                      <SelectItem value="completed" className="text-white">Completed</SelectItem>
+                      <SelectItem value="cancelled" className="text-white">Cancelled</SelectItem>
+                    </>
+                  )}
+                </SelectContent>
+              </Select>
             </div>
           </div>
 
-          {activeTab === "social" ? (
-            <SocialPostTab />
-          ) : isLoading ? (
-            <div className="flex items-center justify-center py-20">
-              <div className="w-8 h-8 border-2 border-red-500 border-t-transparent rounded-full animate-spin" />
-            </div>
-          ) : items.length === 0 ? (
-            <div className="text-center py-20 bg-[#161b22] border border-gray-800 rounded-xl">
-              <MessageSquare className="w-12 h-12 text-gray-600 mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-white mb-2">No content found</h3>
-              <p className="text-gray-400 text-sm">
-                {statusFilter !== "all"
-                  ? "Try changing the status filter."
-                  : "Ask Mr Kode to create some content for you!"}
-              </p>
-            </div>
-          ) : (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-              {items.map((item) => (
-                <ContentReviewCard
-                  key={item.id}
-                  item={item}
-                  type={activeTab}
-                  onApprove={handleApprove}
-                  onReject={handleReject}
-                  onDelete={handleDelete}
-                  onEdit={handleEdit}
-                />
-              ))}
-            </div>
-          )}
+          {renderContent()}
         </Tabs>
       </div>
 
