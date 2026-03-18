@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { FileText, Video, Calendar, Zap, AlertTriangle, CheckCircle2, Filter, RefreshCw, MessageSquare } from "lucide-react";
+import { FileText, Video, Calendar, Zap, AlertTriangle, CheckCircle2, Filter, RefreshCw, MessageSquare, Send } from "lucide-react";
+import SocialPostTab from "@/components/admin/SocialPostTab";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -15,6 +16,7 @@ const contentTypes = [
   { key: "video", label: "Videos", icon: Video, entity: "Video", color: "text-red-400" },
   { key: "event", label: "Events", icon: Calendar, entity: "Event", color: "text-purple-400" },
   { key: "api_prompt", label: "API Prompts", icon: Zap, entity: "APIPrompt", color: "text-yellow-400" },
+  { key: "social", label: "Social", icon: Send, entity: null, color: "text-cyan-400" },
 ];
 
 export default function AdminMarketing() {
@@ -287,33 +289,11 @@ export default function AdminMarketing() {
             </div>
           </div>
 
-          {isLoading ? (
+          {activeTab === "social" ? (
+            <SocialPostTab />
+          ) : isLoading ? (
             <div className="flex items-center justify-center py-20">
               <div className="w-8 h-8 border-2 border-red-500 border-t-transparent rounded-full animate-spin" />
-            </div>
-          ) : items.length === 0 ? (
-            <div className="text-center py-20 bg-[#161b22] border border-gray-800 rounded-xl">
-              <MessageSquare className="w-12 h-12 text-gray-600 mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-white mb-2">No content found</h3>
-              <p className="text-gray-400 text-sm">
-                {statusFilter !== "all"
-                  ? "Try changing the status filter."
-                  : "Ask Mr Kode to create some content for you!"}
-              </p>
-            </div>
-          ) : (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-              {items.map((item) => (
-                <ContentReviewCard
-                  key={item.id}
-                  item={item}
-                  type={activeTab}
-                  onApprove={handleApprove}
-                  onReject={handleReject}
-                  onDelete={handleDelete}
-                  onEdit={handleEdit}
-                />
-              ))}
             </div>
           )}
         </Tabs>

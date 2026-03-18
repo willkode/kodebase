@@ -1,0 +1,58 @@
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.21';
+
+Deno.serve(async (req) => {
+  try {
+    const base44 = createClientFromRequest(req);
+    const user = await base44.auth.me();
+    if (user?.role !== 'admin') {
+      return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
+    }
+
+    const { postId } = await req.json();
+    if (!postId) {
+      return Response.json({ error: 'postId is required' }, { status: 400 });
+    }
+
+    const posts = await base44.asServiceRole.entities.SocialPost.filter({ id: postId });
+    const post = posts[0];
+    if (!post) {
+      return Response.json({ error: 'Post not found' }, { status: 404 });
+    }
+
+    const results = { twitter: null, linkedin: null };
+
+    // Post to Twitter if selected
+    if (post.platforms?.includes('twitter')) {
+      const twitterRes = await base44.functions.invoke('postToTwitter', {
+        postId: post.id,
+        content: post.content,
+      });
+      results.twitter = twitterRes.data;
+    }
+
+    // Post to LinkedIn if selected
+    if (post.platforms?.includes('linkedin')) {
+      const linkedinRes = await base44.functions.invoke('postToLinkedIn', {
+        postId: post.id,
+        content: post.content,
+      });
+      results.linkedin = linkedinRes.data;
+    }
+
+    // Determine overall status
+    const twitterOk = !post.platforms?.includes('twitter') || results.twitter?.success;
+    const linkedinOk = !post.platforms?.includes('linkedin') || results.linkedin?.success;
+    const allOk = twitterOk && linkedinOk;
+
+    await base44.asServiceRole.entities.SocialPost.update(post.id, {
+      status: allOk ? 'published' : 'failed',
+      published_at: allOk ? new Date().toISOString() : undefined,
+      error_message: allOk ? undefined : JSON.stringify(results),
+    });
+
+    return Response.json({ success: allOk, results });
+  } catch (error) {
+    console.error('publishSocialPost error:', error.message);
+    return Response.json({ error: error.message }, { status: 500 });
+  }
+});
