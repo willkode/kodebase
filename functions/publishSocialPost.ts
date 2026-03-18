@@ -21,11 +21,11 @@ Deno.serve(async (req) => {
 
     const results = { twitter: null, linkedin: null };
 
-    // Post to Twitter if selected
+    // Post to Twitter if selected — use twitter_content if available
     if (post.platforms?.includes('twitter')) {
       const twitterRes = await base44.functions.invoke('postToTwitter', {
         postId: post.id,
-        content: post.content,
+        content: post.twitter_content || post.content,
         image_url: post.image_url || '',
       });
       results.twitter = twitterRes.data;

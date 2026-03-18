@@ -488,6 +488,14 @@ function SocialPostCard({ post, posting, onApprove, onSchedule, onPostNow, onEdi
 
           {/* Content */}
           <p className="text-sm text-gray-200 whitespace-pre-wrap break-words">{post.content}</p>
+          {post.twitter_content && post.platforms?.includes("twitter") && post.platforms?.includes("linkedin") && (
+            <div className="mt-2 pt-2 border-t border-gray-700/50">
+              <div className="flex items-center gap-1 text-xs text-gray-500 mb-1">
+                <Twitter className="w-3 h-3" /> Twitter version:
+              </div>
+              <p className="text-sm text-gray-400 whitespace-pre-wrap break-words">{post.twitter_content}</p>
+            </div>
+          )}
 
           {/* Meta */}
           <div className="flex items-center gap-4 mt-2 text-xs text-gray-500">
