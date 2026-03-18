@@ -45,6 +45,7 @@ export default function SocialPostTab() {
   const [content, setContent] = useState("");
   const [platforms, setPlatforms] = useState(["twitter", "linkedin"]);
   const [aiTopic, setAiTopic] = useState("");
+  const [twitterContent, setTwitterContent] = useState("");
   const [imageUrl, setImageUrl] = useState("");
   const [generatingImage, setGeneratingImage] = useState(false);
 
@@ -61,6 +62,7 @@ export default function SocialPostTab() {
 
   const resetForm = () => {
     setContent("");
+    setTwitterContent("");
     setPlatforms(["twitter", "linkedin"]);
     setAiTopic("");
     setImageUrl("");
@@ -159,6 +161,7 @@ Return ONLY the post text, nothing else. No quotes around it.`,
       if (editingPost) {
         await base44.entities.SocialPost.update(editingPost.id, {
           content: content.trim(),
+          twitter_content: twitterContent.trim() || "",
           platforms,
           image_url: imageUrl || editingPost.image_url || "",
           source_type: editingPost.source_type || "manual",
@@ -167,6 +170,7 @@ Return ONLY the post text, nothing else. No quotes around it.`,
       } else {
         await base44.entities.SocialPost.create({
           content: content.trim(),
+          twitter_content: twitterContent.trim() || "",
           platforms,
           image_url: imageUrl || "",
           status: "draft",
@@ -256,14 +260,16 @@ The time should be within the next 7 days at a peak engagement window.`,
 
   const handleEdit = (post) => {
     setContent(post.content);
+    setTwitterContent(post.twitter_content || "");
     setPlatforms(post.platforms || []);
     setImageUrl(post.image_url || "");
     setEditingPost(post);
     setShowCompose(true);
   };
 
-  const charCount = content.length;
-  const twitterOverLimit = platforms.includes("twitter") && charCount > 280;
+  const twitterText = twitterContent || content;
+  const twitterCharCount = twitterText.length;
+  const twitterOverLimit = platforms.includes("twitter") && twitterCharCount > 280;
 
   return (
     <div>
@@ -342,9 +348,15 @@ The time should be within the next 7 days at a peak engagement window.`,
               </div>
             </div>
 
-            {/* Content */}
+            {/* Content - LinkedIn / Main */}
             <div>
-              <Label className="text-sm text-gray-300 mb-2 block">Post Content</Label>
+              <Label className="text-sm text-gray-300 mb-2 block flex items-center gap-2">
+                {platforms.includes("twitter") && platforms.includes("linkedin") ? (
+                  <><Linkedin className="w-4 h-4" /> LinkedIn Content</>
+                ) : (
+                  "Post Content"
+                )}
+              </Label>
               <Textarea
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
@@ -352,10 +364,30 @@ The time should be within the next 7 days at a peak engagement window.`,
                 rows={5}
                 className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 resize-none"
               />
-              <div className={`text-xs mt-1 ${twitterOverLimit ? "text-red-400" : "text-gray-500"}`}>
-                {charCount} characters {platforms.includes("twitter") && `(Twitter limit: 280${twitterOverLimit ? " — OVER LIMIT" : ""})`}
+              <div className="text-xs mt-1 text-gray-500">
+                {content.length} characters
               </div>
             </div>
+
+            {/* Twitter-specific content */}
+            {platforms.includes("twitter") && (
+              <div>
+                <Label className="text-sm text-gray-300 mb-2 block flex items-center gap-2">
+                  <Twitter className="w-4 h-4" /> Twitter / X Content
+                </Label>
+                <Textarea
+                  value={twitterContent}
+                  onChange={(e) => setTwitterContent(e.target.value)}
+                  placeholder={platforms.includes("linkedin") ? "Shorter version for Twitter (leave empty to use main content)" : "Write your tweet..."}
+                  rows={3}
+                  className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 resize-none"
+                />
+                <div className={`text-xs mt-1 ${twitterOverLimit ? "text-red-400" : "text-gray-500"}`}>
+                  {twitterCharCount} / 280 characters {twitterOverLimit ? " — OVER LIMIT" : ""}
+                  {!twitterContent && platforms.includes("linkedin") && <span className="text-gray-600 ml-1">(using main content)</span>}
+                </div>
+              </div>
+            )}
 
             {/* Image */}
             <div>
