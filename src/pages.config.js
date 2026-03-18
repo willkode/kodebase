@@ -135,27 +135,7 @@ import howToCreateYourFirstMvpRoadmap from './pages/how-to-create-your-first-mvp
 import theCompleteGuideToChoosingYourMvpTechStack from './pages/the-complete-guide-to-choosing-your-mvp-tech-stack';
 import theUltimateGuideForBeginningYourVibeCodingJourney from './pages/the-ultimate-guide-for-beginning-your-vibe-coding-journey';
 import theVibeCodingMindsetBuildFastDontOverthink from './pages/the-vibe-coding-mindset-build-fast-dont-overthink';
-import CRMActionQueue from './pages/CRMActionQueue';
-import CRMCompanies from './pages/CRMCompanies';
-import CRMContactDetail from './pages/CRMContactDetail';
-import CRMContacts from './pages/CRMContacts';
-import CRMDashboard from './pages/CRMDashboard';
-import CRMInteractions from './pages/CRMInteractions';
-import CRMLeads from './pages/CRMLeads';
-import CRMOrders from './pages/CRMOrders';
-import CRMPipeline from './pages/CRMPipeline';
 import SuperAgent from './pages/SuperAgent';
-import ERServicePage from './pages/ERServicePage';
-import HireMePage from './pages/HireMePage';
-import KodeCarePage from './pages/KodeCarePage';
-import KodeSessionsPage from './pages/KodeSessionsPage';
-import SecurityAuditPage from './pages/SecurityAuditPage';
-import SentinelProPage from './pages/SentinelProPage';
-import ServicesHub from './pages/ServicesHub';
-import ThankYouAudit from './pages/ThankYouAudit';
-import ThankYouInquiry from './pages/ThankYouInquiry';
-import ThankYouSentinelPro from './pages/ThankYouSentinelPro';
-import ThankYouSession from './pages/ThankYouSession';
 import WhiteLabelPage from './pages/WhiteLabelPage';
 import __Layout from './Layout.jsx';
 
@@ -249,27 +229,7 @@ export const PAGES = {
     "the-complete-guide-to-choosing-your-mvp-tech-stack": theCompleteGuideToChoosingYourMvpTechStack,
     "the-ultimate-guide-for-beginning-your-vibe-coding-journey": theUltimateGuideForBeginningYourVibeCodingJourney,
     "the-vibe-coding-mindset-build-fast-dont-overthink": theVibeCodingMindsetBuildFastDontOverthink,
-    "CRMActionQueue": CRMActionQueue,
-    "CRMCompanies": CRMCompanies,
-    "CRMContactDetail": CRMContactDetail,
-    "CRMContacts": CRMContacts,
-    "CRMDashboard": CRMDashboard,
-    "CRMInteractions": CRMInteractions,
-    "CRMLeads": CRMLeads,
-    "CRMOrders": CRMOrders,
-    "CRMPipeline": CRMPipeline,
     "SuperAgent": SuperAgent,
-    "ERServicePage": ERServicePage,
-    "HireMePage": HireMePage,
-    "KodeCarePage": KodeCarePage,
-    "KodeSessionsPage": KodeSessionsPage,
-    "SecurityAuditPage": SecurityAuditPage,
-    "SentinelProPage": SentinelProPage,
-    "ServicesHub": ServicesHub,
-    "ThankYouAudit": ThankYouAudit,
-    "ThankYouInquiry": ThankYouInquiry,
-    "ThankYouSentinelPro": ThankYouSentinelPro,
-    "ThankYouSession": ThankYouSession,
     "WhiteLabelPage": WhiteLabelPage,
 }
 
