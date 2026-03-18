@@ -26,6 +26,7 @@ Deno.serve(async (req) => {
       const twitterRes = await base44.functions.invoke('postToTwitter', {
         postId: post.id,
         content: post.content,
+        image_url: post.image_url || '',
       });
       results.twitter = twitterRes.data;
     }
@@ -35,6 +36,7 @@ Deno.serve(async (req) => {
       const linkedinRes = await base44.functions.invoke('postToLinkedIn', {
         postId: post.id,
         content: post.content,
+        image_url: post.image_url || '',
       });
       results.linkedin = linkedinRes.data;
     }

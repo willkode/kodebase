@@ -8,7 +8,7 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
     }
 
-    const { postId, content } = await req.json();
+    const { postId, content, image_url } = await req.json();
     if (!content) {
       return Response.json({ error: 'Content is required' }, { status: 400 });
     }
@@ -32,7 +32,85 @@ Deno.serve(async (req) => {
     const profile = await profileRes.json();
     const personUrn = `urn:li:person:${profile.sub}`;
 
-    // Create a LinkedIn post using the Posts API
+    // If there's an image, upload it to LinkedIn first
+    let imageAsset = null;
+    if (image_url) {
+      try {
+        // Step 1: Register the image upload
+        const registerRes = await fetch('https://api.linkedin.com/v2/assets?action=registerUpload', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${accessToken}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            registerUploadRequest: {
+              recipes: ['urn:li:digitalmediaRecipe:feedshare-image'],
+              owner: personUrn,
+              serviceRelationships: [{
+                relationshipType: 'OWNER',
+                identifier: 'urn:li:userGeneratedContent',
+              }],
+            },
+          }),
+        });
+
+        if (!registerRes.ok) {
+          const errText = await registerRes.text();
+          console.error('LinkedIn image register error:', errText);
+        } else {
+          const registerData = await registerRes.json();
+          const uploadUrl = registerData.value?.uploadMechanism?.['com.linkedin.digitalmedia.uploading.MediaUploadHttpRequest']?.uploadUrl;
+          imageAsset = registerData.value?.asset;
+
+          if (uploadUrl && imageAsset) {
+            // Step 2: Download the image from our URL
+            const imageRes = await fetch(image_url);
+            if (imageRes.ok) {
+              const imageBuffer = await imageRes.arrayBuffer();
+
+              // Step 3: Upload the image to LinkedIn
+              const uploadRes = await fetch(uploadUrl, {
+                method: 'PUT',
+                headers: {
+                  'Authorization': `Bearer ${accessToken}`,
+                  'Content-Type': 'image/png',
+                },
+                body: imageBuffer,
+              });
+
+              if (!uploadRes.ok) {
+                console.error('LinkedIn image upload failed:', await uploadRes.text());
+                imageAsset = null; // Fall back to text-only post
+              }
+            } else {
+              console.error('Failed to download image from URL');
+              imageAsset = null;
+            }
+          }
+        }
+      } catch (imgErr) {
+        console.error('Image upload error:', imgErr.message);
+        imageAsset = null; // Fall back to text-only post
+      }
+    }
+
+    // Build the post payload
+    const shareContent = imageAsset
+      ? {
+          shareCommentary: { text: content },
+          shareMediaCategory: 'IMAGE',
+          media: [{
+            status: 'READY',
+            media: imageAsset,
+          }],
+        }
+      : {
+          shareCommentary: { text: content },
+          shareMediaCategory: 'NONE',
+        };
+
+    // Create the LinkedIn post
     const postRes = await fetch('https://api.linkedin.com/v2/ugcPosts', {
       method: 'POST',
       headers: {
@@ -44,10 +122,7 @@ Deno.serve(async (req) => {
         author: personUrn,
         lifecycleState: 'PUBLISHED',
         specificContent: {
-          'com.linkedin.ugc.ShareContent': {
-            shareCommentary: { text: content },
-            shareMediaCategory: 'NONE',
-          },
+          'com.linkedin.ugc.ShareContent': shareContent,
         },
         visibility: {
           'com.linkedin.ugc.MemberNetworkVisibility': 'PUBLIC',
