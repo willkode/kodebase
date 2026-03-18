@@ -77,18 +77,57 @@ export default function SocialPostTab() {
     try {
       const twitterSelected = platforms.includes("twitter");
       const linkedinSelected = platforms.includes("linkedin");
-      const platformContext = [
-        twitterSelected && "Twitter (max 280 chars, punchy, hashtags)",
-        linkedinSelected && "LinkedIn (professional tone, can be longer)",
-      ].filter(Boolean).join(" and ");
 
-      const result = await base44.integrations.Core.InvokeLLM({
-        prompt: `You are a social media expert for KodeBase, a platform where vibe coders learn to build apps with AI. The brand voice is approachable, developer-friendly, knowledgeable, and slightly edgy.\n\nWrite a social media post about: ${aiTopic}\n\nTarget platforms: ${platformContext}\n\n${twitterSelected && linkedinSelected ? "Write ONE post that works well on both platforms. Keep it under 280 characters so it fits Twitter." : ""}\n${twitterSelected && !linkedinSelected ? "Write for Twitter. Must be under 280 characters. Punchy and engaging." : ""}\n${!twitterSelected && linkedinSelected ? "Write for LinkedIn. Professional but approachable. Can be longer." : ""}\n\nReturn ONLY the post text, nothing else. No quotes around it.`,
-      });
-      setContent(result);
+      if (twitterSelected && linkedinSelected) {
+        // Generate separate versions for each platform
+        const result = await base44.integrations.Core.InvokeLLM({
+          prompt: `You are a social media expert for KodeBase, a platform where vibe coders learn to build apps with AI using Base44. The brand voice is approachable, developer-friendly, knowledgeable, and slightly edgy.
+
+Write TWO versions of a social media post about: ${aiTopic}
+
+VERSION 1 - TWITTER: Must be under 280 characters total. Punchy, engaging, with hashtags. Always include #VibeCoding and #Base44 hashtags.
+
+VERSION 2 - LINKEDIN: Professional but approachable. Can be longer and more detailed. Always include #VibeCoding #Base44 hashtags, and other relevant hashtags like #AI #AppDevelopment #NoCode etc.
+
+Return as JSON with keys "twitter" and "linkedin". Each value is the post text string.`,
+          response_json_schema: {
+            type: "object",
+            properties: {
+              twitter: { type: "string" },
+              linkedin: { type: "string" },
+            },
+          },
+        });
+        setContent(result.linkedin);
+        setTwitterContent(result.twitter);
+      } else if (twitterSelected) {
+        const result = await base44.integrations.Core.InvokeLLM({
+          prompt: `You are a social media expert for KodeBase, a platform where vibe coders learn to build apps with AI using Base44. The brand voice is approachable, developer-friendly, knowledgeable, and slightly edgy.
+
+Write a Twitter post about: ${aiTopic}
+
+Must be under 280 characters total. Punchy and engaging. Always include #VibeCoding and #Base44 hashtags.
+
+Return ONLY the post text, nothing else. No quotes around it.`,
+        });
+        setContent(result);
+        setTwitterContent("");
+      } else {
+        const result = await base44.integrations.Core.InvokeLLM({
+          prompt: `You are a social media expert for KodeBase, a platform where vibe coders learn to build apps with AI using Base44. The brand voice is approachable, developer-friendly, knowledgeable, and slightly edgy.
+
+Write a LinkedIn post about: ${aiTopic}
+
+Professional but approachable. Can be longer and detailed. Always include #VibeCoding #Base44 hashtags, and other relevant hashtags like #AI #AppDevelopment #NoCode etc.
+
+Return ONLY the post text, nothing else. No quotes around it.`,
+        });
+        setContent(result);
+        setTwitterContent("");
+      }
 
       // Auto-generate image after content is generated
-      await handleGenerateImage(result, aiTopic);
+      await handleGenerateImage(content, aiTopic);
     } catch (err) {
       toast.error("Failed to generate post");
     } finally {
