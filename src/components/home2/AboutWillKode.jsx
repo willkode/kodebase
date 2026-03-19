@@ -54,7 +54,7 @@ export default function AboutWillKode() {
               <span className="w-8 h-[2px] bg-red-400"></span>
             </div>
             <h2 className="text-3xl lg:text-4xl font-bold text-white">
-              What drives us every day
+              What Drives Us <span className="text-red-500">Every Day</span>
             </h2>
           </div>
 
