@@ -150,7 +150,12 @@ export default function BlogMarkdownRenderer({ content }) {
   if (!content) return null;
 
   if (content.trim().startsWith('<')) {
-    return <div dangerouslySetInnerHTML={{ __html: content }} />;
+    return (
+      <div
+        className="blog-html-content"
+        dangerouslySetInnerHTML={{ __html: content }}
+      />
+    );
   }
 
   return <ReactMarkdown components={components}>{content}</ReactMarkdown>;
