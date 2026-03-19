@@ -143,29 +143,33 @@ export default function Resources() {
 
           {/* Featured Post */}
           {featuredPost && (
-            <div className="grid lg:grid-cols-2 gap-0 mb-12 bg-[#1a2332] rounded-2xl overflow-hidden border border-gray-800">
+            <Link
+              to={`/resources/${(featuredPost.category || 'guides').toLowerCase().replace(/\s+&\s+/g, '-and-').replace(/\s+/g, '-')}/${featuredPost.slug}`}
+              onClick={() => window.scrollTo(0, 0)}
+              className="grid lg:grid-cols-2 gap-0 mb-12 bg-[#1a2332] rounded-2xl overflow-hidden border border-gray-800 hover:border-red-500/50 transition-colors group block"
+            >
               <img 
                 src={featuredPost.image} 
                 alt={featuredPost.title}
-                className="w-full h-64 lg:h-full object-cover"
+                className="w-full h-64 lg:h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
               <div className="p-6 md:p-8 flex flex-col justify-center">
                 <span className="inline-block bg-red-600 text-white text-xs px-3 py-1 rounded-full mb-4 w-fit">Featured</span>
                 <span className="text-red-400 text-sm font-medium mb-2">{featuredPost.category}</span>
-                <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-white mb-4">{featuredPost.title}</h2>
+                <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-white mb-4 group-hover:text-red-400 transition-colors">{featuredPost.title}</h2>
                 <p className="text-gray-400 mb-6">{featuredPost.excerpt}</p>
                 <div className="flex items-center gap-4 text-gray-500 text-sm mb-6">
                   <span>{featuredPost.author}</span>
                   <span>{featuredPost.date}</span>
                   <span className="flex items-center gap-1"><Clock className="w-4 h-4" /> {featuredPost.readTime}</span>
                 </div>
-                <Link to={`/resources/${(featuredPost.category || 'guides').toLowerCase().replace(/\s+&\s+/g, '-and-').replace(/\s+/g, '-')}/${featuredPost.slug}`} onClick={() => window.scrollTo(0, 0)}>
-                  <Button className="bg-red-600 hover:bg-red-700 text-white w-fit">
+                <div>
+                  <Button className="bg-red-600 hover:bg-red-700 text-white w-fit pointer-events-none">
                     Read Article <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
-                </Link>
+                </div>
               </div>
-            </div>
+            </Link>
           )}
 
           {/* Newsletter Signup */}
