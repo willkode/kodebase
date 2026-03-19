@@ -90,6 +90,16 @@ export default function BlogPostDetail() {
         },
         "keywords": (post.tags || []).join(', ')
       }} />
+      <SchemaMarkup schema={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kodebase.us" },
+          { "@type": "ListItem", "position": 2, "name": "Resources", "item": "https://kodebase.us/Resources" },
+          { "@type": "ListItem", "position": 3, "name": post.categories?.[0] || 'Article', "item": `https://kodebase.us/Resources` },
+          { "@type": "ListItem", "position": 4, "name": post.title, "item": `https://kodebase.us/resources/${(post.categories?.[0] || 'general').toLowerCase().replace(/[\s&]+/g, '-')}/${post.slug}` }
+        ]
+      }} />
 
       {/* Gradient Background */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-gradient-to-b from-red-600/10 via-red-600/5 to-transparent rounded-full blur-3xl pointer-events-none" />
