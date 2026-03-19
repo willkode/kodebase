@@ -13,6 +13,7 @@ export default function Cart() {
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [formData, setFormData] = useState({ full_name: '', email: '' });
+  const [guestMode, setGuestMode] = useState(false);
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [checkoutStep, setCheckoutStep] = useState('cart'); // 'cart', 'intake', 'payment', 'booking'
   const [intakeData, setIntakeData] = useState({});
@@ -61,6 +62,12 @@ export default function Cart() {
         full_name: user.full_name || '',
         email: user.email || '',
       }));
+    } else if (!user && guestMode) {
+      setIntakeData(prev => ({
+        ...prev,
+        full_name: formData.full_name || '',
+        email: formData.email || '',
+      }));
     }
     setCheckoutStep('intake');
   };
@@ -74,8 +81,8 @@ export default function Cart() {
   };
 
   const handlePayment = async () => {
-    if (!user) {
-      alert('Please sign in to continue');
+    if (!user && !guestMode) {
+      alert('Please sign in or continue as guest');
       return;
     }
 
@@ -320,40 +327,48 @@ export default function Cart() {
                     </div>
                   </div>
 
-                  {!user ? (
-                    // Sign in form
-                    <div className="space-y-4 mb-6">
+                  {!user && !guestMode ? (
+                    // Sign in / guest options
+                    <div className="space-y-3 mb-6">
                       <h3 className="font-semibold text-white text-sm">Sign in to checkout</h3>
+                      <Button
+                        onClick={() => base44.auth.redirectToLogin()}
+                        className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+                      >
+                        Log In / Create Account
+                      </Button>
+                      <Button
+                        onClick={() => setGuestMode(true)}
+                        className="w-full bg-orange-600 hover:bg-orange-700 text-white"
+                      >
+                        Continue as Guest
+                      </Button>
+                    </div>
+                  ) : !user && guestMode ? (
+                    // Guest form
+                    <div className="space-y-4 mb-6">
+                      <h3 className="font-semibold text-white text-sm">Guest Checkout</h3>
                       <Input
-                        placeholder="Full Name"
+                        placeholder="Full Name *"
                         className="bg-[#0d1117] border-gray-700 text-white placeholder:text-gray-500"
                         value={formData.full_name}
                         onChange={(e) => setFormData(prev => ({ ...prev, full_name: e.target.value }))}
                       />
                       <Input
                         type="email"
-                        placeholder="Email"
+                        placeholder="Email *"
                         className="bg-[#0d1117] border-gray-700 text-white placeholder:text-gray-500"
                         value={formData.email}
                         onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
                       />
-                      <Button
-                        onClick={handleSignup}
-                        className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+                      <button
+                        onClick={() => setGuestMode(false)}
+                        className="text-xs text-gray-500 hover:text-gray-300"
                       >
-                        Create Account
-                      </Button>
-                      <p className="text-xs text-gray-500 text-center">
-                        Already have an account?{' '}
-                        <button
-                          onClick={() => base44.auth.redirectToLogin()}
-                          className="text-blue-400 hover:text-blue-300"
-                        >
-                          Sign in
-                        </button>
-                      </p>
+                        ← Back to sign in options
+                      </button>
                     </div>
-                  ) : (
+                  ) (
                     // Signed in - show user info
                     <div className="bg-[#0d1117] rounded-lg p-4 mb-6">
                       <p className="text-sm text-gray-400">Signed in as:</p>
@@ -370,7 +385,7 @@ export default function Cart() {
 
                   <Button
                     onClick={handleProceedToIntake}
-                    disabled={!user || items.length === 0}
+                    disabled={(!user && !guestMode) || (guestMode && (!formData.full_name || !formData.email)) || items.length === 0}
                     className="w-full bg-red-600 hover:bg-red-700 text-white py-6 text-lg font-semibold disabled:opacity-50"
                   >
                     Proceed to Checkout
