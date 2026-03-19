@@ -164,6 +164,9 @@ button:focus-visible {
 }
 
 /* ── Blog HTML content renderer ── */
+.blog-html-content h2, .blog-html-content h3 {
+  font-family: var(--font-heading);
+}
 .blog-html-content h2 {
   display: flex;
   align-items: center;
