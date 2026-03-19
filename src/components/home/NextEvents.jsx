@@ -73,7 +73,7 @@ export default function NextEvents() {
               UPCOMING
             </div>
             <h2 className="text-3xl lg:text-4xl font-bold text-white">
-              Upcoming Streams & Events
+              Upcoming Streams & <span className="text-red-500">Events</span>
             </h2>
           </div>
 
