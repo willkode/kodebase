@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Clock, Calendar, User, Share2, ShieldCheck, ArrowRight } from 'lucide-react';
+import SchemaMarkup from '@/components/SchemaMarkup';
 import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
 import BlogMarkdownRenderer from '@/components/blog/BlogMarkdownRenderer';
@@ -51,7 +52,44 @@ export default function BlogPostDetail() {
 
   return (
     <div className="min-h-screen bg-[#0a0e17]">
-      <SEO pageName={post.title} title={post.title} description={post.excerpt} image={post.featured_image} />
+      <SEO
+        pageName={post.slug}
+        title={post.title}
+        description={post.excerpt}
+        image={post.featured_image}
+        type="article"
+        author={post.author || 'Will Kode'}
+        publishedTime={post.created_date}
+        url={`https://kodebase.us/resources/${(post.categories?.[0] || 'general').toLowerCase().replace(/[\s&]+/g, '-')}/${post.slug}`}
+      />
+      <SchemaMarkup schema={{
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": post.title,
+        "description": post.excerpt || '',
+        "image": post.featured_image,
+        "author": {
+          "@type": "Person",
+          "name": post.author || 'Will Kode',
+          "@id": "https://kodebase.us/#person"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://kodebase.us/#organization",
+          "name": "KodeBase",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/7feb47fe7_kode-base-logo-white.png"
+          }
+        },
+        "datePublished": new Date(post.created_date).toISOString(),
+        "dateModified": new Date(post.updated_date || post.created_date).toISOString(),
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": `https://kodebase.us/resources/${(post.categories?.[0] || 'general').toLowerCase().replace(/[\s&]+/g, '-')}/${post.slug}`
+        },
+        "keywords": (post.tags || []).join(', ')
+      }} />
 
       {/* Gradient Background */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-gradient-to-b from-red-600/10 via-red-600/5 to-transparent rounded-full blur-3xl pointer-events-none" />

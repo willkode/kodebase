@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import SchemaMarkup from '@/components/SchemaMarkup';
 import GlitchPreloader from '@/components/GlitchPreloader';
 import { HelmetProvider, Helmet } from 'react-helmet-async';
 import { Link, useLocation } from 'react-router-dom';
@@ -140,6 +141,55 @@ export default function Layout({ children, currentPageName }) {
       <meta name="author" content="Will Kode" />
       <meta name="robots" content="index, follow" />
     </Helmet>
+    <SchemaMarkup schema={{
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://kodebase.us/#organization",
+          "name": "KodeBase",
+          "url": "https://kodebase.us",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/7feb47fe7_kode-base-logo-white.png",
+            "width": 400,
+            "height": 100
+          },
+          "sameAs": [
+            "https://www.youtube.com/@kodebaseofficial",
+            "https://x.com/iamwillkode",
+            "https://www.tiktok.com/@kodebase",
+            "https://discord.com/invite/cwEv93EwBA"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://kodebase.us/#website",
+          "url": "https://kodebase.us",
+          "name": "KodeBase",
+          "description": "Learn to build full-stack apps with AI, master prompt engineering, and access pro tools and a community of builders.",
+          "publisher": { "@id": "https://kodebase.us/#organization" },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://kodebase.us/Resources?search={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://kodebase.us/#person",
+          "name": "Will Kode",
+          "url": "https://kodebase.us/About",
+          "jobTitle": "Software Developer & Educator",
+          "worksFor": { "@id": "https://kodebase.us/#organization" },
+          "sameAs": [
+            "https://x.com/iamwillkode",
+            "https://www.youtube.com/@kodebaseofficial",
+            "https://www.tiktok.com/@kodebase"
+          ]
+        }
+      ]
+    }} />
     <div className="min-h-screen bg-[#0a0e17] text-white">
       <style>{`.container { max-width: 1300px !important; }`}</style>
       {showPreloader && <GlitchPreloader onComplete={handlePreloaderComplete} quick={!isFirstVisit} />}

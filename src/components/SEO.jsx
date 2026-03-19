@@ -9,7 +9,9 @@ export default function SEO({
   description: propDescription,
   image: propImage,
   url: propUrl,
-  type = 'website'
+  type = 'website',
+  author,
+  publishedTime
 }) {
   const { data: seoSettings } = useQuery({
     queryKey: ['pageSEO', pageName],
@@ -45,6 +47,11 @@ export default function SEO({
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={image} />
+
+      {/* Article-specific Open Graph */}
+      {type === 'article' && author && <meta property="article:author" content={author} />}
+      {type === 'article' && publishedTime && <meta property="article:published_time" content={new Date(publishedTime).toISOString()} />}
+      {type === 'article' && <meta property="article:publisher" content="https://kodebase.us" />}
 
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />
