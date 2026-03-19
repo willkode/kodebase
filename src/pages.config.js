@@ -135,7 +135,7 @@ import howToCreateYourFirstMvpRoadmap from './pages/how-to-create-your-first-mvp
 import theCompleteGuideToChoosingYourMvpTechStack from './pages/the-complete-guide-to-choosing-your-mvp-tech-stack';
 import theUltimateGuideForBeginningYourVibeCodingJourney from './pages/the-ultimate-guide-for-beginning-your-vibe-coding-journey';
 import theVibeCodingMindsetBuildFastDontOverthink from './pages/the-vibe-coding-mindset-build-fast-dont-overthink';
-import SuperAgent from './pages/SuperAgent';
+import SuperAgent from './pages/learn/SuperAgent';
 import WhiteLabelPage from './pages/WhiteLabelPage';
 import __Layout from './Layout.jsx';
 
