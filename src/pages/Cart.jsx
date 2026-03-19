@@ -15,12 +15,11 @@ export default function Cart() {
   const [formData, setFormData] = useState({ full_name: '', email: '' });
   const [guestMode, setGuestMode] = useState(false);
   const [checkoutLoading, setCheckoutLoading] = useState(false);
-  const [checkoutStep, setCheckoutStep] = useState('cart'); // 'cart', 'intake', 'payment', 'booking'
+  const [checkoutStep, setCheckoutStep] = useState('cart');
   const [intakeData, setIntakeData] = useState({});
   const [adminBypassCode, setAdminBypassCode] = useState('');
 
   useEffect(() => {
-    // Check if a service was added via sessionStorage from a service page
     const pending = sessionStorage.getItem("serviceToOrder");
     if (pending) {
       try {
@@ -129,23 +128,21 @@ export default function Cart() {
     setCheckoutLoading(true);
 
     try {
-      const item = items[0]; // Process first item
-      
-      // Validate item has required fields
+      const item = items[0];
+
       if (!item.service_name && !item.serviceType) {
         throw new Error('Service name is missing');
       }
       if (!item.amount_cents || item.amount_cents <= 0) {
         throw new Error('Invalid price');
       }
-      
+
       const { redirectToStripeCheckout } = await import('@/components/services/useStripeCheckout');
-      
-      // Create or find contact
+
       const contactEmail = intakeData.email || user?.email;
       let contactId;
       const existingContacts = await base44.entities.CRMContact.filter({ email: contactEmail });
-      
+
       if (existingContacts.length > 0) {
         contactId = existingContacts[0].id;
       } else {
@@ -159,8 +156,7 @@ export default function Cart() {
         });
         contactId = newContact.id;
       }
-      
-      // Create CRMOrder record
+
       await base44.entities.CRMOrder.create({
         contact_id: contactId,
         contact_name: intakeData.full_name || user?.full_name || '',
@@ -172,18 +168,17 @@ export default function Cart() {
         notes: intakeData.notes || '',
         fulfillment_stage: item.description || '',
       });
-      
-      // Store intake data for post-payment
+
       localStorage.setItem('checkoutIntakeData', JSON.stringify(intakeData));
       localStorage.setItem('checkoutItem', JSON.stringify(item));
-      
+
       await redirectToStripeCheckout({
         service_name: item.service_name || item.serviceType,
         amount_cents: item.amount_cents || 0,
         customer_email: intakeData.email || user?.email || '',
         customer_name: intakeData.full_name || user?.full_name || '',
-        metadata: { 
-          service_type: item.serviceType, 
+        metadata: {
+          service_type: item.serviceType,
           cart_item_id: item.id,
           checkout_step: 'payment'
         },
@@ -194,14 +189,6 @@ export default function Cart() {
     } finally {
       setCheckoutLoading(false);
     }
-  };
-
-  const handleSignup = async () => {
-    if (!formData.full_name || !formData.email) {
-      alert('Please fill in all fields');
-      return;
-    }
-    base44.auth.redirectToLogin();
   };
 
   if (authLoading) {
@@ -224,8 +211,8 @@ export default function Cart() {
             {['cart', 'intake', 'payment'].map((step, i) => (
               <div key={step} className="flex items-center gap-2">
                 <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${
-                  checkoutStep === step ? 'bg-red-600 text-white' : 
-                  ['cart', 'intake', 'payment'].indexOf(checkoutStep) > i ? 'bg-green-600 text-white' : 
+                  checkoutStep === step ? 'bg-red-600 text-white' :
+                  ['cart', 'intake', 'payment'].indexOf(checkoutStep) > i ? 'bg-green-600 text-white' :
                   'bg-gray-700 text-gray-400'
                 }`}>
                   {i + 1}
@@ -260,7 +247,6 @@ export default function Cart() {
           </div>
 
           {checkoutStep === 'cart' && (items.length === 0 ? (
-            // Empty cart
             <div className="bg-[#111827] border border-gray-800 rounded-xl p-12 text-center">
               <ShoppingCart className="w-16 h-16 text-gray-600 mx-auto mb-4" />
               <h2 className="text-xl font-semibold text-gray-300 mb-2">Your cart is empty</h2>
@@ -323,7 +309,6 @@ export default function Cart() {
                   </div>
 
                   {!user && !guestMode ? (
-                    // Sign in / guest options
                     <div className="space-y-3 mb-6">
                       <h3 className="font-semibold text-white text-sm">Sign in to checkout</h3>
                       <Button
@@ -340,7 +325,6 @@ export default function Cart() {
                       </Button>
                     </div>
                   ) : !user && guestMode ? (
-                    // Guest form
                     <div className="space-y-4 mb-6">
                       <h3 className="font-semibold text-white text-sm">Guest Checkout</h3>
                       <Input
@@ -364,7 +348,6 @@ export default function Cart() {
                       </button>
                     </div>
                   ) : (
-                    // Signed in - show user info
                     <div className="bg-[#0d1117] rounded-lg p-4 mb-6">
                       <p className="text-sm text-gray-400">Signed in as:</p>
                       <p className="font-semibold text-white">{user.full_name}</p>
@@ -423,7 +406,6 @@ export default function Cart() {
                   onChange={(e) => setIntakeData(prev => ({ ...prev, notes: e.target.value }))}
                 />
               </div>
-
               <div className="flex gap-3">
                 <Button
                   onClick={() => setCheckoutStep('cart')}
@@ -438,12 +420,12 @@ export default function Cart() {
                   Continue to Payment
                 </Button>
               </div>
-              </div>
-              )}
+            </div>
+          )}
 
-              {/* Payment Step */}
-              {checkoutStep === 'payment' && (
-              <div className="bg-[#111827] border border-gray-800 rounded-xl p-8 max-w-xl mx-auto">
+          {/* Payment Step */}
+          {checkoutStep === 'payment' && (
+            <div className="bg-[#111827] border border-gray-800 rounded-xl p-8 max-w-xl mx-auto">
               <h2 className="text-2xl font-bold text-white mb-6">Payment Summary</h2>
 
               <div className="bg-[#0d1117] rounded-lg p-4 mb-6 space-y-3">
