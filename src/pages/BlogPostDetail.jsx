@@ -2,7 +2,7 @@ import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Clock, Calendar, User, Share2 } from 'lucide-react';
+import { ArrowLeft, Clock, Calendar, User, Share2, ShieldCheck, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
 import BlogMarkdownRenderer from '@/components/blog/BlogMarkdownRenderer';
@@ -140,6 +140,25 @@ export default function BlogPostDetail() {
 
       {/* Article Content */}
       <div className="relative container mx-auto px-6 max-w-4xl pb-16">
+
+        {/* Promo Banner — RLS Audit Prompt (only for CRUD/RBAC/ABAC post) */}
+        {slug === 'crud-rbac-abac-base44-apps' && (
+          <Link
+            to="/prompts/base44-rls-audit-fix"
+            className="flex items-center gap-4 bg-gradient-to-r from-red-600/15 to-orange-600/10 border border-red-500/40 rounded-xl p-5 mb-8 hover:border-red-500/70 transition-colors group"
+          >
+            <div className="w-11 h-11 rounded-xl bg-red-500/20 border border-red-500/30 flex items-center justify-center shrink-0">
+              <ShieldCheck className="w-5 h-5 text-red-400" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-xs font-bold uppercase tracking-wider text-red-400 mb-0.5">Related Prompt</p>
+              <p className="text-white font-semibold text-sm leading-snug">Base44 RLS Audit &amp; Fix Prompt</p>
+              <p className="text-gray-400 text-xs mt-0.5">Use this ready-made prompt to audit and harden your entity security rules right now.</p>
+            </div>
+            <ArrowRight className="w-5 h-5 text-red-400 shrink-0 group-hover:translate-x-1 transition-transform" />
+          </Link>
+        )}
+
         <article className="bg-[#0d1117] border border-gray-800 rounded-2xl p-8 md:p-12 shadow-xl">
           <BlogMarkdownRenderer content={post.content} />
         </article>
