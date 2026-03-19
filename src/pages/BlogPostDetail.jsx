@@ -145,17 +145,33 @@ export default function BlogPostDetail() {
         {slug === 'crud-rbac-abac-base44-apps' && (
           <Link
             to="/prompts/base44-rls-audit-fix"
-            className="flex items-center gap-4 bg-gradient-to-r from-red-600/15 to-orange-600/10 border border-red-500/40 rounded-xl p-5 mb-8 hover:border-red-500/70 transition-colors group"
+            className="flex flex-col sm:flex-row gap-5 bg-gradient-to-br from-red-600/15 via-[#0d1117] to-orange-600/10 border border-red-500/40 rounded-xl p-6 mb-8 hover:border-red-500/70 transition-colors group min-h-[250px]"
           >
-            <div className="w-11 h-11 rounded-xl bg-red-500/20 border border-red-500/30 flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-5 h-5 text-red-400" />
+            {/* Left Icon + Badge */}
+            <div className="flex flex-col items-center gap-3 shrink-0">
+              <div className="w-16 h-16 rounded-2xl bg-red-500/20 border border-red-500/30 flex items-center justify-center">
+                <ShieldCheck className="w-8 h-8 text-red-400" />
+              </div>
+              <span className="bg-green-500 text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wide">Free</span>
             </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-xs font-bold uppercase tracking-wider text-red-400 mb-0.5">Related Prompt</p>
-              <p className="text-white font-semibold text-sm leading-snug">Base44 RLS Audit &amp; Fix Prompt</p>
-              <p className="text-gray-400 text-xs mt-0.5">Use this ready-made prompt to audit and harden your entity security rules right now.</p>
+            {/* Content */}
+            <div className="flex-1 min-w-0 flex flex-col justify-between">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-red-400 mb-1">Prompt Library</p>
+                <h3 className="text-white font-bold text-lg leading-snug mb-2">Base44 RLS Audit &amp; Fix Prompt</h3>
+                <p className="text-gray-300 text-sm leading-relaxed mb-4">
+                  Everything you just read about CRUD, RBAC, and ABAC can be put into action immediately. This ready-made prompt walks through every entity in your app, audits your RLS rules, identifies role misconfigurations, and outputs exact fixes — no guesswork required.
+                </p>
+                <ul className="space-y-1.5 text-sm text-gray-400">
+                  <li className="flex items-center gap-2"><span className="text-green-400 font-bold">✓</span> Audits all entity read / write / delete permissions</li>
+                  <li className="flex items-center gap-2"><span className="text-green-400 font-bold">✓</span> Flags RBAC & ABAC gaps with actionable fixes</li>
+                  <li className="flex items-center gap-2"><span className="text-green-400 font-bold">✓</span> Works on any Base44 app — copy, paste, run</li>
+                </ul>
+              </div>
+              <div className="mt-4 flex items-center gap-2 text-red-400 font-semibold text-sm group-hover:gap-3 transition-all">
+                View Prompt in Library <ArrowRight className="w-4 h-4" />
+              </div>
             </div>
-            <ArrowRight className="w-5 h-5 text-red-400 shrink-0 group-hover:translate-x-1 transition-transform" />
           </Link>
         )}
 
