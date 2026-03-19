@@ -368,7 +368,7 @@ export default function Cart() {
                         ← Back to sign in options
                       </button>
                     </div>
-                  ) (
+                  ) : (
                     // Signed in - show user info
                     <div className="bg-[#0d1117] rounded-lg p-4 mb-6">
                       <p className="text-sm text-gray-400">Signed in as:</p>
