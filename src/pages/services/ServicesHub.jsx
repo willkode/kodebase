@@ -6,6 +6,7 @@ import { Video, Bug, Shield, Lock, Rocket, ArrowRight, CheckCircle2, Heart } fro
 import SEO from "@/components/SEO";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
+import SchemaMarkup from "@/components/SchemaMarkup";
 
 const services = [
   { icon: Video, title: "Kode Sessions", desc: "Live calls where you book time with Will to build, debug, and improve your apps.", price: "From $75/hr", cta: "Book Now", path: "/services/kode-sessions", color: "purple" },

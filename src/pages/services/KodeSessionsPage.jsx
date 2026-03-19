@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Video, Clock, Calendar, Zap, Code, Bug, Wrench, Shield, Monitor, Sparkles, Users, Star, Heart, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
+import SchemaMarkup from "@/components/SchemaMarkup";
 import ServiceHero from "@/components/services/ServiceHero";
 import ServiceIncludes from "@/components/services/ServiceIncludes";
 import ServicePricingCards from "@/components/services/ServicePricingCards";
