@@ -93,6 +93,38 @@ export default function Cart() {
 
     // Admin bypass
     if (user?.role === 'admin' && adminBypassCode === 'admin') {
+      const item = items[0];
+      const contactEmail = intakeData.email || user?.email;
+      let contactId;
+      const existingContacts = await base44.entities.CRMContact.filter({ email: contactEmail });
+      if (existingContacts.length > 0) {
+        contactId = existingContacts[0].id;
+      } else {
+        const newContact = await base44.entities.CRMContact.create({
+          first_name: (intakeData.full_name || user?.full_name || '').split(' ')[0],
+          last_name: (intakeData.full_name || user?.full_name || '').split(' ').slice(1).join(' ') || '',
+          full_name: intakeData.full_name || user?.full_name || '',
+          email: contactEmail,
+          company_name: intakeData.company || '',
+          status: 'client',
+        });
+        contactId = newContact.id;
+      }
+      await base44.entities.CRMOrder.create({
+        contact_id: contactId,
+        contact_name: intakeData.full_name || user?.full_name || '',
+        company_name: intakeData.company || '',
+        order_type: item.serviceType,
+        service: item.service_name || item.serviceType,
+        value: item.amount_cents / 100,
+        status: 'completed',
+        notes: intakeData.notes || '',
+        fulfillment_stage: item.description || '',
+      });
+      clearCart();
+      navigate('/PaymentSuccess');
+      return;
+    }
 
     setCheckoutLoading(true);
 
@@ -131,7 +163,7 @@ export default function Cart() {
       // Create CRMOrder record
       await base44.entities.CRMOrder.create({
         contact_id: contactId,
-        contact_name: intakeData.full_name || user.full_name,
+        contact_name: intakeData.full_name || user?.full_name || '',
         company_name: intakeData.company || '',
         order_type: item.serviceType,
         service: item.service_name || item.serviceType,
