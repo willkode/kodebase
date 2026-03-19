@@ -92,44 +92,7 @@ export default function Cart() {
     }
 
     // Admin bypass
-    if (user.role === 'admin' && adminBypassCode === 'admin') {
-      // Skip Stripe and mark as complete
-      const item = items[0];
-      
-      // Create or find contact
-      const contactEmail = intakeData.email || user.email;
-      let contactId;
-      const existingContacts = await base44.entities.CRMContact.filter({ email: contactEmail });
-      
-      if (existingContacts.length > 0) {
-        contactId = existingContacts[0].id;
-      } else {
-        const newContact = await base44.entities.CRMContact.create({
-          first_name: (intakeData.full_name || user.full_name).split(' ')[0],
-          last_name: (intakeData.full_name || user.full_name).split(' ').slice(1).join(' ') || '',
-          full_name: intakeData.full_name || user.full_name,
-          email: contactEmail,
-          company_name: intakeData.company || '',
-          status: 'client',
-        });
-        contactId = newContact.id;
-      }
-      
-      await base44.entities.CRMOrder.create({
-        contact_id: contactId,
-        contact_name: intakeData.full_name || user.full_name,
-        company_name: intakeData.company || '',
-        order_type: item.serviceType,
-        service: item.service_name || item.serviceType,
-        value: item.amount_cents / 100,
-        status: 'completed',
-        notes: intakeData.notes || '',
-        fulfillment_stage: item.description || '',
-      });
-      clearCart();
-      navigate('/PaymentSuccess');
-      return;
-    }
+    if (user?.role === 'admin' && adminBypassCode === 'admin') {
 
     setCheckoutLoading(true);
 
@@ -147,7 +110,7 @@ export default function Cart() {
       const { redirectToStripeCheckout } = await import('@/components/services/useStripeCheckout');
       
       // Create or find contact
-      const contactEmail = intakeData.email || user.email;
+      const contactEmail = intakeData.email || user?.email;
       let contactId;
       const existingContacts = await base44.entities.CRMContact.filter({ email: contactEmail });
       
@@ -155,9 +118,9 @@ export default function Cart() {
         contactId = existingContacts[0].id;
       } else {
         const newContact = await base44.entities.CRMContact.create({
-          first_name: (intakeData.full_name || user.full_name).split(' ')[0],
-          last_name: (intakeData.full_name || user.full_name).split(' ').slice(1).join(' ') || '',
-          full_name: intakeData.full_name || user.full_name,
+          first_name: (intakeData.full_name || user?.full_name || '').split(' ')[0],
+          last_name: (intakeData.full_name || user?.full_name || '').split(' ').slice(1).join(' ') || '',
+          full_name: intakeData.full_name || user?.full_name || '',
           email: contactEmail,
           company_name: intakeData.company || '',
           status: 'client',
@@ -185,8 +148,8 @@ export default function Cart() {
       await redirectToStripeCheckout({
         service_name: item.service_name || item.serviceType,
         amount_cents: item.amount_cents || 0,
-        customer_email: user.email,
-        customer_name: user.full_name,
+        customer_email: intakeData.email || user?.email || '',
+        customer_name: intakeData.full_name || user?.full_name || '',
         metadata: { 
           service_type: item.serviceType, 
           cart_item_id: item.id,
