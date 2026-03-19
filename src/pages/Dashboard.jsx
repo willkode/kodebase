@@ -13,7 +13,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { motion } from "framer-motion";
 
 export default function Dashboard() {
-  const { data: user } = useQuery({
+  const { data: user, isLoading: userLoading } = useQuery({
     queryKey: ['user'],
     queryFn: () => base44.auth.me(),
   });
@@ -54,6 +54,34 @@ export default function Dashboard() {
   const handleLogout = () => {
     base44.auth.logout();
   };
+
+  if (userLoading) {
+    return (
+      <div className="min-h-screen bg-[#0a0e17] flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-gray-700 border-t-red-500 rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  if (!user) {
+    return (
+      <div className="min-h-screen bg-[#0a0e17] flex items-center justify-center">
+        <div className="text-center max-w-md mx-auto px-6">
+          <div className="w-16 h-16 mx-auto mb-6 rounded-2xl bg-red-500/20 flex items-center justify-center">
+            <Shield className="w-8 h-8 text-red-400" />
+          </div>
+          <h1 className="text-2xl font-bold text-white mb-3">Access Denied</h1>
+          <p className="text-gray-400 mb-8">You need to be logged in to view your dashboard.</p>
+          <Button
+            onClick={() => base44.auth.redirectToLogin()}
+            className="bg-red-600 hover:bg-red-700 text-white px-8 py-3 text-base font-semibold"
+          >
+            Sign In
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
