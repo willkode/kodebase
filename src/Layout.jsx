@@ -122,7 +122,24 @@ export default function Layout({ children, currentPageName }) {
 
   return (
     <HelmetProvider>
-    <Helmet></Helmet>
+    <Helmet>
+      <title>KodeBase — Master the Art of Vibe Coding</title>
+      <meta name="description" content="Learn to build full-stack apps with AI, master prompt engineering, and get access to pro tools, templates, and a community of builders. Hosted by Will Kode, a 30-year developer." />
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="KodeBase" />
+      <meta property="og:title" content="KodeBase — Master the Art of Vibe Coding" />
+      <meta property="og:description" content="Learn to build full-stack apps with AI, master prompt engineering, and get access to pro tools, templates, and a community of builders. Hosted by Will Kode, a 30-year developer." />
+      <meta property="og:image" content="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/7feb47fe7_kode-base-logo-white.png" />
+      <meta property="og:url" content="https://kodebase.us" />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:site" content="@iamwillkode" />
+      <meta name="twitter:creator" content="@iamwillkode" />
+      <meta name="twitter:title" content="KodeBase — Master the Art of Vibe Coding" />
+      <meta name="twitter:description" content="Learn to build full-stack apps with AI, master prompt engineering, and get access to pro tools, templates, and a community of builders." />
+      <meta name="twitter:image" content="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/7feb47fe7_kode-base-logo-white.png" />
+      <meta name="author" content="Will Kode" />
+      <meta name="robots" content="index, follow" />
+    </Helmet>
     <div className="min-h-screen bg-[#0a0e17] text-white">
       <style>{`.container { max-width: 1300px !important; }`}</style>
       {showPreloader && <GlitchPreloader onComplete={handlePreloaderComplete} quick={!isFirstVisit} />}
