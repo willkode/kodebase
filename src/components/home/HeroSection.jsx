@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
-import { Shield, ChevronRight, Zap, Eye, Bell } from "lucide-react";
+import { Target, ChevronRight, Zap, CheckCircle2, MessageSquare, Linkedin, Twitter } from "lucide-react";
 import { Link } from "react-router-dom";
-import { createPageUrl } from "@/utils";
 import { motion } from "framer-motion";
 
 export default function HeroSection() {
@@ -73,7 +72,7 @@ export default function HeroSection() {
             >
               <span className="inline-flex items-center gap-2 px-4 py-1.5 text-[10px] sm:text-xs uppercase tracking-[0.3em] font-bold text-red-400 border border-red-500/30 bg-red-500/5 rounded-full mb-6">
                 <Zap className="w-3 h-3" />
-                New Super Agent Prompt
+                New Service
               </span>
             </motion.div>
 
@@ -85,11 +84,11 @@ export default function HeroSection() {
               transition={{ duration: 0.7, delay: 0.1 }}
             >
               <span className="text-white" style={glitch ? { textShadow: "2px 0 #ff0000, -2px 0 #00ffff" } : undefined}>
-                Base44
+                Go To
               </span>
               <br />
               <span className="text-red-500" style={glitch ? { textShadow: "2px 0 #ff0000, -2px 0 #00ffff" } : undefined}>
-                Sentinel
+                Market
               </span>
             </motion.h1>
 
@@ -99,7 +98,7 @@ export default function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
             >
-              An AI-powered Intrusion Detection &amp; Security Monitoring System for your Base44 apps. Detect unauthorized access, privilege escalation, and suspicious activity — automatically.
+              Stop promoting. Start getting found. Live strategy sessions where Will Kode walks you through a proven Reddit, LinkedIn, and X system — built to earn trust, not just clicks.
             </motion.p>
 
             <motion.div
@@ -109,13 +108,13 @@ export default function HeroSection() {
               transition={{ duration: 0.7, delay: 0.3 }}
             >
               {[
-                "Real-time threat detection across all entities",
-                "Automated severity classification & email alerts",
-                "Privilege escalation & cross-tenant monitoring",
-                "Daily security digest with health scoring",
+                "Reddit strategy — show up as a helpful expert, not a marketer",
+                "LinkedIn playbook — prime your network before posting",
+                "X (Twitter) system — stay visible with sharp, consistent insights",
+                "Custom weekly cadence across all 3 platforms",
               ].map((item, i) => (
                 <p key={i} className="flex items-center gap-3 text-emerald-400 text-sm sm:text-base">
-                  <Shield className="w-4 h-4 flex-shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
                   {item}
                 </p>
               ))}
@@ -127,18 +126,18 @@ export default function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.4 }}
             >
-              <Link to={createPageUrl("Sentinel")}>
+              <Link to="/services/go-to-market">
                 <Button className="bg-red-600 hover:bg-red-500 text-white px-8 py-6 text-base font-bold uppercase tracking-wider rounded-lg transition-all shadow-none border-none">
-                  Get Sentinel
+                  Book a Session
                   <ChevronRight className="ml-2 w-5 h-5" />
                 </Button>
               </Link>
-              <Link to={createPageUrl("Resources")}>
+              <Link to="/services">
                 <Button
                   variant="outline"
                   className="border-gray-700 bg-transparent text-white hover:bg-white/5 hover:text-white px-8 py-6 text-base rounded-lg"
                 >
-                  Explore Resources
+                  View All Services
                 </Button>
               </Link>
             </motion.div>
@@ -151,16 +150,16 @@ export default function HeroSection() {
               transition={{ duration: 0.7, delay: 0.5 }}
             >
               <div>
-                <div className="text-xl sm:text-2xl font-bold text-white">8</div>
-                <div className="text-xs sm:text-sm text-gray-500">Threat Patterns</div>
+                <div className="text-xl sm:text-2xl font-bold text-white">$100</div>
+                <div className="text-xs sm:text-sm text-gray-500">Per Hour</div>
               </div>
               <div>
-                <div className="text-xl sm:text-2xl font-bold text-white">4</div>
-                <div className="text-xs sm:text-sm text-gray-500">Severity Levels</div>
+                <div className="text-xl sm:text-2xl font-bold text-white">3</div>
+                <div className="text-xs sm:text-sm text-gray-500">Platforms Covered</div>
               </div>
               <div>
-                <div className="text-xl sm:text-2xl font-bold text-white">24/7</div>
-                <div className="text-xs sm:text-sm text-gray-500">Monitoring</div>
+                <div className="text-xl sm:text-2xl font-bold text-white">Live</div>
+                <div className="text-xs sm:text-sm text-gray-500">1-on-1 Sessions</div>
               </div>
             </motion.div>
           </div>
@@ -178,31 +177,29 @@ export default function HeroSection() {
                 <span className="w-3 h-3 rounded-full bg-red-500" />
                 <span className="w-3 h-3 rounded-full bg-yellow-500/60" />
                 <span className="w-3 h-3 rounded-full bg-green-500/40" />
-                <span className="ml-3 text-[11px] text-gray-500 font-mono">sentinel — monitoring</span>
+                <span className="ml-3 text-[11px] text-gray-500 font-mono">gtm-strategy — session</span>
               </div>
               {/* Terminal body */}
               <div className="bg-[#080c14] p-6 font-mono text-[12px] sm:text-[13px] leading-relaxed min-h-[400px] space-y-2">
-                <p className="text-gray-500">$ sentinel --status</p>
-                <p className="text-emerald-400">✓ Sentinel active — monitoring 2 apps</p>
-                <p className="text-gray-500 mt-4">$ sentinel --scan latest</p>
-                <p className="text-gray-400">Scanning entity events...</p>
-                <p className="text-gray-400">Checking actor trust status...</p>
-                <p className="text-gray-400">Evaluating threat patterns...</p>
-                <div className="mt-4 border border-red-500/30 bg-red-500/5 rounded p-3">
-                  <p className="text-red-400 font-bold">🚨 [CRITICAL] Intrusion Detected</p>
-                  <p className="text-gray-400 mt-1">Entity: <span className="text-white">Permissions</span></p>
-                  <p className="text-gray-400">Actor: <span className="text-white">unknown@tempmail.com</span></p>
-                  <p className="text-gray-400">Event: <span className="text-white">update</span></p>
-                  <p className="text-gray-400">Pattern: <span className="text-red-300">Privilege Escalation</span></p>
-                  <p className="text-gray-400">Confidence: <span className="text-white">96</span></p>
+                <p className="text-gray-500">$ gtm --audit current-strategy</p>
+                <p className="text-red-400">✗ No system detected — random posting</p>
+                <p className="text-gray-500 mt-4">$ gtm --build-plan</p>
+                <p className="text-gray-400">Analyzing target audience...</p>
+                <p className="text-gray-400">Mapping platform fit...</p>
+                <p className="text-gray-400">Building content cadence...</p>
+                <div className="mt-4 border border-emerald-500/30 bg-emerald-500/5 rounded p-3">
+                  <p className="text-emerald-400 font-bold">✓ Strategy Built</p>
+                  <div className="mt-2 space-y-1.5">
+                    <p className="text-gray-400 flex items-center gap-2"><span className="text-red-400">Reddit:</span> <span className="text-white">3 subreddits identified</span></p>
+                    <p className="text-gray-400 flex items-center gap-2"><span className="text-blue-400">LinkedIn:</span> <span className="text-white">Comment-first approach</span></p>
+                    <p className="text-gray-400 flex items-center gap-2"><span className="text-sky-400">X:</span> <span className="text-white">Reply + thread system</span></p>
+                  </div>
                 </div>
-                <p className="text-emerald-400 mt-3">→ SecurityEvent logged</p>
-                <p className="text-emerald-400">→ Alert sent to owner@example.com</p>
+                <p className="text-emerald-400 mt-3">→ Weekly cadence: 5 posts across 3 platforms</p>
+                <p className="text-emerald-400">→ First engagement target: Day 1</p>
                 <div className="mt-4 flex items-center gap-2">
-                  <Eye className="w-3 h-3 text-gray-500" />
-                  <span className="text-gray-500">Last scan: just now</span>
-                  <Bell className="w-3 h-3 text-gray-500 ml-4" />
-                  <span className="text-gray-500">Alerts: 1 critical</span>
+                  <Target className="w-3 h-3 text-gray-500" />
+                  <span className="text-gray-500">Goal: Earn trust, not just clicks</span>
                 </div>
                 <p className="text-gray-600 mt-4 animate-pulse">█</p>
               </div>
