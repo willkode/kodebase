@@ -40,7 +40,7 @@ export default function MVPMapper() {
                   Map Your MVP
                 </Button>
               </Link>
-              <Button variant="outline" className="border-gray-600 text-gray-300 hover:bg-gray-800/50 px-8 py-6 text-lg">
+              <Button variant="outline" className="border-red-500 text-red-400 hover:bg-red-500/10 bg-transparent px-8 py-6 text-lg">
                 See Example Projects
               </Button>
             </div>
