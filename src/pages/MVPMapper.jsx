@@ -1,6 +1,8 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
+import { useQuery } from '@tanstack/react-query';
+import { base44 } from '@/api/base44Client';
 import { Map, Zap, ArrowRight, Layers, GitBranch, FileText, CheckCircle } from "lucide-react";
 
 const features = [
@@ -11,6 +13,18 @@ const features = [
 ];
 
 export default function MVPMapper() {
+  const [idea, setIdea] = useState('');
+  const navigate = useNavigate();
+  const { data: user } = useQuery({ queryKey: ['user'], queryFn: () => base44.auth.me(), retry: false });
+
+  const handleGenerate = () => {
+    if (!user) {
+      base44.auth.redirectToLogin();
+      return;
+    }
+    navigate(`/MVPWizard?idea=${encodeURIComponent(idea)}`);
+  };
+
   return (
     <div className="bg-[#0a0e17] min-h-screen">
       {/* Hero */}
@@ -82,11 +96,13 @@ export default function MVPMapper() {
                   <textarea 
                     className="w-full bg-[#0a0e17] border border-gray-700 rounded-lg p-4 text-white placeholder-gray-500 focus:border-red-500 focus:outline-none min-h-[120px]"
                     placeholder="Describe your app idea in as much detail as you can..."
+                    value={idea}
+                    onChange={(e) => setIdea(e.target.value)}
                   />
                 </div>
-                <Button className="w-full bg-red-600 hover:bg-red-700 text-white py-4 font-semibold">
+                <Button onClick={handleGenerate} className="w-full bg-red-600 hover:bg-red-700 text-white py-4 font-semibold">
                   <Map className="w-5 h-5 mr-2" />
-                  Generate Project Map
+                  {user ? 'Generate Project Map' : 'Login or Sign Up'}
                 </Button>
               </div>
             </div>
