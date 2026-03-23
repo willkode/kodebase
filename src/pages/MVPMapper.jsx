@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
 import { Map, Zap, ArrowRight, Layers, GitBranch, FileText, CheckCircle } from "lucide-react";
 
@@ -33,10 +34,12 @@ export default function MVPMapper() {
             </p>
 
             <div className="flex flex-wrap justify-center gap-4">
-              <Button className="bg-red-600 hover:bg-red-700 text-white px-8 py-6 text-lg font-semibold">
-                <Zap className="w-5 h-5 mr-2" />
-                Map Your MVP
-              </Button>
+              <Link to="/MVPWizard">
+                <Button className="bg-red-600 hover:bg-red-700 text-white px-8 py-6 text-lg font-semibold">
+                  <Zap className="w-5 h-5 mr-2" />
+                  Map Your MVP
+                </Button>
+              </Link>
               <Button variant="outline" className="border-gray-600 text-gray-300 hover:bg-gray-800/50 px-8 py-6 text-lg">
                 See Example Projects
               </Button>
