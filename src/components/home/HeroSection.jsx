@@ -82,11 +82,10 @@ export default function HeroSection() {
 
       {/* Slide Controls */}
       <div className="relative z-30 -mt-8 pb-16">
-        </div>
-        </div>
+      </div>
 
-        {/* Bottom gradient */}
-        <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#0f1923] to-transparent z-10" />
-        </section>
+      {/* Bottom gradient */}
+      <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#0f1923] to-transparent z-10" />
+    </section>
   );
 }
