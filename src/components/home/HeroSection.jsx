@@ -81,7 +81,7 @@ export default function HeroSection() {
       </div>
 
       {/* Slide Controls */}
-      <div className="absolute bottom-12 left-0 right-0 z-30">
+      <div className="absolute bottom-4 left-0 right-0 z-30">
         <div className="container mx-auto px-6">
           <div className="flex items-center gap-4">
             {/* Arrows */}
