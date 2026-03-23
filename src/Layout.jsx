@@ -4,7 +4,7 @@ import GlitchPreloader from '@/components/GlitchPreloader';
 import { HelmetProvider, Helmet } from 'react-helmet-async';
 import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from './utils';
-import { Search, Menu, X, ChevronDown, ArrowRight, Map, SearchCode, Sparkles, Terminal, BookOpen, Shield, Video, FileText, MonitorCheck, Headphones, Wrench, ShieldCheck, Users, Briefcase, Heart, Library, Bot } from 'lucide-react';
+import { Search, Menu, X, ChevronDown, ArrowRight, Map, SearchCode, Sparkles, Terminal, BookOpen, Shield, Video, FileText, MonitorCheck, Headphones, Wrench, ShieldCheck, Users, Briefcase, Heart, Library, Bot, Target } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
@@ -44,6 +44,7 @@ const navLinks = [
       { name: 'Security Audit + Fix', href: '/services/security-audit', icon: ShieldCheck, desc: 'Full security review' },
       { name: 'Sentinel Pro', href: '/services/sentinel-pro', icon: MonitorCheck, desc: 'Premium monitoring', isNew: true },
       { name: 'KodeCare', href: '/services/kodecare', icon: Heart, desc: 'Ongoing monthly support retainers' },
+      { name: 'Go To Market', href: '/services/go-to-market', icon: Target, desc: 'Build your audience the right way' },
       { name: 'Hire Me', href: '/services/hire-me', icon: Briefcase, desc: 'Custom project work' },
     ]
   },
@@ -500,6 +501,7 @@ export default function Layout({ children, currentPageName }) {
                 <li><Link to="/services/security-audit" className="text-gray-400 hover:text-white transition-colors text-sm">Security Audit</Link></li>
                 <li><Link to="/services/sentinel-pro" className="text-gray-400 hover:text-white transition-colors text-sm">Sentinel Pro</Link></li>
                 <li><Link to="/services/kodecare" className="text-gray-400 hover:text-white transition-colors text-sm">KodeCare</Link></li>
+                <li><Link to="/services/go-to-market" className="text-gray-400 hover:text-white transition-colors text-sm">Go To Market</Link></li>
                 <li><Link to="/services/hire-me" className="text-gray-400 hover:text-white transition-colors text-sm">Hire Me</Link></li>
               </ul>
             </div>

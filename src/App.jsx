@@ -21,6 +21,7 @@ import SecurityAuditPage from '@/pages/services/SecurityAuditPage';
 import SentinelProPage from '@/pages/services/SentinelProPage';
 import HireMePage from '@/pages/services/HireMePage';
 import KodeCarePage from '@/pages/services/KodeCarePage';
+import GoToMarketPage from '@/pages/services/GoToMarketPage';
 import ThankYouSession from '@/pages/services/ThankYouSession';
 import ThankYouAudit from '@/pages/services/ThankYouAudit';
 import ThankYouInquiry from '@/pages/services/ThankYouInquiry';
@@ -204,6 +205,11 @@ const AuthenticatedApp = () => {
       <Route path="/services/kodecare" element={
         <LayoutWrapper currentPageName="KodeCare">
           <KodeCarePage />
+        </LayoutWrapper>
+      } />
+      <Route path="/services/go-to-market" element={
+        <LayoutWrapper currentPageName="GoToMarket">
+          <GoToMarketPage />
         </LayoutWrapper>
       } />
       <Route path="/services/thank-you/session" element={

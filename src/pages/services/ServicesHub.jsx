@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { Video, Bug, Shield, Lock, Rocket, ArrowRight, CheckCircle2, Heart } from "lucide-react";
+import { Video, Bug, Shield, Lock, Rocket, ArrowRight, CheckCircle2, Heart, Target } from "lucide-react";
 import SEO from "@/components/SEO";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
@@ -15,6 +15,7 @@ const services = [
   { icon: Lock, title: "Sentinel Pro", desc: "Custom Sentinel setup plus security hardening for serious apps.", price: "$250", cta: "Apply Now", path: "/services/sentinel-pro", color: "red" },
   { icon: Rocket, title: "Hire Me", desc: "Custom project work, advanced fixes, and scoped development.", price: "Custom Quote", cta: "Request a Quote", path: "/services/hire-me", color: "blue" },
   { icon: Heart, title: "KodeCare", desc: "Monthly support retainers for ongoing development, fixes, and growth.", price: "From $500/mo", cta: "Learn More", path: "/services/kodecare", color: "pink" },
+  { icon: Target, title: "Go To Market", desc: "Live strategy sessions to build your Reddit, LinkedIn, and X audience without looking spammy.", price: "$100/hr", cta: "Book Now", path: "/services/go-to-market", color: "teal" },
 ];
 
 const pricingSummary = [
@@ -29,6 +30,7 @@ const pricingSummary = [
   { name: "KodeCare 10", price: "$500/mo" },
   { name: "KodeCare 20", price: "$1,000/mo" },
   { name: "KodeCare 40", price: "$2,000/mo" },
+  { name: "Go To Market", price: "$100/hr" },
 ];
 
 const guidePairs = [
@@ -38,6 +40,7 @@ const guidePairs = [
   { need: "Want premium monitoring setup?", answer: "Sentinel Pro", path: "/services/sentinel-pro" },
   { need: "Need custom work?", answer: "Hire Me", path: "/services/hire-me" },
   { need: "Need ongoing monthly support?", answer: "KodeCare", path: "/services/kodecare" },
+  { need: "Need help getting your first users?", answer: "Go To Market", path: "/services/go-to-market" },
 ];
 
 const faqItems = [
