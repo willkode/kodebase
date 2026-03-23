@@ -230,7 +230,7 @@ export default function Layout({ children, currentPageName }) {
                       <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-red-500 transition-all group-hover:w-full"></span>
                     </button>
                     {openDropdown === link.name && (
-                      <div className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-[#111827] border border-gray-700/80 rounded-xl shadow-2xl z-50 p-4 ${link.name === 'Learn' ? 'min-w-[540px]' : 'min-w-[420px]'}`}>
+                      <div className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-[#111827] border border-gray-700/80 rounded-xl shadow-2xl z-50 p-4 ${link.name === 'Learn' || link.name === 'Services' ? 'min-w-[540px]' : 'min-w-[420px]'}`}>
                         {link.name === 'Tools' && (
                           <div className="text-red-500 text-xs font-bold uppercase tracking-wider mb-3 px-3">All Tools are Free!</div>
                         )}
