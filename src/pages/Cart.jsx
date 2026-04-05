@@ -6,6 +6,7 @@ import { Trash2, ArrowLeft, Loader2, ShoppingCart } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useCart } from '@/components/useCart';
 import SEO from '@/components/SEO';
+import { trackEvent } from '@/components/GoogleAnalytics';
 
 export default function Cart() {
   const navigate = useNavigate();
@@ -121,6 +122,12 @@ export default function Cart() {
         fulfillment_stage: item.description || '',
       });
       clearCart();
+      trackEvent('purchase', {
+        transaction_id: `admin-bypass-${Date.now()}`,
+        value: item.amount_cents / 100,
+        currency: 'USD',
+        items: [{ item_name: item.service_name || item.serviceType, quantity: 1, price: item.amount_cents / 100 }],
+      });
       navigate('/PaymentSuccess');
       return;
     }

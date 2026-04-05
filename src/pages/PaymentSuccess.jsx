@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { trackEvent } from '@/components/GoogleAnalytics';
 import { Button } from "@/components/ui/button";
 import { CheckCircle, ArrowRight, Home, Loader2, AlertCircle } from "lucide-react";
 import { base44 } from "@/api/base44Client";
@@ -20,6 +21,14 @@ export default function PaymentSuccess() {
         .then(res => {
           setPaymentData(res.data);
           setVerifying(false);
+          if (res.data) {
+            trackEvent('purchase', {
+              transaction_id: sid,
+              value: res.data.amount_total ? res.data.amount_total / 100 : 0,
+              currency: 'USD',
+              items: [{ item_name: res.data.service_name || 'Service', quantity: 1, price: res.data.amount_total ? res.data.amount_total / 100 : 0 }],
+            });
+          }
         })
         .catch(() => {
           setError(true);
