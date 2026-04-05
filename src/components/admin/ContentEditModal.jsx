@@ -49,8 +49,6 @@ export default function ContentEditModal({ isOpen, onClose, item, type, onSave }
   const [formData, setFormData] = useState({});
   const fields = fieldConfigs[type || "blog"] || [];
 
-  if (!isOpen || !item || !type) return null;
-
   useEffect(() => {
     if (item) {
       const data = { ...item };
@@ -62,6 +60,8 @@ export default function ContentEditModal({ isOpen, onClose, item, type, onSave }
       setFormData(data);
     }
   }, [item]);
+
+  if (!isOpen || !item || !type) return null;
 
   const handleSave = () => {
     const cleaned = { ...formData };

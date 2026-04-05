@@ -213,11 +213,6 @@ export default function CodeReview() {
     queryFn: () => base44.auth.me()
   });
 
-  // Show access gate if not logged in
-  if (!userLoading && !user) {
-    return <ProAccessGate isLoggedIn={false} toolName="Code Review" icon={Bug} />;
-  }
-
   const { data: workspaces = [] } = useQuery({
     queryKey: ['workspaces'],
     queryFn: () => base44.entities.Workspace.filter({ owner_id: user?.id }),
@@ -413,6 +408,11 @@ export default function CodeReview() {
 
   const completedScans = scannedUrls.filter(u => u.status === 'completed');
   const totalIssues = completedScans.reduce((sum, u) => sum + (u.total_issues || 0), 0);
+
+  // Show access gate if not logged in
+  if (!userLoading && !user) {
+    return <ProAccessGate isLoggedIn={false} toolName="Code Review" icon={Bug} />;
+  }
 
   if (!user || !workspaceId) {
     return (

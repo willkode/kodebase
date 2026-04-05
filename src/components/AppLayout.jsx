@@ -71,12 +71,7 @@ export default function AppLayout({ children, currentPageName }) {
 
   const isLoggedIn = !!user;
   
-  let location = null;
-  try {
-    location = useLocation();
-  } catch (e) {
-    // Not inside router context
-  }
+  const location = useLocation();
 
   useEffect(() => {
     if (location) {

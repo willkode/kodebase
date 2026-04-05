@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { Bug, Shield, Code, Wrench, FileText, Search, AlertTriangle, Layers, CheckCircle2 } from "lucide-react";
+import { Bug, Shield, Code, Wrench, FileText, Search, AlertTriangle, Layers, CheckCircle2, Trash2, Lock, Activity, Smartphone, Monitor, ScanSearch } from "lucide-react";
 import SEO from "@/components/SEO";
 import ServiceHero from "@/components/services/ServiceHero";
 import ServiceIncludes from "@/components/services/ServiceIncludes";
@@ -30,14 +30,77 @@ const checkItems = [
   { title: "Performance Concerns", desc: "Slow loading, redundant queries, heavy pages" },
 ];
 
+const specializedAudits = [
+  {
+    icon: Code,
+    title: "Code Quality Scanner + Report",
+    desc: "AI-assisted deep scan of your codebase for quality issues, anti-patterns, unused code, and maintainability problems. Delivered as a structured report with fix prompts.",
+    price: "$50",
+    key: "code-quality",
+  },
+  {
+    icon: Trash2,
+    title: "Codebase Cleanup & Lean Optimization Audit",
+    desc: "Identify bloat, dead code, redundant logic, and over-engineered patterns. Includes recommendations for leaner, faster app architecture.",
+    price: "$75",
+    key: "cleanup-audit",
+  },
+  {
+    icon: Lock,
+    title: "RLS Audit + Fix",
+    desc: "Full review of your Row Level Security rules, access control, and permissions logic. Issues found are fixed directly — not just reported.",
+    price: "$75",
+    key: "rls-audit",
+  },
+  {
+    icon: Activity,
+    title: "Advanced Error Logging & Debugging",
+    desc: "Track down hard-to-find bugs, silent failures, and runtime errors. Includes log review, error tracing, and implemented fixes.",
+    price: "$75",
+    key: "error-logging",
+  },
+  {
+    icon: Smartphone,
+    title: "Mobile Optimization Audit + Fix",
+    desc: "Test and fix mobile responsiveness, touch targets, layout breakpoints, and UX issues across screen sizes. Issues are fixed, not just documented.",
+    price: "$75",
+    key: "mobile-audit",
+  },
+  {
+    icon: Monitor,
+    title: "Base44 Desktop UI Audit + Fix",
+    desc: "Focused review of your desktop UI — layout, spacing, visual hierarchy, and design consistency. All identified issues are fixed directly.",
+    price: "$75",
+    key: "desktop-ui-audit",
+  },
+];
+
 export default function ERServicePage() {
   const navigate = useNavigate();
 
   const scrollToPricing = () => document.querySelector('.pricing-section')?.scrollIntoView({ behavior: "smooth" });
 
   const handleAddToCart = (packageType) => {
-    const prices = { "audit": 50, "audit-fix": 125 };
-    const titles = { "audit": "ER Service Audit", "audit-fix": "ER Service Audit + Fix" };
+    const prices = {
+      "audit": 50,
+      "audit-fix": 125,
+      "code-quality": 50,
+      "cleanup-audit": 75,
+      "rls-audit": 75,
+      "error-logging": 75,
+      "mobile-audit": 75,
+      "desktop-ui-audit": 75,
+    };
+    const titles = {
+      "audit": "ER Service Audit",
+      "audit-fix": "ER Service Audit + Fix",
+      "code-quality": "Code Quality Scanner + Report",
+      "cleanup-audit": "Codebase Cleanup & Lean Optimization Audit",
+      "rls-audit": "RLS Audit + Fix",
+      "error-logging": "Advanced Error Logging & Debugging",
+      "mobile-audit": "Mobile Optimization Audit + Fix",
+      "desktop-ui-audit": "Base44 Desktop UI Audit + Fix",
+    };
     const serviceData = {
       service: "er-service",
       package: packageType,
@@ -97,16 +160,43 @@ export default function ERServicePage() {
       ]} />
       </div>
 
-      <ServiceProcess steps={[
-        { title: "Choose your package", desc: "Audit Only or Audit + Fix." },
-        { title: "Add to cart", desc: "Select your package and proceed to checkout." },
-        { title: "Complete intake form", desc: "Share your app details and known issues." },
-        { title: "Schedule intake call", desc: "Pick a time for the initial review call." },
-        { title: "Audit begins", desc: "Will reviews your app and identifies all issues." },
-        { title: "Get your report", desc: "Detailed findings with fix prompts delivered." },
-      ]} />
+      {/* Specialized Audits */}
+      <section className="py-16 bg-[#0d1117]">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl font-bold text-white mb-3">Specialized Audits</h2>
+            <p className="text-gray-400 max-w-xl mx-auto">Targeted deep-dives into specific areas of your app. Each audit includes direct fixes — not just a report.</p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
+            {specializedAudits.map((audit) => {
+              const Icon = audit.icon;
+              return (
+                <div key={audit.key} className="bg-[#161b22] border border-gray-800 rounded-xl p-6 flex flex-col hover:border-gray-700 transition-colors">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-9 h-9 rounded-lg bg-red-500/10 flex items-center justify-center">
+                      <Icon className="w-5 h-5 text-red-400" />
+                    </div>
+                    <h3 className="text-white font-bold text-sm leading-snug">{audit.title}</h3>
+                  </div>
+                  <p className="text-gray-400 text-xs leading-relaxed flex-1 mb-5">{audit.desc}</p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-white font-bold text-lg">{audit.price}</span>
+                    <button
+                      onClick={() => handleAddToCart(audit.key)}
+                      className="bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors"
+                    >
+                      Add to Cart
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
-      <ServiceFAQ items={[
+      <ServiceProcess steps={[
+
         { q: "What kinds of apps do you audit?", a: "Primarily Base44 apps, but I can review apps on other platforms too. Just share the details." },
         { q: "Do you need login access?", a: "It helps for a deeper review, but it's not required. I can work with screenshots and screen recordings too." },
         { q: "What if I only want the report?", a: "That's what Audit Only is for. You get the full report with fix prompts you can use yourself." },
