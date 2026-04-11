@@ -1,5 +1,18 @@
 export const PROMPTS = [
   {
+    id: 13,
+    slug: 'user-feedback-loop-system',
+    title: 'Build a Complete User Feedback Loop System',
+    category: 'App Building',
+    featured: false,
+    published: '2026-04-11',
+    featured_image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/c769640a6_generated_image.png',
+    description: 'Build a real, production-ready user feedback system — floating button, submission form, and a full admin panel with filters, sorting, status management, and analytics. Fully functional.',
+    instructions: 'Use Claude Sonnet 4.6 for this task. Build the full system in one pass — feedback entity, floating modal form, and admin management page. Test as a logged-in user first, then as admin. Need help? Book a Kode Sessions call or use the ER Service.',
+    prompt: `You are a senior full-stack developer working in a Base44 app.\n\nYour task is to build a complete, production-ready user feedback loop system.\n\nGOAL\n\nCreate a simple but effective system where users can submit feedback from inside the app, and admins have a clean area to review, sort, manage, and act on it.\n\n---\n\nPART 1 — FEEDBACK ENTITY\n\nCreate a Feedback entity with these fields:\n- subject (string, required)\n- feedback_type (enum: Bug Report, Feature Request, General Feedback, UI / UX Issue, Performance Issue, Other)\n- message (string, required)\n- priority (enum: Low, Medium, High — default Medium)\n- status (enum: New, Under Review, Planned, In Progress, Resolved, Rejected, Archived — default New)\n- admin_notes (string)\n- submitted_by (string)\n- submitted_by_name (string)\n- submitted_by_email (string)\n- page_context (string — URL where submitted)\n- device_context (string — device type + screen size)\n- app_context (string — browser user agent)\n- attachment (string — file URL)\n- is_archived (boolean — default false)\n- resolved_date (date-time)\n- upvotes (number — default 0)\n- tags (array of strings)\n\nPermissions: Any logged-in user can create. Only admins can read, update, or delete.\n\n---\n\nPART 2 — FEEDBACK FORM (FLOATING BUTTON + MODAL)\n\nAdd a floating Send Feedback button visible in the app layout for logged-in users.\nOn click, open a modal with:\n- Subject field (required)\n- Feedback type dropdown\n- Priority dropdown\n- Message textarea (required)\n- Optional file/screenshot upload\n- Auto-attach: user id, name, email, current page URL, device type, screen size, browser info\n- Submit button with loading state\n- Success message after submission\n- Clear validation errors\n\n---\n\nPART 3 — ADMIN FEEDBACK MANAGEMENT PAGE\n\nCreate an admin-only page at /admin/feedback with:\n\nDashboard summary cards: Total, New, Under Review, Planned, Resolved, High Priority.\n\nFilters and search: Text search, filter by status/type/priority, sort newest/oldest/priority/status.\n\nTable view showing: Subject, Type, Priority, Status, Submitted by, Date, Quick actions (View/Resolve/Archive).\n\nDetail drawer on View: Full message, context, status update dropdown, admin notes, save button.\n\n---\n\nPART 4 — WIRING\n\n- Gate the admin page to admin role only\n- Show feedback button only to logged-in users\n- Add route /admin/feedback\n- Add Feedback link to the Admin dashboard quick links\n\n---\n\nRULES\n\n- Build everything as working code, not placeholder UI\n- Keep the UI consistent with the existing app design\n- Handle loading, empty, and error states properly\n- Do not break existing pages or components\n\nNow build the complete system.`,
+    tags: ['feedback', 'admin', 'forms', 'user-experience', 'app-building', 'workflow'],
+  },
+  {
     id: 2,
     slug: 'code-quality-scanner-report',
     title: 'Code Quality Scanner + Report',

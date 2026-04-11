@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import FeedbackModal from '@/components/FeedbackModal';
 import SchemaMarkup from '@/components/SchemaMarkup';
 import GlitchPreloader from '@/components/GlitchPreloader';
 import { HelmetProvider, Helmet } from 'react-helmet-async';
@@ -436,6 +437,9 @@ export default function Layout({ children, currentPageName }) {
       <main className="pt-20">
         {children}
       </main>
+
+      {/* Feedback Button */}
+      {isLoggedIn && <FeedbackModal user={user} />}
 
       {/* Footer */}
       <footer className="bg-[#080b12] border-t border-gray-800/50 pt-16 pb-8">

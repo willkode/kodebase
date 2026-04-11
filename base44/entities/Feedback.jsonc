@@ -1,0 +1,126 @@
+{
+  "name": "Feedback",
+  "type": "object",
+  "properties": {
+    "subject": {
+      "type": "string",
+      "description": "Brief subject of the feedback"
+    },
+    "feedback_type": {
+      "type": "string",
+      "enum": [
+        "Bug Report",
+        "Feature Request",
+        "General Feedback",
+        "UI / UX Issue",
+        "Performance Issue",
+        "Other"
+      ],
+      "description": "Type of feedback"
+    },
+    "message": {
+      "type": "string",
+      "description": "Full feedback message"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "Low",
+        "Medium",
+        "High"
+      ],
+      "default": "Medium",
+      "description": "Submitted priority"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "New",
+        "Under Review",
+        "Planned",
+        "In Progress",
+        "Resolved",
+        "Rejected",
+        "Archived"
+      ],
+      "default": "New",
+      "description": "Current status"
+    },
+    "admin_notes": {
+      "type": "string",
+      "description": "Internal admin notes"
+    },
+    "submitted_by": {
+      "type": "string",
+      "description": "User ID of submitter"
+    },
+    "submitted_by_name": {
+      "type": "string",
+      "description": "Full name of submitter"
+    },
+    "submitted_by_email": {
+      "type": "string",
+      "description": "Email of submitter"
+    },
+    "page_context": {
+      "type": "string",
+      "description": "URL / page where feedback was submitted"
+    },
+    "device_context": {
+      "type": "string",
+      "description": "Device type and screen size"
+    },
+    "app_context": {
+      "type": "string",
+      "description": "Browser and app environment info"
+    },
+    "attachment": {
+      "type": "string",
+      "description": "URL of uploaded screenshot or file"
+    },
+    "is_archived": {
+      "type": "boolean",
+      "default": false
+    },
+    "resolved_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When resolved"
+    },
+    "upvotes": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of upvotes"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Internal tags"
+    }
+  },
+  "required": [
+    "subject",
+    "feedback_type",
+    "message"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { FileText, Video, Search, Calendar, Users, ChevronDown, ChevronUp, Megaphone, BarChart3, Zap } from 'lucide-react';
+import { FileText, Video, Search, Calendar, Users, ChevronDown, ChevronUp, Megaphone, BarChart3, Zap, MessageSquarePlus } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { UserManagement } from "@/components/admin/UserManagement";
 
@@ -13,6 +13,7 @@ const menuItems = [
   { name: 'Marketing Hub', icon: Megaphone, page: 'AdminMarketing' },
   { name: 'CRM', icon: BarChart3, href: '/crm' },
   { name: 'Opportunities', icon: Zap, href: '/opportunities' },
+  { name: 'Feedback', icon: MessageSquarePlus, href: '/admin/feedback' },
 ];
 
 export default function Admin() {

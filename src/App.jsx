@@ -36,6 +36,7 @@ import CRMInteractions from '@/pages/crm/CRMInteractions';
 import CRMPipeline from '@/pages/crm/CRMPipeline';
 import CRMActionQueue from '@/pages/crm/CRMActionQueue';
 import AdminAgentTest from '@/pages/AdminAgentTest';
+import AdminFeedback from '@/pages/AdminFeedback';
 import Cart from '@/pages/Cart';
 import BlogPostDetail from '@/pages/BlogPostDetail';
 import { Navigate } from 'react-router-dom';
@@ -241,6 +242,11 @@ const AuthenticatedApp = () => {
       <Route path="/crm/interactions" element={<LayoutWrapper currentPageName="CRMInteractions"><CRMInteractions /></LayoutWrapper>} />
       <Route path="/crm/pipeline" element={<LayoutWrapper currentPageName="CRMPipeline"><CRMPipeline /></LayoutWrapper>} />
       <Route path="/crm/actions" element={<LayoutWrapper currentPageName="CRMActionQueue"><CRMActionQueue /></LayoutWrapper>} />
+      <Route path="/admin/feedback" element={
+        <LayoutWrapper currentPageName="AdminFeedback">
+          <AdminFeedback />
+        </LayoutWrapper>
+      } />
       <Route path="/admin/agent-test" element={
         <LayoutWrapper currentPageName="AdminAgentTest">
           <AdminAgentTest />
