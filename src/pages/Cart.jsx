@@ -146,8 +146,8 @@ export default function Cart() {
 
       const { redirectToStripeCheckout } = await import('@/components/services/useStripeCheckout');
 
-      // Only create CRM records if user is authenticated
-      if (user) {
+      // Only create CRM records if user is an admin
+      if (user?.role === 'admin') {
         const contactEmail = intakeData.email || user.email;
         let contactId;
         const existingContacts = await base44.entities.CRMContact.filter({ email: contactEmail });
