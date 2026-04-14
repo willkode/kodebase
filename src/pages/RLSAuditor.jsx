@@ -113,7 +113,7 @@ export default function RLSAuditor() {
     }
     setLoading(true);
     try {
-      const res = await base44.functions.invoke('auditApp', { apiKey: apiKey.trim(), appId: appId.trim(), serverUrl: window.location.origin });
+      const res = await base44.functions.invoke('auditApp', { apiKey: apiKey.trim(), appId: appId.trim() });
       if (res.data?.error) {
         setError(res.data.error);
       } else {

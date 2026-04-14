@@ -27,7 +27,7 @@ function analyzeRls(rls) {
   return issues;
 }
 
-const BASE44_SERVER = 'https://app-server.base44.com';
+const BASE44_SERVER = 'https://app.base44.com';
 
 Deno.serve(async (req) => {
   try {
@@ -44,54 +44,31 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'apiKey and appId are required.' }, { status: 400 });
     }
 
-    // Use the server URL passed from the frontend (same origin as the app server)
-    const server = serverUrl || BASE44_SERVER;
+    // Always use the Base44 API server, not the frontend origin
+    const server = BASE44_SERVER;
 
-    const endpoints = [
-      `${server}/api/apps/${appId}/entities/schema`,
-      `${server}/api/apps/${appId}/entity_schemas`,
-      `${server}/api/apps/${appId}/entities`,
-    ];
+    const url = `${server}/api/apps/${appId}/entity-schemas`;
+    console.log(`[fetch] ${url}`);
 
-    let data = null;
-    let lastError = null;
-
-    for (const url of endpoints) {
-      console.log(`[fetch] ${url}`);
-      try {
-        const res = await fetch(url, {
-          headers: {
-            'ApiKey': apiKey,
-            'Content-Type': 'application/json',
-          }
-        });
-
-        console.log(`[status] ${res.status}`);
-
-        if (!res.ok) {
-          const text = await res.text().catch(() => '');
-          lastError = `${url} returned ${res.status}`;
-          continue;
-        }
-
-        const contentType = res.headers.get('content-type') || '';
-        if (!contentType.includes('application/json')) {
-          lastError = `${url} returned non-JSON content (${contentType})`;
-          continue;
-        }
-
-        data = await res.json();
-        console.log(`[success] ${url}`);
-        return buildResult(data, appId);
-      } catch (err) {
-        lastError = `${url}: ${err.message}`;
-        continue;
+    const res = await fetch(url, {
+      headers: {
+        'api_key': apiKey,
+        'Content-Type': 'application/json',
       }
+    });
+
+    console.log(`[status] ${res.status}`);
+
+    if (!res.ok) {
+      const errBody = await res.json().catch(() => ({}));
+      const msg = errBody.message || errBody.detail || `Status ${res.status}`;
+      return Response.json({
+        error: `Could not retrieve schemas: ${msg}. Please verify your App ID and API key.`
+      }, { status: 400 });
     }
 
-    return Response.json({
-      error: `Could not retrieve entity schemas from app ${appId}. ${lastError} Please verify your App ID and API key are correct.`
-    }, { status: 400 });
+    const data = await res.json();
+    return buildResult(data, appId);
 
   } catch (error) {
     console.log(`[fatal] ${error.message}`);
