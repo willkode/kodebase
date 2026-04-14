@@ -8,25 +8,17 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { targetApiKey } = await req.json();
+    const { targetApiKey, appId: providedAppId } = await req.json();
 
     if (!targetApiKey || typeof targetApiKey !== 'string' || targetApiKey.trim().length < 10) {
       return Response.json({ error: 'A valid API key is required.' }, { status: 400 });
     }
+    if (!providedAppId || typeof providedAppId !== 'string' || providedAppId.trim().length < 4) {
+      return Response.json({ error: 'A valid App ID is required.' }, { status: 400 });
+    }
 
     const key = targetApiKey.trim();
-
-    // Decode the JWT to extract appId (payload is the second segment)
-    let appId;
-    try {
-      const parts = key.split('.');
-      if (parts.length < 2) throw new Error('Not a valid JWT');
-      const payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
-      appId = payload.app_id || payload.appId || payload.sub;
-      if (!appId) throw new Error('app_id not found in token payload');
-    } catch (e) {
-      return Response.json({ error: `Could not parse API key as a JWT: ${e.message}` }, { status: 400 });
-    }
+    const appId = providedAppId.trim();
 
     const BASE_URL = `https://api.base44.com/api/apps/${appId}`;
     const headers = {

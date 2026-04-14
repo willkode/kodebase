@@ -99,6 +99,7 @@ function EntityCard({ entity }) {
 
 export default function RLSAuditor() {
   const [apiKey, setApiKey] = useState('');
+  const [appId, setAppId] = useState('');
   const [showKey, setShowKey] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -109,11 +110,15 @@ export default function RLSAuditor() {
       setError('Please enter an API key.');
       return;
     }
+    if (!appId.trim()) {
+      setError('Please enter your App ID.');
+      return;
+    }
     setError('');
     setResult(null);
     setLoading(true);
     try {
-      const res = await base44.functions.invoke('auditApp', { targetApiKey: apiKey.trim() });
+      const res = await base44.functions.invoke('auditApp', { targetApiKey: apiKey.trim(), appId: appId.trim() });
       if (res.data?.error) {
         setError(res.data.error);
       } else {
@@ -157,6 +162,18 @@ export default function RLSAuditor() {
           <div className="flex items-center gap-2 mb-4">
             <Lock className="w-4 h-4 text-gray-500" />
             <p className="text-xs text-gray-500">Your API key is only used to read entity schemas. No data is modified.</p>
+          </div>
+
+          <div className="mb-4">
+            <label className="block text-sm font-medium text-gray-300 mb-2">App ID</label>
+            <input
+              type="text"
+              value={appId}
+              onChange={e => setAppId(e.target.value)}
+              placeholder="e.g. 6929fb00a7a87c74088419c3"
+              className="w-full bg-[#0d1117] border border-gray-700 rounded-lg px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-red-500 font-mono"
+            />
+            <p className="text-xs text-gray-600 mt-1">Found in your Base44 editor URL: /apps/<strong className="text-gray-500">your-app-id</strong>/editor/</p>
           </div>
 
           <label className="block text-sm font-medium text-gray-300 mb-2">Base44 App API Key</label>
