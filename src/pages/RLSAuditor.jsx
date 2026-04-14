@@ -246,14 +246,14 @@ export default function RLSAuditor() {
   if (!user) {
     return (
       <div className="min-h-screen bg-[#0a0e17]">
-        <SEO title="RLS Auditor — Base44 Security Scanner" description="Visualize the Row Level Security rules in any Base44 app." />
+        <SEO title="KodeAudit — AI Security & Code Auditor" description="Scan your Base44 app for RLS misconfigurations, code vulnerabilities, and security gaps." />
         <div className="flex items-center justify-center min-h-screen px-6">
           <div className="bg-[#161b22] border border-gray-800 rounded-2xl p-10 max-w-md w-full text-center">
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-red-500/10 border border-red-500/30 mb-6">
               <Shield className="w-8 h-8 text-red-400" />
             </div>
             <h2 className="text-2xl font-bold text-white mb-3">Sign In Required</h2>
-            <p className="text-gray-400 mb-6">You need to be signed in to use the RLS Auditor. Create a free account or sign in to get started.</p>
+            <p className="text-gray-400 mb-6">You need to be signed in to use KodeAudit. Create a free account or sign in to get started.</p>
             <Button
               onClick={() => base44.auth.redirectToLogin()}
               className="w-full bg-red-600 hover:bg-red-700 text-white py-3 text-base font-bold rounded-lg"
@@ -542,7 +542,7 @@ ${issuesSummary}${repoContext}`,
 
   return (
     <div className="min-h-screen bg-[#0a0e17]">
-      <SEO title="RLS Auditor — Base44 Security Scanner" description="Visualize the Row Level Security rules in any Base44 app to find exposed entities and misconfigured access rules." />
+      <SEO title="KodeAudit — AI Security & Code Auditor" description="Scan your Base44 app for RLS misconfigurations, code vulnerabilities, and security gaps. Get AI-powered fix prompts in minutes." />
 
       {/* Hero */}
       <section className="relative py-16 overflow-hidden">
@@ -551,11 +551,13 @@ ${issuesSummary}${repoContext}`,
         <div className="container mx-auto px-6 relative z-10 text-center">
           <div className="inline-flex items-center gap-2 bg-red-600/20 border border-red-500/30 rounded-full px-4 py-2 mb-6">
             <ShieldAlert className="w-4 h-4 text-red-400" />
-            <span className="text-sm text-red-300">RLS Security Scanner</span>
+            <span className="text-sm text-red-300">AI-Powered App Auditor</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">RLS Auditor</h1>
+          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+            <span className="text-white">Kode</span><span className="bg-gradient-to-r from-red-400 to-orange-400 bg-clip-text text-transparent">Audit</span>
+          </h1>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            Paste your Base44 app's API key to instantly visualize every entity's Row Level Security rules — and catch the holes the built-in scanner misses.
+            Scan your Base44 app for RLS misconfigurations, code vulnerabilities, and security gaps — then get AI-powered fixes in minutes.
           </p>
         </div>
       </section>

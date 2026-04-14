@@ -38,7 +38,7 @@ export default function SavedAudits() {
           </div>
           <h3 className="text-white font-semibold mb-1">No Audits Yet</h3>
           <p className="text-gray-500 text-sm mb-4">Run your first RLS security scan</p>
-          <Link to="/rls-auditor">
+          <Link to="/kodeaudit/tool">
             <Button className="bg-red-600 hover:bg-red-700 text-white text-sm">
               <ShieldAlert className="w-4 h-4 mr-1" /> Run Audit
             </Button>
@@ -58,7 +58,7 @@ export default function SavedAudits() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <Link
-                  to={`/rls-auditor?load=${audit.id}`}
+                  to={`/kodeaudit/tool?load=${audit.id}`}
                   className="flex items-center gap-3 flex-1 min-w-0"
                 >
                   <div className={`w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 ${
@@ -101,7 +101,7 @@ export default function SavedAudits() {
                   </div>
                 </Link>
                 <div className="flex items-center gap-1 flex-shrink-0">
-                  <Link to={`/rls-auditor?rescan=${audit.id}`}>
+                  <Link to={`/kodeaudit/tool?rescan=${audit.id}`}>
                     <Button variant="ghost" size="icon" className="h-8 w-8 text-gray-500 hover:text-white">
                       <RefreshCw className="w-3.5 h-3.5" />
                     </Button>
@@ -120,7 +120,7 @@ export default function SavedAudits() {
           </Card>
         );
       })}
-      <Link to="/rls-auditor" className="block">
+      <Link to="/kodeaudit/tool" className="block">
         <Button variant="ghost" size="sm" className="text-gray-400 hover:text-white w-full">
           Run New Audit <ChevronRight className="w-4 h-4 ml-1" />
         </Button>

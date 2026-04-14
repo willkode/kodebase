@@ -363,8 +363,8 @@ export default function Dashboard() {
           className="mt-8"
         >
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-white">RLS Security Audits</h2>
-            <Link to="/rls-auditor">
+            <h2 className="text-lg font-semibold text-white">KodeAudit Scans</h2>
+            <Link to="/kodeaudit/tool">
               <Button variant="ghost" size="sm" className="text-gray-400 hover:text-white">
                 Run Audit <ChevronRight className="w-4 h-4 ml-1" />
               </Button>

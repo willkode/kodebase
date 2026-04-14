@@ -32,7 +32,8 @@ const navLinks = [
       { name: 'Prompt Analyzer', page: 'PromptAnalyzer', icon: Sparkles, desc: 'Optimize your prompts' },
       { name: 'Prompt Engine', page: 'PromptEngine', icon: Terminal, desc: 'Generate & manage prompts' },
       { name: 'API Library', page: 'APILibrary', icon: BookOpen, desc: 'Ready-to-use API prompts' },
-      { name: 'Sentinel', page: 'Sentinel', icon: Shield, desc: 'Security monitoring system', isNew: true },
+      { name: 'KodeAudit', href: '/kodeaudit', icon: Shield, desc: 'AI security & code auditor', isNew: true },
+      { name: 'Sentinel', page: 'Sentinel', icon: Shield, desc: 'Security monitoring system' },
     ]
   },
   { 
