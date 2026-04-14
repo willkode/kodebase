@@ -95,6 +95,7 @@ import OpportunityDashboard from '@/pages/OpportunityDashboard';
 import PromptLibrary from '@/pages/PromptLibrary';
 import PromptDetail from '@/pages/PromptDetail';
 import SuperAgent from '@/pages/learn/SuperAgent';
+import RLSAuditor from '@/pages/RLSAuditor';
 
 // Manual pages config
 const Pages = {
@@ -275,6 +276,11 @@ const AuthenticatedApp = () => {
       <Route path="/cart" element={
         <LayoutWrapper currentPageName="Cart">
           <Cart />
+        </LayoutWrapper>
+      } />
+      <Route path="/rls-auditor" element={
+        <LayoutWrapper currentPageName="RLSAuditor">
+          <RLSAuditor />
         </LayoutWrapper>
       } />
       <Route path="/BlogPostDetail" element={
