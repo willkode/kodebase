@@ -47,35 +47,51 @@ Deno.serve(async (req) => {
     // Use the server URL passed from the frontend (same origin as the app server)
     const server = serverUrl || BASE44_SERVER;
 
-    const schemasUrl = `${server}/api/apps/${appId}/entities/schema`;
-    console.log(`[fetch] ${schemasUrl}`);
+    const endpoints = [
+      `${server}/api/apps/${appId}/entities/schema`,
+      `${server}/api/apps/${appId}/entity_schemas`,
+      `${server}/api/apps/${appId}/entities`,
+    ];
 
-    const schemasRes = await fetch(schemasUrl, {
-      headers: {
-        'ApiKey': apiKey,
-        'Content-Type': 'application/json',
+    let data = null;
+    let lastError = null;
+
+    for (const url of endpoints) {
+      console.log(`[fetch] ${url}`);
+      try {
+        const res = await fetch(url, {
+          headers: {
+            'ApiKey': apiKey,
+            'Content-Type': 'application/json',
+          }
+        });
+
+        console.log(`[status] ${res.status}`);
+
+        if (!res.ok) {
+          const text = await res.text().catch(() => '');
+          lastError = `${url} returned ${res.status}`;
+          continue;
+        }
+
+        const contentType = res.headers.get('content-type') || '';
+        if (!contentType.includes('application/json')) {
+          lastError = `${url} returned non-JSON content (${contentType})`;
+          continue;
+        }
+
+        data = await res.json();
+        console.log(`[success] ${url}`);
+        return buildResult(data, appId);
+      } catch (err) {
+        lastError = `${url}: ${err.message}`;
+        continue;
       }
-    });
-
-    console.log(`[status] ${schemasRes.status}`);
-
-    if (!schemasRes.ok) {
-      const errText = await schemasRes.text().catch(() => '');
-      // Try alternative endpoint
-      const alt = `${server}/api/apps/${appId}/entities`;
-      const altRes = await fetch(alt, { headers: { 'ApiKey': apiKey } });
-      console.log(`[alt status] ${altRes.status}`);
-      if (!altRes.ok) {
-        return Response.json({
-          error: `Could not connect to app ${appId}. Status: ${schemasRes.status}. Please verify your App ID and API key.`
-        }, { status: 400 });
-      }
-      const altData = await altRes.json();
-      return buildResult(altData, appId);
     }
 
-    const data = await schemasRes.json();
-    return buildResult(data, appId);
+    return Response.json({
+      error: `Could not retrieve entity schemas from app ${appId}. ${lastError} Please verify your App ID and API key are correct.`
+    }, { status: 400 });
 
   } catch (error) {
     console.log(`[fatal] ${error.message}`);
