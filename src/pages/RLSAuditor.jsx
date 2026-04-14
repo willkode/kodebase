@@ -726,77 +726,17 @@ ${issuesSummary}${repoContext}`,
             {/* Generate Prompts Button */}
             {(highTotal > 0 || medTotal > 0) && (
               <div className="mb-6">
-                {!hasPaid ? (
-                  <div className="bg-[#161b22] border border-purple-500/30 rounded-xl p-5 text-center">
-                    <Sparkles className="w-8 h-8 text-purple-400 mx-auto mb-3" />
-                    <h3 className="text-white font-bold text-lg mb-1">Generate AI Fix Prompts</h3>
-                    <p className="text-gray-400 text-sm mb-4 max-w-md mx-auto">
-                      Get copy-paste ready RLS fixes for every issue found in your audit{repoFiles ? ', powered by your codebase context' : ''}. One-time payment.
-                    </p>
-                    <Button
-                      onClick={handlePayForPrompts}
-                      disabled={paymentLoading}
-                      className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white py-3 px-8 text-base font-bold rounded-lg shadow-lg shadow-purple-500/20 disabled:opacity-50"
-                    >
-                      {paymentLoading ? (
-                        <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Redirecting to checkout...</>
-                      ) : (
-                        <><CreditCard className="w-4 h-4 mr-2" /> Unlock for $5</>
-                      )}
-                    </Button>
-                    <p className="text-gray-600 text-xs mt-3">Secure payment via Stripe</p>
-
-                    <div className="mt-5 pt-4 border-t border-gray-700/50">
-                      <p className="text-gray-500 text-xs mb-2">Have a review code?</p>
-                      <div className="flex gap-2 max-w-sm mx-auto">
-                        <input
-                          type="text"
-                          value={bypassCode}
-                          onChange={e => { setBypassCode(e.target.value); setBypassError(''); }}
-                          placeholder="Enter code..."
-                          className="flex-1 bg-[#0d1117] border border-gray-700 rounded-lg px-3 py-2 text-white placeholder-gray-600 text-sm focus:outline-none focus:border-purple-500"
-                        />
-                        <Button
-                          onClick={async () => {
-                            if (!bypassCode.trim()) return;
-                            setBypassLoading(true);
-                            setBypassError('');
-                            try {
-                              const res = await base44.functions.invoke('validateBypassCode', { code: bypassCode.trim() });
-                              if (res.data?.valid) {
-                                setHasPaid(true);
-                              } else {
-                                setBypassError(res.data?.error || 'Invalid code');
-                              }
-                            } catch {
-                              setBypassError('Could not validate code');
-                            } finally {
-                              setBypassLoading(false);
-                            }
-                          }}
-                          disabled={bypassLoading || !bypassCode.trim()}
-                          variant="outline"
-                          className="border-purple-500/40 text-purple-300 hover:bg-purple-500/10"
-                        >
-                          {bypassLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Apply'}
-                        </Button>
-                      </div>
-                      {bypassError && <p className="text-red-400 text-xs mt-1.5">{bypassError}</p>}
-                    </div>
-                  </div>
-                ) : (
-                  <Button
-                    onClick={handleGeneratePrompts}
-                    disabled={generatingPrompts}
-                    className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white py-3 text-base font-bold rounded-lg shadow-lg shadow-purple-500/20 disabled:opacity-50"
-                  >
-                    {generatingPrompts ? (
-                      <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Generating Fix Prompts...</>
-                    ) : (
-                      <><Sparkles className="w-4 h-4 mr-2" /> Generate Prompts to Fix RLS Issues{repoFiles ? ' (with Code Context)' : ''}</>
-                    )}
-                  </Button>
-                )}
+                <Button
+                  onClick={handleGeneratePrompts}
+                  disabled={generatingPrompts}
+                  className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white py-3 text-base font-bold rounded-lg shadow-lg shadow-purple-500/20 disabled:opacity-50"
+                >
+                  {generatingPrompts ? (
+                    <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Generating Fix Prompts...</>
+                  ) : (
+                    <><Sparkles className="w-4 h-4 mr-2" /> Generate Prompts to Fix RLS Issues{repoFiles ? ' (with Code Context)' : ''}</>
+                  )}
+                </Button>
 
                 {fixPrompts && (
                   <div className="mt-4 bg-[#161b22] border border-purple-500/30 rounded-xl overflow-hidden">
