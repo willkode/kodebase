@@ -88,7 +88,10 @@ export default function SavedAudits() {
                       {audit.total_med > 0 && (
                         <span className="text-[10px] font-bold bg-yellow-500/20 text-yellow-300 px-1.5 py-0.5 rounded">{audit.total_med} MED</span>
                       )}
-                      {audit.total_high === 0 && audit.total_med === 0 && (
+                      {audit.total_code_issues > 0 && (
+                        <span className="text-[10px] font-bold bg-purple-500/20 text-purple-300 px-1.5 py-0.5 rounded">{audit.total_code_issues} CODE</span>
+                      )}
+                      {audit.total_high === 0 && audit.total_med === 0 && !audit.total_code_issues && (
                         <span className="text-[10px] font-bold bg-green-500/20 text-green-300 px-1.5 py-0.5 rounded">CLEAN</span>
                       )}
                       <span className="text-gray-600 text-[10px]">

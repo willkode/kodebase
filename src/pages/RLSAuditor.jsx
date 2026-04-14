@@ -5,6 +5,8 @@ import { Shield, ShieldAlert, ShieldCheck, ChevronDown, ChevronRight, AlertTrian
 import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
 import { redirectToStripeCheckout } from '@/components/services/useStripeCheckout';
+import AuditProgressModal from '@/components/rls-auditor/AuditProgressModal';
+import CodeReviewFindings from '@/components/rls-auditor/CodeReviewFindings';
 
 const SEVERITY_STYLES = {
   HIGH: 'bg-red-500/15 border-red-500/40 text-red-300',
@@ -183,6 +185,14 @@ export default function RLSAuditor() {
   const [bypassLoading, setBypassLoading] = useState(false);
   const [bypassError, setBypassError] = useState('');
   const [savedAuditId, setSavedAuditId] = useState(null);
+  const [codeReviewFindings, setCodeReviewFindings] = useState(null);
+  const [showProgressModal, setShowProgressModal] = useState(false);
+  const [auditProgress, setAuditProgress] = useState({
+    phase: 'idle', rlsIssues: null, codeIssues: null,
+    totalFiles: 0, filesProcessed: 0,
+    batchCurrent: 0, batchTotal: 0,
+    error: null, canClose: false,
+  });
 
   // Check if user already paid via URL param (returned from Stripe success page)
   const urlParams = new URLSearchParams(window.location.search);
@@ -217,6 +227,9 @@ export default function RLSAuditor() {
             setResult(parsed);
             setSavedAuditId(audit.id);
           } catch {}
+          if (audit.code_review_data) {
+            try { setCodeReviewFindings(JSON.parse(audit.code_review_data)); } catch {}
+          }
         }
       } catch {}
     })();
@@ -275,6 +288,10 @@ export default function RLSAuditor() {
     }
   };
 
+  const updateProgress = (updates) => {
+    setAuditProgress(prev => ({ ...prev, ...updates }));
+  };
+
   const handleAudit = async () => {
     setError('');
     setResult(null);
@@ -282,51 +299,144 @@ export default function RLSAuditor() {
     setCopied(false);
     setRepoFiles(null);
     setRepoError('');
+    setCodeReviewFindings(null);
+
     if (!apiKey.trim() || !appId.trim()) {
       setError('Please enter both an API Key and an App ID.');
       return;
     }
-    setLoading(true);
-    try {
-      // Fetch repo files in parallel with the audit if a repo URL is provided
-      const repoPromise = repoUrl.trim() ? fetchRepoFiles() : Promise.resolve(null);
-      const auditPromise = base44.functions.invoke('auditApp', { apiKey: apiKey.trim(), appId: appId.trim() });
 
-      const [fetchedRepo, auditRes] = await Promise.all([repoPromise, auditPromise]);
+    setLoading(true);
+    setShowProgressModal(true);
+    setAuditProgress({
+      phase: 'rls_scanning', rlsIssues: null, codeIssues: null,
+      totalFiles: 0, filesProcessed: 0,
+      batchCurrent: 0, batchTotal: 0,
+      error: null, canClose: false,
+    });
+
+    let auditData = null;
+    let fetchedRepoData = null;
+    let allCodeFindings = [];
+
+    try {
+      // ── PHASE 1: RLS Scan ──
+      const auditRes = await base44.functions.invoke('auditApp', { apiKey: apiKey.trim(), appId: appId.trim() });
 
       if (auditRes.data?.error) {
+        updateProgress({ phase: 'error', error: auditRes.data.error, canClose: true });
         setError(auditRes.data.error);
-      } else {
-        setResult(auditRes.data);
-        // Save audit result to entity
-        try {
-          const totals = auditRes.data.totals || {};
-          const saveData = {
-            app_id: appId.trim(),
-            app_label: appLabel.trim() || appId.trim(),
-            overall_posture: auditRes.data.overallPosture || '',
-            total_entities: totals.total || auditRes.data.entities?.length || 0,
-            total_high: totals.high || 0,
-            total_med: totals.med || 0,
-            total_low: totals.low || 0,
-            total_clean: totals.clean || 0,
-            scan_data: JSON.stringify(auditRes.data),
-            repo_url: repoUrl.trim() || '',
-          };
-          if (savedAuditId) {
-            await base44.entities.RLSAuditResult.update(savedAuditId, saveData);
-          } else {
-            const created = await base44.entities.RLSAuditResult.create(saveData);
-            setSavedAuditId(created.id);
+        setLoading(false);
+        return;
+      }
+
+      auditData = auditRes.data;
+      setResult(auditData);
+      const rlsTotals = auditData.totals || {};
+      const rlsIssueCount = (rlsTotals.high || 0) + (rlsTotals.med || 0) + (rlsTotals.low || 0);
+      updateProgress({ phase: 'rls_done', rlsIssues: rlsIssueCount });
+
+      // ── PHASE 2: GitHub Repo Fetch + Deep Code Review ──
+      if (repoUrl.trim()) {
+        updateProgress({ phase: 'repo_fetching' });
+
+        const repoRes = await fetchRepoFiles();
+        fetchedRepoData = repoRes;
+
+        if (!repoRes || !repoRes.files?.length) {
+          updateProgress({ phase: 'repo_done', totalFiles: 0 });
+        } else {
+          updateProgress({ phase: 'repo_done', totalFiles: repoRes.files.length });
+
+          // ── PHASE 3: Batched Deep Code Review ──
+          updateProgress({ phase: 'code_reviewing', totalFiles: repoRes.files.length });
+
+          const BATCH_SIZE = 15;
+          const fileBatches = [];
+          for (let i = 0; i < repoRes.files.length; i += BATCH_SIZE) {
+            fileBatches.push(repoRes.files.slice(i, i + BATCH_SIZE));
           }
-          queryClient.invalidateQueries({ queryKey: ['savedAudits'] });
-        } catch (saveErr) {
-          console.log('Failed to save audit result:', saveErr.message);
+
+          // Build a brief RLS summary for context
+          const rlsSummary = auditData.entities
+            .filter(e => e.issues.length > 0)
+            .map(e => `${e.entity_name}: ${e.issues.map(i => `[${i.severity}] ${i.message}`).join('; ')}`)
+            .join('\n');
+
+          let processed = 0;
+          for (let idx = 0; idx < fileBatches.length; idx++) {
+            updateProgress({
+              phase: 'code_batch',
+              batchCurrent: idx + 1,
+              batchTotal: fileBatches.length,
+              filesProcessed: processed,
+            });
+
+            try {
+              const batchRes = await base44.functions.invoke('auditCodebase', {
+                files: fileBatches[idx].map(f => ({ path: f.path, content: f.content?.slice(0, 4000) })),
+                batchIndex: idx,
+                totalBatches: fileBatches.length,
+                rlsSummary: idx === 0 ? rlsSummary : undefined,
+              });
+
+              if (batchRes.data?.findings) {
+                allCodeFindings = [...allCodeFindings, ...batchRes.data.findings];
+                updateProgress({ codeIssues: allCodeFindings.length });
+              }
+            } catch (batchErr) {
+              console.log(`Code review batch ${idx + 1} failed:`, batchErr.message);
+              // Continue with remaining batches
+            }
+
+            processed += fileBatches[idx].length;
+            updateProgress({ filesProcessed: processed });
+
+            // Small delay between batches to avoid rate limits
+            if (idx < fileBatches.length - 1) {
+              await new Promise(r => setTimeout(r, 1500));
+            }
+          }
+
+          setCodeReviewFindings(allCodeFindings);
+          updateProgress({ phase: 'code_done', codeIssues: allCodeFindings.length, filesProcessed: repoRes.files.length });
         }
       }
+
+      // ── PHASE 4: Save Results ──
+      updateProgress({ phase: 'saving' });
+      try {
+        const totals = auditData.totals || {};
+        const saveData = {
+          app_id: appId.trim(),
+          app_label: appLabel.trim() || appId.trim(),
+          overall_posture: auditData.overallPosture || '',
+          total_entities: totals.total || auditData.entities?.length || 0,
+          total_high: totals.high || 0,
+          total_med: totals.med || 0,
+          total_low: totals.low || 0,
+          total_clean: totals.clean || 0,
+          total_code_issues: allCodeFindings.length,
+          scan_data: JSON.stringify(auditData),
+          code_review_data: allCodeFindings.length > 0 ? JSON.stringify(allCodeFindings) : '',
+          repo_url: repoUrl.trim() || '',
+        };
+        if (savedAuditId) {
+          await base44.entities.RLSAuditResult.update(savedAuditId, saveData);
+        } else {
+          const created = await base44.entities.RLSAuditResult.create(saveData);
+          setSavedAuditId(created.id);
+        }
+        queryClient.invalidateQueries({ queryKey: ['savedAudits'] });
+      } catch (saveErr) {
+        console.log('Failed to save audit result:', saveErr.message);
+      }
+
+      updateProgress({ phase: 'complete', canClose: true });
     } catch (err) {
-      const msg = err?.response?.data?.error || err?.response?.data?.detail || err?.message || 'Audit failed. Please check your API key and try again.';
+      const msg = err?.response?.data?.error || err?.response?.data?.detail || err?.message || 'Audit failed.';
       setError(msg);
+      updateProgress({ phase: 'error', error: msg, canClose: true });
     } finally {
       setLoading(false);
     }
@@ -720,6 +830,9 @@ ${issuesSummary}${repoContext}`,
                 ))
               }
             </div>
+
+            {/* Deep Code Review Findings */}
+            <CodeReviewFindings findings={codeReviewFindings} />
           </div>
         )}
 
@@ -730,6 +843,13 @@ ${issuesSummary}${repoContext}`,
           </div>
         )}
       </div>
+
+      {/* Progress Modal */}
+      <AuditProgressModal
+        open={showProgressModal}
+        progress={auditProgress}
+        onClose={() => setShowProgressModal(false)}
+      />
     </div>
   );
 }

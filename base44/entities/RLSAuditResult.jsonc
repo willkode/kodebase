@@ -34,9 +34,18 @@
       "type": "number",
       "default": 0
     },
+    "total_code_issues": {
+      "type": "number",
+      "default": 0,
+      "description": "Total issues from deep code review"
+    },
     "scan_data": {
       "type": "string",
       "description": "JSON stringified full audit result for later review"
+    },
+    "code_review_data": {
+      "type": "string",
+      "description": "JSON stringified code review findings"
     },
     "repo_url": {
       "type": "string",
