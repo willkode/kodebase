@@ -370,7 +370,25 @@ ${issuesSummary}${repoContext}`,
       {/* Input Panel */}
       <div className="container mx-auto px-6 pb-16 max-w-3xl">
         <div className="bg-[#161b22] border border-gray-800 rounded-2xl p-6 mb-8">
-          <p className="text-sm text-gray-400 mb-4">Enter the API key and App ID of the Base44 app you want to audit. Find these in your app's dashboard under Settings.</p>
+          <div className="mb-5 space-y-3">
+            <p className="text-sm text-gray-300 leading-relaxed">
+              This tool scans every entity in your Base44 app and analyzes the Row Level Security (RLS) rules to find misconfigurations — open endpoints, missing ownership checks, unprotected sensitive data, and privilege escalation risks. It flags issues by severity and can generate AI-powered fix prompts you can paste directly into your entity schemas.
+            </p>
+            <div className="bg-[#0d1117] border border-gray-700/60 rounded-lg p-4 space-y-2.5 text-sm">
+              <p className="text-white font-semibold text-xs uppercase tracking-wider mb-2">How to get your credentials</p>
+              <div className="text-gray-400 leading-relaxed">
+                <p><span className="text-gray-200 font-medium">App ID & API Key:</span> In your Base44 app, go to <span className="text-red-400 font-medium">Dashboard → API</span>. Your App ID and API Key are displayed at the top of the page. Copy and paste them below.</p>
+              </div>
+              <div className="text-gray-400 leading-relaxed">
+                <p><span className="text-gray-200 font-medium">GitHub Repo (optional):</span> To enable deeper code-aware analysis:</p>
+                <ol className="list-decimal list-inside ml-1 mt-1 space-y-1 text-gray-500">
+                  <li>In your Base44 app, go to <span className="text-red-400 font-medium">Dashboard → GitHub</span> and connect your repo (or push your code to a new repo).</li>
+                  <li>On GitHub, go to your repo's <span className="text-gray-300">Settings → General</span> and under <span className="text-gray-300">"Danger Zone"</span>, change visibility to <span className="text-gray-300">Public</span>.</li>
+                  <li>Paste the repo URL below (e.g. <code className="text-red-400/80 bg-red-500/10 px-1.5 py-0.5 rounded text-xs">https://github.com/you/your-app</code>).</li>
+                </ol>
+              </div>
+            </div>
+          </div>
 
           <div className="space-y-3 mb-4">
             <div>
