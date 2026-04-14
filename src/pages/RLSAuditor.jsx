@@ -27,78 +27,101 @@ function RlsBlock({ rls }) {
 }
 
 function EntityCard({ entity }) {
-  const [expanded, setExpanded] = useState(false);
+  const [showRls, setShowRls] = useState(false);
   const highCount = entity.issues.filter(i => i.severity === 'HIGH').length;
   const medCount = entity.issues.filter(i => i.severity === 'MEDIUM').length;
+  const lowCount = entity.issues.filter(i => i.severity === 'LOW').length;
   const isClean = entity.issues.length === 0;
 
+  const summaryText = isClean
+    ? 'All operations have proper access rules configured.'
+    : `${entity.issues.length} issue${entity.issues.length > 1 ? 's' : ''} detected — ${
+        highCount > 0 ? `${highCount} critical` : ''
+      }${highCount > 0 && medCount > 0 ? ', ' : ''}${
+        medCount > 0 ? `${medCount} warning${medCount > 1 ? 's' : ''}` : ''
+      }${(highCount > 0 || medCount > 0) && lowCount > 0 ? ', ' : ''}${
+        lowCount > 0 ? `${lowCount} info` : ''
+      }. Review recommended.`;
+
   return (
-    <div className={`border rounded-xl overflow-hidden transition-colors ${
+    <div className={`border rounded-xl overflow-hidden ${
       highCount > 0 ? 'border-red-500/40 bg-red-500/5' :
       medCount > 0 ? 'border-yellow-500/30 bg-yellow-500/5' :
       'border-green-500/30 bg-green-500/5'
     }`}>
-      <button
-        onClick={() => setExpanded(!expanded)}
-        className="w-full flex items-center justify-between px-5 py-4 hover:bg-white/5 transition-colors text-left"
-      >
-        <div className="flex items-center gap-3">
+      {/* Overview Header */}
+      <div className="px-5 py-4 flex items-start justify-between gap-4">
+        <div className="flex items-start gap-3 min-w-0">
           {isClean
-            ? <ShieldCheck className="w-5 h-5 text-green-400 flex-shrink-0" />
+            ? <ShieldCheck className="w-6 h-6 text-green-400 flex-shrink-0 mt-0.5" />
             : highCount > 0
-              ? <ShieldAlert className="w-5 h-5 text-red-400 flex-shrink-0" />
-              : <Shield className="w-5 h-5 text-yellow-400 flex-shrink-0" />
+              ? <ShieldAlert className="w-6 h-6 text-red-400 flex-shrink-0 mt-0.5" />
+              : <Shield className="w-6 h-6 text-yellow-400 flex-shrink-0 mt-0.5" />
           }
-          <div>
-            <span className="text-white font-semibold">{entity.entity_name}</span>
-            <span className="text-gray-500 text-xs ml-2">{entity.fieldCount} fields</span>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-white font-semibold text-base">{entity.entity_name}</span>
+              <span className="text-gray-500 text-xs">{entity.fieldCount} fields</span>
+            </div>
+            <p className="text-gray-400 text-xs mt-1 leading-relaxed">{summaryText}</p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 flex-shrink-0 flex-wrap justify-end">
           {highCount > 0 && (
             <span className="text-[11px] font-bold bg-red-500/20 text-red-300 border border-red-500/30 px-2 py-0.5 rounded-full">{highCount} HIGH</span>
           )}
           {medCount > 0 && (
             <span className="text-[11px] font-bold bg-yellow-500/20 text-yellow-300 border border-yellow-500/30 px-2 py-0.5 rounded-full">{medCount} MED</span>
           )}
+          {lowCount > 0 && (
+            <span className="text-[11px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30 px-2 py-0.5 rounded-full">{lowCount} LOW</span>
+          )}
           {isClean && (
             <span className="text-[11px] font-bold bg-green-500/20 text-green-300 border border-green-500/30 px-2 py-0.5 rounded-full">CLEAN</span>
           )}
-          {expanded ? <ChevronDown className="w-4 h-4 text-gray-500" /> : <ChevronRight className="w-4 h-4 text-gray-500" />}
         </div>
-      </button>
+      </div>
 
-      {expanded && (
-        <div className="px-5 pb-5 space-y-4 border-t border-gray-800/60">
-          {entity.issues.length > 0 && (
-            <div className="space-y-2 pt-4">
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Issues Found</p>
-              {entity.issues.map((issue, i) => {
-                const Icon = SEVERITY_ICON[issue.severity] || AlertTriangle;
-                return (
-                  <div key={i} className={`border rounded-lg px-3 py-2.5 text-sm ${SEVERITY_STYLES[issue.severity]}`}>
-                    <div className="flex items-start gap-2.5">
-                      <Icon className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                      <div>
-                        <span className="font-bold text-xs mr-2">{issue.severity}</span>
-                        {issue.message}
-                      </div>
+      {/* Issues — always visible */}
+      {entity.issues.length > 0 && (
+        <div className="px-5 pb-4 space-y-2">
+          {entity.issues.map((issue, i) => {
+            const Icon = SEVERITY_ICON[issue.severity] || AlertTriangle;
+            return (
+              <div key={i} className={`border rounded-lg px-4 py-3 ${SEVERITY_STYLES[issue.severity]}`}>
+                <div className="flex items-start gap-2.5">
+                  <Icon className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 text-sm">
+                      <span className="font-bold text-xs uppercase">{issue.severity}</span>
+                      <span>{issue.message}</span>
                     </div>
                     {issue.description && (
-                      <p className="mt-2 ml-6.5 text-xs text-gray-400 leading-relaxed">{issue.description}</p>
+                      <p className="mt-1.5 text-xs text-gray-400 leading-relaxed">{issue.description}</p>
                     )}
                   </div>
-                );
-              })}
-            </div>
-          )}
-
-          <div className="pt-2">
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">RLS Definition</p>
-            <RlsBlock rls={entity.rls} />
-          </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       )}
+
+      {/* RLS toggle */}
+      <div className="px-5 pb-4">
+        <button
+          onClick={() => setShowRls(!showRls)}
+          className="flex items-center gap-1.5 text-xs text-gray-500 hover:text-gray-300 transition-colors"
+        >
+          {showRls ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
+          {showRls ? 'Hide' : 'View'} RLS Definition
+        </button>
+        {showRls && (
+          <div className="mt-2">
+            <RlsBlock rls={entity.rls} />
+          </div>
+        )}
+      </div>
     </div>
   );
 }
