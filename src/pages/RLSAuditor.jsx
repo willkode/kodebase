@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { base44 } from '@/api/base44Client';
-import { Shield, ShieldAlert, ShieldCheck, ChevronDown, ChevronRight, AlertTriangle, CheckCircle2, Loader2, Eye, EyeOff, Lock } from 'lucide-react';
+import { Shield, ShieldAlert, ShieldCheck, ChevronDown, ChevronRight, AlertTriangle, CheckCircle2, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
 
@@ -98,27 +98,22 @@ function EntityCard({ entity }) {
 }
 
 export default function RLSAuditor() {
-  const [apiKey, setApiKey] = useState('');
-  const [appId, setAppId] = useState('');
-  const [showKey, setShowKey] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [result, setResult] = useState(null);
+  const [apiKey, setApiKey] = useState('');
+  const [appId, setAppId] = useState('');
 
   const handleAudit = async () => {
-    if (!apiKey.trim()) {
-      setError('Please enter an API key.');
-      return;
-    }
-    if (!appId.trim()) {
-      setError('Please enter your App ID.');
-      return;
-    }
     setError('');
     setResult(null);
+    if (!apiKey.trim() || !appId.trim()) {
+      setError('Please enter both an API Key and an App ID.');
+      return;
+    }
     setLoading(true);
     try {
-      const res = await base44.functions.invoke('auditApp', { targetApiKey: apiKey.trim(), appId: appId.trim() });
+      const res = await base44.functions.invoke('auditApp', { apiKey: apiKey.trim(), appId: appId.trim(), serverUrl: window.location.origin });
       if (res.data?.error) {
         setError(res.data.error);
       } else {
@@ -159,40 +154,29 @@ export default function RLSAuditor() {
       {/* Input Panel */}
       <div className="container mx-auto px-6 pb-16 max-w-3xl">
         <div className="bg-[#161b22] border border-gray-800 rounded-2xl p-6 mb-8">
-          <div className="flex items-center gap-2 mb-4">
-            <Lock className="w-4 h-4 text-gray-500" />
-            <p className="text-xs text-gray-500">Your API key is only used to read entity schemas. No data is modified.</p>
-          </div>
+          <p className="text-sm text-gray-400 mb-4">Enter the API key and App ID of the Base44 app you want to audit. Find these in your app's dashboard under Settings.</p>
 
-          <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-300 mb-2">App ID</label>
-            <input
-              type="text"
-              value={appId}
-              onChange={e => setAppId(e.target.value)}
-              placeholder="e.g. 6929fb00a7a87c74088419c3"
-              className="w-full bg-[#0d1117] border border-gray-700 rounded-lg px-4 py-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-red-500 font-mono"
-            />
-            <p className="text-xs text-gray-600 mt-1">Found in your Base44 editor URL: /apps/<strong className="text-gray-500">your-app-id</strong>/editor/</p>
-          </div>
-
-          <label className="block text-sm font-medium text-gray-300 mb-2">Base44 App API Key</label>
-          <div className="relative mb-4">
-            <input
-              type={showKey ? 'text' : 'password'}
-              value={apiKey}
-              onChange={e => setApiKey(e.target.value)}
-              onKeyDown={e => e.key === 'Enter' && handleAudit()}
-              placeholder="Paste your API key here..."
-              className="w-full bg-[#0d1117] border border-gray-700 rounded-lg px-4 py-3 pr-12 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-red-500 font-mono"
-            />
-            <button
-              onClick={() => setShowKey(v => !v)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300 transition-colors"
-              aria-label="Toggle visibility"
-            >
-              {showKey ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-            </button>
+          <div className="space-y-3 mb-4">
+            <div>
+              <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">App ID</label>
+              <input
+                type="text"
+                value={appId}
+                onChange={e => setAppId(e.target.value)}
+                placeholder="e.g. a1b2c3d4e5f6..."
+                className="w-full bg-[#0d1117] border border-gray-700 rounded-lg px-4 py-2.5 text-white placeholder-gray-600 text-sm focus:outline-none focus:border-red-500"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">API Key</label>
+              <input
+                type="password"
+                value={apiKey}
+                onChange={e => setApiKey(e.target.value)}
+                placeholder="Paste your Base44 API key..."
+                className="w-full bg-[#0d1117] border border-gray-700 rounded-lg px-4 py-2.5 text-white placeholder-gray-600 text-sm focus:outline-none focus:border-red-500"
+              />
+            </div>
           </div>
 
           {error && (
@@ -204,7 +188,7 @@ export default function RLSAuditor() {
 
           <Button
             onClick={handleAudit}
-            disabled={loading || !apiKey.trim()}
+            disabled={loading}
             className="w-full bg-red-600 hover:bg-red-700 text-white py-3 text-base font-bold rounded-lg shadow-lg shadow-red-500/20 disabled:opacity-50"
           >
             {loading ? (
@@ -233,7 +217,7 @@ export default function RLSAuditor() {
               ))}
             </div>
 
-            <p className="text-xs text-gray-600 mb-4">Scanned at {new Date(result.scannedAt).toLocaleString()} · App ID: {result.appId}</p>
+            <p className="text-xs text-gray-600 mb-4">Scanned at {new Date(result.scannedAt).toLocaleString()}</p>
 
             <div className="space-y-3">
               {result.entities
@@ -252,7 +236,7 @@ export default function RLSAuditor() {
         {!result && !loading && (
           <div className="text-center py-12 text-gray-600">
             <Shield className="w-12 h-12 mx-auto mb-3 opacity-30" />
-            <p className="text-sm">Enter an API key and click Start Audit to scan your app's entity RLS rules.</p>
+            <p className="text-sm">Enter the App ID and API key of any Base44 app, then click Start Audit.</p>
           </div>
         )}
       </div>
