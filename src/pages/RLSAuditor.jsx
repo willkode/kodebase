@@ -112,12 +112,18 @@ export default function RLSAuditor() {
     setError('');
     setResult(null);
     setLoading(true);
-    const res = await base44.functions.invoke('auditApp', { targetApiKey: apiKey.trim() });
-    setLoading(false);
-    if (res.data?.error) {
-      setError(res.data.error);
-    } else {
-      setResult(res.data);
+    try {
+      const res = await base44.functions.invoke('auditApp', { targetApiKey: apiKey.trim() });
+      if (res.data?.error) {
+        setError(res.data.error);
+      } else {
+        setResult(res.data);
+      }
+    } catch (err) {
+      const msg = err?.response?.data?.error || err?.response?.data?.detail || err?.message || 'Audit failed. Please check your API key and try again.';
+      setError(msg);
+    } finally {
+      setLoading(false);
     }
   };
 
