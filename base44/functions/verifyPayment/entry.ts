@@ -98,6 +98,7 @@ Deno.serve(async (req) => {
             customer_email: session.customer_details?.email || session.customer_email,
             amount_total: session.amount_total,
             service_name: session.metadata?.service_name || 'Service',
+            metadata: session.metadata || {},
         });
     } catch (error) {
         console.error('verifyPayment error:', error.message);

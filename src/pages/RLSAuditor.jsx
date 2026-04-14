@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
-import { Shield, ShieldAlert, ShieldCheck, ChevronDown, ChevronRight, AlertTriangle, CheckCircle2, Loader2, LogIn, Sparkles, Copy, Check, Github } from 'lucide-react';
+import { Shield, ShieldAlert, ShieldCheck, ChevronDown, ChevronRight, AlertTriangle, CheckCircle2, Loader2, LogIn, Sparkles, Copy, Check, Github, CreditCard } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
+import { redirectToStripeCheckout } from '@/components/services/useStripeCheckout';
 
 const SEVERITY_STYLES = {
   HIGH: 'bg-red-500/15 border-red-500/40 text-red-300',
@@ -176,6 +177,11 @@ export default function RLSAuditor() {
   const [repoFiles, setRepoFiles] = useState(null);
   const [fetchingRepo, setFetchingRepo] = useState(false);
   const [repoError, setRepoError] = useState('');
+  const [paymentLoading, setPaymentLoading] = useState(false);
+
+  // Check if user already paid via URL param (returned from Stripe success page)
+  const urlParams = new URLSearchParams(window.location.search);
+  const [hasPaid, setHasPaid] = useState(urlParams.get('rls_paid') === 'true');
 
   const { data: user, isLoading: isLoadingUser } = useQuery({
     queryKey: ['currentUser'],
@@ -332,6 +338,25 @@ ${issuesSummary}${repoContext}`,
       setFixPrompts('Error generating prompts: ' + (err.message || 'Unknown error'));
     } finally {
       setGeneratingPrompts(false);
+    }
+  };
+
+  const handlePayForPrompts = async () => {
+    setPaymentLoading(true);
+    try {
+      await redirectToStripeCheckout({
+        service_name: 'RLS Auditor — AI Fix Prompts',
+        amount_cents: 500,
+        customer_email: user?.email || '',
+        customer_name: user?.full_name || '',
+        metadata: {
+          service_type: 'rls_auditor_prompts',
+          source: 'rls-auditor',
+        },
+      });
+    } catch (err) {
+      setError(err.message || 'Payment failed. Please try again.');
+      setPaymentLoading(false);
     }
   };
 
@@ -516,17 +541,39 @@ ${issuesSummary}${repoContext}`,
             {/* Generate Prompts Button */}
             {(highTotal > 0 || medTotal > 0) && (
               <div className="mb-6">
-                <Button
-                  onClick={handleGeneratePrompts}
-                  disabled={generatingPrompts}
-                  className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white py-3 text-base font-bold rounded-lg shadow-lg shadow-purple-500/20 disabled:opacity-50"
-                >
-                  {generatingPrompts ? (
-                    <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Generating Fix Prompts...</>
-                  ) : (
-                    <><Sparkles className="w-4 h-4 mr-2" /> Generate Prompts to Fix RLS Issues{repoFiles ? ' (with Code Context)' : ''}</>
-                  )}
-                </Button>
+                {!hasPaid ? (
+                  <div className="bg-[#161b22] border border-purple-500/30 rounded-xl p-5 text-center">
+                    <Sparkles className="w-8 h-8 text-purple-400 mx-auto mb-3" />
+                    <h3 className="text-white font-bold text-lg mb-1">Generate AI Fix Prompts</h3>
+                    <p className="text-gray-400 text-sm mb-4 max-w-md mx-auto">
+                      Get copy-paste ready RLS fixes for every issue found in your audit{repoFiles ? ', powered by your codebase context' : ''}. One-time payment.
+                    </p>
+                    <Button
+                      onClick={handlePayForPrompts}
+                      disabled={paymentLoading}
+                      className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white py-3 px-8 text-base font-bold rounded-lg shadow-lg shadow-purple-500/20 disabled:opacity-50"
+                    >
+                      {paymentLoading ? (
+                        <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Redirecting to checkout...</>
+                      ) : (
+                        <><CreditCard className="w-4 h-4 mr-2" /> Unlock for $5</>
+                      )}
+                    </Button>
+                    <p className="text-gray-600 text-xs mt-3">Secure payment via Stripe</p>
+                  </div>
+                ) : (
+                  <Button
+                    onClick={handleGeneratePrompts}
+                    disabled={generatingPrompts}
+                    className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white py-3 text-base font-bold rounded-lg shadow-lg shadow-purple-500/20 disabled:opacity-50"
+                  >
+                    {generatingPrompts ? (
+                      <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Generating Fix Prompts...</>
+                    ) : (
+                      <><Sparkles className="w-4 h-4 mr-2" /> Generate Prompts to Fix RLS Issues{repoFiles ? ' (with Code Context)' : ''}</>
+                    )}
+                  </Button>
+                )}
 
                 {fixPrompts && (
                   <div className="mt-4 bg-[#161b22] border border-purple-500/30 rounded-xl overflow-hidden">

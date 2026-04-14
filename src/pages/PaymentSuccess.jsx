@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { trackEvent } from '@/components/GoogleAnalytics';
 import { Button } from "@/components/ui/button";
-import { CheckCircle, ArrowRight, Home, Loader2, AlertCircle } from "lucide-react";
+import { CheckCircle, ArrowRight, Home, Loader2, AlertCircle, Shield } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 
 export default function PaymentSuccess() {
@@ -87,12 +87,21 @@ export default function PaymentSuccess() {
           
           {!verifying && (
             <div className="space-y-3">
-              <Link to="/">
-                <Button className="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white">
-                  <Home className="w-4 h-4 mr-2" />
-                  Back to Home
-                </Button>
-              </Link>
+              {paymentData?.metadata?.service_type === 'rls_auditor_prompts' ? (
+                <Link to="/rls-auditor?rls_paid=true">
+                  <Button className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white">
+                    <Shield className="w-4 h-4 mr-2" />
+                    Back to RLS Auditor — Generate Prompts
+                  </Button>
+                </Link>
+              ) : (
+                <Link to="/">
+                  <Button className="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white">
+                    <Home className="w-4 h-4 mr-2" />
+                    Back to Home
+                  </Button>
+                </Link>
+              )}
               <Link to="/services">
                 <Button variant="outline" className="w-full border-gray-700 text-gray-300 hover:bg-white/10 mt-2">
                   View All Services
