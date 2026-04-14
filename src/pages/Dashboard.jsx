@@ -141,11 +141,29 @@ export default function Dashboard() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 py-8">
+        {/* Saved RLS Audits */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+          className="mb-8"
+        >
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg font-semibold text-white">KodeAudit Scans</h2>
+            <Link to="/kodeaudit/tool">
+              <Button variant="ghost" size="sm" className="text-gray-400 hover:text-white">
+                Run Audit <ChevronRight className="w-4 h-4 ml-1" />
+              </Button>
+            </Link>
+          </div>
+          <SavedAudits />
+        </motion.div>
+
         {/* Stats Row */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
+          transition={{ delay: 0.2 }}
           className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8"
         >
           <Card className="bg-[#161b22] border-gray-800">
@@ -355,23 +373,7 @@ export default function Dashboard() {
           </motion.div>
         </div>
 
-        {/* Saved RLS Audits */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
-          className="mt-8"
-        >
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-white">KodeAudit Scans</h2>
-            <Link to="/kodeaudit/tool">
-              <Button variant="ghost" size="sm" className="text-gray-400 hover:text-white">
-                Run Audit <ChevronRight className="w-4 h-4 ml-1" />
-              </Button>
-            </Link>
-          </div>
-          <SavedAudits />
-        </motion.div>
+
       </div>
     </div>
   );
