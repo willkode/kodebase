@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { base44 } from '@/api/base44Client';
-import { Shield, ShieldAlert, ShieldCheck, ChevronDown, ChevronRight, AlertTriangle, CheckCircle2, Loader2 } from 'lucide-react';
+import { useQuery } from '@tanstack/react-query';
+import { Shield, ShieldAlert, ShieldCheck, ChevronDown, ChevronRight, AlertTriangle, CheckCircle2, Loader2, LogIn } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
 
@@ -103,6 +104,44 @@ export default function RLSAuditor() {
   const [result, setResult] = useState(null);
   const [apiKey, setApiKey] = useState('');
   const [appId, setAppId] = useState('');
+
+  const { data: user, isLoading: isLoadingUser } = useQuery({
+    queryKey: ['currentUser'],
+    queryFn: () => base44.auth.me(),
+    retry: false,
+  });
+
+  if (isLoadingUser) {
+    return (
+      <div className="min-h-screen bg-[#0a0e17] flex items-center justify-center">
+        <Loader2 className="w-8 h-8 text-gray-400 animate-spin" />
+      </div>
+    );
+  }
+
+  if (!user) {
+    return (
+      <div className="min-h-screen bg-[#0a0e17]">
+        <SEO title="RLS Auditor — Base44 Security Scanner" description="Visualize the Row Level Security rules in any Base44 app." />
+        <div className="flex items-center justify-center min-h-screen px-6">
+          <div className="bg-[#161b22] border border-gray-800 rounded-2xl p-10 max-w-md w-full text-center">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-red-500/10 border border-red-500/30 mb-6">
+              <Shield className="w-8 h-8 text-red-400" />
+            </div>
+            <h2 className="text-2xl font-bold text-white mb-3">Sign In Required</h2>
+            <p className="text-gray-400 mb-6">You need to be signed in to use the RLS Auditor. Create a free account or sign in to get started.</p>
+            <Button
+              onClick={() => base44.auth.redirectToLogin()}
+              className="w-full bg-red-600 hover:bg-red-700 text-white py-3 text-base font-bold rounded-lg"
+            >
+              <LogIn className="w-4 h-4 mr-2" />
+              Sign In to Continue
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const handleAudit = async () => {
     setError('');
