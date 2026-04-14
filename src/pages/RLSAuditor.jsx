@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
-import { Shield, ShieldAlert, ShieldCheck, ChevronDown, ChevronRight, AlertTriangle, CheckCircle2, Loader2, LogIn } from 'lucide-react';
+import { Shield, ShieldAlert, ShieldCheck, ChevronDown, ChevronRight, AlertTriangle, CheckCircle2, Loader2, LogIn, Sparkles, Copy, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
 
@@ -76,12 +76,17 @@ function EntityCard({ entity }) {
               {entity.issues.map((issue, i) => {
                 const Icon = SEVERITY_ICON[issue.severity] || AlertTriangle;
                 return (
-                  <div key={i} className={`flex items-start gap-2.5 border rounded-lg px-3 py-2.5 text-sm ${SEVERITY_STYLES[issue.severity]}`}>
-                    <Icon className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                    <div>
-                      <span className="font-bold text-xs mr-2">{issue.severity}</span>
-                      {issue.message}
+                  <div key={i} className={`border rounded-lg px-3 py-2.5 text-sm ${SEVERITY_STYLES[issue.severity]}`}>
+                    <div className="flex items-start gap-2.5">
+                      <Icon className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                      <div>
+                        <span className="font-bold text-xs mr-2">{issue.severity}</span>
+                        {issue.message}
+                      </div>
                     </div>
+                    {issue.description && (
+                      <p className="mt-2 ml-6.5 text-xs text-gray-400 leading-relaxed">{issue.description}</p>
+                    )}
                   </div>
                 );
               })}
@@ -104,6 +109,9 @@ export default function RLSAuditor() {
   const [result, setResult] = useState(null);
   const [apiKey, setApiKey] = useState('');
   const [appId, setAppId] = useState('');
+  const [generatingPrompts, setGeneratingPrompts] = useState(false);
+  const [fixPrompts, setFixPrompts] = useState('');
+  const [copied, setCopied] = useState(false);
 
   const { data: user, isLoading: isLoadingUser } = useQuery({
     queryKey: ['currentUser'],
@@ -146,6 +154,8 @@ export default function RLSAuditor() {
   const handleAudit = async () => {
     setError('');
     setResult(null);
+    setFixPrompts('');
+    setCopied(false);
     if (!apiKey.trim() || !appId.trim()) {
       setError('Please enter both an API Key and an App ID.');
       return;
@@ -164,6 +174,53 @@ export default function RLSAuditor() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleGeneratePrompts = async () => {
+    setGeneratingPrompts(true);
+    setFixPrompts('');
+    setCopied(false);
+    const entitiesWithIssues = result.entities.filter(e => e.issues.length > 0);
+    const issuesSummary = entitiesWithIssues.map(e => {
+      return `Entity: "${e.entity_name}"\nCurrent RLS: ${JSON.stringify(e.rls, null, 2)}\nIssues:\n${e.issues.map(i => `- [${i.severity}] ${i.message}`).join('\n')}`;
+    }).join('\n\n---\n\n');
+
+    try {
+      const response = await base44.integrations.Core.InvokeLLM({
+        prompt: `You are a Base44 RLS (Row Level Security) expert. Below are entity schemas with security issues found during an audit.
+
+For each entity with issues, generate a specific, copy-paste ready Base44 RLS JSON fix. Each fix should:
+1. Be a complete, valid JSON "rls" object for that entity
+2. Include proper role checks (admin for write ops) and ownership checks (created_by for user data)
+3. Include a brief explanation of what the fix does and why
+
+Format your response as a series of fixes, one per entity. Use this format for each:
+
+## Entity: [name]
+**Problem:** [brief summary]
+**Fix:** Paste this RLS configuration into the entity JSON schema:
+\`\`\`json
+{ "rls": { ... } }
+\`\`\`
+**Explanation:** [why this fix works]
+
+Here are the entities with issues:
+
+${issuesSummary}`,
+        model: 'gpt_5_4',
+      });
+      setFixPrompts(response);
+    } catch (err) {
+      setFixPrompts('Error generating prompts: ' + (err.message || 'Unknown error'));
+    } finally {
+      setGeneratingPrompts(false);
+    }
+  };
+
+  const handleCopyPrompts = () => {
+    navigator.clipboard.writeText(fixPrompts);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   const highTotal = result?.entities?.reduce((acc, e) => acc + e.issues.filter(i => i.severity === 'HIGH').length, 0) ?? 0;
@@ -257,6 +314,44 @@ export default function RLSAuditor() {
             </div>
 
             <p className="text-xs text-gray-600 mb-4">Scanned at {new Date(result.scannedAt).toLocaleString()}</p>
+
+            {/* Generate Prompts Button */}
+            {(highTotal > 0 || medTotal > 0) && (
+              <div className="mb-6">
+                <Button
+                  onClick={handleGeneratePrompts}
+                  disabled={generatingPrompts}
+                  className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white py-3 text-base font-bold rounded-lg shadow-lg shadow-purple-500/20 disabled:opacity-50"
+                >
+                  {generatingPrompts ? (
+                    <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Generating Fix Prompts...</>
+                  ) : (
+                    <><Sparkles className="w-4 h-4 mr-2" /> Generate Prompts to Fix RLS Issues</>
+                  )}
+                </Button>
+
+                {fixPrompts && (
+                  <div className="mt-4 bg-[#161b22] border border-purple-500/30 rounded-xl overflow-hidden">
+                    <div className="flex items-center justify-between px-4 py-3 border-b border-gray-800/60">
+                      <div className="flex items-center gap-2">
+                        <Sparkles className="w-4 h-4 text-purple-400" />
+                        <span className="text-sm font-semibold text-purple-300">AI-Generated Fix Prompts</span>
+                      </div>
+                      <Button
+                        onClick={handleCopyPrompts}
+                        variant="ghost"
+                        className="text-gray-400 hover:text-white h-8 px-3 text-xs"
+                      >
+                        {copied ? <><Check className="w-3 h-3 mr-1" /> Copied!</> : <><Copy className="w-3 h-3 mr-1" /> Copy All</>}
+                      </Button>
+                    </div>
+                    <div className="p-4 max-h-[500px] overflow-y-auto">
+                      <pre className="text-sm text-gray-300 whitespace-pre-wrap break-words leading-relaxed font-mono">{fixPrompts}</pre>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
 
             <div className="space-y-3">
               {result.entities
