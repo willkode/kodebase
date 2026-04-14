@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { Video, Bug, Shield, Lock, Rocket, ArrowRight, CheckCircle2, Heart, Target } from "lucide-react";
+import { Video, Bug, Shield, Lock, Rocket, ArrowRight, CheckCircle2, Heart, Target, ScanSearch } from "lucide-react";
 import SEO from "@/components/SEO";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
@@ -16,6 +16,7 @@ const services = [
   { icon: Rocket, title: "Hire Me", desc: "Custom project work, advanced fixes, and scoped development.", price: "Custom Quote", cta: "Request a Quote", path: "/services/hire-me", color: "blue" },
   { icon: Heart, title: "KodeCare", desc: "Monthly support retainers for ongoing development, fixes, and growth.", price: "From $500/mo", cta: "Learn More", path: "/services/kodecare", color: "pink" },
   { icon: Target, title: "Go To Market", desc: "Live strategy sessions to build your Reddit, LinkedIn, and X audience without looking spammy.", price: "$100/hr", cta: "Book Now", path: "/services/go-to-market", color: "teal" },
+  { icon: ScanSearch, title: "RLS Scanner", desc: "Paste your Base44 API key and instantly visualize every entity's RLS rules — catch the security holes the built-in scanner misses.", price: "Free", cta: "Run Scanner", path: "/rls-auditor", color: "cyan" },
 ];
 
 const pricingSummary = [
@@ -31,6 +32,7 @@ const pricingSummary = [
   { name: "KodeCare 20", price: "$1,000/mo" },
   { name: "KodeCare 40", price: "$2,000/mo" },
   { name: "Go To Market", price: "$100/hr" },
+  { name: "RLS Scanner", price: "Free" },
 ];
 
 const guidePairs = [
@@ -41,6 +43,7 @@ const guidePairs = [
   { need: "Need custom work?", answer: "Hire Me", path: "/services/hire-me" },
   { need: "Need ongoing monthly support?", answer: "KodeCare", path: "/services/kodecare" },
   { need: "Need help getting your first users?", answer: "Go To Market", path: "/services/go-to-market" },
+  { need: "Want to audit your app's RLS security rules?", answer: "RLS Scanner", path: "/rls-auditor" },
 ];
 
 const faqItems = [
