@@ -178,6 +178,9 @@ export default function RLSAuditor() {
   const [fetchingRepo, setFetchingRepo] = useState(false);
   const [repoError, setRepoError] = useState('');
   const [paymentLoading, setPaymentLoading] = useState(false);
+  const [bypassCode, setBypassCode] = useState('');
+  const [bypassLoading, setBypassLoading] = useState(false);
+  const [bypassError, setBypassError] = useState('');
 
   // Check if user already paid via URL param (returned from Stripe success page)
   const urlParams = new URLSearchParams(window.location.search);
@@ -560,6 +563,44 @@ ${issuesSummary}${repoContext}`,
                       )}
                     </Button>
                     <p className="text-gray-600 text-xs mt-3">Secure payment via Stripe</p>
+
+                    <div className="mt-5 pt-4 border-t border-gray-700/50">
+                      <p className="text-gray-500 text-xs mb-2">Have a review code?</p>
+                      <div className="flex gap-2 max-w-sm mx-auto">
+                        <input
+                          type="text"
+                          value={bypassCode}
+                          onChange={e => { setBypassCode(e.target.value); setBypassError(''); }}
+                          placeholder="Enter code..."
+                          className="flex-1 bg-[#0d1117] border border-gray-700 rounded-lg px-3 py-2 text-white placeholder-gray-600 text-sm focus:outline-none focus:border-purple-500"
+                        />
+                        <Button
+                          onClick={async () => {
+                            if (!bypassCode.trim()) return;
+                            setBypassLoading(true);
+                            setBypassError('');
+                            try {
+                              const res = await base44.functions.invoke('validateBypassCode', { code: bypassCode.trim() });
+                              if (res.data?.valid) {
+                                setHasPaid(true);
+                              } else {
+                                setBypassError(res.data?.error || 'Invalid code');
+                              }
+                            } catch {
+                              setBypassError('Could not validate code');
+                            } finally {
+                              setBypassLoading(false);
+                            }
+                          }}
+                          disabled={bypassLoading || !bypassCode.trim()}
+                          variant="outline"
+                          className="border-purple-500/40 text-purple-300 hover:bg-purple-500/10"
+                        >
+                          {bypassLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Apply'}
+                        </Button>
+                      </div>
+                      {bypassError && <p className="text-red-400 text-xs mt-1.5">{bypassError}</p>}
+                    </div>
                   </div>
                 ) : (
                   <Button

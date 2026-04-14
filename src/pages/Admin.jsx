@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { FileText, Video, Search, Calendar, Users, ChevronDown, ChevronUp, Megaphone, BarChart3, Zap, MessageSquarePlus } from 'lucide-react';
+import { FileText, Video, Search, Calendar, Users, ChevronDown, ChevronUp, Megaphone, BarChart3, Zap, MessageSquarePlus, ShieldCheck } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { UserManagement } from "@/components/admin/UserManagement";
+import BypassCodeManager from "@/components/admin/BypassCodeManager";
 
 const menuItems = [
   { name: 'Blog Posts', icon: FileText, page: 'AdminBlogPosts' },
@@ -18,6 +19,7 @@ const menuItems = [
 
 export default function Admin() {
   const [showUserManagement, setShowUserManagement] = useState(true);
+  const [showBypassCodes, setShowBypassCodes] = useState(false);
 
   return (
     <div className="bg-[#0a0e17] min-h-screen py-12">
@@ -70,6 +72,34 @@ export default function Admin() {
           {showUserManagement && (
             <div className="p-4 pt-0 border-t border-gray-800">
               <UserManagement />
+            </div>
+          )}
+        </div>
+
+        {/* Bypass Code Manager */}
+        <div className="bg-[#161b22] border border-gray-800 rounded-xl overflow-hidden mt-6">
+          <button
+            onClick={() => setShowBypassCodes(!showBypassCodes)}
+            className="w-full p-4 flex items-center justify-between hover:bg-white/5 transition-colors"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                <ShieldCheck className="w-5 h-5 text-purple-400" />
+              </div>
+              <div className="text-left">
+                <h2 className="text-lg font-semibold text-white">RLS Auditor Bypass Codes</h2>
+                <p className="text-sm text-gray-400">Generate codes that bypass the $5 payment for AI fix prompts</p>
+              </div>
+            </div>
+            {showBypassCodes ? (
+              <ChevronUp className="w-5 h-5 text-gray-400" />
+            ) : (
+              <ChevronDown className="w-5 h-5 text-gray-400" />
+            )}
+          </button>
+          {showBypassCodes && (
+            <div className="p-4 pt-0 border-t border-gray-800">
+              <BypassCodeManager />
             </div>
           )}
         </div>
