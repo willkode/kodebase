@@ -9,7 +9,7 @@ const features = [
   {
     icon: ShieldAlert,
     title: 'RLS Security Scan',
-    desc: 'Automatically analyze every entity\u2019s Row Level Security rules to find open endpoints, missing ownership checks, and privilege escalation risks.',
+    desc: "Automatically analyze every entity's Row Level Security rules to find open endpoints, missing ownership checks, and privilege escalation risks.",
     color: 'text-red-400',
     bg: 'bg-red-500/10',
     border: 'border-red-500/20',
@@ -58,7 +58,7 @@ const features = [
 
 const howItWorks = [
   { step: '1', title: 'Enter Credentials', desc: 'Paste your Base44 App ID and API key. Optionally add a public GitHub repo URL.' },
-  { step: '2', title: 'Run the Audit', desc: 'KodeAudit scans every entity\u2019s RLS rules and, if a repo is provided, performs a deep AI code review.' },
+  { step: '2', title: 'Run the Audit', desc: "KodeAudit scans every entity's RLS rules and, if a repo is provided, performs a deep AI code review." },
   { step: '3', title: 'Review Findings', desc: 'Issues are categorized by severity — Critical, Warning, Info — with detailed abuse vectors and fix recommendations.' },
   { step: '4', title: 'Generate Fixes', desc: 'Unlock AI-generated, copy-paste ready RLS configurations and code changes tailored to your app.' },
 ];
