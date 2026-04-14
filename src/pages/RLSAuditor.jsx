@@ -17,6 +17,25 @@ const SEVERITY_ICON = {
   LOW: CheckCircle2,
 };
 
+const VERDICT_STYLES = {
+  CRITICAL: 'text-red-400 bg-red-500/10 border-red-500/30',
+  'NEEDS REVIEW': 'text-yellow-400 bg-yellow-500/10 border-yellow-500/30',
+  ACCEPTABLE: 'text-blue-400 bg-blue-500/10 border-blue-500/30',
+  SECURE: 'text-green-400 bg-green-500/10 border-green-500/30',
+};
+
+const CATEGORY_COLORS = {
+  RLS: 'bg-red-500/20 text-red-300 border-red-500/30',
+  CRUD: 'bg-orange-500/20 text-orange-300 border-orange-500/30',
+  Ownership: 'bg-purple-500/20 text-purple-300 border-purple-500/30',
+  'Tenant Isolation': 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30',
+  'Privilege Escalation': 'bg-red-500/20 text-red-300 border-red-500/30',
+  'Sensitive Data': 'bg-pink-500/20 text-pink-300 border-pink-500/30',
+  'Audit Integrity': 'bg-amber-500/20 text-amber-300 border-amber-500/30',
+  'Relationship Leak': 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30',
+  'Access Pattern': 'bg-gray-500/20 text-gray-300 border-gray-500/30',
+};
+
 function RlsBlock({ rls }) {
   if (!rls) return <p className="text-red-400 text-xs italic">No RLS defined</p>;
   return (
@@ -28,20 +47,13 @@ function RlsBlock({ rls }) {
 
 function EntityCard({ entity }) {
   const [showRls, setShowRls] = useState(false);
-  const highCount = entity.issues.filter(i => i.severity === 'HIGH').length;
-  const medCount = entity.issues.filter(i => i.severity === 'MEDIUM').length;
-  const lowCount = entity.issues.filter(i => i.severity === 'LOW').length;
+  const s = entity.summary || {};
+  const highCount = s.high ?? entity.issues.filter(i => i.severity === 'HIGH').length;
+  const medCount = s.med ?? entity.issues.filter(i => i.severity === 'MEDIUM').length;
+  const lowCount = s.low ?? entity.issues.filter(i => i.severity === 'LOW').length;
+  const verdict = s.verdict || (entity.issues.length === 0 ? 'SECURE' : 'NEEDS REVIEW');
+  const categories = s.categories || [];
   const isClean = entity.issues.length === 0;
-
-  const summaryText = isClean
-    ? 'All operations have proper access rules configured.'
-    : `${entity.issues.length} issue${entity.issues.length > 1 ? 's' : ''} detected — ${
-        highCount > 0 ? `${highCount} critical` : ''
-      }${highCount > 0 && medCount > 0 ? ', ' : ''}${
-        medCount > 0 ? `${medCount} warning${medCount > 1 ? 's' : ''}` : ''
-      }${(highCount > 0 || medCount > 0) && lowCount > 0 ? ', ' : ''}${
-        lowCount > 0 ? `${lowCount} info` : ''
-      }. Review recommended.`;
 
   return (
     <div className={`border rounded-xl overflow-hidden ${
@@ -50,54 +62,79 @@ function EntityCard({ entity }) {
       'border-green-500/30 bg-green-500/5'
     }`}>
       {/* Overview Header */}
-      <div className="px-5 py-4 flex items-start justify-between gap-4">
-        <div className="flex items-start gap-3 min-w-0">
-          {isClean
-            ? <ShieldCheck className="w-6 h-6 text-green-400 flex-shrink-0 mt-0.5" />
-            : highCount > 0
-              ? <ShieldAlert className="w-6 h-6 text-red-400 flex-shrink-0 mt-0.5" />
-              : <Shield className="w-6 h-6 text-yellow-400 flex-shrink-0 mt-0.5" />
-          }
-          <div className="min-w-0">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-white font-semibold text-base">{entity.entity_name}</span>
-              <span className="text-gray-500 text-xs">{entity.fieldCount} fields</span>
+      <div className="px-5 py-4">
+        <div className="flex items-start justify-between gap-4 mb-2">
+          <div className="flex items-start gap-3 min-w-0">
+            {isClean
+              ? <ShieldCheck className="w-6 h-6 text-green-400 flex-shrink-0 mt-0.5" />
+              : highCount > 0
+                ? <ShieldAlert className="w-6 h-6 text-red-400 flex-shrink-0 mt-0.5" />
+                : <Shield className="w-6 h-6 text-yellow-400 flex-shrink-0 mt-0.5" />
+            }
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-white font-semibold text-base">{entity.entity_name}</span>
+                <span className="text-gray-500 text-xs">{entity.fieldCount} fields</span>
+                <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border ${VERDICT_STYLES[verdict] || VERDICT_STYLES.SECURE}`}>{verdict}</span>
+              </div>
             </div>
-            <p className="text-gray-400 text-xs mt-1 leading-relaxed">{summaryText}</p>
+          </div>
+          <div className="flex items-center gap-1.5 flex-shrink-0 flex-wrap justify-end">
+            {highCount > 0 && (
+              <span className="text-[11px] font-bold bg-red-500/20 text-red-300 border border-red-500/30 px-2 py-0.5 rounded-full">{highCount} HIGH</span>
+            )}
+            {medCount > 0 && (
+              <span className="text-[11px] font-bold bg-yellow-500/20 text-yellow-300 border border-yellow-500/30 px-2 py-0.5 rounded-full">{medCount} MED</span>
+            )}
+            {lowCount > 0 && (
+              <span className="text-[11px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30 px-2 py-0.5 rounded-full">{lowCount} LOW</span>
+            )}
+            {isClean && (
+              <span className="text-[11px] font-bold bg-green-500/20 text-green-300 border border-green-500/30 px-2 py-0.5 rounded-full">CLEAN</span>
+            )}
           </div>
         </div>
-        <div className="flex items-center gap-1.5 flex-shrink-0 flex-wrap justify-end">
-          {highCount > 0 && (
-            <span className="text-[11px] font-bold bg-red-500/20 text-red-300 border border-red-500/30 px-2 py-0.5 rounded-full">{highCount} HIGH</span>
-          )}
-          {medCount > 0 && (
-            <span className="text-[11px] font-bold bg-yellow-500/20 text-yellow-300 border border-yellow-500/30 px-2 py-0.5 rounded-full">{medCount} MED</span>
-          )}
-          {lowCount > 0 && (
-            <span className="text-[11px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30 px-2 py-0.5 rounded-full">{lowCount} LOW</span>
-          )}
-          {isClean && (
-            <span className="text-[11px] font-bold bg-green-500/20 text-green-300 border border-green-500/30 px-2 py-0.5 rounded-full">CLEAN</span>
-          )}
-        </div>
+        {/* Category tags */}
+        {categories.length > 0 && (
+          <div className="flex flex-wrap gap-1.5 ml-9">
+            {categories.map(cat => (
+              <span key={cat} className={`text-[10px] font-medium px-2 py-0.5 rounded-full border ${CATEGORY_COLORS[cat] || CATEGORY_COLORS['Access Pattern']}`}>{cat}</span>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Issues — always visible */}
       {entity.issues.length > 0 && (
-        <div className="px-5 pb-4 space-y-2">
+        <div className="px-5 pb-4 space-y-2.5">
           {entity.issues.map((issue, i) => {
             const Icon = SEVERITY_ICON[issue.severity] || AlertTriangle;
             return (
               <div key={i} className={`border rounded-lg px-4 py-3 ${SEVERITY_STYLES[issue.severity]}`}>
                 <div className="flex items-start gap-2.5">
                   <Icon className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2 text-sm">
+                  <div className="min-w-0 space-y-1.5">
+                    <div className="flex items-center gap-2 flex-wrap text-sm">
                       <span className="font-bold text-xs uppercase">{issue.severity}</span>
+                      {issue.category && (
+                        <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded border ${CATEGORY_COLORS[issue.category] || CATEGORY_COLORS['Access Pattern']}`}>{issue.category}</span>
+                      )}
                       <span>{issue.message}</span>
                     </div>
                     {issue.description && (
-                      <p className="mt-1.5 text-xs text-gray-400 leading-relaxed">{issue.description}</p>
+                      <p className="text-xs text-gray-400 leading-relaxed">{issue.description}</p>
+                    )}
+                    {issue.abuse && (
+                      <div className="text-xs">
+                        <span className="font-semibold text-red-400">Abuse vector: </span>
+                        <span className="text-gray-400">{issue.abuse}</span>
+                      </div>
+                    )}
+                    {issue.fix && (
+                      <div className="text-xs">
+                        <span className="font-semibold text-green-400">Recommended fix: </span>
+                        <span className="text-gray-400">{issue.fix}</span>
+                      </div>
                     )}
                   </div>
                 </div>
@@ -246,9 +283,11 @@ ${issuesSummary}`,
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const highTotal = result?.entities?.reduce((acc, e) => acc + e.issues.filter(i => i.severity === 'HIGH').length, 0) ?? 0;
-  const medTotal = result?.entities?.reduce((acc, e) => acc + e.issues.filter(i => i.severity === 'MEDIUM').length, 0) ?? 0;
-  const cleanCount = result?.entities?.filter(e => e.issues.length === 0).length ?? 0;
+  const totals = result?.totals || {};
+  const highTotal = totals.high ?? result?.entities?.reduce((acc, e) => acc + e.issues.filter(i => i.severity === 'HIGH').length, 0) ?? 0;
+  const medTotal = totals.med ?? result?.entities?.reduce((acc, e) => acc + e.issues.filter(i => i.severity === 'MEDIUM').length, 0) ?? 0;
+  const lowTotal = totals.low ?? result?.entities?.reduce((acc, e) => acc + e.issues.filter(i => i.severity === 'LOW').length, 0) ?? 0;
+  const cleanCount = totals.clean ?? result?.entities?.filter(e => e.issues.length === 0).length ?? 0;
 
   return (
     <div className="min-h-screen bg-[#0a0e17]">
@@ -321,16 +360,45 @@ ${issuesSummary}`,
         {/* Results */}
         {result && (
           <div>
-            {/* Summary */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+            {/* Overall Posture Banner */}
+            {result.overallPosture && (
+              <div className={`rounded-xl border px-5 py-4 mb-6 ${
+                highTotal > 0 ? 'bg-red-500/10 border-red-500/30' :
+                medTotal > 0 ? 'bg-yellow-500/10 border-yellow-500/30' :
+                'bg-green-500/10 border-green-500/30'
+              }`}>
+                <div className="flex items-center gap-3">
+                  {highTotal > 0
+                    ? <ShieldAlert className="w-6 h-6 text-red-400 flex-shrink-0" />
+                    : medTotal > 0
+                      ? <Shield className="w-6 h-6 text-yellow-400 flex-shrink-0" />
+                      : <ShieldCheck className="w-6 h-6 text-green-400 flex-shrink-0" />
+                  }
+                  <div>
+                    <p className={`font-bold text-sm ${
+                      highTotal > 0 ? 'text-red-300' : medTotal > 0 ? 'text-yellow-300' : 'text-green-300'
+                    }`}>
+                      Production Readiness: {result.overallPosture}
+                    </p>
+                    <p className="text-xs text-gray-400 mt-0.5">
+                      {result.entities.length} entities scanned — {highTotal} critical, {medTotal} warnings, {lowTotal} info, {cleanCount} clean
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Summary Cards */}
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6">
               {[
-                { label: 'Entities Scanned', value: result.entities.length, color: 'text-white' },
-                { label: 'HIGH Issues', value: highTotal, color: highTotal > 0 ? 'text-red-400' : 'text-gray-400' },
-                { label: 'MEDIUM Issues', value: medTotal, color: medTotal > 0 ? 'text-yellow-400' : 'text-gray-400' },
+                { label: 'Entities', value: result.entities.length, color: 'text-white' },
+                { label: 'Critical', value: highTotal, color: highTotal > 0 ? 'text-red-400' : 'text-gray-400' },
+                { label: 'Warnings', value: medTotal, color: medTotal > 0 ? 'text-yellow-400' : 'text-gray-400' },
+                { label: 'Info', value: lowTotal, color: lowTotal > 0 ? 'text-blue-400' : 'text-gray-400' },
                 { label: 'Clean', value: cleanCount, color: cleanCount > 0 ? 'text-green-400' : 'text-gray-400' },
               ].map(s => (
                 <div key={s.label} className="bg-[#161b22] border border-gray-800 rounded-xl p-4 text-center">
-                  <div className={`text-3xl font-bold mb-1 ${s.color}`}>{s.value}</div>
+                  <div className={`text-2xl font-bold mb-1 ${s.color}`}>{s.value}</div>
                   <div className="text-xs text-gray-500">{s.label}</div>
                 </div>
               ))}
