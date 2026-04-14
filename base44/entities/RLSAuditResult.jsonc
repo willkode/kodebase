@@ -1,0 +1,84 @@
+{
+  "name": "RLSAuditResult",
+  "type": "object",
+  "properties": {
+    "app_id": {
+      "type": "string",
+      "description": "The Base44 app ID that was scanned"
+    },
+    "app_label": {
+      "type": "string",
+      "description": "User-friendly label for the app (optional)"
+    },
+    "overall_posture": {
+      "type": "string",
+      "description": "Overall security posture summary"
+    },
+    "total_entities": {
+      "type": "number",
+      "default": 0
+    },
+    "total_high": {
+      "type": "number",
+      "default": 0
+    },
+    "total_med": {
+      "type": "number",
+      "default": 0
+    },
+    "total_low": {
+      "type": "number",
+      "default": 0
+    },
+    "total_clean": {
+      "type": "number",
+      "default": 0
+    },
+    "scan_data": {
+      "type": "string",
+      "description": "JSON stringified full audit result for later review"
+    },
+    "repo_url": {
+      "type": "string",
+      "description": "GitHub repo URL if provided"
+    }
+  },
+  "required": [
+    "app_id"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

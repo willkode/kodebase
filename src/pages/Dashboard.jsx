@@ -11,6 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { motion } from "framer-motion";
+import SavedAudits from "@/components/dashboard/SavedAudits";
 
 export default function Dashboard() {
   const { data: user, isLoading: userLoading } = useQuery({
@@ -353,6 +354,24 @@ export default function Dashboard() {
 
           </motion.div>
         </div>
+
+        {/* Saved RLS Audits */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5 }}
+          className="mt-8"
+        >
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg font-semibold text-white">RLS Security Audits</h2>
+            <Link to="/rls-auditor">
+              <Button variant="ghost" size="sm" className="text-gray-400 hover:text-white">
+                Run Audit <ChevronRight className="w-4 h-4 ml-1" />
+              </Button>
+            </Link>
+          </div>
+          <SavedAudits />
+        </motion.div>
       </div>
     </div>
   );

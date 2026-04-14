@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
-import { useQuery } from '@tanstack/react-query';
-import { Shield, ShieldAlert, ShieldCheck, ChevronDown, ChevronRight, AlertTriangle, CheckCircle2, Loader2, LogIn, Sparkles, Copy, Check, Github, CreditCard } from 'lucide-react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { Shield, ShieldAlert, ShieldCheck, ChevronDown, ChevronRight, AlertTriangle, CheckCircle2, Loader2, LogIn, Sparkles, Copy, Check, Github, CreditCard, Save } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
 import { redirectToStripeCheckout } from '@/components/services/useStripeCheckout';
@@ -170,6 +170,7 @@ export default function RLSAuditor() {
   const [result, setResult] = useState(null);
   const [apiKey, setApiKey] = useState('');
   const [appId, setAppId] = useState('');
+  const [appLabel, setAppLabel] = useState('');
   const [generatingPrompts, setGeneratingPrompts] = useState(false);
   const [fixPrompts, setFixPrompts] = useState('');
   const [copied, setCopied] = useState(false);
@@ -181,16 +182,45 @@ export default function RLSAuditor() {
   const [bypassCode, setBypassCode] = useState('');
   const [bypassLoading, setBypassLoading] = useState(false);
   const [bypassError, setBypassError] = useState('');
+  const [savedAuditId, setSavedAuditId] = useState(null);
 
   // Check if user already paid via URL param (returned from Stripe success page)
   const urlParams = new URLSearchParams(window.location.search);
   const [hasPaid, setHasPaid] = useState(urlParams.get('rls_paid') === 'true');
+
+  const queryClient = useQueryClient();
 
   const { data: user, isLoading: isLoadingUser } = useQuery({
     queryKey: ['currentUser'],
     queryFn: () => base44.auth.me(),
     retry: false,
   });
+
+  // Load a saved audit or pre-fill for rescan from URL params
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const loadId = params.get('load');
+    const rescanId = params.get('rescan');
+    const targetId = loadId || rescanId;
+    if (!targetId) return;
+
+    (async () => {
+      try {
+        const audit = await base44.entities.RLSAuditResult.get(targetId);
+        if (!audit) return;
+        setAppId(audit.app_id || '');
+        setAppLabel(audit.app_label || '');
+        setRepoUrl(audit.repo_url || '');
+        if (loadId && audit.scan_data) {
+          try {
+            const parsed = JSON.parse(audit.scan_data);
+            setResult(parsed);
+            setSavedAuditId(audit.id);
+          } catch {}
+        }
+      } catch {}
+    })();
+  }, []);
 
   if (isLoadingUser) {
     return (
@@ -268,6 +298,31 @@ export default function RLSAuditor() {
         setError(auditRes.data.error);
       } else {
         setResult(auditRes.data);
+        // Save audit result to entity
+        try {
+          const totals = auditRes.data.totals || {};
+          const saveData = {
+            app_id: appId.trim(),
+            app_label: appLabel.trim() || appId.trim(),
+            overall_posture: auditRes.data.overallPosture || '',
+            total_entities: totals.total || auditRes.data.entities?.length || 0,
+            total_high: totals.high || 0,
+            total_med: totals.med || 0,
+            total_low: totals.low || 0,
+            total_clean: totals.clean || 0,
+            scan_data: JSON.stringify(auditRes.data),
+            repo_url: repoUrl.trim() || '',
+          };
+          if (savedAuditId) {
+            await base44.entities.RLSAuditResult.update(savedAuditId, saveData);
+          } else {
+            const created = await base44.entities.RLSAuditResult.create(saveData);
+            setSavedAuditId(created.id);
+          }
+          queryClient.invalidateQueries({ queryKey: ['savedAudits'] });
+        } catch (saveErr) {
+          console.log('Failed to save audit result:', saveErr.message);
+        }
       }
     } catch (err) {
       const msg = err?.response?.data?.error || err?.response?.data?.detail || err?.message || 'Audit failed. Please check your API key and try again.';
@@ -420,6 +475,16 @@ ${issuesSummary}${repoContext}`,
 
           <div className="space-y-3 mb-4">
             <div>
+              <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">App Label <span className="text-gray-600 font-normal normal-case">(optional — for your dashboard)</span></label>
+              <input
+                type="text"
+                value={appLabel}
+                onChange={e => setAppLabel(e.target.value)}
+                placeholder="e.g. My SaaS App"
+                className="w-full bg-[#0d1117] border border-gray-700 rounded-lg px-4 py-2.5 text-white placeholder-gray-600 text-sm focus:outline-none focus:border-red-500"
+              />
+            </div>
+            <div>
               <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">App ID</label>
               <input
                 type="text"
@@ -534,6 +599,11 @@ ${issuesSummary}${repoContext}`,
 
             <p className="text-xs text-gray-600 mb-4">
               Scanned at {new Date(result.scannedAt).toLocaleString()}
+              {savedAuditId && (
+                <span className="ml-2 text-green-500">
+                  <Save className="w-3 h-3 inline mr-0.5" />Saved to dashboard
+                </span>
+              )}
               {repoFiles && (
                 <span className="ml-2 text-green-500">
                   • GitHub repo loaded: {repoFiles.fileCount} files from {repoFiles.owner}/{repoFiles.repo}
