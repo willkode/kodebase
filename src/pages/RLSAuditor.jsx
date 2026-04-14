@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
-import { Shield, ShieldAlert, ShieldCheck, ChevronDown, ChevronRight, AlertTriangle, CheckCircle2, Loader2, LogIn, Sparkles, Copy, Check } from 'lucide-react';
+import { Shield, ShieldAlert, ShieldCheck, ChevronDown, ChevronRight, AlertTriangle, CheckCircle2, Loader2, LogIn, Sparkles, Copy, Check, Github } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
 
@@ -172,6 +172,10 @@ export default function RLSAuditor() {
   const [generatingPrompts, setGeneratingPrompts] = useState(false);
   const [fixPrompts, setFixPrompts] = useState('');
   const [copied, setCopied] = useState(false);
+  const [repoUrl, setRepoUrl] = useState('');
+  const [repoFiles, setRepoFiles] = useState(null);
+  const [fetchingRepo, setFetchingRepo] = useState(false);
+  const [repoError, setRepoError] = useState('');
 
   const { data: user, isLoading: isLoadingUser } = useQuery({
     queryKey: ['currentUser'],
@@ -211,22 +215,50 @@ export default function RLSAuditor() {
     );
   }
 
+  const fetchRepoFiles = async () => {
+    if (!repoUrl.trim()) return null;
+    setFetchingRepo(true);
+    setRepoError('');
+    try {
+      const res = await base44.functions.invoke('fetchGithubRepo', { repoUrl: repoUrl.trim() });
+      if (res.data?.error) {
+        setRepoError(res.data.error);
+        return null;
+      }
+      setRepoFiles(res.data);
+      return res.data;
+    } catch (err) {
+      const msg = err?.response?.data?.error || err?.message || 'Could not fetch repo.';
+      setRepoError(msg);
+      return null;
+    } finally {
+      setFetchingRepo(false);
+    }
+  };
+
   const handleAudit = async () => {
     setError('');
     setResult(null);
     setFixPrompts('');
     setCopied(false);
+    setRepoFiles(null);
+    setRepoError('');
     if (!apiKey.trim() || !appId.trim()) {
       setError('Please enter both an API Key and an App ID.');
       return;
     }
     setLoading(true);
     try {
-      const res = await base44.functions.invoke('auditApp', { apiKey: apiKey.trim(), appId: appId.trim() });
-      if (res.data?.error) {
-        setError(res.data.error);
+      // Fetch repo files in parallel with the audit if a repo URL is provided
+      const repoPromise = repoUrl.trim() ? fetchRepoFiles() : Promise.resolve(null);
+      const auditPromise = base44.functions.invoke('auditApp', { apiKey: apiKey.trim(), appId: appId.trim() });
+
+      const [fetchedRepo, auditRes] = await Promise.all([repoPromise, auditPromise]);
+
+      if (auditRes.data?.error) {
+        setError(auditRes.data.error);
       } else {
-        setResult(res.data);
+        setResult(auditRes.data);
       }
     } catch (err) {
       const msg = err?.response?.data?.error || err?.response?.data?.detail || err?.message || 'Audit failed. Please check your API key and try again.';
@@ -242,31 +274,57 @@ export default function RLSAuditor() {
     setCopied(false);
     const entitiesWithIssues = result.entities.filter(e => e.issues.length > 0);
     const issuesSummary = entitiesWithIssues.map(e => {
-      return `Entity: "${e.entity_name}"\nCurrent RLS: ${JSON.stringify(e.rls, null, 2)}\nIssues:\n${e.issues.map(i => `- [${i.severity}] ${i.message}`).join('\n')}`;
+      return `Entity: "${e.entity_name}"\nCurrent RLS: ${JSON.stringify(e.rls, null, 2)}\nIssues:\n${e.issues.map(i => `- [${i.severity}][${i.category || ''}] ${i.message}${i.abuse ? ` | Abuse: ${i.abuse}` : ''}`).join('\n')}`;
     }).join('\n\n---\n\n');
+
+    // Build repo code context if available
+    let repoContext = '';
+    if (repoFiles?.files?.length > 0) {
+      // Include entity files, pages that reference flagged entities, and functions
+      const flaggedNames = entitiesWithIssues.map(e => e.entity_name.toLowerCase());
+      const relevantFiles = repoFiles.files.filter(f => {
+        const pathLower = f.path.toLowerCase();
+        if (pathLower.includes('entities/')) return true;
+        if (pathLower.includes('functions/')) return true;
+        // Include pages/components that reference flagged entities
+        if (flaggedNames.some(name => f.content?.toLowerCase().includes(name))) return true;
+        if (pathLower.includes('layout')) return true;
+        if (pathLower.includes('app.')) return true;
+        return false;
+      });
+
+      // Limit to ~60 files to stay within prompt limits
+      const selectedFiles = relevantFiles.slice(0, 60);
+      if (selectedFiles.length > 0) {
+        repoContext = `\n\n═══ CODEBASE CONTEXT (${selectedFiles.length} files from ${repoFiles.owner}/${repoFiles.repo}) ═══\n\n` +
+          selectedFiles.map(f => `── ${f.path} ──\n${f.content?.slice(0, 3000) || '(empty)'}`).join('\n\n');
+      }
+    }
 
     try {
       const response = await base44.integrations.Core.InvokeLLM({
-        prompt: `You are a Base44 RLS (Row Level Security) expert. Below are entity schemas with security issues found during an audit.
+        prompt: `You are a Base44 RLS (Row Level Security) expert and full-stack security auditor. Below are entity schemas with security issues found during an audit.${repoFiles ? ' You also have access to the full codebase — use it to understand how entities are used, what data flows exist, and provide more precise, context-aware fixes.' : ''}
 
 For each entity with issues, generate a specific, copy-paste ready Base44 RLS JSON fix. Each fix should:
 1. Be a complete, valid JSON "rls" object for that entity
 2. Include proper role checks (admin for write ops) and ownership checks (created_by for user data)
 3. Include a brief explanation of what the fix does and why
+${repoFiles ? '4. Reference specific code patterns you found in the codebase that informed your recommendation\n5. Flag any frontend code that directly accesses entities without proper auth checks' : ''}
 
 Format your response as a series of fixes, one per entity. Use this format for each:
 
 ## Entity: [name]
 **Problem:** [brief summary]
-**Fix:** Paste this RLS configuration into the entity JSON schema:
+${repoFiles ? '**Code Context:** [relevant code patterns found in the repo]\n' : ''}**Fix:** Paste this RLS configuration into the entity JSON schema:
 \`\`\`json
 { "rls": { ... } }
 \`\`\`
 **Explanation:** [why this fix works]
+${repoFiles ? '**Additional Code Changes:** [any frontend/backend code that should also be updated]\n' : ''}
 
 Here are the entities with issues:
 
-${issuesSummary}`,
+${issuesSummary}${repoContext}`,
         model: 'gpt_5_4',
       });
       setFixPrompts(response);
@@ -335,6 +393,23 @@ ${issuesSummary}`,
                 className="w-full bg-[#0d1117] border border-gray-700 rounded-lg px-4 py-2.5 text-white placeholder-gray-600 text-sm focus:outline-none focus:border-red-500"
               />
             </div>
+            <div>
+              <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
+                <span className="flex items-center gap-1.5">
+                  <Github className="w-3.5 h-3.5" />
+                  GitHub Repo URL
+                  <span className="text-gray-600 font-normal normal-case">(optional — public repos only)</span>
+                </span>
+              </label>
+              <input
+                type="text"
+                value={repoUrl}
+                onChange={e => setRepoUrl(e.target.value)}
+                placeholder="https://github.com/owner/repo"
+                className="w-full bg-[#0d1117] border border-gray-700 rounded-lg px-4 py-2.5 text-white placeholder-gray-600 text-sm focus:outline-none focus:border-red-500"
+              />
+              <p className="text-[11px] text-gray-600 mt-1">If provided, the AI will scan your codebase for deeper security context when auditing and generating fixes.</p>
+            </div>
           </div>
 
           {error && (
@@ -344,13 +419,20 @@ ${issuesSummary}`,
             </div>
           )}
 
+          {repoError && (
+            <div className="flex items-start gap-2 bg-yellow-500/10 border border-yellow-500/30 rounded-lg px-4 py-3 mb-4 text-sm text-yellow-300">
+              <AlertTriangle className="w-4 h-4 flex-shrink-0 mt-0.5" />
+              GitHub: {repoError}
+            </div>
+          )}
+
           <Button
             onClick={handleAudit}
             disabled={loading}
             className="w-full bg-red-600 hover:bg-red-700 text-white py-3 text-base font-bold rounded-lg shadow-lg shadow-red-500/20 disabled:opacity-50"
           >
             {loading ? (
-              <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Scanning Entities...</>
+              <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> {fetchingRepo ? 'Fetching Repo & Scanning...' : 'Scanning Entities...'}</>
             ) : (
               <><ShieldAlert className="w-4 h-4 mr-2" /> Start Audit</>
             )}
@@ -404,7 +486,14 @@ ${issuesSummary}`,
               ))}
             </div>
 
-            <p className="text-xs text-gray-600 mb-4">Scanned at {new Date(result.scannedAt).toLocaleString()}</p>
+            <p className="text-xs text-gray-600 mb-4">
+              Scanned at {new Date(result.scannedAt).toLocaleString()}
+              {repoFiles && (
+                <span className="ml-2 text-green-500">
+                  • GitHub repo loaded: {repoFiles.fileCount} files from {repoFiles.owner}/{repoFiles.repo}
+                </span>
+              )}
+            </p>
 
             {/* Generate Prompts Button */}
             {(highTotal > 0 || medTotal > 0) && (
@@ -417,7 +506,7 @@ ${issuesSummary}`,
                   {generatingPrompts ? (
                     <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Generating Fix Prompts...</>
                   ) : (
-                    <><Sparkles className="w-4 h-4 mr-2" /> Generate Prompts to Fix RLS Issues</>
+                    <><Sparkles className="w-4 h-4 mr-2" /> Generate Prompts to Fix RLS Issues{repoFiles ? ' (with Code Context)' : ''}</>
                   )}
                 </Button>
 
