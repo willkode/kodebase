@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { FileText, Video, Search, Calendar, Users, ChevronDown, ChevronUp, Megaphone, BarChart3, Zap, MessageSquarePlus, ShieldCheck } from 'lucide-react';
+import { FileText, Video, Search, Calendar, Users, ChevronDown, ChevronUp, Megaphone, BarChart3, Zap, MessageSquarePlus, ShieldCheck, Shield, Sparkles } from 'lucide-react';
 import { Button } from "@/components/ui/button";
+import { useQuery } from "@tanstack/react-query";
+import { base44 } from "@/api/base44Client";
 import { UserManagement } from "@/components/admin/UserManagement";
 import BypassCodeManager from "@/components/admin/BypassCodeManager";
 
@@ -21,10 +23,30 @@ export default function Admin() {
   const [showUserManagement, setShowUserManagement] = useState(true);
   const [showBypassCodes, setShowBypassCodes] = useState(false);
 
+  const { data: allAudits = [] } = useQuery({
+    queryKey: ['admin-all-audits'],
+    queryFn: () => base44.entities.RLSAuditResult.list('-created_date', 500),
+  });
+
+  const totalAudits = allAudits.length;
+  const totalPromptsGenerated = allAudits.filter(a => a.code_review_data && a.code_review_data.length > 2).length;
+
   return (
     <div className="bg-[#0a0e17] min-h-screen py-12">
       <div className="container mx-auto px-6">
-        <h1 className="text-3xl font-bold text-white mb-8">Admin Dashboard</h1>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-8">
+          <h1 className="text-3xl font-bold text-white">Admin Dashboard</h1>
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 bg-red-500/10 border border-red-500/30 rounded-lg px-3 py-1.5">
+              <Shield className="w-4 h-4 text-red-400" />
+              <span className="text-sm text-red-300 font-medium">{totalAudits} Audits</span>
+            </div>
+            <div className="flex items-center gap-2 bg-purple-500/10 border border-purple-500/30 rounded-lg px-3 py-1.5">
+              <Sparkles className="w-4 h-4 text-purple-400" />
+              <span className="text-sm text-purple-300 font-medium">{totalPromptsGenerated} Code Reviews</span>
+            </div>
+          </div>
+        </div>
         
         {/* Quick Links */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
