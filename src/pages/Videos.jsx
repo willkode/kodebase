@@ -26,8 +26,15 @@ export default function Videos() {
   const { data: nextEvent } = useQuery({
     queryKey: ['nextUpcomingEvent'],
     queryFn: async () => {
-      const events = await base44.entities.Event.filter({ status: 'upcoming' }, 'date', 1);
-      return events[0] || null;
+      const events = await base44.entities.Event.filter({ status: 'upcoming' }, 'date');
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const future = events.find(e => {
+        if (!e.date) return false;
+        const eventDate = new Date(e.date + 'T00:00:00');
+        return eventDate >= today;
+      });
+      return future || null;
     },
     staleTime: 5 * 60 * 1000
   });
