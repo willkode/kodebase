@@ -97,6 +97,7 @@ import PromptDetail from '@/pages/PromptDetail';
 import SuperAgent from '@/pages/learn/SuperAgent';
 import RLSAuditor from '@/pages/RLSAuditor';
 import KodeAuditLP from '@/pages/KodeAuditLP';
+import Streams from '@/pages/Streams';
 
 // Manual pages config
 const Pages = {
@@ -290,6 +291,11 @@ const AuthenticatedApp = () => {
         </LayoutWrapper>
       } />
       <Route path="/rls-auditor" element={<Navigate to="/kodeaudit/tool" replace />} />
+      <Route path="/streams" element={
+        <LayoutWrapper currentPageName="Streams">
+          <Streams />
+        </LayoutWrapper>
+      } />
       <Route path="/BlogPostDetail" element={
         <LayoutWrapper currentPageName="BlogPostDetail">
           <BlogPostDetail />

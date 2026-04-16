@@ -1,0 +1,90 @@
+{
+  "name": "Episode",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Episode title"
+    },
+    "episode_number": {
+      "type": "number",
+      "description": "Episode number"
+    },
+    "description": {
+      "type": "string",
+      "description": "Episode description or summary"
+    },
+    "youtube_url": {
+      "type": "string",
+      "description": "YouTube URL for the stream replay"
+    },
+    "cover_image": {
+      "type": "string",
+      "description": "Custom cover image URL (optional \u2014 falls back to YouTube thumbnail)"
+    },
+    "stream_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the stream aired"
+    },
+    "duration": {
+      "type": "string",
+      "description": "Duration (e.g., '1h 24m')"
+    },
+    "guests": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Names of guests featured on the episode"
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Topics covered in the episode"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published"
+      ],
+      "default": "draft"
+    }
+  },
+  "required": [
+    "title",
+    "youtube_url"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.status": "published"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
