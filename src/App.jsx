@@ -98,6 +98,7 @@ import SuperAgent from '@/pages/learn/SuperAgent';
 import RLSAuditor from '@/pages/RLSAuditor';
 import KodeAuditLP from '@/pages/KodeAuditLP';
 import Streams from '@/pages/Streams';
+import Events from '@/pages/Events';
 
 // Manual pages config
 const Pages = {
@@ -294,6 +295,11 @@ const AuthenticatedApp = () => {
       <Route path="/streams" element={
         <LayoutWrapper currentPageName="Streams">
           <Streams />
+        </LayoutWrapper>
+      } />
+      <Route path="/events" element={
+        <LayoutWrapper currentPageName="Events">
+          <Events />
         </LayoutWrapper>
       } />
       <Route path="/BlogPostDetail" element={
