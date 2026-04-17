@@ -69,6 +69,7 @@ export default function HireMePage() {
         headline="Hire Will Kode for"
         highlightedText="Custom Projects"
         subheadline="Need custom help beyond audits and live sessions? Tell me what you're building and I'll quote the work."
+        priceCallout="Custom Quote — Based on scope & timeline"
         buttons={[
           { label: "Request a Quote", onClick: scrollToForm },
           { label: "Tell Me About Your Project", onClick: scrollToForm },
@@ -77,6 +78,26 @@ export default function HireMePage() {
 
       <ServiceIncludes title="What I Help With" items={helpWith} />
 
+      {/* Experience Stats — matches service-page card style */}
+      <section className="py-16">
+        <div className="container mx-auto px-6">
+          <h2 className="text-3xl font-bold text-white text-center mb-10">30 Years of Experience Behind Every Project</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
+            {[
+              { value: "30+", label: "Years Experience" },
+              { value: "130+", label: "Apps Built" },
+              { value: "500+", label: "Clients Served" },
+              { value: "16+", label: "Years Marketing" },
+            ].map((stat, i) => (
+              <div key={i} className="bg-[#161b22] border border-gray-800 rounded-xl p-6 text-center">
+                <div className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-red-400 to-orange-400 bg-clip-text text-transparent mb-2">{stat.value}</div>
+                <div className="text-gray-400 text-sm">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <ServiceBestFit items={[
         "Ongoing project work",
         "Complex builds",
@@ -84,25 +105,6 @@ export default function HireMePage() {
         "Teams needing expert help",
         "Founders who need hands-on guidance",
       ]} />
-
-      {/* Stats */}
-      <section className="py-12 border-y border-gray-800/50">
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 max-w-4xl mx-auto">
-            {[
-              { value: "30+", label: "Years Experience" },
-              { value: "130+", label: "Apps Built" },
-              { value: "500+", label: "Clients Served" },
-              { value: "16+", label: "Years Marketing" },
-            ].map((stat, i) => (
-              <div key={i} className="text-center">
-                <div className="text-3xl md:text-4xl font-bold text-white mb-2">{stat.value}</div>
-                <div className="text-gray-400 text-sm">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <ServiceProcess steps={[
         { title: "Submit your project details", desc: "Fill out the intake form with everything you need." },
@@ -117,7 +119,7 @@ export default function HireMePage() {
         serviceType="Hire Me"
         fields={formFields}
         thankYouPath="/services/thank-you/inquiry"
-        accentClass="bg-blue-600 hover:bg-blue-700"
+        accentClass="bg-red-600 hover:bg-red-500"
       />
 
       <ServiceFAQ items={[
