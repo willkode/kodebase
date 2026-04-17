@@ -18,7 +18,7 @@ Deno.serve(async (req) => {
         }
 
         // Allow sending to admin, user's own email, or verified domains
-        const allowedEmails = ['will@kodeagency.us'];
+        const allowedEmails = ['will@kodeagency.us', 'iamwillkode@gmail.com'];
         const allowedDomains = ['kodebase.us', 'kodeagency.us'];
         const recipientDomain = to.split('@')[1];
         
@@ -31,6 +31,11 @@ Deno.serve(async (req) => {
             to: to,
             subject: String(subject).slice(0, 200),
         };
+
+        // Mirror all admin notifications to personal inbox
+        if (to === 'will@kodeagency.us') {
+            emailPayload.bcc = 'iamwillkode@gmail.com';
+        }
         
         if (html) {
             emailPayload.html = html;
