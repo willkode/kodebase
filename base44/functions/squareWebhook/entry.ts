@@ -1,0 +1,141 @@
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+
+// Verify Square webhook signature (HMAC-SHA256 over notificationUrl + rawBody, base64).
+async function verifySignature(signatureKey, notificationUrl, rawBody, signatureHeader) {
+    if (!signatureHeader) return false;
+    const enc = new TextEncoder();
+    const key = await crypto.subtle.importKey(
+        'raw',
+        enc.encode(signatureKey),
+        { name: 'HMAC', hash: 'SHA-256' },
+        false,
+        ['sign'],
+    );
+    const data = enc.encode(notificationUrl + rawBody);
+    const sigBuf = await crypto.subtle.sign('HMAC', key, data);
+    const bytes = new Uint8Array(sigBuf);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    const expected = btoa(bin);
+    return expected === signatureHeader;
+}
+
+Deno.serve(async (req) => {
+    const base44 = createClientFromRequest(req);
+
+    const signatureKey = Deno.env.get("SQUARE_WEBHOOK_SIGNATURE_KEY");
+    const accessToken = Deno.env.get("SQUARE_ACCESS_TOKEN");
+    const environment = (Deno.env.get("SQUARE_ENVIRONMENT") || 'sandbox').toLowerCase();
+
+    if (!signatureKey) {
+        console.error("Missing SQUARE_WEBHOOK_SIGNATURE_KEY");
+        return Response.json({ error: "Webhook not configured" }, { status: 500 });
+    }
+
+    const rawBody = await req.text();
+    const signature = req.headers.get('x-square-hmacsha256-signature');
+
+    // Square signs using the full notification URL used when registering the webhook.
+    const notificationUrl = req.url;
+
+    const valid = await verifySignature(signatureKey, notificationUrl, rawBody, signature);
+    if (!valid) {
+        console.error('Square signature verification failed');
+        return Response.json({ error: 'Invalid signature' }, { status: 400 });
+    }
+
+    let event;
+    try {
+        event = JSON.parse(rawBody);
+    } catch (_e) {
+        return Response.json({ error: 'Invalid JSON' }, { status: 400 });
+    }
+
+    console.log(`Square event received: ${event.type} (${event.event_id})`);
+
+    try {
+        if (event.type === 'payment.updated' || event.type === 'payment.created') {
+            const payment = event?.data?.object?.payment;
+            if (!payment) {
+                return Response.json({ received: true });
+            }
+
+            const status = payment.status; // APPROVED | COMPLETED | CANCELED | FAILED
+            const orderId = payment.order_id;
+
+            if (!orderId) {
+                console.warn('Square payment had no order_id; skipping.');
+                return Response.json({ received: true });
+            }
+
+            // Find matching ServiceOrder by square_order_id
+            let orders = await base44.asServiceRole.entities.ServiceOrder.filter({
+                square_order_id: orderId,
+            });
+
+            // Fallback: look up order -> payment_link if we only stored the payment_link_id
+            if (orders.length === 0) {
+                try {
+                    const apiBase = environment === 'production'
+                        ? 'https://connect.squareup.com'
+                        : 'https://connect.squareupsandbox.com';
+                    const orderRes = await fetch(`${apiBase}/v2/orders/${orderId}`, {
+                        headers: {
+                            'Authorization': `Bearer ${accessToken}`,
+                            'Square-Version': '2024-09-19',
+                        },
+                    });
+                    const orderJson = await orderRes.json();
+                    const linkId = orderJson?.order?.metadata?.payment_link_id;
+                    if (linkId) {
+                        orders = await base44.asServiceRole.entities.ServiceOrder.filter({
+                            square_payment_link_id: linkId,
+                        });
+                    }
+                } catch (lookupErr) {
+                    console.warn('Square order lookup failed:', lookupErr.message);
+                }
+            }
+
+            if (orders.length === 0) {
+                console.warn(`No ServiceOrder found for square order_id ${orderId}`);
+                return Response.json({ received: true });
+            }
+
+            const order = orders[0];
+            const updateData = {};
+
+            if (status === 'COMPLETED' || status === 'APPROVED') {
+                updateData.payment_status = 'paid';
+                if (!order.square_order_id) updateData.square_order_id = orderId;
+            } else if (status === 'CANCELED' || status === 'FAILED') {
+                updateData.payment_status = 'failed';
+            }
+
+            if (Object.keys(updateData).length > 0) {
+                await base44.asServiceRole.entities.ServiceOrder.update(order.id, updateData);
+                console.log(`Updated ServiceOrder ${order.id} -> ${updateData.payment_status}`);
+
+                // Send confirmation email on success
+                if (updateData.payment_status === 'paid' && order.email) {
+                    try {
+                        await base44.asServiceRole.integrations.Core.SendEmail({
+                            to: order.email,
+                            subject: `Payment Confirmed — ${order.package_name || order.service_type}`,
+                            body: `Hi ${order.full_name || 'there'},\n\nThank you for your purchase of ${order.package_name || order.service_type}! Your payment has been confirmed.\n\nWe'll be in touch shortly with next steps.\n\nBest,\nKodeBase Team`,
+                        });
+                    } catch (emailErr) {
+                        console.error('Failed to send confirmation email:', emailErr.message);
+                    }
+                }
+            }
+        } else {
+            console.log(`Unhandled Square event type: ${event.type}`);
+        }
+    } catch (err) {
+        console.error(`Error processing Square ${event.type}:`, err.message);
+        return Response.json({ received: true, error: err.message }, { status: 200 });
+    }
+
+    return Response.json({ received: true });
+});

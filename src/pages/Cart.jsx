@@ -144,7 +144,7 @@ export default function Cart() {
         throw new Error('Invalid price');
       }
 
-      const { redirectToStripeCheckout } = await import('@/components/services/useStripeCheckout');
+      const { redirectToCheckout } = await import('@/components/services/usePaymentCheckout');
 
       // Only create CRM records if user is an admin
       if (user?.role === 'admin') {
@@ -182,7 +182,7 @@ export default function Cart() {
       localStorage.setItem('checkoutIntakeData', JSON.stringify(intakeData));
       localStorage.setItem('checkoutItem', JSON.stringify(item));
 
-      await redirectToStripeCheckout({
+      await redirectToCheckout({
         service_name: item.service_name || item.serviceType,
         amount_cents: item.amount_cents || 0,
         customer_email: intakeData.email || user?.email || '',
@@ -452,7 +452,7 @@ export default function Cart() {
               </div>
 
               <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4 mb-6">
-                <p className="text-blue-300 text-sm">You'll be redirected to Stripe to complete your payment securely.</p>
+                <p className="text-blue-300 text-sm">You'll be redirected to our secure payment page to complete your payment.</p>
               </div>
 
               {user?.role === 'admin' && (
