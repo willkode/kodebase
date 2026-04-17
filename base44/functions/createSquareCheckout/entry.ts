@@ -65,8 +65,10 @@ Deno.serve(async (req) => {
         const data = await res.json();
 
         if (!res.ok) {
-            console.error('Square API error:', JSON.stringify(data));
-            return Response.json({ error: 'Payment service error. Please try again.' }, { status: 502 });
+            console.error('Square API error status:', res.status, 'body:', JSON.stringify(data));
+            const firstErr = data?.errors?.[0];
+            const userMessage = firstErr?.detail || 'Payment service error. Please try again.';
+            return Response.json({ error: userMessage }, { status: 502 });
         }
 
         const paymentLink = data.payment_link;
