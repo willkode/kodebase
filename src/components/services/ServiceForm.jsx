@@ -61,13 +61,18 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
     setSubmitting(true);
 
     try {
-      const bodyLines = fields.map(f => `${f.label || f.name}: ${formData[f.name] || "—"}`).join("\n");
+      // Resolve auto-filled values (name/email fall back to logged-in user)
+      const resolvedFullName = formData.full_name || formData.name || user?.full_name || '';
+      const resolvedEmail = formData.email || user?.email || '';
+      const resolvedFormData = { ...formData, full_name: resolvedFullName, email: resolvedEmail };
+
+      const bodyLines = fields.map(f => `${f.label || f.name}: ${resolvedFormData[f.name] || "—"}`).join("\n");
 
       // CRM auto-intake — run first and await so it's reliably saved
       try {
         await base44.functions.invoke('crmIntake', {
-          full_name: formData.full_name || formData.name || '',
-          email: formData.email || '',
+          full_name: resolvedFullName,
+          email: resolvedEmail,
           phone: formData.phone || '',
           company_name: formData.company_name || '',
           service_type: serviceType,
@@ -77,7 +82,7 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
                  : formData.urgency === 'this-week' || formData.timeline === '1-2-weeks' ? 'medium'
                  : 'low',
           notes: formData.problem_summary || formData.issue_summary || formData.project_description || formData.biggest_security_concern || formData.notes || '',
-          form_data: formData,
+          form_data: resolvedFormData,
         });
       } catch (crmErr) {
         console.warn('CRM intake failed (non-blocking):', crmErr);
@@ -87,7 +92,7 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
       try {
         await sendResendEmail({
           to: "will@kodeagency.us",
-          subject: `[${serviceType}] New Request — ${formData.full_name || formData.name || "Unknown"}`,
+          subject: `[${serviceType}] New Request — ${resolvedFullName || "Unknown"}`,
           body: `Service: ${serviceType}\n\n${bodyLines}`
         });
       } catch (emailErr) {
