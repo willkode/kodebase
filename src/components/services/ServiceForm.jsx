@@ -63,31 +63,42 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
     try {
       const bodyLines = fields.map(f => `${f.label || f.name}: ${formData[f.name] || "—"}`).join("\n");
 
-      await sendResendEmail({
-        to: "will@kodeagency.us",
-        subject: `[${serviceType}] New Request — ${formData.full_name || formData.name || "Unknown"}`,
-        body: `Service: ${serviceType}\n\n${bodyLines}`
-      });
+      // CRM auto-intake — run first and await so it's reliably saved
+      try {
+        await base44.functions.invoke('crmIntake', {
+          full_name: formData.full_name || formData.name || '',
+          email: formData.email || '',
+          phone: formData.phone || '',
+          company_name: formData.company_name || '',
+          service_type: serviceType,
+          source_page: serviceType,
+          lead_type: 'inquiry',
+          urgency: formData.urgency === 'asap' || formData.timeline === 'asap' ? 'high'
+                 : formData.urgency === 'this-week' || formData.timeline === '1-2-weeks' ? 'medium'
+                 : 'low',
+          notes: formData.problem_summary || formData.issue_summary || formData.project_description || formData.biggest_security_concern || formData.notes || '',
+          form_data: formData,
+        });
+      } catch (crmErr) {
+        console.warn('CRM intake failed (non-blocking):', crmErr);
+      }
+
+      // Email notification — wrapped so a failure doesn't block checkout / thank-you
+      try {
+        await sendResendEmail({
+          to: "will@kodeagency.us",
+          subject: `[${serviceType}] New Request — ${formData.full_name || formData.name || "Unknown"}`,
+          body: `Service: ${serviceType}\n\n${bodyLines}`
+        });
+      } catch (emailErr) {
+        console.warn('Email notification failed (non-blocking):', emailErr);
+      }
 
       trackEvent('generate_lead', {
         event_category: 'service_form',
         service_type: serviceType,
         form_name: title,
       });
-
-      // CRM auto-intake (fire and forget)
-      base44.functions.invoke('crmIntake', {
-        full_name: formData.full_name || formData.name || '',
-        email: formData.email || '',
-        phone: formData.phone || '',
-        company_name: formData.company_name || '',
-        service_type: serviceType,
-        source_page: serviceType,
-        lead_type: 'inquiry',
-        urgency: formData.urgency === 'asap' ? 'high' : formData.urgency === 'this-week' ? 'medium' : 'low',
-        notes: formData.problem_summary || formData.issue_summary || formData.project_description || formData.biggest_security_concern || '',
-        form_data: formData,
-      }).catch(e => console.warn('CRM intake failed (non-blocking):', e));
 
       // If Stripe payment config is provided, add to cart
       if (stripeConfig) {
