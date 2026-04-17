@@ -23,11 +23,11 @@ const helpWith = [
 ];
 
 const formFields = [
-  { name: "full_name", placeholder: "Full Name", required: true },
-  { name: "email", type: "email", placeholder: "Email Address", required: true },
-  { name: "company_name", placeholder: "Company Name" },
-  { name: "project_name", placeholder: "Project Name", required: true },
-  { name: "project_type", type: "select", placeholder: "Project Type", options: [
+  { name: "full_name", label: "Full Name", placeholder: "Your full name", required: true },
+  { name: "email", label: "Email Address", type: "email", placeholder: "you@example.com", required: true },
+  { name: "company_name", label: "Company Name", placeholder: "Company (optional)" },
+  { name: "project_name", label: "Project Name", placeholder: "What's the project called?", required: true },
+  { name: "project_type", label: "Project Type", type: "select", placeholder: "Select project type", options: [
     { value: "new-build", label: "New Build" },
     { value: "feature-add", label: "Feature Addition" },
     { value: "bug-fix", label: "Bug Fix / Rescue" },
@@ -35,27 +35,27 @@ const formFields = [
     { value: "security", label: "Security Hardening" },
     { value: "other", label: "Other" },
   ]},
-  { name: "budget_range", type: "select", placeholder: "Budget Range", options: [
+  { name: "needs_strategy_or_build", label: "Strategy, Build, or Both?", type: "select", placeholder: "Select one", options: [
+    { value: "strategy", label: "Strategy only" },
+    { value: "build", label: "Build only" },
+    { value: "both", label: "Both" },
+  ]},
+  { name: "budget_range", label: "Budget Range", type: "select", placeholder: "Select budget", options: [
     { value: "under-1k", label: "Under $1,000" },
     { value: "1k-5k", label: "$1,000 – $5,000" },
     { value: "5k-10k", label: "$5,000 – $10,000" },
     { value: "10k-plus", label: "$10,000+" },
     { value: "not-sure", label: "Not sure yet" },
   ]},
-  { name: "timeline", type: "select", placeholder: "Timeline", options: [
+  { name: "timeline", label: "Timeline", type: "select", placeholder: "Select timeline", options: [
     { value: "asap", label: "ASAP" },
     { value: "1-2-weeks", label: "1–2 weeks" },
     { value: "1-month", label: "1 month" },
     { value: "flexible", label: "Flexible" },
   ]},
-  { name: "project_description", type: "textarea", placeholder: "Describe your project — what do you need built?", required: true },
-  { name: "links_or_docs", type: "textarea", placeholder: "Links, docs, mockups, or reference materials" },
-  { name: "needs_strategy_or_build", type: "select", placeholder: "Do you need strategy, build, or both?", options: [
-    { value: "strategy", label: "Strategy only" },
-    { value: "build", label: "Build only" },
-    { value: "both", label: "Both" },
-  ]},
-  { name: "notes", type: "textarea", placeholder: "Anything else?" },
+  { name: "project_description", label: "Project Description", type: "textarea", placeholder: "Describe your project — what do you need built?", required: true, fullWidth: true },
+  { name: "links_or_docs", label: "Links, Docs, or References", type: "textarea", placeholder: "Links, docs, mockups, or reference materials", fullWidth: true },
+  { name: "notes", label: "Anything Else?", type: "textarea", placeholder: "Extra context, questions, or notes", fullWidth: true },
 ];
 
 export default function HireMePage() {
@@ -116,10 +116,12 @@ export default function HireMePage() {
 
       <ServiceForm
         title="Request a Quote"
+        subtitle="Tell me about your project and I'll get back to you within 48 hours with next steps."
         serviceType="Hire Me"
         fields={formFields}
         thankYouPath="/services/thank-you/inquiry"
         accentClass="bg-red-600 hover:bg-red-500"
+        twoColumn
       />
 
       <ServiceFAQ items={[
