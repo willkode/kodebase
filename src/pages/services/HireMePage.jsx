@@ -25,6 +25,7 @@ const helpWith = [
 const formFields = [
   { name: "full_name", label: "Full Name", placeholder: "Your full name", required: true },
   { name: "email", label: "Email Address", type: "email", placeholder: "you@example.com", required: true },
+  { name: "phone", label: "Phone Number", type: "tel", placeholder: "(555) 555-5555" },
   { name: "company_name", label: "Company Name", placeholder: "Company (optional)" },
   { name: "project_name", label: "Project Name", placeholder: "What's the project called?", required: true },
   { name: "project_type", label: "Project Type", type: "select", placeholder: "Select project type", options: [
