@@ -1,4 +1,7 @@
+import { PRE_LAUNCH_QA_AUDIT } from './prompts/preLaunchQAAudit';
+
 export const PROMPTS = [
+  PRE_LAUNCH_QA_AUDIT,
   {
     id: 13,
     slug: 'user-feedback-loop-system',
