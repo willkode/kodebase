@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
-import { FileText, Send, Loader2, CheckCircle } from 'lucide-react';
+import { FileText, Send, Loader2, CheckCircle, ArrowRight, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import moment from 'moment';
 
@@ -125,9 +125,39 @@ function NewsletterSignup() {
   );
 }
 
+function PromptedAcademyCTA() {
+  return (
+    <a
+      href="https://promptedacademy.com/collections/master-base44"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="block bg-[#f5efe4] border border-[#e6dcc8] rounded-xl p-5 hover:border-[#c9a678] transition-colors group"
+    >
+      <div className="inline-flex items-center gap-1.5 bg-white border border-[#e6dcc8] rounded-full px-2.5 py-1 mb-3">
+        <Sparkles className="w-3 h-3 text-[#c9892f]" />
+        <span className="text-[10px] font-semibold text-[#6b5636] uppercase tracking-wider">Featured Collection</span>
+      </div>
+      <h3 className="text-xl font-bold text-[#1a1a1a] leading-tight mb-1" style={{ fontFamily: 'Georgia, serif' }}>
+        Master Base44,
+      </h3>
+      <p className="text-xl italic text-[#c9892f] leading-tight mb-3" style={{ fontFamily: 'Georgia, serif' }}>
+        end to end.
+      </p>
+      <p className="text-xs text-[#5a4e3c] leading-relaxed mb-4">
+        A complete, curated collection of every Base44 learning path — from your first prompt to shipping production-ready apps.
+      </p>
+      <div className="inline-flex items-center gap-2 bg-[#1a1a1a] text-white text-xs font-semibold px-3 py-2 rounded-md group-hover:bg-[#000] transition-colors">
+        Explore the collection
+        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+      </div>
+    </a>
+  );
+}
+
 export default function PromptDetailSidebar() {
   return (
     <div className="space-y-6">
+      <PromptedAcademyCTA />
       <RecentPosts />
       <NewsletterSignup />
     </div>
