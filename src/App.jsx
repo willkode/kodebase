@@ -23,6 +23,8 @@ import HireMePage from '@/pages/services/HireMePage';
 import KodeCarePage from '@/pages/services/KodeCarePage';
 import GoToMarketPage from '@/pages/services/GoToMarketPage';
 import SocialMediaCommandCenterPage from '@/pages/services/SocialMediaCommandCenterPage';
+import PromptPackagesPage from '@/pages/services/PromptPackagesPage';
+import PromptPackageDetail from '@/pages/services/PromptPackageDetail';
 import ThankYouSession from '@/pages/services/ThankYouSession';
 import ThankYouAudit from '@/pages/services/ThankYouAudit';
 import ThankYouInquiry from '@/pages/services/ThankYouInquiry';
@@ -222,6 +224,16 @@ const AuthenticatedApp = () => {
       <Route path="/services/social-media-command-center" element={
         <LayoutWrapper currentPageName="SocialMediaCommandCenter">
           <SocialMediaCommandCenterPage />
+        </LayoutWrapper>
+      } />
+      <Route path="/services/prompt-packages" element={
+        <LayoutWrapper currentPageName="PromptPackages">
+          <PromptPackagesPage />
+        </LayoutWrapper>
+      } />
+      <Route path="/services/prompt-packages/:slug" element={
+        <LayoutWrapper currentPageName="PromptPackageDetail">
+          <PromptPackageDetail />
         </LayoutWrapper>
       } />
       <Route path="/services/thank-you/session" element={
