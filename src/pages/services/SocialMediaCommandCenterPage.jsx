@@ -323,22 +323,22 @@ export default function SocialMediaCommandCenterPage() {
       <section className="py-16 bg-[#0d1117]">
         <div className="container mx-auto px-6 max-w-5xl">
           <h2 className="text-3xl font-bold text-white text-center mb-12">Every Feature, In Detail</h2>
-          <div className="space-y-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {featureBlocks.map((block, i) => {
               const Icon = block.icon;
               return (
-                <div key={i} className="bg-[#161b22] border border-gray-800 rounded-2xl p-6 md:p-8">
-                  <div className="flex items-start gap-4 mb-4">
+                <div key={i} className="bg-[#161b22] border border-gray-800 rounded-2xl p-6 flex flex-col">
+                  <div className="flex items-start gap-3 mb-4">
                     <div className="w-11 h-11 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center flex-shrink-0">
                       <Icon className="w-5 h-5 text-red-400" />
                     </div>
                     <div>
                       <p className="text-xs font-semibold text-red-400 uppercase tracking-wider mb-1">{block.title}</p>
-                      <h3 className="text-xl font-bold text-white">{block.headline}</h3>
+                      <h3 className="text-lg font-bold text-white leading-tight">{block.headline}</h3>
                     </div>
                   </div>
-                  <p className="text-gray-400 text-sm leading-relaxed mb-5 md:pl-15">{block.copy}</p>
-                  <div className="flex flex-wrap gap-2">
+                  <p className="text-gray-400 text-sm leading-relaxed mb-5">{block.copy}</p>
+                  <div className="flex flex-wrap gap-2 mt-auto">
                     {block.items.map((item, j) => (
                       <span key={j} className="bg-[#0d1117] border border-gray-800 text-gray-300 text-xs rounded-full px-3 py-1.5">
                         {item}
