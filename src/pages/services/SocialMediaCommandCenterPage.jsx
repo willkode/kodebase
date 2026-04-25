@@ -21,9 +21,9 @@ import ServiceBestFit from "@/components/services/ServiceBestFit";
 import ServicePricingCards from "@/components/services/ServicePricingCards";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
-import ServiceForm from "@/components/services/ServiceForm";
+import { useNavigate } from "react-router-dom";
+import { useCart } from "@/components/useCart";
 
-const scrollToForm = () => document.getElementById("form")?.scrollIntoView({ behavior: "smooth" });
 const scrollToFeatures = () => document.getElementById("features")?.scrollIntoView({ behavior: "smooth" });
 const scrollToPricing = () => document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" });
 
@@ -152,6 +152,19 @@ const faqItems = [
 
 export default function SocialMediaCommandCenterPage() {
   React.useEffect(() => { window.scrollTo(0, 0); }, []);
+  const navigate = useNavigate();
+  const { addToCart } = useCart();
+
+  const addPackageToCart = (packageName) => {
+    addToCart({
+      serviceType: "Social Media Command Center",
+      service_name: `Social Media Command Center — ${packageName}`,
+      amount_cents: 25000,
+      description: `Custom AI Social Media Command Center build for your Base44 app — ${packageName} package.`,
+      details: { package: packageName },
+    });
+    navigate("/cart");
+  };
 
   const pricingCards = [
     {
@@ -170,8 +183,8 @@ export default function SocialMediaCommandCenterPage() {
         "Draft & approval statuses",
         "Manual copy/paste publishing (no auto-posting)",
       ],
-      ctaLabel: "Start With Starter",
-      onCTA: scrollToForm,
+      ctaLabel: "Add to Cart",
+      onCTA: () => addPackageToCart("Starter AI Content System"),
     },
     {
       title: "Pro Social Media Manager",
@@ -191,8 +204,8 @@ export default function SocialMediaCommandCenterPage() {
         "Basic analytics foundation",
         "Manual publishing only — no auto-posting",
       ],
-      ctaLabel: "Build the Pro System",
-      onCTA: scrollToForm,
+      ctaLabel: "Add to Cart",
+      onCTA: () => addPackageToCart("Pro Social Media Manager"),
       featured: true,
       badge: "Most Popular",
     },
@@ -213,39 +226,9 @@ export default function SocialMediaCommandCenterPage() {
         "Failed post handling & retry",
         "Integration testing",
       ],
-      ctaLabel: "Request Auto-Publishing",
-      onCTA: scrollToForm,
+      ctaLabel: "Add to Cart",
+      onCTA: () => addPackageToCart("Auto-Publisher System"),
     },
-  ];
-
-  const formFields = [
-    { name: "full_name", label: "Full Name", placeholder: "Your full name", required: true },
-    { name: "email", label: "Email Address", type: "email", placeholder: "you@example.com", required: true },
-    { name: "phone", label: "Phone Number", type: "tel", placeholder: "(555) 555-5555" },
-    { name: "company_name", label: "Company / App Name", placeholder: "Your company or app" },
-    { name: "app_url", label: "Base44 App URL", placeholder: "https://yourapp.base44.app" },
-    { name: "package", label: "Which Package Fits Best?", type: "select", placeholder: "Select a package", options: [
-      { value: "starter", label: "Starter — AI Content System ($250)" },
-      { value: "pro", label: "Pro — Social Media Manager ($250)" },
-      { value: "auto-publisher", label: "Auto-Publisher System ($250)" },
-      { value: "not-sure", label: "Not sure yet" },
-    ]},
-    { name: "platforms_needed", label: "Platforms Needed", type: "select", placeholder: "Select primary platform", options: [
-      { value: "facebook", label: "Facebook" },
-      { value: "instagram", label: "Instagram" },
-      { value: "linkedin", label: "LinkedIn" },
-      { value: "x-twitter", label: "X / Twitter" },
-      { value: "multiple", label: "Multiple platforms" },
-      { value: "all", label: "All major platforms" },
-    ]},
-    { name: "timeline", label: "Timeline", type: "select", placeholder: "Select timeline", options: [
-      { value: "asap", label: "ASAP" },
-      { value: "1-2-weeks", label: "1–2 weeks" },
-      { value: "1-month", label: "1 month" },
-      { value: "flexible", label: "Flexible" },
-    ]},
-    { name: "project_description", label: "Tell Me About Your App & Users", type: "textarea", placeholder: "What does your app do? Who are your users? What kind of content do they need to publish?", required: true, fullWidth: true },
-    { name: "notes", label: "Anything Else?", type: "textarea", placeholder: "Extra context, questions, or notes", fullWidth: true },
   ];
 
   return (
@@ -264,7 +247,7 @@ export default function SocialMediaCommandCenterPage() {
         subheadline="A custom social media management system built directly inside your Base44 app — so your users can create, approve, schedule, and publish content with AI."
         priceCallout="One Flat Price · $250 Per Package"
         buttons={[
-          { label: "Book Your Build", onClick: scrollToForm },
+          { label: "View Pricing", onClick: scrollToPricing },
           { label: "See What's Included", onClick: scrollToFeatures },
         ]}
       />
@@ -385,24 +368,14 @@ export default function SocialMediaCommandCenterPage() {
         <ServicePricingCards cards={pricingCards} />
       </div>
 
-      <ServiceForm
-        title="Book Your Build"
-        subtitle="Tell me about your Base44 app and which package fits. I'll get back to you within 48 hours with next steps."
-        serviceType="Social Media Command Center"
-        fields={formFields}
-        thankYouPath="/services/thank-you/inquiry"
-        accentClass="bg-red-600 hover:bg-red-500"
-        twoColumn
-      />
-
       <ServiceFAQ items={faqItems} />
 
       <ServiceCTA
         headline="Ready to turn your app into a content engine?"
-        subheadline="Book your build and I'll review your app, scope the system, and get started."
+        subheadline="Pick the package that fits, add it to your cart, and we'll kick things off after checkout."
         buttons={[
-          { label: "Book Your Build", onClick: scrollToForm },
           { label: "View Pricing", onClick: scrollToPricing },
+          { label: "See What's Included", onClick: scrollToFeatures },
         ]}
       />
     </div>
