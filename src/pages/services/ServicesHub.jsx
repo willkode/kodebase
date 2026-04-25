@@ -16,7 +16,7 @@ const services = [
   { icon: Rocket, title: "Hire Me", desc: "Custom project work, advanced fixes, and scoped development.", price: "Custom Quote", cta: "Request a Quote", path: "/services/hire-me", color: "blue" },
   { icon: Heart, title: "KodeCare", desc: "Monthly support retainers for ongoing development, fixes, and growth.", price: "From $500/mo", cta: "Learn More", path: "/services/kodecare", color: "pink" },
   { icon: Target, title: "Go To Market", desc: "Live strategy sessions to build your Reddit, LinkedIn, and X audience without looking spammy.", price: "$100/hr", cta: "Book Now", path: "/services/go-to-market", color: "teal" },
-  { icon: Bot, title: "AI Social Media Command Center", desc: "Custom AI-powered social media management system built directly into your Base44 app — content, calendar, approvals, scheduling, and publishing.", price: "From $100", cta: "Book Your Build", path: "/services/social-media-command-center", color: "indigo" },
+  { icon: Bot, title: "AI Social Media Command Center", desc: "Custom AI-powered social media management system built directly into your Base44 app — content, calendar, approvals, scheduling, and publishing.", price: "$250", cta: "Book Your Build", path: "/services/social-media-command-center", color: "indigo" },
   { icon: ScanSearch, title: "RLS Scanner", desc: "Paste your Base44 API key and instantly visualize every entity's RLS rules — catch the security holes the built-in scanner misses.", price: "Free", cta: "Run Scanner", path: "/rls-auditor", color: "cyan" },
 ];
 
@@ -33,7 +33,7 @@ const pricingSummary = [
   { name: "KodeCare 20", price: "$1,000/mo" },
   { name: "KodeCare 40", price: "$2,000/mo" },
   { name: "Go To Market", price: "$100/hr" },
-  { name: "AI Social Media Command Center", price: "From $100" },
+  { name: "AI Social Media Command Center", price: "$250" },
   { name: "RLS Scanner", price: "Free" },
 ];
 

@@ -157,8 +157,8 @@ export default function SocialMediaCommandCenterPage() {
     {
       title: "Starter AI Content System",
       subtitle: "AI content creation & planning",
-      price: "$100+",
-      priceNote: "starting price",
+      price: "$250",
+      priceNote: "flat price",
       features: [
         "Brand profile setup",
         "AI post generator",
@@ -176,8 +176,8 @@ export default function SocialMediaCommandCenterPage() {
     {
       title: "Pro Social Media Manager",
       subtitle: "Full planning & approval system",
-      price: "$250+",
-      priceNote: "starting price",
+      price: "$250",
+      priceNote: "flat price",
       features: [
         "Everything in Starter",
         "Campaign planner",
@@ -199,8 +199,8 @@ export default function SocialMediaCommandCenterPage() {
     {
       title: "Auto-Publisher System",
       subtitle: "Real platform publishing",
-      price: "$500+",
-      priceNote: "starting price",
+      price: "$250",
+      priceNote: "flat price",
       features: [
         "Everything in Pro",
         "Real auto-posting to connected accounts",
@@ -225,9 +225,9 @@ export default function SocialMediaCommandCenterPage() {
     { name: "company_name", label: "Company / App Name", placeholder: "Your company or app" },
     { name: "app_url", label: "Base44 App URL", placeholder: "https://yourapp.base44.app" },
     { name: "package", label: "Which Package Fits Best?", type: "select", placeholder: "Select a package", options: [
-      { value: "starter", label: "Starter — AI Content System ($100+)" },
-      { value: "pro", label: "Pro — Social Media Manager ($250+)" },
-      { value: "auto-publisher", label: "Auto-Publisher System ($500+)" },
+      { value: "starter", label: "Starter — AI Content System ($250)" },
+      { value: "pro", label: "Pro — Social Media Manager ($250)" },
+      { value: "auto-publisher", label: "Auto-Publisher System ($250)" },
       { value: "not-sure", label: "Not sure yet" },
     ]},
     { name: "platforms_needed", label: "Platforms Needed", type: "select", placeholder: "Select primary platform", options: [
@@ -262,7 +262,7 @@ export default function SocialMediaCommandCenterPage() {
         headline="Turn Your Base44 App Into an"
         highlightedText="AI Social Media Command Center"
         subheadline="A custom social media management system built directly inside your Base44 app — so your users can create, approve, schedule, and publish content with AI."
-        priceCallout="Starter $100+ · Pro $250+ · Auto-Publisher $500+"
+        priceCallout="One Flat Price · $250 Per Package"
         buttons={[
           { label: "Book Your Build", onClick: scrollToForm },
           { label: "See What's Included", onClick: scrollToFeatures },
