@@ -9,42 +9,42 @@ const apps = [
     description: "The ultimate toolkit for vibecoders — prompts, AI model APIs, agent kits, and MCP servers, all in one place. The curated toolkit that turns vibecoding into shipping.",
     image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/bd0bd6e0e_67aacf7ce_screenshot.png",
     tags: ["Toolkit", "AI", "MCP", "Agents"],
-    url: "#"
+    url: "https://kodeos.us"
   },
   {
     title: "Prompted",
     description: "Hands-on training for AI app builders. Courses built from real-world experience that teach you how to write better prompts and turn them into fully working applications.",
     image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/2cec4d9c8_cf4020b58_screenshot.png",
     tags: ["Education", "Prompt Engineering", "AI"],
-    url: "#"
+    url: "https://promptedacademy.com"
   },
   {
     title: "KodeCMS",
     description: "Custom development agency platform that designs, builds, and automates websites, CRMs, and marketing — tailored to your exact workflow. Replace your patchwork tools with a custom-built growth system.",
     image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/33fdf1d30_4e79c3b6f_screenshot.png",
     tags: ["CMS", "Marketing", "CRM"],
-    url: "#"
+    url: "https://kodecms.us/"
   },
   {
     title: "CultivateHR",
     description: "Simple, role-based HR for growing teams. From hiring to offboarding — everything your team needs to manage people, track time, run payroll, and stay compliant.",
     image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/8d6f480c6_305aa9099_screenshot.png",
     tags: ["HR", "Payroll", "SaaS"],
-    url: "#"
+    url: "https://cultivatehr.base44.app/"
   },
   {
     title: "KA",
     description: "30 years of expertise meets AI-powered speed. We've generated $100M+ in client revenue and now build 10x faster with AI. Battle-tested marketing plus cutting-edge dev.",
     image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/2fbbddd2f_e3d34a1f3_screenshot.png",
     tags: ["Agency", "MVP", "AI"],
-    url: "#"
+    url: "https://kodeagency.us"
   },
   {
     title: "ALT Ctrl",
     description: "Your AI coach for live streaming. An AI-powered live stream coach for creators on TikTok, Twitch, and YouTube Live that learns your style and gives smart alerts to help you stay engaging.",
     image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/a51fb8b4c_36ae30742_screenshot.png",
     tags: ["Live Streaming", "AI", "Creators"],
-    url: "#"
+    url: "https://altctrl.us/"
   },
   {
     title: "SparkDX",
