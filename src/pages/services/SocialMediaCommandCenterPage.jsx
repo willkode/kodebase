@@ -168,66 +168,29 @@ export default function SocialMediaCommandCenterPage() {
 
   const pricingCards = [
     {
-      title: "Starter AI Content System",
-      subtitle: "AI content creation & planning",
+      title: "AI Social Media Command Center",
+      subtitle: "Everything included — one complete build",
       price: "$250",
       priceNote: "flat price",
       features: [
         "Brand profile setup",
-        "AI post generator",
-        "Platform-specific captions",
-        "Hashtag suggestions",
-        "Image prompt generator",
-        "Post library",
-        "Basic content calendar",
-        "Draft & approval statuses",
-        "Manual copy/paste publishing (no auto-posting)",
-      ],
-      ctaLabel: "Add to Cart",
-      onCTA: () => addPackageToCart("Starter AI Content System"),
-    },
-    {
-      title: "Pro Social Media Manager",
-      subtitle: "Full planning & approval system",
-      price: "$250",
-      priceNote: "flat price",
-      features: [
-        "Everything in Starter",
-        "Campaign planner",
-        "30-day content generation",
-        "Advanced content calendar",
+        "AI post generator with platform-specific captions",
+        "Hashtag suggestions & calls to action",
+        "AI image workflow & prompt builder",
+        "Post library & templates",
+        "Advanced content calendar (monthly, weekly, list)",
+        "Campaign planner & 30-day content generation",
         "Approval queue & reviewer notes",
-        "Post templates",
-        "AI image workflow",
-        "Scheduling dashboard (manual publish reminders)",
-        "Publishing logs",
-        "Basic analytics foundation",
-        "Manual publishing only — no auto-posting",
-      ],
-      ctaLabel: "Add to Cart",
-      onCTA: () => addPackageToCart("Pro Social Media Manager"),
-      featured: true,
-      badge: "Most Popular",
-    },
-    {
-      title: "Auto-Publisher System",
-      subtitle: "Real platform publishing",
-      price: "$250",
-      priceNote: "flat price",
-      features: [
-        "Everything in Pro",
+        "Scheduling dashboard with publishing logs",
         "Real auto-posting to connected accounts",
-        "Facebook Page publishing",
-        "LinkedIn company publishing",
-        "Instagram Business publishing (where eligible)",
-        "X / Twitter publishing (where eligible)",
-        "OAuth connection workflow",
-        "Token status tracking",
-        "Failed post handling & retry",
-        "Integration testing",
+        "Facebook, LinkedIn, Instagram & X publishing (where eligible)",
+        "OAuth connection workflow & token status tracking",
+        "Failed post handling, retry & integration testing",
+        "Basic analytics foundation",
       ],
       ctaLabel: "Add to Cart",
-      onCTA: () => addPackageToCart("Auto-Publisher System"),
+      onCTA: () => addPackageToCart("AI Social Media Command Center"),
+      featured: true,
     },
   ];
 
@@ -245,7 +208,7 @@ export default function SocialMediaCommandCenterPage() {
         headline="Turn Your Base44 App Into an"
         highlightedText="AI Social Media Command Center"
         subheadline="A custom social media management system built directly inside your Base44 app — so your users can create, approve, schedule, and publish content with AI."
-        priceCallout="One Flat Price · $250 Per Package"
+        priceCallout="One Flat Price · $250 — Everything Included"
         buttons={[
           { label: "View Pricing", onClick: scrollToPricing },
           { label: "See What's Included", onClick: scrollToFeatures },
@@ -361,8 +324,8 @@ export default function SocialMediaCommandCenterPage() {
       <div id="pricing">
         <section className="pt-8 pb-2">
           <div className="container mx-auto px-6 max-w-3xl text-center">
-            <h2 className="text-3xl font-bold text-white mb-3">Choose the Level That Fits Your App</h2>
-            <p className="text-gray-400 text-sm">Start small or go all-in. Every package is built directly into your Base44 app.</p>
+            <h2 className="text-3xl font-bold text-white mb-3">One Plan. Everything Included.</h2>
+            <p className="text-gray-400 text-sm">A complete AI social media system — built directly into your Base44 app.</p>
           </div>
         </section>
         <ServicePricingCards cards={pricingCards} />
