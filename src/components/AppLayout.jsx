@@ -3,7 +3,7 @@ import GlitchPreloader from '@/components/GlitchPreloader';
 import { HelmetProvider } from 'react-helmet-async';
 import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { Search, Menu, X, ChevronDown, ArrowRight, Map, SearchCode, Sparkles, Terminal, BookOpen, Shield, Video, FileText, MonitorCheck, Headphones, Wrench, ShieldCheck, Users, Briefcase, Heart, Library, Bot } from 'lucide-react';
+import { Search, Menu, X, ChevronDown, ArrowRight, Map, SearchCode, Sparkles, Terminal, BookOpen, Shield, Video, FileText, MonitorCheck, Headphones, Wrench, ShieldCheck, Users, Briefcase, Heart, Library, Bot, Target, Megaphone } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
@@ -44,6 +44,8 @@ const navLinks = [
       { name: 'Sentinel Pro', href: '/services/sentinel-pro', icon: MonitorCheck, desc: 'Premium monitoring', isNew: true },
       { name: 'KodeCare', href: '/services/kodecare', icon: Heart, desc: 'Ongoing monthly support retainers' },
       { name: 'Hire Me', href: '/services/hire-me', icon: Briefcase, desc: 'Custom project work' },
+      { name: 'Go To Market', href: '/services/go-to-market', icon: Target, desc: 'Build your audience the right way' },
+      { name: 'AI Social Media Command Center', href: '/services/social-media-command-center', icon: Megaphone, desc: 'AI social media built into your Base44 app', isNew: true },
     ]
   },
   { name: 'Community', page: 'Community' },
@@ -156,7 +158,7 @@ export default function AppLayout({ children, currentPageName }) {
                       <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-red-500 transition-all group-hover:w-full"></span>
                     </button>
                     {openDropdown === link.name && (
-                      <div className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-[#111827] border border-gray-700/80 rounded-xl shadow-2xl z-50 p-4 ${link.name === 'Learn' ? 'min-w-[540px]' : 'min-w-[420px]'}`}>
+                      <div className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-[#111827] border border-gray-700/80 rounded-xl shadow-2xl z-50 p-4 ${link.name === 'Learn' || link.name === 'Services' ? 'min-w-[540px]' : 'min-w-[420px]'}`}>
                         {link.name === 'Tools' && (
                           <div className="text-red-500 text-xs font-bold uppercase tracking-wider mb-3 px-3">All Tools are Free!</div>
                         )}
