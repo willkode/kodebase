@@ -48,6 +48,7 @@ const navLinks = [
       { name: 'AI Social Media Command Center', href: '/services/social-media-command-center', icon: Megaphone, desc: 'AI social media built into your Base44 app', isNew: true },
     ]
   },
+  { name: 'Portfolio', href: '/portfolio' },
   { name: 'Community', page: 'Community' },
   { name: 'About', page: 'About' },
 ];

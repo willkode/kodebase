@@ -100,6 +100,7 @@ import RLSAuditor from '@/pages/RLSAuditor';
 import KodeAuditLP from '@/pages/KodeAuditLP';
 import Streams from '@/pages/Streams';
 import Events from '@/pages/Events';
+import Portfolio from '@/pages/Portfolio';
 
 // Manual pages config
 const Pages = {
@@ -306,6 +307,11 @@ const AuthenticatedApp = () => {
       <Route path="/events" element={
         <LayoutWrapper currentPageName="Events">
           <Events />
+        </LayoutWrapper>
+      } />
+      <Route path="/portfolio" element={
+        <LayoutWrapper currentPageName="Portfolio">
+          <Portfolio />
         </LayoutWrapper>
       } />
       <Route path="/BlogPostDetail" element={
