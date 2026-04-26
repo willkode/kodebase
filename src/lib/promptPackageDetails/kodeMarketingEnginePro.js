@@ -27,7 +27,7 @@ export const kodeMarketingEngineProDetails = {
   // Visual feature blocks — one for each included engine
   spotlights: [
     {
-      image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/d0aa5d9a1_generated_image.png",
+      image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/274503363_54e08752-890e-4091-b8e9-ce5399c71d4f.png",
       eyebrow: "Included · Kode Social Studio",
       title: "Social media marketing — across X, Reddit & LinkedIn",
       copy: "22 prompts that build a complete social media engine into your app: brand profile, AI content generation, image workflows, approvals, scheduling, auto-posting, analytics, and AI insights. Platform-tuned for X/Twitter, Reddit, and LinkedIn.",
@@ -39,7 +39,7 @@ export const kodeMarketingEngineProDetails = {
       ],
     },
     {
-      image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/29eabfe66_generated_image.png",
+      image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/f964a639a_ChatGPTImageApr26202610_56_15AM.png",
       eyebrow: "Included · Kode Email Engine",
       title: "Email marketing — powered by Resend",
       copy: "21 prompts that build a full email marketing system: contacts, segments, AI campaigns, drip sequences, scheduling, Resend webhooks, suppression lists, and analytics with AI insights.",
@@ -51,7 +51,7 @@ export const kodeMarketingEngineProDetails = {
       ],
     },
     {
-      image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/985246f28_generated_image.png",
+      image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/29f7f8844_ChatGPTImageApr26202611_09_13AM.png",
       eyebrow: "Included · Kode SMS Engine",
       title: "SMS marketing — powered by Twilio",
       copy: "22 prompts that build a complete SMS marketing engine: contacts, consent, AI campaigns, sequences, scheduling, Twilio webhooks, inbound replies, link tracking, and analytics — all STOP/START/HELP compliant.",
@@ -63,7 +63,7 @@ export const kodeMarketingEngineProDetails = {
       ],
     },
     {
-      image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/23f0933e6_generated_image.png",
+      image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/0f4ac0894_ChatGPTImageApr26202611_25_35AM.png",
       eyebrow: "Included · Kode Blog Engine",
       title: "Auto-blogging — built for SEO",
       copy: "22 prompts that build a full auto-blogging system: AI articles, featured images, SEO scoring, internal linking, content planning, scheduling, analytics, refresh recommendations, and repurposing to every other channel.",
