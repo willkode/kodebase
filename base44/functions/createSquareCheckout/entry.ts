@@ -33,6 +33,29 @@ Deno.serve(async (req) => {
 
         const idempotencyKey = crypto.randomUUID();
 
+        // Create the ServiceOrder FIRST so we can pass its id back as a redirect param.
+        // This lets the success page find the order to render prompt-package downloads.
+        let serviceOrderId = '';
+        try {
+            const created = await base44.asServiceRole.entities.ServiceOrder.create({
+                service_type: metadata?.service_type || service_name,
+                package_name: service_name,
+                full_name: customer_name || user?.full_name || '',
+                email: customer_email || user?.email || '',
+                price: amount_cents / 100,
+                payment_status: 'pending',
+                fulfillment_status: 'pending',
+                notes: metadata ? JSON.stringify(metadata) : '',
+            });
+            serviceOrderId = created?.id || '';
+        } catch (orderErr) {
+            console.error('Failed to pre-create ServiceOrder (non-blocking):', orderErr.message);
+        }
+
+        const redirectUrl = serviceOrderId
+            ? `${origin}/PaymentSuccess?provider=square&order_id=${serviceOrderId}`
+            : `${origin}/PaymentSuccess?provider=square`;
+
         const body = {
             idempotency_key: idempotencyKey,
             quick_pay: {
@@ -44,7 +67,7 @@ Deno.serve(async (req) => {
                 location_id: locationId,
             },
             checkout_options: {
-                redirect_url: `${origin}/PaymentSuccess?provider=square`,
+                redirect_url: redirectUrl,
                 ask_for_shipping_address: false,
             },
             pre_populated_data: {
@@ -77,25 +100,19 @@ Deno.serve(async (req) => {
             return Response.json({ error: 'No checkout URL returned' }, { status: 502 });
         }
 
-        // Create a ServiceOrder record to track this payment (mirrors Stripe flow)
-        try {
-            await base44.asServiceRole.entities.ServiceOrder.create({
-                service_type: metadata?.service_type || service_name,
-                package_name: service_name,
-                full_name: customer_name || user?.full_name || '',
-                email: customer_email || user?.email || '',
-                price: amount_cents / 100,
-                square_payment_link_id: paymentLink.id || '',
-                square_order_id: paymentLink.order_id || '',
-                payment_status: 'pending',
-                fulfillment_status: 'pending',
-                notes: metadata ? JSON.stringify(metadata) : '',
-            });
-        } catch (orderErr) {
-            console.error('Failed to create ServiceOrder (non-blocking):', orderErr.message);
+        // Update the pre-created ServiceOrder with Square payment link details (for webhook matching).
+        if (serviceOrderId) {
+            try {
+                await base44.asServiceRole.entities.ServiceOrder.update(serviceOrderId, {
+                    square_payment_link_id: paymentLink.id || '',
+                    square_order_id: paymentLink.order_id || '',
+                });
+            } catch (updateErr) {
+                console.error('Failed to update ServiceOrder with Square ids (non-blocking):', updateErr.message);
+            }
         }
 
-        return Response.json({ url: paymentLink.url, payment_link_id: paymentLink.id });
+        return Response.json({ url: paymentLink.url, payment_link_id: paymentLink.id, service_order_id: serviceOrderId });
     } catch (error) {
         console.error('createSquareCheckout error:', error.message);
         return Response.json({ error: error.message }, { status: 500 });

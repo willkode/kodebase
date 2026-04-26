@@ -1,0 +1,52 @@
+{
+  "name": "PromptPackageAsset",
+  "type": "object",
+  "properties": {
+    "package_slug": {
+      "type": "string",
+      "description": "The slug of the prompt package (e.g. kode-blog-engine)"
+    },
+    "package_name": {
+      "type": "string",
+      "description": "Display name of the package"
+    },
+    "pdf_uri": {
+      "type": "string",
+      "description": "Private file URI for the prompt package PDF"
+    },
+    "pdf_filename": {
+      "type": "string",
+      "description": "Original filename of the uploaded PDF"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Internal admin notes about this asset"
+    }
+  },
+  "required": [
+    "package_slug",
+    "pdf_uri"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

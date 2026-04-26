@@ -119,10 +119,30 @@ Deno.serve(async (req) => {
                 // Send confirmation email on success
                 if (updateData.payment_status === 'paid' && order.email) {
                     try {
+                        // Detect prompt-package orders (DIY vs setup) so we can send the right email.
+                        const serviceType = (order.service_type || '').toLowerCase();
+                        const isPromptPackage = serviceType.includes('prompt package') || serviceType === 'prompt_package';
+                        let cartMode;
+                        try { cartMode = JSON.parse(order.notes || '{}')?.mode; } catch (_e) { /* ignore */ }
+
+                        let subject = `Payment Confirmed — ${order.package_name || order.service_type}`;
+                        let body = `Hi ${order.full_name || 'there'},\n\nThank you for your purchase of ${order.package_name || order.service_type}! Your payment has been confirmed.\n\nWe'll be in touch shortly with next steps.\n\nBest,\nKodeBase Team`;
+
+                        if (isPromptPackage) {
+                            if (cartMode === 'setup') {
+                                subject = `Done-For-You Setup Confirmed — ${order.package_name || 'Prompt Package'}`;
+                                body = `Hi ${order.full_name || 'there'},\n\nThank you for your purchase of ${order.package_name || 'your Prompt Package'} with done-for-you setup!\n\nI'll install your prompt package directly into your Base44 app and email you within 1–2 business days to coordinate access and any details I need.\n\nBest,\nWill Kode\nKodeBase`;
+                            } else {
+                                const downloadUrl = `https://kodebase.us/PaymentSuccess?order_id=${order.id}`;
+                                subject = `Your Prompts Are Ready — ${order.package_name || 'Prompt Package'}`;
+                                body = `Hi ${order.full_name || 'there'},\n\nThank you for your purchase of ${order.package_name || 'your Prompt Package'}! Your payment has been confirmed.\n\nDownload your prompts (PDF) here:\n${downloadUrl}\n\nYou can re-download anytime using the link above. Sign in with the email you used for checkout.\n\nNeed help installing? Reply to this email and I'll get you sorted.\n\nBest,\nWill Kode\nKodeBase`;
+                            }
+                        }
+
                         await base44.asServiceRole.integrations.Core.SendEmail({
                             to: order.email,
-                            subject: `Payment Confirmed — ${order.package_name || order.service_type}`,
-                            body: `Hi ${order.full_name || 'there'},\n\nThank you for your purchase of ${order.package_name || order.service_type}! Your payment has been confirmed.\n\nWe'll be in touch shortly with next steps.\n\nBest,\nKodeBase Team`,
+                            subject,
+                            body,
                         });
                     } catch (emailErr) {
                         console.error('Failed to send confirmation email:', emailErr.message);

@@ -40,6 +40,7 @@ import CRMPipeline from '@/pages/crm/CRMPipeline';
 import CRMActionQueue from '@/pages/crm/CRMActionQueue';
 import AdminAgentTest from '@/pages/AdminAgentTest';
 import AdminFeedback from '@/pages/AdminFeedback';
+import AdminPromptPackages from '@/pages/AdminPromptPackages';
 import Cart from '@/pages/Cart';
 import BlogPostDetail from '@/pages/BlogPostDetail';
 import { Navigate } from 'react-router-dom';
@@ -268,6 +269,11 @@ const AuthenticatedApp = () => {
       <Route path="/admin/feedback" element={
         <LayoutWrapper currentPageName="AdminFeedback">
           <AdminFeedback />
+        </LayoutWrapper>
+      } />
+      <Route path="/admin/prompt-packages" element={
+        <LayoutWrapper currentPageName="AdminPromptPackages">
+          <AdminPromptPackages />
         </LayoutWrapper>
       } />
       <Route path="/admin/agent-test" element={

@@ -4,17 +4,37 @@ import { trackEvent } from '@/components/GoogleAnalytics';
 import { Button } from "@/components/ui/button";
 import { CheckCircle, ArrowRight, Home, Loader2, AlertCircle, Shield } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import PromptPackageDownload from "@/components/PromptPackageDownload";
 
 export default function PaymentSuccess() {
   const [sessionId, setSessionId] = useState(null);
   const [verifying, setVerifying] = useState(true);
   const [paymentData, setPaymentData] = useState(null);
   const [error, setError] = useState(false);
+  const [promptOrder, setPromptOrder] = useState(null); // { id, isSetup } if this is a prompt package order
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const sid = params.get('session_id');
+    const orderId = params.get('order_id');
     setSessionId(sid);
+
+    // Look up a prompt-package ServiceOrder if order_id is in URL.
+    // This is independent of the existing Stripe verifyPayment flow.
+    if (orderId) {
+      base44.entities.ServiceOrder.filter({ id: orderId })
+        .then((rows) => {
+          const ord = rows?.[0];
+          if (!ord) return;
+          const serviceType = (ord.service_type || '').toLowerCase();
+          const isPromptPackage = serviceType.includes('prompt package') || serviceType === 'prompt_package';
+          if (!isPromptPackage) return;
+          let mode;
+          try { mode = JSON.parse(ord.notes || '{}')?.mode; } catch (_e) { /* ignore */ }
+          setPromptOrder({ id: ord.id, isSetup: mode === 'setup' });
+        })
+        .catch(() => { /* silent — UI will simply not show download panel */ });
+    }
 
     if (sid) {
       base44.functions.invoke('verifyPayment', { session_id: sid })
@@ -83,6 +103,16 @@ export default function PaymentSuccess() {
           
           {sessionId && !verifying && (
             <p className="text-xs text-gray-600 mb-6">Reference: {sessionId.slice(0, 20)}...</p>
+          )}
+
+          {/* Prompt package download panel — shown when this is a prompt package order */}
+          {promptOrder && !verifying && (
+            <div className="mb-6">
+              <PromptPackageDownload
+                serviceOrderId={promptOrder.id}
+                isSetup={promptOrder.isSetup}
+              />
+            </div>
           )}
           
           {!verifying && (
