@@ -10,6 +10,7 @@ import { kodeSocialStudioDetails } from "@/lib/promptPackageDetails/kodeSocialSt
 import { kodeEmailEngineDetails } from "@/lib/promptPackageDetails/kodeEmailEngine";
 import { kodeSmsEngineDetails } from "@/lib/promptPackageDetails/kodeSmsEngine";
 import { kodeBlogEngineDetails } from "@/lib/promptPackageDetails/kodeBlogEngine";
+import { kodeMarketingEngineProDetails } from "@/lib/promptPackageDetails/kodeMarketingEnginePro";
 
 const defaultFaqItems = [
   { q: "How do I get the prompts after purchase?", a: "You'll receive instant access via email and through your dashboard once checkout completes." },
@@ -21,6 +22,7 @@ const defaultFaqItems = [
 
 // Map slug → detail content. Add new entries here as you flesh out other packages.
 const detailedContentBySlug = {
+  "kode-marketing-engine-pro": kodeMarketingEngineProDetails,
   "kode-social-studio": kodeSocialStudioDetails,
   "kode-email-engine": kodeEmailEngineDetails,
   "kode-sms-engine": kodeSmsEngineDetails,

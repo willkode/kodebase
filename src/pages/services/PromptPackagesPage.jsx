@@ -68,16 +68,28 @@ export default function PromptPackagesPage() {
             {promptPackages.map((pkg) => (
               <div
                 key={pkg.slug}
-                className={`relative bg-[#161b22] border rounded-2xl p-6 flex flex-col ${
+                className={`relative bg-[#161b22] border rounded-2xl overflow-hidden flex flex-col ${
                   pkg.badge ? "border-red-500/40" : "border-gray-800"
                 }`}
               >
                 {pkg.badge && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-red-600 text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                  <div className="absolute top-3 right-3 z-10 bg-red-600 text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
                     {pkg.badge}
                   </div>
                 )}
 
+                {pkg.card_image && (
+                  <div className="aspect-video bg-[#0d1117] overflow-hidden border-b border-gray-800">
+                    <img
+                      src={pkg.card_image}
+                      alt={pkg.name}
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+
+                <div className="p-6 flex flex-col flex-1">
                 <div className="mb-4">
                   <h3 className="text-xl font-bold text-white mb-1">{pkg.name}</h3>
                   <p className="text-gray-400 text-sm">{pkg.tagline}</p>
@@ -116,6 +128,7 @@ export default function PromptPackagesPage() {
                 >
                   View Package <ArrowRight className="w-4 h-4" />
                 </Link>
+                </div>
               </div>
             ))}
           </div>
