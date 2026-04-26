@@ -3,7 +3,7 @@ import GlitchPreloader from '@/components/GlitchPreloader';
 import { HelmetProvider } from 'react-helmet-async';
 import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { Search, Menu, X, ChevronDown, ArrowRight, Map, SearchCode, Sparkles, Terminal, BookOpen, Shield, Video, FileText, MonitorCheck, Headphones, Wrench, ShieldCheck, Users, Briefcase, Heart, Library, Bot, Target, Megaphone, Package } from 'lucide-react';
+import { Search, Menu, X, ChevronDown, ArrowRight, Map, SearchCode, Sparkles, Terminal, BookOpen, Shield, Video, FileText, MonitorCheck, Headphones, Wrench, ShieldCheck, Users, Briefcase, Heart, Library, Bot, Target, Megaphone, Package, ShoppingCart } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
@@ -66,7 +66,28 @@ export default function AppLayout({ children, currentPageName }) {
   const [openDropdown, setOpenDropdown] = useState(null);
   const dropdownRef = useRef(null);
   const dropdownTimeoutRef = useRef(null);
-  
+
+  // Live cart item count from localStorage (matches useCart storage key)
+  const [cartCount, setCartCount] = useState(0);
+  useEffect(() => {
+    const readCount = () => {
+      try {
+        const raw = localStorage.getItem('kodebase_cart');
+        const parsed = raw ? JSON.parse(raw) : [];
+        setCartCount(Array.isArray(parsed) ? parsed.length : 0);
+      } catch {
+        setCartCount(0);
+      }
+    };
+    readCount();
+    const interval = setInterval(readCount, 1000);
+    window.addEventListener('storage', readCount);
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener('storage', readCount);
+    };
+  }, []);
+
   const { data: user } = useQuery({
     queryKey: ['user'],
     queryFn: () => base44.auth.me(),
@@ -243,6 +264,20 @@ export default function AppLayout({ children, currentPageName }) {
                   </button>
                 )}
               </div>
+
+              {/* Cart Icon */}
+              <Link
+                to="/cart"
+                aria-label={`Cart${cartCount > 0 ? ` (${cartCount} items)` : ''}`}
+                className="relative p-2 text-red-500 hover:text-red-400 transition-colors"
+              >
+                <ShoppingCart className="w-5 h-5" />
+                {cartCount > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center">
+                    {cartCount}
+                  </span>
+                )}
+              </Link>
 
               {/* Social Icons - Desktop */}
               <div className="hidden md:flex items-center gap-1">
