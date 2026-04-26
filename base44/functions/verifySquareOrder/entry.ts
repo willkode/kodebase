@@ -1,0 +1,147 @@
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+
+// Verifies a Square order/payment server-side and, if completed, marks the
+// matching ServiceOrder as paid. Used as a fallback for the Square webhook
+// (e.g. $0 coupon-zeroed orders that don't fire payment.updated).
+//
+// Payload: { service_order_id: string, square_order_id: string }
+// Response: { ok: true, payment_status: 'paid' | 'pending' | 'failed' }
+
+Deno.serve(async (req) => {
+    try {
+        const base44 = createClientFromRequest(req);
+
+        const user = await base44.auth.me();
+        if (!user) {
+            return Response.json({ error: 'Unauthorized' }, { status: 401 });
+        }
+
+        const { service_order_id, square_order_id } = await req.json();
+        if (!service_order_id || !square_order_id) {
+            return Response.json({ error: 'service_order_id and square_order_id are required' }, { status: 400 });
+        }
+
+        const accessToken = Deno.env.get('SQUARE_ACCESS_TOKEN');
+        const environment = (Deno.env.get('SQUARE_ENVIRONMENT') || 'sandbox').toLowerCase();
+        if (!accessToken) {
+            return Response.json({ error: 'Square not configured' }, { status: 500 });
+        }
+        const apiBase = environment === 'production'
+            ? 'https://connect.squareup.com'
+            : 'https://connect.squareupsandbox.com';
+
+        // Look up our ServiceOrder (service role — RLS may block direct read).
+        const orders = await base44.asServiceRole.entities.ServiceOrder.filter({ id: service_order_id });
+        const order = orders[0];
+        if (!order) {
+            return Response.json({ error: 'Order not found' }, { status: 404 });
+        }
+
+        // Buyer email must match unless admin.
+        const buyerEmail = (order.email || '').toLowerCase();
+        const userEmail = (user.email || '').toLowerCase();
+        if (user.role !== 'admin' && buyerEmail !== userEmail) {
+            return Response.json({ error: 'Forbidden' }, { status: 403 });
+        }
+
+        // Already paid — nothing to do.
+        if (order.payment_status === 'paid') {
+            return Response.json({ ok: true, payment_status: 'paid' });
+        }
+
+        // Ask Square about the order. If state === COMPLETED, we trust it.
+        const orderRes = await fetch(`${apiBase}/v2/orders/${square_order_id}`, {
+            headers: {
+                'Authorization': `Bearer ${accessToken}`,
+                'Square-Version': '2024-09-19',
+            },
+        });
+        const orderJson = await orderRes.json();
+        if (!orderRes.ok) {
+            console.error('Square order lookup failed:', JSON.stringify(orderJson));
+            return Response.json({ error: 'Could not verify with Square' }, { status: 502 });
+        }
+
+        const sqOrder = orderJson.order || {};
+        const sqState = sqOrder.state; // OPEN | COMPLETED | CANCELED
+        const totalDue = Number(sqOrder.total_money?.amount ?? 0);
+        const totalPaid = Number(sqOrder.net_amount_due_money?.amount ?? 0); // 0 = fully paid (or zero-priced)
+
+        // Ensure the Square order belongs to this ServiceOrder (defense in depth).
+        // We linked them at checkout via square_order_id OR square_payment_link_id.
+        const linksMatch =
+            (order.square_order_id && order.square_order_id === square_order_id) ||
+            (order.square_payment_link_id && sqOrder.metadata?.payment_link_id === order.square_payment_link_id);
+
+        if (!linksMatch) {
+            // Backfill the link if it wasn't stored (e.g. created via quick_pay before order_id was known).
+            if (!order.square_order_id) {
+                try {
+                    await base44.asServiceRole.entities.ServiceOrder.update(order.id, { square_order_id });
+                } catch (e) {
+                    console.warn('Failed to backfill square_order_id:', e.message);
+                }
+            } else {
+                return Response.json({ error: 'Order/payment mismatch' }, { status: 403 });
+            }
+        }
+
+        const isCompleted = sqState === 'COMPLETED' && totalPaid === 0;
+        const isCanceled = sqState === 'CANCELED';
+
+        if (!isCompleted && !isCanceled) {
+            return Response.json({ ok: true, payment_status: 'pending' });
+        }
+
+        const updateData = {};
+        if (isCompleted) {
+            updateData.payment_status = 'paid';
+            if (!order.square_order_id) updateData.square_order_id = square_order_id;
+        } else if (isCanceled) {
+            updateData.payment_status = 'failed';
+        }
+
+        await base44.asServiceRole.entities.ServiceOrder.update(order.id, updateData);
+
+        // Send the same confirmation email the webhook would send (only on success).
+        if (updateData.payment_status === 'paid' && order.email) {
+            try {
+                const serviceType = (order.service_type || '').toLowerCase();
+                const isPromptPackage = serviceType.includes('prompt package') || serviceType === 'prompt_package';
+                let cartMode;
+                try { cartMode = JSON.parse(order.notes || '{}')?.mode; } catch (_e) { /* ignore */ }
+                // Fallback: detect setup mode from package_name when metadata didn't carry it.
+                if (!cartMode && /done-?for-?you setup/i.test(order.package_name || '')) {
+                    cartMode = 'setup';
+                }
+
+                let subject = `Payment Confirmed — ${order.package_name || order.service_type}`;
+                let body = `Hi ${order.full_name || 'there'},\n\nThank you for your purchase of ${order.package_name || order.service_type}! Your payment has been confirmed.\n\nWe'll be in touch shortly with next steps.\n\nBest,\nKodeBase Team`;
+
+                if (isPromptPackage) {
+                    if (cartMode === 'setup') {
+                        subject = `Done-For-You Setup Confirmed — ${order.package_name || 'Prompt Package'}`;
+                        body = `Hi ${order.full_name || 'there'},\n\nThank you for your purchase of ${order.package_name || 'your Prompt Package'} with done-for-you setup!\n\nI'll install your prompt package directly into your Base44 app and email you within 1–2 business days to coordinate access and any details I need.\n\nBest,\nWill Kode\nKodeBase`;
+                    } else {
+                        const downloadUrl = `https://kodebase.us/PaymentSuccess?order_id=${order.id}`;
+                        subject = `Your Prompts Are Ready — ${order.package_name || 'Prompt Package'}`;
+                        body = `Hi ${order.full_name || 'there'},\n\nThank you for your purchase of ${order.package_name || 'your Prompt Package'}! Your payment has been confirmed.\n\nDownload your prompts (PDF) here:\n${downloadUrl}\n\nYou can re-download anytime using the link above. Sign in with the email you used for checkout.\n\nNeed help installing? Reply to this email and I'll get you sorted.\n\nBest,\nWill Kode\nKodeBase`;
+                    }
+                }
+
+                await base44.asServiceRole.integrations.Core.SendEmail({
+                    to: order.email,
+                    subject,
+                    body,
+                });
+            } catch (emailErr) {
+                console.error('verifySquareOrder confirmation email failed:', emailErr.message);
+            }
+        }
+
+        return Response.json({ ok: true, payment_status: updateData.payment_status });
+    } catch (error) {
+        console.error('verifySquareOrder error:', error.message);
+        return Response.json({ error: error.message }, { status: 500 });
+    }
+});

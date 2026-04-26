@@ -17,12 +17,13 @@ export default function PaymentSuccess() {
     const params = new URLSearchParams(window.location.search);
     const sid = params.get('session_id');
     const orderId = params.get('order_id');
+    const squareOrderId = params.get('orderId') || params.get('transactionId');
     setSessionId(sid);
 
     // Look up a prompt-package ServiceOrder if order_id is in URL.
     // This is independent of the existing Stripe verifyPayment flow.
     if (orderId) {
-      base44.entities.ServiceOrder.filter({ id: orderId })
+      const loadOrder = () => base44.entities.ServiceOrder.filter({ id: orderId })
         .then((rows) => {
           const ord = rows?.[0];
           if (!ord) return;
@@ -31,9 +32,25 @@ export default function PaymentSuccess() {
           if (!isPromptPackage) return;
           let mode;
           try { mode = JSON.parse(ord.notes || '{}')?.mode; } catch (_e) { /* ignore */ }
+          // Fallback for older orders missing mode metadata.
+          if (!mode && /done-?for-?you setup/i.test(ord.package_name || '')) mode = 'setup';
           setPromptOrder({ id: ord.id, isSetup: mode === 'setup' });
         })
         .catch(() => { /* silent — UI will simply not show download panel */ });
+
+      // If Square redirected us here with an order/transaction id, ask the
+      // server to verify with Square and flip our ServiceOrder to paid.
+      // This covers $0 coupon-zeroed orders where the webhook doesn't fire.
+      if (squareOrderId) {
+        base44.functions.invoke('verifySquareOrder', {
+          service_order_id: orderId,
+          square_order_id: squareOrderId,
+        })
+          .catch(() => { /* fall through — we'll still try to load the order */ })
+          .finally(() => { loadOrder(); });
+      } else {
+        loadOrder();
+      }
     }
 
     if (sid) {
