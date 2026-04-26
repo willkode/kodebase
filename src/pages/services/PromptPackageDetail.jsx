@@ -9,7 +9,8 @@ import { useCart } from "@/components/useCart";
 
 const faqItems = [
   { q: "How do I get the prompts after purchase?", a: "You'll receive instant access via email and through your dashboard once checkout completes." },
-  { q: "Can I share prompts with my team?", a: "Single-builder packages are for personal use. Enterprise Stack includes team usage rights." },
+  { q: "What's included in done-for-you setup?", a: "I'll install the system into your Base44 app for you — entities, pages, prompts, and integrations wired up and ready to use." },
+  { q: "Can I share prompts with my team?", a: "Single-builder packages are for personal use. For team usage rights, reach out via Hire Me." },
   { q: "Do prompts work with any AI?", a: "Yes — they're platform-agnostic and work with ChatGPT, Claude, Gemini, Cursor, and any AI coding assistant." },
   { q: "Lifetime updates — really?", a: "Yes. When a prompt is improved, you get the updated version automatically." },
 ];
@@ -41,13 +42,20 @@ export default function PromptPackageDetail() {
     );
   }
 
-  const handleAddToCart = () => {
+  const handleAddToCart = (mode) => {
+    const isSetup = mode === "setup";
+    const amountCents = (isSetup ? pkg.setup_total : pkg.price) * 100;
+    const label = isSetup ? `${pkg.name} (Done-For-You Setup)` : pkg.name;
+    const description = isSetup
+      ? `${pkg.short_description} Includes done-for-you setup in your Base44 app.`
+      : pkg.short_description;
+
     addToCart({
       serviceType: "Prompt Package",
-      service_name: `Prompt Package — ${pkg.name}`,
-      amount_cents: pkg.price * 100,
-      description: pkg.short_description,
-      details: { package: pkg.name, slug: pkg.slug },
+      service_name: `Prompt Package — ${label}`,
+      amount_cents: amountCents,
+      description,
+      details: { package: pkg.name, slug: pkg.slug, mode: isSetup ? "setup" : "diy" },
     });
     navigate("/cart");
   };
@@ -75,7 +83,7 @@ export default function PromptPackageDetail() {
             <div className="lg:col-span-2">
               <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-3 py-1.5 mb-5">
                 <Library className="w-3.5 h-3.5 text-gray-300" />
-                <span className="text-xs text-gray-300">Prompt Package</span>
+                <span className="text-xs text-gray-300">Kode Marketing Engine</span>
                 {pkg.badge && (
                   <span className="bg-red-600 text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
                     {pkg.badge}
@@ -89,20 +97,45 @@ export default function PromptPackageDetail() {
 
             {/* Buy Card */}
             <div className="bg-[#161b22] border border-gray-800 rounded-2xl p-6 h-fit">
-              <div className="mb-4">
-                <span className="text-4xl font-bold text-white">{pkg.priceLabel}</span>
-                <span className="text-gray-500 text-sm ml-2">one-time</span>
+              {/* DIY option */}
+              <div className="mb-5">
+                <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Prompt Package</p>
+                <div className="flex items-baseline gap-2 mb-3">
+                  <span className="text-4xl font-bold text-white">{pkg.priceLabel}</span>
+                  <span className="text-gray-500 text-sm">one-time</span>
+                </div>
+                <Button
+                  onClick={() => handleAddToCart("diy")}
+                  className="w-full bg-red-600 hover:bg-red-500 text-white font-bold py-6 text-base rounded-lg shadow-lg shadow-red-500/25"
+                >
+                  <ShoppingCart className="w-4 h-4 mr-2" />
+                  Add to Cart
+                </Button>
+                <p className="text-xs text-gray-500 text-center mt-2">
+                  Instant access · Install yourself
+                </p>
               </div>
-              <Button
-                onClick={handleAddToCart}
-                className="w-full bg-red-600 hover:bg-red-500 text-white font-bold py-6 text-base rounded-lg shadow-lg shadow-red-500/25"
-              >
-                <ShoppingCart className="w-4 h-4 mr-2" />
-                Add to Cart
-              </Button>
-              <p className="text-xs text-gray-500 text-center mt-3">
-                Instant access · Lifetime updates
-              </p>
+
+              {/* Done-for-you option */}
+              {pkg.setup_total_label && (
+                <div className="pt-5 border-t border-gray-800">
+                  <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Done-For-You Setup</p>
+                  <div className="flex items-baseline gap-2 mb-3">
+                    <span className="text-3xl font-bold text-white">{pkg.setup_total_label}</span>
+                    <span className="text-gray-500 text-sm">total</span>
+                  </div>
+                  <Button
+                    onClick={() => handleAddToCart("setup")}
+                    className="w-full bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold py-6 text-base rounded-lg"
+                  >
+                    <ShoppingCart className="w-4 h-4 mr-2" />
+                    Add Setup to Cart
+                  </Button>
+                  <p className="text-xs text-gray-500 text-center mt-2">
+                    Includes prompt package + I install it for you
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -150,7 +183,7 @@ export default function PromptPackageDetail() {
       <section className="py-12 bg-[#0d1117]">
         <div className="container mx-auto px-6 max-w-5xl">
           <h2 className="text-2xl font-bold text-white mb-6">Other Packages</h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {promptPackages
               .filter((p) => p.slug !== pkg.slug)
               .map((other) => (

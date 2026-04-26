@@ -37,17 +37,17 @@ export default function PromptPackagesPage() {
     <div className="min-h-screen bg-[#0a0e17] text-white">
       <SEO
         pageName="PromptPackages"
-        title="Prompt Packages — Professionally Built Prompts for High-Grade Systems"
-        description="A library of professionally engineered prompts designed to build production-grade systems with AI. Standalone packages for builders, agencies, and teams."
+        title="Kode Marketing Engine — Prompt Packages by KodeBase"
+        description="The Kode Marketing Engine — professionally engineered prompt packages for social, email, SMS, and auto-blogging systems. Buy standalone or get the all-in-one bundle."
       />
 
       <ServiceHero
-        badge="Prompt Packages"
+        badge="Kode Marketing Engine"
         badgeIcon={Library}
-        headline="Build high-grade systems with"
+        headline="Build a complete marketing engine with"
         highlightedText="pro-grade prompts"
-        subheadline="A library of professionally engineered prompt packages designed to turn ideas into production-ready systems. Each package is a standalone product — buy what you need."
-        priceCallout="One-Time Purchase · Lifetime Updates"
+        subheadline="The Kode Marketing Engine — a suite of professionally engineered prompt packages for social, email, SMS, and auto-blogging. Buy what you need, or get the all-in-one bundle."
+        priceCallout="One-Time Purchase · Lifetime Updates · Optional Done-For-You Setup"
         buttons={[
           { label: "Browse Packages", onClick: scrollToPackages },
           { label: "How It Works", onClick: () => document.getElementById("how-it-works")?.scrollIntoView({ behavior: "smooth" }) },
@@ -59,12 +59,12 @@ export default function PromptPackagesPage() {
       {/* Packages Grid */}
       <section id="packages" className="py-16">
         <div className="container mx-auto px-6 max-w-6xl">
-          <h2 className="text-3xl font-bold text-white text-center mb-3">Available Packages</h2>
+          <h2 className="text-3xl font-bold text-white text-center mb-3">The Kode Marketing Engine</h2>
           <p className="text-gray-400 text-center max-w-2xl mx-auto mb-12">
-            Pick the package that fits where you are today. Upgrade anytime.
+            Buy a single system, or get the all-in-one bundle. Each package can be installed yourself or done-for-you.
           </p>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {promptPackages.map((pkg) => (
               <div
                 key={pkg.slug}
@@ -84,8 +84,15 @@ export default function PromptPackagesPage() {
                 </div>
 
                 <div className="mb-5">
-                  <span className="text-3xl font-bold text-white">{pkg.priceLabel}</span>
-                  <span className="text-gray-500 text-sm ml-2">one-time</span>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-3xl font-bold text-white">{pkg.priceLabel}</span>
+                    <span className="text-gray-500 text-sm">one-time</span>
+                  </div>
+                  {pkg.setup_total_label && (
+                    <p className="text-xs text-gray-400 mt-1">
+                      Done-for-you setup: <span className="text-white font-semibold">{pkg.setup_total_label}</span>
+                    </p>
+                  )}
                 </div>
 
                 <p className="text-gray-300 text-sm leading-relaxed mb-5">{pkg.short_description}</p>
