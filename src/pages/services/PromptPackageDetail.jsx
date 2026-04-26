@@ -1,6 +1,6 @@
 import React from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
-import { Library, ArrowLeft, CheckCircle2, ShoppingCart, Sparkles } from "lucide-react";
+import { Library, ArrowLeft, CheckCircle2, ShoppingCart, Sparkles, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
@@ -149,6 +149,9 @@ export default function PromptPackageDetail() {
                 </Button>
                 <p className="text-xs text-gray-500 text-center mt-2">
                   Instant access · Install yourself
+                </p>
+                <p className="text-[11px] text-gray-500 text-center mt-2 leading-relaxed">
+                  Personal-use license. No reselling or repackaging.
                 </p>
               </div>
 
@@ -323,6 +326,46 @@ export default function PromptPackageDetail() {
                 <span className="text-gray-300 text-sm">{item}</span>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* License / Copyright Notice */}
+      <section className="py-12">
+        <div className="container mx-auto px-6 max-w-4xl">
+          <div className="bg-[#161b22] border border-yellow-500/30 rounded-2xl p-6 md:p-8">
+            <div className="flex items-start gap-4">
+              <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center">
+                <ShieldAlert className="w-5 h-5 text-yellow-400" />
+              </div>
+              <div className="flex-1">
+                <h2 className="text-xl font-bold text-white mb-3">License &amp; Copyright</h2>
+                <p className="text-gray-300 text-sm leading-relaxed mb-3">
+                  All prompts in this package are <span className="text-white font-semibold">© KodeBase</span>. Your purchase grants you a personal, non-transferable license to use these prompts inside your own apps and projects.
+                </p>
+                <ul className="space-y-2 text-sm text-gray-300">
+                  <li className="flex items-start gap-2">
+                    <span className="text-yellow-400 mt-1">•</span>
+                    <span><span className="text-white font-semibold">No reselling.</span> You may not resell, sublicense, or distribute the prompts in any form.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-yellow-400 mt-1">•</span>
+                    <span><span className="text-white font-semibold">No repackaging.</span> You may not repackage, rebrand, or include these prompts in another product, course, template, or prompt pack.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-yellow-400 mt-1">•</span>
+                    <span><span className="text-white font-semibold">No public sharing.</span> The PDF and prompt contents are for the purchaser only — please don't post them publicly or share copies with others.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-yellow-400 mt-1">•</span>
+                    <span><span className="text-white font-semibold">You can build with them.</span> Use them freely inside your own apps, client projects, and businesses — that's exactly what they're for.</span>
+                  </li>
+                </ul>
+                <p className="text-gray-500 text-xs mt-4">
+                  Need team or agency licensing? <Link to="/services/hire-me" className="text-red-400 hover:text-red-300 underline">Contact me</Link> and we'll work it out.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
