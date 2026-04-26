@@ -122,6 +122,34 @@ export default function PromptDetail() {
           </pre>
         </div>
 
+        {/* Kode Blog Engine Pro Upgrade — shown on lightweight-ai-blog-system */}
+        {prompt.slug === 'lightweight-ai-blog-system' && (
+          <div className="bg-gradient-to-br from-orange-600/10 to-red-500/10 border border-orange-500/30 rounded-2xl p-8 mb-8">
+            <div className="flex items-start gap-4">
+              <div className="w-12 h-12 rounded-xl bg-orange-500/20 flex items-center justify-center shrink-0">
+                <Sparkles className="w-6 h-6 text-orange-400" />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-xl font-bold text-white mb-2">Want the Pro Version? Upgrade to Kode Blog Engine</h3>
+                <p className="text-gray-300 mb-4 leading-relaxed">
+                  This prompt gets you a clean, working blog. The <strong className="text-white">Kode Blog Engine</strong> takes it 10x further — 22 sequential pro prompts that build a full AI auto-blogging system into your app, optimized for SEO from day one.
+                </p>
+                <ul className="text-sm text-gray-400 space-y-1.5 mb-6">
+                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-orange-400" /> 20+ SEO checks with "Fix with AI" buttons</li>
+                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-orange-400" /> Internal linking, content planning &amp; auto-fill calendar</li>
+                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-orange-400" /> Refresh recommendations + repurposing to 10+ channels</li>
+                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-orange-400" /> Approval workflow, analytics &amp; optional Search Console</li>
+                </ul>
+                <Link to="/services/prompt-packages/kode-blog-engine">
+                  <button className="inline-flex items-center gap-2 bg-orange-600 hover:bg-orange-700 text-white font-semibold px-6 py-3 rounded-lg transition-colors">
+                    Upgrade to Kode Blog Engine <ArrowRight className="w-4 h-4" />
+                  </button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Security Audit Promo — shown on base44-rls-audit-fix */}
         {prompt.slug === 'base44-rls-audit-fix' && (
           <div className="bg-gradient-to-br from-emerald-600/10 to-cyan-500/10 border border-emerald-500/30 rounded-2xl p-8 mb-8">

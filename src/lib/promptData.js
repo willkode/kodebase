@@ -1,6 +1,8 @@
 import { PRE_LAUNCH_QA_AUDIT } from './prompts/preLaunchQAAudit';
+import { LIGHTWEIGHT_BLOG_SYSTEM } from './prompts/lightweightBlogSystem';
 
 export const PROMPTS = [
+  LIGHTWEIGHT_BLOG_SYSTEM,
   PRE_LAUNCH_QA_AUDIT,
   {
     id: 13,
