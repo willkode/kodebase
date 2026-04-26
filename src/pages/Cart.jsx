@@ -190,7 +190,12 @@ export default function Cart() {
         metadata: {
           service_type: item.serviceType,
           cart_item_id: item.id,
-          checkout_step: 'payment'
+          checkout_step: 'payment',
+          // Forward prompt-package-specific fields so the success page can
+          // identify which PDF to deliver and whether this is DIY vs setup.
+          mode: item.details?.mode,
+          slug: item.details?.slug,
+          package: item.details?.package,
         },
       });
     } catch (err) {

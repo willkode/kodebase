@@ -69,20 +69,23 @@ Deno.serve(async (req) => {
 
         // Ensure the Square order belongs to this ServiceOrder (defense in depth).
         // We linked them at checkout via square_order_id OR square_payment_link_id.
-        const linksMatch =
-            (order.square_order_id && order.square_order_id === square_order_id) ||
-            (order.square_payment_link_id && sqOrder.metadata?.payment_link_id === order.square_payment_link_id);
+        const storedOrderIdMatches = order.square_order_id && order.square_order_id === square_order_id;
+        const linkIdMatches = order.square_payment_link_id && sqOrder.metadata?.payment_link_id === order.square_payment_link_id;
 
-        if (!linksMatch) {
-            // Backfill the link if it wasn't stored (e.g. created via quick_pay before order_id was known).
-            if (!order.square_order_id) {
-                try {
-                    await base44.asServiceRole.entities.ServiceOrder.update(order.id, { square_order_id });
-                } catch (e) {
-                    console.warn('Failed to backfill square_order_id:', e.message);
-                }
-            } else {
-                return Response.json({ error: 'Order/payment mismatch' }, { status: 403 });
+        // If our ServiceOrder has neither identifier stored (legacy/quick_pay path), trust
+        // the redirect's square_order_id — the buyer can only have it because Square
+        // sent them here after a real payment — and backfill it. Otherwise, require a match.
+        const noLinkStored = !order.square_order_id && !order.square_payment_link_id;
+
+        if (!storedOrderIdMatches && !linkIdMatches && !noLinkStored) {
+            return Response.json({ error: 'Order/payment mismatch' }, { status: 403 });
+        }
+
+        if (!order.square_order_id) {
+            try {
+                await base44.asServiceRole.entities.ServiceOrder.update(order.id, { square_order_id });
+            } catch (e) {
+                console.warn('Failed to backfill square_order_id:', e.message);
             }
         }
 
