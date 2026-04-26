@@ -11,7 +11,7 @@ export const promptPackages = [
     slug: "kode-marketing-engine-pro",
     name: "Kode Marketing Engine Pro",
     tagline: "The complete all-in-one marketing system",
-    card_image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/230e2247f_generated_image.png",
+    card_image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/c6983f222_ChatGPTImageApr26202611_19_02AM.png",
     price: 250,
     priceLabel: "$250",
     setup_addon: 125,
