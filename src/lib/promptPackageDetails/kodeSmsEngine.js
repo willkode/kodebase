@@ -3,7 +3,7 @@
 
 export const kodeSmsEngineDetails = {
   hero: {
-    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/985246f28_generated_image.png",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/29f7f8844_ChatGPTImageApr26202611_09_13AM.png",
     overline: "Kode SMS Engine",
     headline: "A complete AI SMS marketing system, powered by Twilio",
     subheadline:

@@ -3,7 +3,7 @@
 
 export const kodeSocialStudioDetails = {
   hero: {
-    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/d0aa5d9a1_generated_image.png",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/274503363_54e08752-890e-4091-b8e9-ce5399c71d4f.png",
     overline: "Kode Social Studio",
     headline: "A complete AI social media marketing system, built into your app",
     subheadline:

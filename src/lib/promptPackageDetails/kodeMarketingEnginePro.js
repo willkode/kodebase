@@ -3,7 +3,7 @@
 
 export const kodeMarketingEngineProDetails = {
   hero: {
-    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/230e2247f_generated_image.png",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/c6983f222_ChatGPTImageApr26202611_19_02AM.png",
     overline: "Kode Marketing Engine Pro",
     headline: "The complete all-in-one marketing system",
     subheadline:

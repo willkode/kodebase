@@ -3,7 +3,7 @@
 
 export const kodeEmailEngineDetails = {
   hero: {
-    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/29eabfe66_generated_image.png",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/f964a639a_ChatGPTImageApr26202610_56_15AM.png",
     overline: "Kode Email Engine",
     headline: "A complete AI email marketing system, powered by Resend",
     subheadline:

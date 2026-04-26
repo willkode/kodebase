@@ -3,7 +3,7 @@
 
 export const kodeBlogEngineDetails = {
   hero: {
-    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/23f0933e6_generated_image.png",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/0f4ac0894_ChatGPTImageApr26202611_25_35AM.png",
     overline: "Kode Blog Engine",
     headline: "A complete AI auto-blogging system, built for SEO",
     subheadline:

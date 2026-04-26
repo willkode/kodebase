@@ -128,7 +128,7 @@ export const promptPackages = [
     slug: "kode-blog-engine",
     name: "Kode Blog Engine",
     tagline: "Auto blogging system",
-    card_image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/23f0933e6_generated_image.png",
+    card_image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/0f4ac0894_ChatGPTImageApr26202611_25_35AM.png",
     price: 75,
     priceLabel: "$75",
     setup_addon: 125,
