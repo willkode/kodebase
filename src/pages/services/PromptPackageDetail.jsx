@@ -8,6 +8,7 @@ import { getPromptPackageBySlug, promptPackages } from "@/lib/promptPackages";
 import { useCart } from "@/components/useCart";
 import { kodeSocialStudioDetails } from "@/lib/promptPackageDetails/kodeSocialStudio";
 import { kodeEmailEngineDetails } from "@/lib/promptPackageDetails/kodeEmailEngine";
+import { kodeSmsEngineDetails } from "@/lib/promptPackageDetails/kodeSmsEngine";
 
 const defaultFaqItems = [
   { q: "How do I get the prompts after purchase?", a: "You'll receive instant access via email and through your dashboard once checkout completes." },
@@ -21,6 +22,7 @@ const defaultFaqItems = [
 const detailedContentBySlug = {
   "kode-social-studio": kodeSocialStudioDetails,
   "kode-email-engine": kodeEmailEngineDetails,
+  "kode-sms-engine": kodeSmsEngineDetails,
 };
 
 export default function PromptPackageDetail() {
