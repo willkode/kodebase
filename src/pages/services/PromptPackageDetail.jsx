@@ -1,13 +1,14 @@
 import React from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
-import { Library, ArrowLeft, CheckCircle2, ShoppingCart } from "lucide-react";
+import { Library, ArrowLeft, CheckCircle2, ShoppingCart, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import { getPromptPackageBySlug, promptPackages } from "@/lib/promptPackages";
 import { useCart } from "@/components/useCart";
+import { kodeSocialStudioDetails } from "@/lib/promptPackageDetails/kodeSocialStudio";
 
-const faqItems = [
+const defaultFaqItems = [
   { q: "How do I get the prompts after purchase?", a: "You'll receive instant access via email and through your dashboard once checkout completes." },
   { q: "What's included in done-for-you setup?", a: "I'll install the system into your Base44 app for you — entities, pages, prompts, and integrations wired up and ready to use." },
   { q: "Can I share prompts with my team?", a: "Single-builder packages are for personal use. For team usage rights, reach out via Hire Me." },
@@ -15,11 +16,17 @@ const faqItems = [
   { q: "Lifetime updates — really?", a: "Yes. When a prompt is improved, you get the updated version automatically." },
 ];
 
+// Map slug → detail content. Add new entries here as you flesh out other packages.
+const detailedContentBySlug = {
+  "kode-social-studio": kodeSocialStudioDetails,
+};
+
 export default function PromptPackageDetail() {
   const { slug } = useParams();
   const navigate = useNavigate();
   const { addToCart } = useCart();
   const pkg = getPromptPackageBySlug(slug);
+  const detailed = detailedContentBySlug[slug] || null;
 
   React.useEffect(() => {
     window.scrollTo(0, 0);
@@ -60,6 +67,8 @@ export default function PromptPackageDetail() {
     navigate("/cart");
   };
 
+  const faqItems = detailed?.faq || defaultFaqItems;
+
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
       <SEO
@@ -71,7 +80,8 @@ export default function PromptPackageDetail() {
       {/* Hero */}
       <section className="relative pt-16 pb-10 overflow-hidden">
         <div className="absolute top-20 left-10 w-72 h-72 bg-red-600/20 rounded-full blur-[120px]" />
-        <div className="container mx-auto px-6 relative max-w-5xl">
+        <div className="absolute bottom-0 right-10 w-96 h-96 bg-orange-500/10 rounded-full blur-[150px]" />
+        <div className="container mx-auto px-6 relative max-w-6xl">
           <Link
             to="/services/prompt-packages"
             className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white mb-6 transition-colors"
@@ -83,20 +93,38 @@ export default function PromptPackageDetail() {
             <div className="lg:col-span-2">
               <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-3 py-1.5 mb-5">
                 <Library className="w-3.5 h-3.5 text-gray-300" />
-                <span className="text-xs text-gray-300">Kode Marketing Engine</span>
+                <span className="text-xs text-gray-300">
+                  {detailed?.hero?.overline || "Kode Marketing Engine"}
+                </span>
                 {pkg.badge && (
                   <span className="bg-red-600 text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
                     {pkg.badge}
                   </span>
                 )}
               </div>
-              <h1 className="text-3xl md:text-5xl font-bold text-white mb-4">{pkg.name}</h1>
-              <p className="text-lg text-gray-300 mb-6">{pkg.tagline}</p>
-              <p className="text-gray-400 leading-relaxed">{pkg.long_description}</p>
+              <h1 className="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">
+                {detailed?.hero?.headline || pkg.name}
+              </h1>
+              <p className="text-lg text-gray-300 mb-6">
+                {detailed?.hero?.subheadline || pkg.tagline}
+              </p>
+              {!detailed && (
+                <p className="text-gray-400 leading-relaxed">{pkg.long_description}</p>
+              )}
+              {detailed?.hero?.bullets && (
+                <div className="grid sm:grid-cols-2 gap-2 mt-6">
+                  {detailed.hero.bullets.map((b, i) => (
+                    <div key={i} className="flex items-center gap-2 text-sm text-gray-300">
+                      <CheckCircle2 className="w-4 h-4 text-green-400 flex-shrink-0" />
+                      <span>{b}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Buy Card */}
-            <div className="bg-[#161b22] border border-gray-800 rounded-2xl p-6 h-fit">
+            <div className="bg-[#161b22] border border-gray-800 rounded-2xl p-6 h-fit lg:sticky lg:top-24">
               {/* DIY option */}
               <div className="mb-5">
                 <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Prompt Package</p>
@@ -119,7 +147,9 @@ export default function PromptPackageDetail() {
               {/* Done-for-you option */}
               {pkg.setup_total_label && (
                 <div className="pt-5 border-t border-gray-800">
-                  <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Done-For-You Setup <span className="text-gray-500 normal-case font-normal">(optional)</span></p>
+                  <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+                    Done-For-You Setup <span className="text-gray-500 normal-case font-normal">(optional)</span>
+                  </p>
                   <div className="flex items-baseline gap-2 mb-3">
                     <span className="text-3xl font-bold text-white">{pkg.setup_total_label}</span>
                     <span className="text-gray-500 text-sm">total</span>
@@ -138,33 +168,145 @@ export default function PromptPackageDetail() {
               )}
             </div>
           </div>
+
+          {/* Hero image */}
+          {detailed?.hero?.image && (
+            <div className="mt-12 rounded-2xl overflow-hidden border border-gray-800 bg-[#0d1117]">
+              <img
+                src={detailed.hero.image}
+                alt={`${pkg.name} preview`}
+                className="w-full h-auto block"
+                loading="lazy"
+              />
+            </div>
+          )}
         </div>
       </section>
 
-      {/* What's Included */}
-      <section className="py-12 bg-[#0d1117]">
-        <div className="container mx-auto px-6 max-w-5xl">
-          <h2 className="text-2xl font-bold text-white mb-6">What's Included</h2>
-          <div className="grid sm:grid-cols-2 gap-3">
-            {pkg.features.map((feat, i) => (
+      {/* Stats */}
+      {detailed?.stats && (
+        <section className="py-10 border-y border-gray-800/50 bg-[#0d1117]">
+          <div className="container mx-auto px-6 max-w-5xl">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
+              {detailed.stats.map((s, i) => (
+                <div key={i} className="text-center">
+                  <div className="text-3xl md:text-4xl font-bold text-white mb-1">{s.value}</div>
+                  <div className="text-xs text-gray-400 uppercase tracking-wider">{s.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Spotlight feature blocks */}
+      {detailed?.spotlights && (
+        <section className="py-16">
+          <div className="container mx-auto px-6 max-w-6xl space-y-16">
+            {detailed.spotlights.map((spot, i) => (
               <div
                 key={i}
-                className="flex items-start gap-3 bg-[#161b22] border border-gray-800 rounded-lg px-5 py-4"
+                className={`grid lg:grid-cols-2 gap-10 items-center ${
+                  i % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""
+                }`}
               >
-                <CheckCircle2 className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
-                <span className="text-gray-300 text-sm">{feat}</span>
+                <div>
+                  <p className="text-xs font-bold text-red-400 uppercase tracking-wider mb-3">
+                    {spot.eyebrow}
+                  </p>
+                  <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight">
+                    {spot.title}
+                  </h2>
+                  <p className="text-gray-300 leading-relaxed mb-6">{spot.copy}</p>
+                  <ul className="space-y-2">
+                    {spot.points.map((p, j) => (
+                      <li key={j} className="flex items-start gap-3 text-sm text-gray-300">
+                        <CheckCircle2 className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                        <span>{p}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="rounded-2xl overflow-hidden border border-gray-800 bg-[#0d1117]">
+                  <img
+                    src={spot.image}
+                    alt={spot.title}
+                    className="w-full h-auto block"
+                    loading="lazy"
+                  />
+                </div>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
+      )}
+
+      {/* Full prompt list */}
+      {detailed?.prompts && (
+        <section className="py-16 bg-[#0d1117]">
+          <div className="container mx-auto px-6 max-w-6xl">
+            <div className="text-center mb-12">
+              <div className="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/20 rounded-full px-4 py-1.5 mb-4">
+                <Sparkles className="w-3.5 h-3.5 text-red-400" />
+                <span className="text-xs text-red-300 font-semibold">All 22 Prompts Included</span>
+              </div>
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
+                Every prompt you unlock
+              </h2>
+              <p className="text-gray-400 max-w-2xl mx-auto">
+                Run them in order. Each one builds the next layer of your social media marketing system safely on top of your app.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-4">
+              {detailed.prompts.map((p) => (
+                <div
+                  key={p.num}
+                  className="bg-[#161b22] border border-gray-800 rounded-xl p-5 flex gap-4 hover:border-gray-700 transition-colors"
+                >
+                  <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center">
+                    <span className="text-red-400 font-bold text-sm">{String(p.num).padStart(2, "0")}</span>
+                  </div>
+                  <div>
+                    <h3 className="text-white font-semibold mb-1">{p.title}</h3>
+                    <p className="text-gray-400 text-sm leading-relaxed">{p.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* What's Included (fallback for non-detailed packages) */}
+      {!detailed && (
+        <section className="py-12 bg-[#0d1117]">
+          <div className="container mx-auto px-6 max-w-5xl">
+            <h2 className="text-2xl font-bold text-white mb-6">What's Included</h2>
+            <div className="grid sm:grid-cols-2 gap-3">
+              {pkg.features.map((feat, i) => (
+                <div
+                  key={i}
+                  className="flex items-start gap-3 bg-[#161b22] border border-gray-800 rounded-lg px-5 py-4"
+                >
+                  <CheckCircle2 className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
+                  <span className="text-gray-300 text-sm">{feat}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Best For */}
-      <section className="py-12">
+      <section className="py-16">
         <div className="container mx-auto px-6 max-w-5xl">
-          <h2 className="text-2xl font-bold text-white mb-6">Best For</h2>
-          <div className="grid sm:grid-cols-3 gap-3">
-            {pkg.best_for.map((item, i) => (
+          <h2 className="text-3xl font-bold text-white text-center mb-3">Best For</h2>
+          <p className="text-gray-400 text-center max-w-2xl mx-auto mb-10">
+            Built for builders who need a real social media system — not another half-baked tool.
+          </p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {(detailed?.bestFor || pkg.best_for).map((item, i) => (
               <div
                 key={i}
                 className="flex items-start gap-3 bg-[#161b22] border border-gray-800 rounded-lg px-5 py-4"
@@ -179,8 +321,37 @@ export default function PromptPackageDetail() {
 
       <ServiceFAQ items={faqItems} />
 
+      {/* Bottom CTA */}
+      <section className="py-16 bg-[#0d1117] border-t border-gray-800/50">
+        <div className="container mx-auto px-6 max-w-3xl text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            Ready to ship a real social media system?
+          </h2>
+          <p className="text-gray-400 mb-8">
+            Buy {pkg.name} once, install it into your app, and start generating, approving, scheduling, and publishing in days — not months.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Button
+              onClick={() => handleAddToCart("diy")}
+              className="bg-red-600 hover:bg-red-500 text-white font-bold py-6 px-8 text-base rounded-lg shadow-lg shadow-red-500/25"
+            >
+              <ShoppingCart className="w-4 h-4 mr-2" />
+              Get {pkg.name} — {pkg.priceLabel}
+            </Button>
+            {pkg.setup_total_label && (
+              <Button
+                onClick={() => handleAddToCart("setup")}
+                className="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold py-6 px-8 text-base rounded-lg"
+              >
+                Done-For-You — {pkg.setup_total_label}
+              </Button>
+            )}
+          </div>
+        </div>
+      </section>
+
       {/* Other Packages */}
-      <section className="py-12 bg-[#0d1117]">
+      <section className="py-12">
         <div className="container mx-auto px-6 max-w-5xl">
           <h2 className="text-2xl font-bold text-white mb-6">Other Packages</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
