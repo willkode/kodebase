@@ -57,7 +57,7 @@ export default function PromptPackageDownload({ serviceOrderId, isSetup = false 
             </p>
           </div>
         </div>
-        <a href="/services/kode-sessions">
+        <a href={`/book/onboarding?order_id=${serviceOrderId}`}>
           <Button className="w-full bg-red-600 hover:bg-red-700 text-white justify-center font-semibold">
             Book Your Onboarding Call
           </Button>

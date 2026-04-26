@@ -1,0 +1,94 @@
+{
+  "name": "OnboardingBooking",
+  "type": "object",
+  "properties": {
+    "service_order_id": {
+      "type": "string",
+      "description": "ID of the paid Done-For-You ServiceOrder this booking is tied to"
+    },
+    "package_name": {
+      "type": "string",
+      "description": "Name of the prompt package being onboarded"
+    },
+    "full_name": {
+      "type": "string",
+      "description": "Buyer's full name"
+    },
+    "email": {
+      "type": "string",
+      "description": "Buyer's email"
+    },
+    "start_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Booking start (UTC ISO)"
+    },
+    "end_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Booking end (UTC ISO)"
+    },
+    "google_event_id": {
+      "type": "string",
+      "description": "Google Calendar event id created for this booking"
+    },
+    "meet_link": {
+      "type": "string",
+      "description": "Google Meet link for the call"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Anything the buyer wants me to know before the call"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "confirmed",
+        "cancelled"
+      ],
+      "default": "confirmed"
+    }
+  },
+  "required": [
+    "service_order_id",
+    "email",
+    "start_time",
+    "end_time"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "data.email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "data.email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

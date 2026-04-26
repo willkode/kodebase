@@ -104,6 +104,7 @@ import KodeAuditLP from '@/pages/KodeAuditLP';
 import Streams from '@/pages/Streams';
 import Events from '@/pages/Events';
 import Portfolio from '@/pages/Portfolio';
+import BookOnboarding from '@/pages/BookOnboarding';
 
 // Manual pages config
 const Pages = {
@@ -330,6 +331,11 @@ const AuthenticatedApp = () => {
       <Route path="/portfolio" element={
         <LayoutWrapper currentPageName="Portfolio">
           <Portfolio />
+        </LayoutWrapper>
+      } />
+      <Route path="/book/onboarding" element={
+        <LayoutWrapper currentPageName="BookOnboarding">
+          <BookOnboarding />
         </LayoutWrapper>
       } />
       <Route path="/BlogPostDetail" element={
