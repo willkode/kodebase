@@ -119,7 +119,7 @@ export default function PromptPackageDetail() {
               {/* Done-for-you option */}
               {pkg.setup_total_label && (
                 <div className="pt-5 border-t border-gray-800">
-                  <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Done-For-You Setup</p>
+                  <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Done-For-You Setup <span className="text-gray-500 normal-case font-normal">(optional)</span></p>
                   <div className="flex items-baseline gap-2 mb-3">
                     <span className="text-3xl font-bold text-white">{pkg.setup_total_label}</span>
                     <span className="text-gray-500 text-sm">total</span>

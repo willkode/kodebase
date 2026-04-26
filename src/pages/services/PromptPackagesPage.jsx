@@ -90,7 +90,7 @@ export default function PromptPackagesPage() {
                   </div>
                   {pkg.setup_total_label && (
                     <p className="text-xs text-gray-400 mt-1">
-                      Done-for-you setup: <span className="text-white font-semibold">{pkg.setup_total_label}</span>
+                      Done-for-you setup: <span className="text-white font-semibold">{pkg.setup_total_label}</span> <span className="text-gray-500">(optional)</span>
                     </p>
                   )}
                 </div>
