@@ -43,20 +43,28 @@ export default function PromptPackageDownload({ serviceOrderId, isSetup = false 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [serviceOrderId, isSetup]);
 
-  // Done-for-you setup — no PDF, just a clear next-steps message.
+  // Done-for-you setup — no PDF. Prompt buyer to book an onboarding call.
   if (isSetup) {
     return (
       <div className="bg-[#0d1117] border border-blue-500/30 rounded-lg p-5 text-left">
-        <div className="flex items-start gap-3">
+        <div className="flex items-start gap-3 mb-4">
           <Wrench className="w-5 h-5 text-blue-300 flex-shrink-0 mt-0.5" />
           <div>
             <h3 className="text-white font-semibold mb-1">Done-For-You Setup Confirmed</h3>
             <p className="text-gray-300 text-sm leading-relaxed">
-              You're all set. I'll install your prompt package directly into your Base44 app and email you
-              within 1–2 business days to coordinate access and any details I need.
+              You're all set. The next step is booking a quick onboarding call so I can get access to your
+              Base44 app and install your prompt package directly into it.
             </p>
           </div>
         </div>
+        <a href="/services/kode-sessions">
+          <Button className="w-full bg-red-600 hover:bg-red-700 text-white justify-center font-semibold">
+            Book Your Onboarding Call
+          </Button>
+        </a>
+        <p className="text-xs text-gray-500 text-center mt-2">
+          Pick a time that works for you — I'll handle the install on the call.
+        </p>
       </div>
     );
   }
