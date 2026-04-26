@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Copy, Check } from 'lucide-react';
 
 const defaultForm = {
   contact_id: '', contact_name: '', company_name: '', source: '', source_page: '',
@@ -15,6 +16,19 @@ const defaultForm = {
 export default function LeadFormModal({ open, onClose, onSave, lead, contacts = [] }) {
   const [form, setForm] = useState(defaultForm);
   const [saving, setSaving] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const selectedContact = contacts.find(c => c.id === form.contact_id);
+  const leadEmail = selectedContact?.email || '';
+
+  const handleCopyEmail = async () => {
+    if (!leadEmail) return;
+    try {
+      await navigator.clipboard.writeText(leadEmail);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch (_e) { /* ignore */ }
+  };
 
   useEffect(() => {
     if (lead) {
@@ -56,6 +70,24 @@ export default function LeadFormModal({ open, onClose, onSave, lead, contacts = 
                 ))}
               </SelectContent>
             </Select>
+            {leadEmail && (
+              <div className="mt-2 flex items-center gap-2 bg-gray-800/60 border border-gray-700 rounded-md px-3 py-2">
+                <span className="text-sm text-gray-200 truncate flex-1">{leadEmail}</span>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={handleCopyEmail}
+                  className="h-7 px-2 border-gray-600 text-gray-200 hover:bg-gray-700 hover:text-white"
+                >
+                  {copied ? (
+                    <><Check className="w-3.5 h-3.5 mr-1" />Copied</>
+                  ) : (
+                    <><Copy className="w-3.5 h-3.5 mr-1" />Copy</>
+                  )}
+                </Button>
+              </div>
+            )}
           </div>
           <div>
             <Label className="text-gray-400 text-xs">Service of Interest *</Label>
