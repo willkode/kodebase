@@ -8,6 +8,13 @@ const HERO_IMAGE =
 export default function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-[#0a0e17] min-h-[680px] lg:min-h-[760px]">
+      {/* Pink and blue blur effects behind image */}
+      <div
+        className="absolute top-1/4 right-[20%] w-[400px] h-[400px] bg-pink-500/30 rounded-full blur-[120px] pointer-events-none"
+        aria-hidden="true" />
+      <div
+        className="absolute bottom-1/4 right-[10%] w-[450px] h-[450px] bg-blue-500/25 rounded-full blur-[130px] pointer-events-none"
+        aria-hidden="true" />
       {/* Background image — right side, full-bleed */}
       <div
         className="absolute inset-y-0 right-0 w-full lg:w-[65%] bg-no-repeat bg-cover bg-center lg:bg-right"
