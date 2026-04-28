@@ -1,9 +1,11 @@
 import { PRE_LAUNCH_QA_AUDIT } from './prompts/preLaunchQAAudit';
 import { LIGHTWEIGHT_BLOG_SYSTEM } from './prompts/lightweightBlogSystem';
+import { INTERNAL_CRM_SYSTEM } from './prompts/internalCrmSystem';
 
 export const PROMPTS = [
   LIGHTWEIGHT_BLOG_SYSTEM,
   PRE_LAUNCH_QA_AUDIT,
+  INTERNAL_CRM_SYSTEM,
   {
     id: 13,
     slug: 'user-feedback-loop-system',
