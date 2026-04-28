@@ -2,11 +2,12 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { Video, Bug, Shield, Lock, Rocket, ArrowRight, CheckCircle2, Heart, Target, ScanSearch, Bot } from "lucide-react";
+import { Video, Bug, Shield, Lock, Rocket, ArrowRight, CheckCircle2, Heart, Target, ScanSearch, Bot, Package } from "lucide-react";
 import SEO from "@/components/SEO";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
 import SchemaMarkup from "@/components/SchemaMarkup";
+import { promptPackages } from "@/lib/promptPackages";
 
 const services = [
   { icon: Video, title: "Kode Sessions", desc: "Live calls where you book time with Will to build, debug, and improve your apps.", price: "From $75/hr", cta: "Book Now", path: "/services/kode-sessions", color: "purple", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/6db95f704_generated_image.png" },
@@ -125,6 +126,74 @@ export default function ServicesHub() {
                 </div>
               </motion.div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Prompt Packages */}
+      <section className="py-16 bg-[#0d1117]">
+        <div className="container mx-auto px-6">
+          <div className="max-w-5xl mx-auto">
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
+              <div>
+                <div className="flex items-center gap-2 text-red-400 text-xs font-semibold uppercase tracking-wider mb-3">
+                  <Package className="w-4 h-4" />
+                  Prompt Packages
+                </div>
+                <h2 className="text-3xl font-bold text-white">Pro-Grade Prompt Libraries</h2>
+                <p className="text-gray-400 text-sm mt-2 max-w-xl">
+                  Ready-to-use prompt systems you can drop into your Base44 app — DIY install or done-for-you setup.
+                </p>
+              </div>
+              <Link to="/services/prompt-packages">
+                <Button className="bg-white/10 border border-white/20 text-white hover:bg-white/20 whitespace-nowrap">
+                  View All Packages <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </Link>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {promptPackages.map((p, i) => (
+                <motion.div
+                  key={p.slug}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.08 }}
+                  className="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden flex flex-col hover:border-gray-700 transition-colors"
+                >
+                  <div className="relative aspect-[16/9] overflow-hidden bg-[#0a0e17]">
+                    <img
+                      src={p.card_image}
+                      alt={p.name}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#161b22] via-transparent to-transparent" />
+                    {p.badge && (
+                      <div className="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-red-600 text-white text-[10px] font-bold uppercase tracking-wider">
+                        {p.badge}
+                      </div>
+                    )}
+                  </div>
+                  <div className="p-6 flex flex-col flex-1">
+                    <h3 className="text-white font-bold text-lg mb-1">{p.name}</h3>
+                    <p className="text-gray-500 text-xs mb-3">{p.tagline}</p>
+                    <p className="text-gray-400 text-sm mb-4 flex-1">{p.short_description}</p>
+                    <p className="text-gray-200 font-semibold text-sm mb-4">
+                      {p.priceLabel} <span className="text-gray-500 font-normal">DIY</span>
+                      <span className="text-gray-600"> · </span>
+                      {p.setup_total_label} <span className="text-gray-500 font-normal">setup</span>
+                    </p>
+                    <Link to={`/services/prompt-packages/${p.slug}`}>
+                      <Button className="w-full bg-white/10 border border-white/20 text-white hover:bg-white/20">
+                        View Package <ArrowRight className="w-4 h-4 ml-2" />
+                      </Button>
+                    </Link>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
