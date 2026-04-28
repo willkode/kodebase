@@ -20,11 +20,7 @@ export default function HeroSection() {
         className="absolute inset-0 bg-no-repeat bg-right"
         style={{ backgroundImage: `url(${HERO_IMAGE})`, backgroundSize: 'auto 100%' }}
         aria-hidden="true" />
-{/* Left-side gradient overlay for text readability */}
-      <div
-        className="absolute inset-0 bg-gradient-to-r from-[#0a0e17] via-[#0a0e17]/80 to-transparent pointer-events-none"
-        aria-hidden="true" />
-      
+
 
 
       {/* Content */}
