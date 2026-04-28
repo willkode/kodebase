@@ -9,15 +9,15 @@ import ServiceCTA from "@/components/services/ServiceCTA";
 import SchemaMarkup from "@/components/SchemaMarkup";
 
 const services = [
-  { icon: Video, title: "Kode Sessions", desc: "Live calls where you book time with Will to build, debug, and improve your apps.", price: "From $75/hr", cta: "Book Now", path: "/services/kode-sessions", color: "purple" },
-  { icon: Bug, title: "ER Service", desc: "Fast app audit with a report and prompts to fix issues.", price: "From $50", cta: "Start Audit", path: "/services/er-service", color: "orange" },
-  { icon: Shield, title: "Security Audit + Fix", desc: "Security-focused review for auth, access, roles, and data exposure issues.", price: "From $50", cta: "Start Security Audit", path: "/services/security-audit", color: "emerald" },
-  { icon: Lock, title: "Sentinel Pro", desc: "Custom Sentinel setup plus security hardening for serious apps.", price: "$250", cta: "Apply Now", path: "/services/sentinel-pro", color: "red" },
-  { icon: Rocket, title: "Hire Me", desc: "Custom project work, advanced fixes, and scoped development.", price: "Custom Quote", cta: "Request a Quote", path: "/services/hire-me", color: "blue" },
-  { icon: Heart, title: "KodeCare", desc: "Monthly support retainers for ongoing development, fixes, and growth.", price: "From $500/mo", cta: "Learn More", path: "/services/kodecare", color: "pink" },
-  { icon: Target, title: "Go To Market", desc: "Live strategy sessions to build your Reddit, LinkedIn, and X audience without looking spammy.", price: "$100/hr", cta: "Book Now", path: "/services/go-to-market", color: "teal" },
-  { icon: Bot, title: "AI Social Media Command Center", desc: "Custom AI-powered social media management system built directly into your Base44 app — content, calendar, approvals, scheduling, and publishing.", price: "$250", cta: "Book Your Build", path: "/services/social-media-command-center", color: "indigo" },
-  { icon: ScanSearch, title: "RLS Scanner", desc: "Paste your Base44 API key and instantly visualize every entity's RLS rules — catch the security holes the built-in scanner misses.", price: "Free", cta: "Run Scanner", path: "/rls-auditor", color: "cyan" },
+  { icon: Video, title: "Kode Sessions", desc: "Live calls where you book time with Will to build, debug, and improve your apps.", price: "From $75/hr", cta: "Book Now", path: "/services/kode-sessions", color: "purple", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/6db95f704_generated_image.png" },
+  { icon: Bug, title: "ER Service", desc: "Fast app audit with a report and prompts to fix issues.", price: "From $50", cta: "Start Audit", path: "/services/er-service", color: "orange", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/91aa1c88d_generated_image.png" },
+  { icon: Shield, title: "Security Audit + Fix", desc: "Security-focused review for auth, access, roles, and data exposure issues.", price: "From $50", cta: "Start Security Audit", path: "/services/security-audit", color: "emerald", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/79fd6a99a_generated_image.png" },
+  { icon: Lock, title: "Sentinel Pro", desc: "Custom Sentinel setup plus security hardening for serious apps.", price: "$250", cta: "Apply Now", path: "/services/sentinel-pro", color: "red", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/a89ae3f21_generated_image.png" },
+  { icon: Rocket, title: "Hire Me", desc: "Custom project work, advanced fixes, and scoped development.", price: "Custom Quote", cta: "Request a Quote", path: "/services/hire-me", color: "blue", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/d522881ff_generated_image.png" },
+  { icon: Heart, title: "KodeCare", desc: "Monthly support retainers for ongoing development, fixes, and growth.", price: "From $500/mo", cta: "Learn More", path: "/services/kodecare", color: "pink", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/69f07002a_generated_image.png" },
+  { icon: Target, title: "Go To Market", desc: "Live strategy sessions to build your Reddit, LinkedIn, and X audience without looking spammy.", price: "$100/hr", cta: "Book Now", path: "/services/go-to-market", color: "teal", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/e7058d6a7_generated_image.png" },
+  { icon: Bot, title: "AI Social Media Command Center", desc: "Custom AI-powered social media management system built directly into your Base44 app — content, calendar, approvals, scheduling, and publishing.", price: "$250", cta: "Book Your Build", path: "/services/social-media-command-center", color: "indigo", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/ac99972b1_generated_image.png" },
+  { icon: ScanSearch, title: "RLS Scanner", desc: "Paste your Base44 API key and instantly visualize every entity's RLS rules — catch the security holes the built-in scanner misses.", price: "Free", cta: "Run Scanner", path: "/rls-auditor", color: "cyan", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/6ff246143_generated_image.png" },
 ];
 
 const pricingSummary = [
@@ -102,9 +102,21 @@ export default function ServicesHub() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="bg-[#161b22] border border-gray-800 rounded-2xl p-6 flex flex-col hover:border-gray-700 transition-colors"
+                className="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden flex flex-col hover:border-gray-700 transition-colors"
               >
-                <s.icon className="w-8 h-8 text-red-400 mb-4" />
+                <div className="relative aspect-[16/9] overflow-hidden bg-[#0a0e17]">
+                  <img
+                    src={s.image}
+                    alt={s.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#161b22] via-transparent to-transparent" />
+                  <div className="absolute top-3 left-3 w-9 h-9 rounded-lg bg-black/50 backdrop-blur-sm border border-white/10 flex items-center justify-center">
+                    <s.icon className="w-4 h-4 text-red-400" />
+                  </div>
+                </div>
+                <div className="p-6 flex flex-col flex-1">
                 <h3 className="text-white font-bold text-lg mb-2">{s.title}</h3>
                 <p className="text-gray-400 text-sm mb-4 flex-1">{s.desc}</p>
                 <p className="text-gray-200 font-semibold text-sm mb-4">{s.price}</p>
@@ -113,6 +125,7 @@ export default function ServicesHub() {
                     {s.cta} <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </Link>
+                </div>
               </motion.div>
             ))}
           </div>
