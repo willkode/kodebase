@@ -14,26 +14,6 @@ export default function HeroSection() {
         aria-hidden="true"
       />
 
-      {/* Left-to-right dark gradient over the image to keep text readable */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "linear-gradient(90deg, #0a0e17 0%, #0a0e17 35%, rgba(10,14,23,0.85) 50%, rgba(10,14,23,0.4) 70%, rgba(10,14,23,0.1) 100%)",
-        }}
-        aria-hidden="true"
-      />
-
-      {/* Bottom fade into next section */}
-      <div
-        className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none"
-        style={{
-          background:
-            "linear-gradient(180deg, transparent 0%, rgba(10,14,23,0.85) 70%, #0a0e17 100%)",
-        }}
-        aria-hidden="true"
-      />
-
       {/* Decorative red corner accent (right edge) */}
       <div
         className="hidden lg:block absolute top-12 right-0 h-[78%] w-[2px] bg-red-500/70 z-[3]"
