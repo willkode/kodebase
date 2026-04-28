@@ -15,19 +15,6 @@ export default function HeroSection() {
         aria-hidden="true" />
       
 
-      {/* Decorative red corner accent (right edge) */}
-      <div
-        className="hidden lg:block absolute top-12 right-0 h-[78%] w-[2px] bg-red-500/70 z-[3]"
-        aria-hidden="true" />
-      
-      <div
-        className="hidden lg:block absolute top-12 right-0 w-32 h-[2px] bg-red-500/70 z-[3]"
-        aria-hidden="true" />
-      
-      <div
-        className="hidden lg:block absolute bottom-24 right-0 w-32 h-[2px] bg-red-500/70 z-[3]"
-        aria-hidden="true" />
-      
 
       {/* Content */}
       <div className="relative z-10 container mx-auto px-6">
