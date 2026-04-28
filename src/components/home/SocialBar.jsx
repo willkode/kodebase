@@ -42,7 +42,7 @@ const SOCIALS = [
 export default function SocialBar() {
   return (
     <section className="w-full bg-[#0d1320] border-y border-white/5">
-      <div className="container mx-auto px-6 py-6">
+      <div className="container mx-auto px-6" style={{ paddingTop: '35px', paddingBottom: '35px' }}>
         <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 sm:gap-x-12 lg:gap-x-16">
           {SOCIALS.map((s) => (
             <li key={s.name}>
