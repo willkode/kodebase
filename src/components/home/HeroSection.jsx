@@ -36,13 +36,14 @@ export default function HeroSection() {
           <p className="text-gray-300 text-base sm:text-lg leading-relaxed max-w-xl mb-8">
             I'm Will Kode, founder of KodeBase. With 30+ years in full-stack development and 16+ years in high-level marketing, I build digital experiences that attract the right audience, convert more customers, and support scale.
           </p>
-          <Link
-            to="/services" className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold uppercase tracking-wider text-sm px-7 py-4 rounded-md shadow-lg shadow-red-600/30 transition-colors">VIEW SERVICES
-
-
-
-
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              to="/services" className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold uppercase tracking-wider text-sm px-7 py-4 rounded-md shadow-lg shadow-red-600/30 transition-colors">VIEW SERVICES
+            </Link>
+            <Link
+              to="/About" className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold uppercase tracking-wider text-sm px-7 py-4 rounded-md transition-colors">ABOUT ME
+            </Link>
+          </div>
         </div>
       </div>
     </section>);
