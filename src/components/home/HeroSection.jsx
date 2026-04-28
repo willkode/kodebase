@@ -22,7 +22,7 @@ export default function HeroSection() {
         aria-hidden="true" />
       {/* Left-side gradient overlay for text readability */}
       <div
-        className="absolute inset-0 bg-gradient-to-r from-[#0a0e17] via-[#0a0e17]/50 to-transparent pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-r from-[#0a0e17] via-[#0a0e17]/30 to-transparent pointer-events-none"
         aria-hidden="true" />
       {/* Left-side gradient overlay for text readability */}
       <div
