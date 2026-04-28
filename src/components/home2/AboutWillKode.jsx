@@ -83,7 +83,7 @@ export default function AboutWillKode() {
             <div className="relative">
               <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-red-900/30 to-rose-900/30 border border-red-500/20">
                 <img
-                  src="https://media.base44.com/images/public/6929fb00a7a87c74088419c3/34518ff87_Gemini_Generated_Image_cf74oacf74oacf74.png"
+                  src="https://media.base44.com/images/public/6929fb00a7a87c74088419c3/ef981c1e3_will-kode-profile-2.png"
                   alt="Will Kode"
                   className="w-full aspect-square object-cover object-top" />
 
