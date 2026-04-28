@@ -15,10 +15,10 @@ export default function HeroSection() {
       <div
         className="absolute bottom-1/4 right-[10%] w-[450px] h-[450px] bg-blue-500/25 rounded-full blur-[130px] pointer-events-none"
         aria-hidden="true" />
-      {/* Background image — full hero, right-aligned */}
+      {/* Background image — scaled to full height, right-aligned */}
       <div
-        className="absolute inset-0 bg-no-repeat bg-cover bg-right"
-        style={{ backgroundImage: `url(${HERO_IMAGE})` }}
+        className="absolute inset-0 bg-no-repeat bg-right"
+        style={{ backgroundImage: `url(${HERO_IMAGE})`, backgroundSize: 'auto 100%' }}
         aria-hidden="true" />
       {/* Left-side gradient overlay for text readability */}
       <div
