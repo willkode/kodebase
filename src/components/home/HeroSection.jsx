@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Mic } from 'lucide-react';
 
 const HERO_IMAGE =
@@ -41,13 +42,13 @@ export default function HeroSection() {
           <p className="text-gray-300 text-base sm:text-lg leading-relaxed max-w-xl mb-8">
             I'm Will Kode, founder of KodeBase. With 30+ years in full-stack development and 16+ years in high-level marketing, I build digital experiences that attract the right audience, convert more customers, and support scale.
           </p>
-          <a
-            href="#subscribe"
+          <Link
+            to="/services"
             className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold uppercase tracking-wider text-sm px-7 py-4 rounded-md shadow-lg shadow-red-600/30 transition-colors"
           >
             <Mic className="w-4 h-4" />
             Subscribe Now
-          </a>
+          </Link>
         </div>
       </div>
     </section>
