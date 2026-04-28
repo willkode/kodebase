@@ -405,7 +405,7 @@ export default function AppLayout({ children, currentPageName }) {
       {/* Footer */}
       <footer className="bg-[#080b12] border-t border-gray-800/50 pt-16 pb-8">
         <div className="container mx-auto px-6">
-          <div className="grid md:grid-cols-2 lg:grid-cols-6 gap-8 mb-12">
+          <div className="grid md:grid-cols-2 lg:grid-cols-7 gap-8 mb-12">
             <div className="lg:col-span-2">
               <Link to="/" className="flex items-center gap-2 mb-4">
                 <img 
@@ -466,22 +466,20 @@ export default function AppLayout({ children, currentPageName }) {
                 <li><Link to="/Sentinel" className="text-gray-400 hover:text-white transition-colors text-sm">Sentinel</Link></li>
               </ul>
             </div>
-          </div>
-        </div>
 
-        <div className="pt-8 border-t border-gray-800/50">
-          <div className="w-full lg:w-1/5">
-            <h4 className="font-bold text-white mb-4">Subscribe</h4>
-            <p className="text-gray-500 text-sm mb-4">Get the latest updates and news</p>
-            <div className="flex gap-2">
-              <input 
-                type="email" 
-                placeholder="Your email"
-                className="flex-1 bg-[#1a2332] border border-gray-700 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-red-500"
-              />
-              <Button className="bg-red-600 hover:bg-red-700 px-4 rounded-lg">
-                <ChevronDown className="w-4 h-4 rotate-[-90deg]" />
-              </Button>
+            <div className="lg:col-span-2">
+              <h4 className="font-bold text-white mb-4">Subscribe</h4>
+              <p className="text-gray-500 text-sm mb-4">Get the latest updates and news</p>
+              <div className="flex gap-2">
+                <input
+                  type="email"
+                  placeholder="Your email"
+                  className="flex-1 bg-[#1a2332] border border-gray-700 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-red-500"
+                />
+                <Button className="bg-red-600 hover:bg-red-700 px-4 rounded-lg">
+                  <ChevronDown className="w-4 h-4 rotate-[-90deg]" />
+                </Button>
+              </div>
             </div>
           </div>
         </div>
