@@ -16,7 +16,6 @@ const services = [
   { icon: Rocket, title: "Hire Me", desc: "Custom project work, advanced fixes, and scoped development.", price: "Custom Quote", cta: "Request a Quote", path: "/services/hire-me", color: "blue", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/d522881ff_generated_image.png" },
   { icon: Heart, title: "KodeCare", desc: "Monthly support retainers for ongoing development, fixes, and growth.", price: "From $500/mo", cta: "Learn More", path: "/services/kodecare", color: "pink", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/69f07002a_generated_image.png" },
   { icon: Target, title: "Go To Market", desc: "Live strategy sessions to build your Reddit, LinkedIn, and X audience without looking spammy.", price: "$100/hr", cta: "Book Now", path: "/services/go-to-market", color: "teal", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/e7058d6a7_generated_image.png" },
-  { icon: Bot, title: "AI Social Media Command Center", desc: "Custom AI-powered social media management system built directly into your Base44 app — content, calendar, approvals, scheduling, and publishing.", price: "$250", cta: "Book Your Build", path: "/services/social-media-command-center", color: "indigo", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/ac99972b1_generated_image.png" },
   { icon: ScanSearch, title: "RLS Scanner", desc: "Paste your Base44 API key and instantly visualize every entity's RLS rules — catch the security holes the built-in scanner misses.", price: "Free", cta: "Run Scanner", path: "/rls-auditor", color: "cyan", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/6ff246143_generated_image.png" },
 ];
 
@@ -33,7 +32,6 @@ const pricingSummary = [
   { name: "KodeCare 20", price: "$1,000/mo" },
   { name: "KodeCare 40", price: "$2,000/mo" },
   { name: "Go To Market", price: "$100/hr" },
-  { name: "AI Social Media Command Center", price: "$250" },
   { name: "RLS Scanner", price: "Free" },
 ];
 
@@ -45,7 +43,6 @@ const guidePairs = [
   { need: "Need custom work?", answer: "Hire Me", path: "/services/hire-me" },
   { need: "Need ongoing monthly support?", answer: "KodeCare", path: "/services/kodecare" },
   { need: "Need help getting your first users?", answer: "Go To Market", path: "/services/go-to-market" },
-  { need: "Want AI-powered social media inside your Base44 app?", answer: "AI Social Media Command Center", path: "/services/social-media-command-center" },
   { need: "Want to audit your app's RLS security rules?", answer: "RLS Scanner", path: "/rls-auditor" },
 ];
 
