@@ -7,7 +7,7 @@ const HERO_IMAGE =
 
 export default function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-[#0a0e17] min-h-[680px] lg:min-h-[760px]">
+    <section className="relative overflow-hidden bg-black min-h-[680px] lg:min-h-[760px]">
       {/* Pink and blue blur effects behind image */}
       <div
         className="absolute top-1/4 right-[20%] w-[400px] h-[400px] bg-pink-500/30 rounded-full blur-[120px] pointer-events-none"
