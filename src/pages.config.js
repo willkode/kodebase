@@ -59,32 +59,15 @@ import AdminSEO from './pages/AdminSEO';
 import AdminVideos from './pages/AdminVideos';
 import Base44er from './pages/Base44er';
 import BlogPostDetail from './pages/BlogPostDetail';
-import CRMActionQueue from './pages/CRMActionQueue';
-import CRMCompanies from './pages/CRMCompanies';
-import CRMContactDetail from './pages/CRMContactDetail';
-import CRMContacts from './pages/CRMContacts';
-import CRMDashboard from './pages/CRMDashboard';
-import CRMInteractions from './pages/CRMInteractions';
-import CRMLeads from './pages/CRMLeads';
-import CRMOrders from './pages/CRMOrders';
-import CRMPipeline from './pages/CRMPipeline';
 import Cart from './pages/Cart';
 import CodeQualityReviewerLP from './pages/CodeQualityReviewerLP';
 import CodeReview from './pages/CodeReview';
 import ComingSoon from './pages/ComingSoon';
 import Community from './pages/Community';
 import Contact from './pages/Contact';
-import CustomProject from './pages/CustomProject';
 import Dashboard from './pages/Dashboard';
-import ERService from './pages/ERService';
-import ERServicePage from './pages/ERServicePage';
-import HireMe from './pages/HireMe';
-import HireMePage from './pages/HireMePage';
 import Home from './pages/Home';
 import Home2 from './pages/Home2';
-import KodeCarePage from './pages/KodeCarePage';
-import KodeSessions from './pages/KodeSessions';
-import KodeSessionsPage from './pages/KodeSessionsPage';
 import MVPMap from './pages/MVPMap';
 import MVPMapper from './pages/MVPMapper';
 import MVPMapperLP from './pages/MVPMapperLP';
@@ -107,13 +90,8 @@ import PromptLibrary from './pages/PromptLibrary';
 import PromptStudio from './pages/PromptStudio';
 import Resources from './pages/Resources';
 import ResourcesLP from './pages/ResourcesLP';
-import SecurityAudit from './pages/SecurityAudit';
-import SecurityAuditPage from './pages/SecurityAuditPage';
 import Sentinel from './pages/Sentinel';
 import SentinelConsole from './pages/SentinelConsole';
-import SentinelPro from './pages/SentinelPro';
-import SentinelProPage from './pages/SentinelProPage';
-import ServicesHub from './pages/ServicesHub';
 import Settings from './pages/Settings';
 import Spaces from './pages/Spaces';
 import SpacesLP from './pages/SpacesLP';
@@ -121,10 +99,6 @@ import TaskBoard from './pages/TaskBoard';
 import Tasks from './pages/Tasks';
 import TasksLP from './pages/TasksLP';
 import TemplateImprovement from './pages/TemplateImprovement';
-import ThankYouAudit from './pages/ThankYouAudit';
-import ThankYouInquiry from './pages/ThankYouInquiry';
-import ThankYouSentinelPro from './pages/ThankYouSentinelPro';
-import ThankYouSession from './pages/ThankYouSession';
 import Tools from './pages/Tools';
 import UIGenerator from './pages/UIGenerator';
 import UIGeneratorLP from './pages/UIGeneratorLP';
@@ -153,32 +127,15 @@ export const PAGES = {
     "AdminVideos": AdminVideos,
     "Base44er": Base44er,
     "BlogPostDetail": BlogPostDetail,
-    "CRMActionQueue": CRMActionQueue,
-    "CRMCompanies": CRMCompanies,
-    "CRMContactDetail": CRMContactDetail,
-    "CRMContacts": CRMContacts,
-    "CRMDashboard": CRMDashboard,
-    "CRMInteractions": CRMInteractions,
-    "CRMLeads": CRMLeads,
-    "CRMOrders": CRMOrders,
-    "CRMPipeline": CRMPipeline,
     "Cart": Cart,
     "CodeQualityReviewerLP": CodeQualityReviewerLP,
     "CodeReview": CodeReview,
     "ComingSoon": ComingSoon,
     "Community": Community,
     "Contact": Contact,
-    "CustomProject": CustomProject,
     "Dashboard": Dashboard,
-    "ERService": ERService,
-    "ERServicePage": ERServicePage,
-    "HireMe": HireMe,
-    "HireMePage": HireMePage,
     "Home": Home,
     "Home2": Home2,
-    "KodeCarePage": KodeCarePage,
-    "KodeSessions": KodeSessions,
-    "KodeSessionsPage": KodeSessionsPage,
     "MVPMap": MVPMap,
     "MVPMapper": MVPMapper,
     "MVPMapperLP": MVPMapperLP,
@@ -201,13 +158,8 @@ export const PAGES = {
     "PromptStudio": PromptStudio,
     "Resources": Resources,
     "ResourcesLP": ResourcesLP,
-    "SecurityAudit": SecurityAudit,
-    "SecurityAuditPage": SecurityAuditPage,
     "Sentinel": Sentinel,
     "SentinelConsole": SentinelConsole,
-    "SentinelPro": SentinelPro,
-    "SentinelProPage": SentinelProPage,
-    "ServicesHub": ServicesHub,
     "Settings": Settings,
     "Spaces": Spaces,
     "SpacesLP": SpacesLP,
@@ -215,10 +167,6 @@ export const PAGES = {
     "Tasks": Tasks,
     "TasksLP": TasksLP,
     "TemplateImprovement": TemplateImprovement,
-    "ThankYouAudit": ThankYouAudit,
-    "ThankYouInquiry": ThankYouInquiry,
-    "ThankYouSentinelPro": ThankYouSentinelPro,
-    "ThankYouSession": ThankYouSession,
     "Tools": Tools,
     "UIGenerator": UIGenerator,
     "UIGeneratorLP": UIGeneratorLP,
