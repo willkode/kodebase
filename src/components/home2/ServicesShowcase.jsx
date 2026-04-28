@@ -11,6 +11,7 @@ const services = [
     desc: "1-on-1 live sessions with a 30-year dev. Get unstuck, learn architecture, and level up your builds.",
     href: "/services/kode-sessions",
     accent: "red",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/2098f643f_generated_image.png",
   },
   {
     icon: Wrench,
@@ -18,6 +19,7 @@ const services = [
     desc: "Emergency app repair. We audit your Base44 app, find what's broken, and fix it fast.",
     href: "/services/er-service",
     accent: "orange",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/271d1c4e5_generated_image.png",
   },
   {
     icon: ShieldCheck,
@@ -25,6 +27,7 @@ const services = [
     desc: "Full security review of your app — RLS rules, backend functions, data exposure, and more.",
     href: "/services/security-audit",
     accent: "emerald",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/ac18b48c1_generated_image.png",
   },
   {
     icon: MonitorCheck,
@@ -32,6 +35,7 @@ const services = [
     desc: "Premium 24/7 AI-powered security monitoring with real-time threat detection and alerts.",
     href: "/services/sentinel-pro",
     accent: "blue",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/d42e469f5_generated_image.png",
   },
   {
     icon: Heart,
@@ -39,6 +43,7 @@ const services = [
     desc: "Monthly support for development, fixes, and growth. Priority access and dedicated monthly capacity.",
     href: "/services/kodecare",
     accent: "pink",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/504a99e24_generated_image.png",
   },
   {
     icon: Briefcase,
@@ -46,6 +51,7 @@ const services = [
     desc: "Need a custom build? Bring your vision and I'll architect, build, and deliver it end-to-end.",
     href: "/services/hire-me",
     accent: "purple",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/369210951_generated_image.png",
   },
 ];
 
@@ -97,16 +103,29 @@ export default function ServicesShowcase() {
               >
                 <Link
                   to={service.href}
-                  className={`block h-full bg-[#111827] border ${colors.border} ${colors.hoverBorder} rounded-xl p-5 transition-all hover:bg-[#151d2e] group`}
+                  className={`block h-full bg-[#111827] border ${colors.border} ${colors.hoverBorder} rounded-xl overflow-hidden transition-all hover:bg-[#151d2e] group`}
                 >
-                  <div className={`w-10 h-10 rounded-lg ${colors.bg} flex items-center justify-center mb-4`}>
-                    <service.icon className={`w-5 h-5 ${colors.text}`} />
+                  {service.image && (
+                    <div className="relative w-full aspect-[16/9] overflow-hidden bg-[#0a0e17]">
+                      <img
+                        src={service.image}
+                        alt={service.title}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#111827] to-transparent" />
+                    </div>
+                  )}
+                  <div className="p-5">
+                    <div className={`w-10 h-10 rounded-lg ${colors.bg} flex items-center justify-center mb-4`}>
+                      <service.icon className={`w-5 h-5 ${colors.text}`} />
+                    </div>
+                    <h3 className="text-white font-bold text-base mb-2">{service.title}</h3>
+                    <p className="text-gray-400 text-sm leading-relaxed mb-4">{service.desc}</p>
+                    <span className={`inline-flex items-center gap-1 text-xs font-semibold ${colors.text} group-hover:gap-2 transition-all`}>
+                      Learn More <ArrowRight className="w-3 h-3" />
+                    </span>
                   </div>
-                  <h3 className="text-white font-bold text-base mb-2">{service.title}</h3>
-                  <p className="text-gray-400 text-sm leading-relaxed mb-4">{service.desc}</p>
-                  <span className={`inline-flex items-center gap-1 text-xs font-semibold ${colors.text} group-hover:gap-2 transition-all`}>
-                    Learn More <ArrowRight className="w-3 h-3" />
-                  </span>
                 </Link>
               </motion.div>
             );
