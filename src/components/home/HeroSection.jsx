@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Mic } from 'lucide-react';
 
 const HERO_IMAGE =
-  "https://media.base44.com/images/public/69e212eda6321ed7c7ec50ef/ce5d2282c_will-kode-goat.png";
+"https://media.base44.com/images/public/69e212eda6321ed7c7ec50ef/ce5d2282c_will-kode-goat.png";
 
 export default function HeroSection() {
   return (
@@ -12,22 +12,22 @@ export default function HeroSection() {
       <div
         className="absolute inset-y-0 right-0 w-full lg:w-[65%] bg-no-repeat bg-cover bg-center lg:bg-right"
         style={{ backgroundImage: `url(${HERO_IMAGE})` }}
-        aria-hidden="true"
-      />
+        aria-hidden="true" />
+      
 
       {/* Decorative red corner accent (right edge) */}
       <div
         className="hidden lg:block absolute top-12 right-0 h-[78%] w-[2px] bg-red-500/70 z-[3]"
-        aria-hidden="true"
-      />
+        aria-hidden="true" />
+      
       <div
         className="hidden lg:block absolute top-12 right-0 w-32 h-[2px] bg-red-500/70 z-[3]"
-        aria-hidden="true"
-      />
+        aria-hidden="true" />
+      
       <div
         className="hidden lg:block absolute bottom-24 right-0 w-32 h-[2px] bg-red-500/70 z-[3]"
-        aria-hidden="true"
-      />
+        aria-hidden="true" />
+      
 
       {/* Content */}
       <div className="relative z-10 container mx-auto px-6">
@@ -43,14 +43,14 @@ export default function HeroSection() {
             I'm Will Kode, founder of KodeBase. With 30+ years in full-stack development and 16+ years in high-level marketing, I build digital experiences that attract the right audience, convert more customers, and support scale.
           </p>
           <Link
-            to="/services"
-            className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold uppercase tracking-wider text-sm px-7 py-4 rounded-md shadow-lg shadow-red-600/30 transition-colors"
-          >
-            <Mic className="w-4 h-4" />
-            Subscribe Now
+            to="/services" className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold uppercase tracking-wider text-sm px-7 py-4 rounded-md shadow-lg shadow-red-600/30 transition-colors">VIEW SERVICES
+
+
+
+
           </Link>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 }
