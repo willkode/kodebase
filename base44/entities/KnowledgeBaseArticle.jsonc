@@ -1,0 +1,75 @@
+{
+  "name": "KnowledgeBaseArticle",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Article title"
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL-friendly identifier"
+    },
+    "category": {
+      "type": "string",
+      "description": "Top-level category (e.g. Tools, Services, Learn, Community, Admin)"
+    },
+    "summary": {
+      "type": "string",
+      "description": "One- or two-sentence summary"
+    },
+    "content": {
+      "type": "string",
+      "description": "Full markdown article body"
+    },
+    "source_entities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Names of entities used to generate this article"
+    },
+    "source_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of source records included"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "generation_batch_id": {
+      "type": "string",
+      "description": "ID grouping articles from the same generation run"
+    }
+  },
+  "required": [
+    "title",
+    "category",
+    "content"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
