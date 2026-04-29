@@ -8,6 +8,7 @@ import OrderFormModal from '@/components/crm/OrderFormModal';
 import { ShoppingCart, Plus, Trash2, Pencil } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import OrderDetailModal from '@/components/crm/OrderDetailModal';
+import AllPurchasesTable from '@/components/crm/AllPurchasesTable';
 
 export default function CRMOrders() {
   const [showForm, setShowForm] = useState(false);
@@ -44,9 +45,12 @@ export default function CRMOrders() {
 
   return (
     <CRMLayout>
-      <div className="space-y-4">
+      <div className="space-y-8">
+        <AllPurchasesTable />
+
+        <div className="space-y-4">
         <div className="flex items-center justify-between gap-4">
-          <h2 className="text-white text-xl font-bold">Orders & Projects</h2>
+          <h2 className="text-white text-xl font-bold">CRM Orders & Projects</h2>
           <Button onClick={() => { setEditing(null); setShowForm(true); }} className="bg-red-600 hover:bg-red-700 text-white gap-1"><Plus className="w-4 h-4" /> Add Order</Button>
         </div>
 
@@ -90,6 +94,7 @@ export default function CRMOrders() {
             </div>
           </div>
         )}
+        </div>
       </div>
 
       <OrderFormModal open={showForm} onClose={() => { setShowForm(false); setEditing(null); }} onSave={handleSave} order={editing} contacts={contacts} />
