@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { CheckCircle, ArrowRight, Home, Loader2, AlertCircle, Shield } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import PromptPackageDownload from "@/components/PromptPackageDownload";
+import { getStoredAffiliateRef, clearAffiliateRef } from "@/lib/affiliateTracking";
 
 export default function PaymentSuccess() {
   const [sessionId, setSessionId] = useState(null);
@@ -65,6 +66,25 @@ export default function PaymentSuccess() {
               currency: 'USD',
               items: [{ item_name: res.data.service_name || 'Service', quantity: 1, price: res.data.amount_total ? res.data.amount_total / 100 : 0 }],
             });
+
+            // Affiliate conversion tracking — non-blocking, idempotent.
+            const ref = getStoredAffiliateRef();
+            if (ref?.affiliate_code && ref?.visitor_id) {
+              base44.functions.invoke('registerAffiliateConversion', {
+                affiliate_code: ref.affiliate_code,
+                visitor_id: ref.visitor_id,
+                conversion_type: 'purchase',
+                conversion_amount: res.data.amount_total ? res.data.amount_total / 100 : 0,
+                order_id: sid,
+                referred_customer_email: res.data.customer_email || '',
+              })
+                .then((r) => {
+                  if (r?.data?.ok && !r.data.duplicate) {
+                    clearAffiliateRef();
+                  }
+                })
+                .catch(() => { /* non-blocking */ });
+            }
           }
         })
         .catch(() => {
