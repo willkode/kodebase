@@ -7,6 +7,7 @@ import { Search, Menu, X, ChevronDown, ArrowRight, Map, SearchCode, Sparkles, Te
 import { Button } from "@/components/ui/button";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
+import { captureAffiliateRefFromUrl } from '@/lib/affiliateTracking';
 
 const navLinks = [
   { name: 'Home', href: '/' },
@@ -102,6 +103,11 @@ export default function AppLayout({ children, currentPageName }) {
       window.scrollTo(0, 0);
     }
   }, [location?.pathname]);
+
+  // Capture affiliate ?ref=CODE on every navigation (90-day cookie tracking).
+  useEffect(() => {
+    captureAffiliateRefFromUrl();
+  }, [location?.pathname, location?.search]);
 
   // Lock body scroll when mobile menu is open
   useEffect(() => {
@@ -464,6 +470,7 @@ export default function AppLayout({ children, currentPageName }) {
             © {new Date().getFullYear()} KodeBase. All rights reserved.
           </p>
           <div className="flex items-center gap-6 text-sm text-gray-600">
+            <Link to="/affiliate" className="hover:text-white transition-colors">Affiliates</Link>
             <a href="#" className="hover:text-white transition-colors">Privacy</a>
             <a href="#" className="hover:text-white transition-colors">Terms</a>
             <a href="#" className="hover:text-white transition-colors">Cookies</a>

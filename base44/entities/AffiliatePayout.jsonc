@@ -1,0 +1,101 @@
+{
+  "name": "AffiliatePayout",
+  "type": "object",
+  "properties": {
+    "affiliate_id": {
+      "type": "string"
+    },
+    "payout_month": {
+      "type": "number"
+    },
+    "payout_year": {
+      "type": "number"
+    },
+    "period_start": {
+      "type": "string",
+      "format": "date"
+    },
+    "period_end": {
+      "type": "string",
+      "format": "date"
+    },
+    "total_conversions": {
+      "type": "number",
+      "default": 0
+    },
+    "gross_referred_revenue": {
+      "type": "number",
+      "default": 0
+    },
+    "total_commission": {
+      "type": "number",
+      "default": 0
+    },
+    "payout_method": {
+      "type": "string",
+      "enum": [
+        "paypal",
+        "cashapp",
+        "crypto"
+      ]
+    },
+    "payout_email": {
+      "type": "string",
+      "description": "PayPal email, CashApp tag, or crypto wallet address"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending_review",
+        "approved",
+        "paid",
+        "failed",
+        "held"
+      ],
+      "default": "draft"
+    },
+    "payment_reference": {
+      "type": "string",
+      "description": "Manual payment reference (transaction ID, txid, etc.)"
+    },
+    "admin_notes": {
+      "type": "string"
+    },
+    "approved_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "paid_date": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "affiliate_id",
+    "payout_month",
+    "payout_year"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

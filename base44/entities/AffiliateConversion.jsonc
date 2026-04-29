@@ -1,0 +1,112 @@
+{
+  "name": "AffiliateConversion",
+  "type": "object",
+  "properties": {
+    "affiliate_id": {
+      "type": "string"
+    },
+    "affiliate_code": {
+      "type": "string"
+    },
+    "referral_id": {
+      "type": "string"
+    },
+    "referred_user_id": {
+      "type": "string"
+    },
+    "referred_customer_email": {
+      "type": "string"
+    },
+    "order_id": {
+      "type": "string"
+    },
+    "subscription_id": {
+      "type": "string"
+    },
+    "conversion_type": {
+      "type": "string",
+      "enum": [
+        "signup",
+        "purchase",
+        "subscription",
+        "upgrade"
+      ]
+    },
+    "conversion_amount": {
+      "type": "number",
+      "default": 0
+    },
+    "commission_amount": {
+      "type": "number",
+      "default": 0
+    },
+    "commission_type": {
+      "type": "string",
+      "enum": [
+        "percentage",
+        "fixed"
+      ]
+    },
+    "commission_rate": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "paid"
+      ],
+      "default": "pending"
+    },
+    "reason": {
+      "type": "string",
+      "description": "Reason for rejection or disqualification"
+    },
+    "conversion_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "approval_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "payout_id": {
+      "type": "string"
+    },
+    "fraud_flag": {
+      "type": "boolean",
+      "default": false
+    },
+    "fraud_reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "affiliate_id",
+    "conversion_type"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

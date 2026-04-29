@@ -1,0 +1,81 @@
+{
+  "name": "AffiliateSettings",
+  "type": "object",
+  "properties": {
+    "program_enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "allowed_countries": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "United States",
+        "Canada"
+      ]
+    },
+    "default_commission_type": {
+      "type": "string",
+      "enum": [
+        "percentage",
+        "fixed"
+      ],
+      "default": "percentage"
+    },
+    "default_commission_rate": {
+      "type": "number",
+      "default": 10
+    },
+    "cookie_duration_days": {
+      "type": "number",
+      "default": 90
+    },
+    "minimum_payout_amount": {
+      "type": "number",
+      "default": 100
+    },
+    "payout_schedule": {
+      "type": "string",
+      "default": "end_of_month"
+    },
+    "auto_approve_affiliates": {
+      "type": "boolean",
+      "default": false
+    },
+    "auto_approve_conversions": {
+      "type": "boolean",
+      "default": false
+    },
+    "self_referral_allowed": {
+      "type": "boolean",
+      "default": false
+    },
+    "terms_url": {
+      "type": "string"
+    },
+    "support_email": {
+      "type": "string"
+    }
+  },
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  },
+  "required": []
+}

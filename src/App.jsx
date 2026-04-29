@@ -105,6 +105,8 @@ import Streams from '@/pages/Streams';
 import Events from '@/pages/Events';
 import Portfolio from '@/pages/Portfolio';
 import BookOnboarding from '@/pages/BookOnboarding';
+import AffiliateSignup from '@/pages/affiliate/AffiliateSignup';
+import AffiliateDashboard from '@/pages/affiliate/AffiliateDashboard';
 
 // Manual pages config
 const Pages = {
@@ -336,6 +338,21 @@ const AuthenticatedApp = () => {
       <Route path="/book/onboarding" element={
         <LayoutWrapper currentPageName="BookOnboarding">
           <BookOnboarding />
+        </LayoutWrapper>
+      } />
+      <Route path="/affiliate" element={
+        <LayoutWrapper currentPageName="AffiliateSignup">
+          <AffiliateSignup />
+        </LayoutWrapper>
+      } />
+      <Route path="/affiliate/signup" element={
+        <LayoutWrapper currentPageName="AffiliateSignup">
+          <AffiliateSignup />
+        </LayoutWrapper>
+      } />
+      <Route path="/affiliate/dashboard" element={
+        <LayoutWrapper currentPageName="AffiliateDashboard">
+          <AffiliateDashboard />
         </LayoutWrapper>
       } />
       <Route path="/BlogPostDetail" element={

@@ -1,0 +1,71 @@
+{
+  "name": "AffiliateReferral",
+  "type": "object",
+  "properties": {
+    "affiliate_id": {
+      "type": "string"
+    },
+    "affiliate_code": {
+      "type": "string"
+    },
+    "visitor_id": {
+      "type": "string"
+    },
+    "referred_user_id": {
+      "type": "string"
+    },
+    "referred_customer_email": {
+      "type": "string"
+    },
+    "first_click_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_click_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "attribution_expires_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "converted",
+        "expired",
+        "disqualified"
+      ],
+      "default": "active"
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "landing_url": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "affiliate_code",
+    "visitor_id"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

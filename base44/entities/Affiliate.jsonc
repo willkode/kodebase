@@ -1,0 +1,165 @@
+{
+  "name": "Affiliate",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "User ID if logged in"
+    },
+    "full_name": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string",
+      "enum": [
+        "United States",
+        "Canada"
+      ]
+    },
+    "state_or_province": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "website": {
+      "type": "string"
+    },
+    "social_profiles": {
+      "type": "string",
+      "description": "Free-text social links"
+    },
+    "audience_description": {
+      "type": "string"
+    },
+    "promotion_methods": {
+      "type": "string"
+    },
+    "payout_method": {
+      "type": "string",
+      "enum": [
+        "paypal",
+        "cashapp",
+        "crypto"
+      ],
+      "description": "Manual payout via PayPal, CashApp, or crypto"
+    },
+    "payout_email": {
+      "type": "string",
+      "description": "PayPal email, CashApp tag, or crypto wallet address"
+    },
+    "tax_status": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "suspended"
+      ],
+      "default": "pending"
+    },
+    "affiliate_code": {
+      "type": "string",
+      "description": "Unique referral code"
+    },
+    "default_referral_url": {
+      "type": "string"
+    },
+    "commission_type": {
+      "type": "string",
+      "enum": [
+        "percentage",
+        "fixed"
+      ],
+      "default": "percentage"
+    },
+    "commission_rate": {
+      "type": "number",
+      "default": 10,
+      "description": "Percentage (e.g. 10 = 10%) or fixed dollar amount"
+    },
+    "cookie_duration_days": {
+      "type": "number",
+      "default": 90
+    },
+    "total_clicks": {
+      "type": "number",
+      "default": 0
+    },
+    "total_conversions": {
+      "type": "number",
+      "default": 0
+    },
+    "total_earnings": {
+      "type": "number",
+      "default": 0
+    },
+    "unpaid_earnings": {
+      "type": "number",
+      "default": 0
+    },
+    "paid_earnings": {
+      "type": "number",
+      "default": 0
+    },
+    "last_payout_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "admin_notes": {
+      "type": "string"
+    },
+    "rejection_reason": {
+      "type": "string"
+    },
+    "approved_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "suspended_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "terms_accepted": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "full_name",
+    "email",
+    "country",
+    "promotion_methods"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

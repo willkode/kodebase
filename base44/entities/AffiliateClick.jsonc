@@ -1,0 +1,84 @@
+{
+  "name": "AffiliateClick",
+  "type": "object",
+  "properties": {
+    "affiliate_id": {
+      "type": "string"
+    },
+    "affiliate_code": {
+      "type": "string"
+    },
+    "visitor_id": {
+      "type": "string"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "ip_hash": {
+      "type": "string",
+      "description": "Hashed IP for fraud detection \u2014 never raw IP"
+    },
+    "user_agent": {
+      "type": "string"
+    },
+    "landing_url": {
+      "type": "string"
+    },
+    "referrer_url": {
+      "type": "string"
+    },
+    "utm_source": {
+      "type": "string"
+    },
+    "utm_medium": {
+      "type": "string"
+    },
+    "utm_campaign": {
+      "type": "string"
+    },
+    "utm_content": {
+      "type": "string"
+    },
+    "utm_term": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "device_type": {
+      "type": "string"
+    },
+    "browser": {
+      "type": "string"
+    },
+    "converted": {
+      "type": "boolean",
+      "default": false
+    },
+    "conversion_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "affiliate_code",
+    "visitor_id"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
