@@ -129,11 +129,11 @@ Deno.serve(async (req) => {
   </table>
 </body></html>`.trim();
 
-        await base44.asServiceRole.integrations.Core.SendEmail({
-          from_name: 'KodeBase',
+        await base44.functions.invoke('sendEmail', {
           to: updated.email,
           subject: '🎉 You\'re approved as a KodeBase Affiliate!',
-          body: html,
+          html,
+          from: 'KodeBase <noreply@kodebase.us>',
         });
       } catch (emailErr) {
         console.error('Approval email failed (non-blocking):', emailErr.message);
