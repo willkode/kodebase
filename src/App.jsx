@@ -107,6 +107,9 @@ import Portfolio from '@/pages/Portfolio';
 import BookOnboarding from '@/pages/BookOnboarding';
 import AffiliateSignup from '@/pages/affiliate/AffiliateSignup';
 import AffiliateDashboard from '@/pages/affiliate/AffiliateDashboard';
+import AdminAffiliates from '@/pages/admin/AdminAffiliates';
+import AdminAffiliateDetail from '@/pages/admin/AdminAffiliateDetail';
+import AdminAffiliatePayouts from '@/pages/admin/AdminAffiliatePayouts';
 
 // Manual pages config
 const Pages = {
@@ -353,6 +356,21 @@ const AuthenticatedApp = () => {
       <Route path="/affiliate/dashboard" element={
         <LayoutWrapper currentPageName="AffiliateDashboard">
           <AffiliateDashboard />
+        </LayoutWrapper>
+      } />
+      <Route path="/admin/affiliates" element={
+        <LayoutWrapper currentPageName="AdminAffiliates">
+          <AdminAffiliates />
+        </LayoutWrapper>
+      } />
+      <Route path="/admin/affiliates/payouts" element={
+        <LayoutWrapper currentPageName="AdminAffiliatePayouts">
+          <AdminAffiliatePayouts />
+        </LayoutWrapper>
+      } />
+      <Route path="/admin/affiliates/:id" element={
+        <LayoutWrapper currentPageName="AdminAffiliateDetail">
+          <AdminAffiliateDetail />
         </LayoutWrapper>
       } />
       <Route path="/BlogPostDetail" element={
