@@ -52,6 +52,7 @@ const navLinks = [
       { name: 'Prompt Packages', href: '/services/prompt-packages', icon: Package, desc: 'Pro-grade prompt libraries for builders', isNew: true },
     ]
   },
+  { name: 'Events', href: '/events' },
   { name: 'Portfolio', href: '/portfolio' },
   { name: 'Community', page: 'Community' },
   { name: 'About', page: 'About' },
