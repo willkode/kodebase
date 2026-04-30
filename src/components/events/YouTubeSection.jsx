@@ -174,8 +174,8 @@ export default function YouTubeSection() {
   const past = data?.past || [];
   const channel = data?.channel;
 
-  // Only render when actively live on YouTube
-  if (!live) {
+  // Only hide section if there's no content at all
+  if (!live && upcoming.length === 0 && past.length === 0) {
     return null;
   }
 
