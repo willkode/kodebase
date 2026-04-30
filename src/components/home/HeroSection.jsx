@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Mic } from 'lucide-react';
 
 const HERO_IMAGE =
-"https://media.base44.com/images/public/6929fb00a7a87c74088419c3/54c15dade_e6fa9fbb-3b54-445e-96cd-cdff776bc355.png";
+"https://media.base44.com/images/public/6929fb00a7a87c74088419c3/d3554379d_kodebase-hero-bg.jpg";
 
 export default function HeroSection() {
   return (
