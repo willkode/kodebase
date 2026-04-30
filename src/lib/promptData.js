@@ -5,9 +5,11 @@ import { AFFILIATE_SYSTEM } from './prompts/affiliateSystem';
 import { UNUSED_ITEMS_AUDIT } from './prompts/unusedItemsAudit';
 import { CLIENT_CUSTOMER_MANAGEMENT } from './prompts/clientCustomerManagement';
 import { SUPPORT_WORKFLOW } from './prompts/supportWorkflow';
+import { INTERNAL_TEAM_OPERATIONS } from './prompts/internalTeamOperations';
 
 export const PROMPTS = [
   LIGHTWEIGHT_BLOG_SYSTEM,
+  INTERNAL_TEAM_OPERATIONS,
   SUPPORT_WORKFLOW,
   CLIENT_CUSTOMER_MANAGEMENT,
   UNUSED_ITEMS_AUDIT,
