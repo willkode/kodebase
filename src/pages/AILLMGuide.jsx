@@ -170,6 +170,50 @@ export default function AILLMGuide() {
         <div className="mt-12 max-w-3xl mx-auto text-center text-sm text-gray-500">
           Model behavior changes over time. Always test each model on your specific task — the "best" model is the one that gets your job done with the fewest retries.
         </div>
+
+        {/* Prompted Academy CTA */}
+        <div className="mt-16 max-w-6xl mx-auto">
+          <a
+            href="https://promptedacademy.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block bg-[#f5efe6] border border-[#e8dfd1] rounded-2xl p-8 md:p-10 hover:border-[#c97a35]/50 transition-colors group"
+          >
+            <div className="flex flex-col md:flex-row items-center gap-8">
+              {/* Logo */}
+              <div className="shrink-0">
+                <img
+                  src="https://media.base44.com/images/public/6929fb00a7a87c74088419c3/dd1eca7ae_prompted-academy-dark-logo.png"
+                  alt="Prompted Academy"
+                  className="h-16 md:h-20 w-auto"
+                />
+              </div>
+
+              {/* Text */}
+              <div className="flex-1 text-center md:text-left">
+                <div className="inline-block text-[10px] font-bold uppercase tracking-wider text-[#c97a35] bg-[#c97a35]/10 border border-[#c97a35]/30 rounded-full px-3 py-1 mb-3">
+                  Hands-On Training for AI App Builders
+                </div>
+                <h3 className="text-2xl md:text-3xl font-bold text-[#1a1410] mb-2 leading-tight">
+                  Become an Expert <span className="text-[#c97a35] italic">Prompt Engineer</span>
+                </h3>
+                <p className="text-[#3d3530] text-sm md:text-base leading-relaxed">
+                  Knowing which model to pick is half the battle. Learn how to actually <strong>structure prompts</strong> that get the results you want — taught by full-stack devs at Prompted Academy.
+                </p>
+              </div>
+
+              {/* CTA button */}
+              <div className="shrink-0">
+                <span className="inline-flex items-center gap-2 bg-[#1a1410] hover:bg-black text-white font-semibold px-6 py-3 rounded-lg text-sm transition-colors group-hover:gap-3">
+                  Start Free
+                  <svg className="w-4 h-4 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        </div>
       </div>
     </div>
   );
