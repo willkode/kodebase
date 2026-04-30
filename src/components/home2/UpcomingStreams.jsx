@@ -23,8 +23,24 @@ export default function UpcomingStreams() {
     refetchOnWindowFocus: false,
   });
 
-  // Map YouTube upcoming livestreams into the same card shape the section already uses
-  const events = (ytData?.upcoming || []).slice(0, 4).map((v) => {
+  // Map YouTube live + upcoming livestreams into the same card shape the section already uses.
+  // Live stream (if any) is shown first and flagged with isLive.
+  const liveVideo = ytData?.live;
+  const liveEvent = liveVideo
+    ? {
+        id: liveVideo.id,
+        title: liveVideo.title,
+        date: '',
+        time: 'Streaming now',
+        type: 'Live Build',
+        location: 'YouTube Live',
+        image: liveVideo.thumbnail,
+        url: liveVideo.url,
+        isLive: true,
+      }
+    : null;
+
+  const upcomingEvents = (ytData?.upcoming || []).map((v) => {
     const start = v.scheduledStartTime ? new Date(v.scheduledStartTime) : null;
     return {
       id: v.id,
@@ -36,8 +52,11 @@ export default function UpcomingStreams() {
       image: v.thumbnail,
       url: v.url,
       _start: start,
+      isLive: false,
     };
   });
+
+  const events = [...(liveEvent ? [liveEvent] : []), ...upcomingEvents].slice(0, 4);
 
   const formatEventDate = (dateStr) => {
     if (!dateStr) return '';
@@ -109,7 +128,9 @@ export default function UpcomingStreams() {
           {events.map((event) => (
             <div
               key={event.id}
-              className="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden hover:border-red-500/30 transition-colors flex flex-col"
+              className={`bg-[#161b22] border rounded-2xl overflow-hidden transition-colors flex flex-col ${
+                event.isLive ? 'border-red-500/60 hover:border-red-500' : 'border-gray-800 hover:border-red-500/30'
+              }`}
             >
               {/* Thumbnail */}
               <div className="relative h-36 overflow-hidden">
@@ -120,14 +141,24 @@ export default function UpcomingStreams() {
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#161b22] via-transparent to-transparent" />
-                <span className={`absolute top-2.5 left-2.5 text-[10px] font-bold uppercase px-2 py-1 rounded flex items-center gap-1 ${
-                  event.type === 'Q&A'
-                    ? 'bg-purple-500/80 text-white'
-                    : 'bg-red-600/80 text-white'
-                }`}>
-                  <Video className="w-2.5 h-2.5" />
-                  {event.type || 'Live Build'}
-                </span>
+                {event.isLive ? (
+                  <span className="absolute top-2.5 left-2.5 text-[10px] font-bold uppercase px-2 py-1 rounded flex items-center gap-1.5 bg-red-600 text-white">
+                    <span className="relative flex h-1.5 w-1.5">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-white"></span>
+                    </span>
+                    Live Now
+                  </span>
+                ) : (
+                  <span className={`absolute top-2.5 left-2.5 text-[10px] font-bold uppercase px-2 py-1 rounded flex items-center gap-1 ${
+                    event.type === 'Q&A'
+                      ? 'bg-purple-500/80 text-white'
+                      : 'bg-red-600/80 text-white'
+                  }`}>
+                    <Video className="w-2.5 h-2.5" />
+                    {event.type || 'Live Build'}
+                  </span>
+                )}
               </div>
 
               {/* Body */}
@@ -136,19 +167,34 @@ export default function UpcomingStreams() {
                 <div className="space-y-1.5 mb-4">
                   <div className="flex items-center gap-2 text-xs text-gray-400">
                     <Clock className="w-3.5 h-3.5 text-gray-500 flex-shrink-0" />
-                    <span>{formatEventDate(event.date)} · {event.time}</span>
+                    <span>
+                      {event.isLive
+                        ? 'Streaming now'
+                        : `${formatEventDate(event.date)} · ${event.time}`}
+                    </span>
                   </div>
                   <div className="flex items-center gap-2 text-xs text-gray-400">
                     <MapPin className="w-3.5 h-3.5 text-gray-500 flex-shrink-0" />
                     <span>{event.location || 'YouTube Live'}</span>
                   </div>
                 </div>
-                <button
-                  onClick={() => handleSetReminder(event)}
-                  className="flex items-center justify-center gap-1.5 w-full py-2 rounded-lg bg-red-600/15 text-red-400 border border-red-600/30 hover:bg-red-600/25 text-xs font-semibold transition-colors"
-                >
-                  <Bell className="w-3.5 h-3.5" /> Set Reminder
-                </button>
+                {event.isLive ? (
+                  <a
+                    href={event.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-1.5 w-full py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition-colors"
+                  >
+                    <Video className="w-3.5 h-3.5" /> Watch Live
+                  </a>
+                ) : (
+                  <button
+                    onClick={() => handleSetReminder(event)}
+                    className="flex items-center justify-center gap-1.5 w-full py-2 rounded-lg bg-red-600/15 text-red-400 border border-red-600/30 hover:bg-red-600/25 text-xs font-semibold transition-colors"
+                  >
+                    <Bell className="w-3.5 h-3.5" /> Set Reminder
+                  </button>
+                )}
               </div>
             </div>
           ))}
