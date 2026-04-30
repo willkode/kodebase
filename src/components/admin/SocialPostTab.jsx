@@ -30,6 +30,13 @@ const STATUS_COLORS = {
 const PLATFORM_ICONS = {
   twitter: <Twitter className="w-4 h-4" />,
   linkedin: <Linkedin className="w-4 h-4" />,
+  linkedin_company: <Linkedin className="w-4 h-4" />,
+};
+
+const PLATFORM_LABELS = {
+  twitter: "X",
+  linkedin: "LinkedIn (Personal)",
+  linkedin_company: "LinkedIn (Company)",
 };
 
 export default function SocialPostTab() {
@@ -430,7 +437,15 @@ The time should be within the next 7 days at a peak engagement window.`,
                     onCheckedChange={() => togglePlatform("linkedin")}
                   />
                   <Linkedin className="w-4 h-4 text-gray-300" />
-                  <span className="text-sm text-gray-300">LinkedIn</span>
+                  <span className="text-sm text-gray-300">LinkedIn (Personal)</span>
+                </label>
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <Checkbox
+                    checked={platforms.includes("linkedin_company")}
+                    onCheckedChange={() => togglePlatform("linkedin_company")}
+                  />
+                  <Linkedin className="w-4 h-4 text-gray-300" />
+                  <span className="text-sm text-gray-300">LinkedIn (Company)</span>
                 </label>
               </div>
             </div>
@@ -471,7 +486,7 @@ function SocialPostCard({ post, posting, onApprove, onSchedule, onPostNow, onEdi
             </span>
             {post.platforms?.map(p => (
               <span key={p} className="text-gray-400 flex items-center gap-1 text-xs">
-                {PLATFORM_ICONS[p]} {p === "twitter" ? "X" : "LinkedIn"}
+                {PLATFORM_ICONS[p]} {PLATFORM_LABELS[p] || p}
                 {post[`${p}_status`] === "posted" && <CheckCircle2 className="w-3 h-3 text-green-400" />}
                 {post[`${p}_status`] === "failed" && <XCircle className="w-3 h-3 text-red-400" />}
               </span>

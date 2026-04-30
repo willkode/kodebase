@@ -8,29 +8,44 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
     }
 
-    const { postId, content, image_url } = await req.json();
+    const { postId, content, image_url, target } = await req.json();
     if (!content) {
       return Response.json({ error: 'Content is required' }, { status: 400 });
     }
+
+    const postTarget = target === 'company' ? 'company' : 'personal';
+    const statusField = postTarget === 'company' ? 'linkedin_company_status' : 'linkedin_status';
+    const postIdField = postTarget === 'company' ? 'linkedin_company_post_id' : 'linkedin_post_id';
 
     const { accessToken } = await base44.asServiceRole.connectors.getConnection('linkedin');
     if (!accessToken) {
       return Response.json({ error: 'LinkedIn not connected' }, { status: 500 });
     }
 
-    // Get the user's LinkedIn profile to get the person URN
-    const profileRes = await fetch('https://api.linkedin.com/v2/userinfo', {
-      headers: { 'Authorization': `Bearer ${accessToken}` },
-    });
+    // Determine the author URN based on target
+    let authorUrn;
+    if (postTarget === 'company') {
+      const orgId = Deno.env.get('LINKEDIN_ORG_ID');
+      if (!orgId) {
+        return Response.json({ error: 'LINKEDIN_ORG_ID not set' }, { status: 500 });
+      }
+      authorUrn = `urn:li:organization:${orgId}`;
+    } else {
+      // Get the user's LinkedIn profile to get the person URN
+      const profileRes = await fetch('https://api.linkedin.com/v2/userinfo', {
+        headers: { 'Authorization': `Bearer ${accessToken}` },
+      });
 
-    if (!profileRes.ok) {
-      const errData = await profileRes.text();
-      console.error('LinkedIn profile error:', errData);
-      return Response.json({ error: 'Failed to get LinkedIn profile' }, { status: 500 });
+      if (!profileRes.ok) {
+        const errData = await profileRes.text();
+        console.error('LinkedIn profile error:', errData);
+        return Response.json({ error: 'Failed to get LinkedIn profile' }, { status: 500 });
+      }
+
+      const profile = await profileRes.json();
+      authorUrn = `urn:li:person:${profile.sub}`;
     }
-
-    const profile = await profileRes.json();
-    const personUrn = `urn:li:person:${profile.sub}`;
+    const personUrn = authorUrn;
 
     // If there's an image, upload it to LinkedIn first
     let imageAsset = null;
@@ -135,7 +150,7 @@ Deno.serve(async (req) => {
       console.error('LinkedIn post error:', errData);
       if (postId) {
         await base44.asServiceRole.entities.SocialPost.update(postId, {
-          linkedin_status: 'failed',
+          [statusField]: 'failed',
           error_message: errData || 'LinkedIn posting failed',
         });
       }
@@ -147,12 +162,12 @@ Deno.serve(async (req) => {
 
     if (postId) {
       await base44.asServiceRole.entities.SocialPost.update(postId, {
-        linkedin_post_id: linkedinPostId,
-        linkedin_status: 'posted',
+        [postIdField]: linkedinPostId,
+        [statusField]: 'posted',
       });
     }
 
-    return Response.json({ success: true, linkedin_post_id: linkedinPostId });
+    return Response.json({ success: true, linkedin_post_id: linkedinPostId, target: postTarget });
   } catch (error) {
     console.error('postToLinkedIn error:', error.message);
     return Response.json({ error: error.message }, { status: 500 });
