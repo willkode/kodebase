@@ -3,9 +3,11 @@ import { LIGHTWEIGHT_BLOG_SYSTEM } from './prompts/lightweightBlogSystem';
 import { INTERNAL_CRM_SYSTEM } from './prompts/internalCrmSystem';
 import { AFFILIATE_SYSTEM } from './prompts/affiliateSystem';
 import { UNUSED_ITEMS_AUDIT } from './prompts/unusedItemsAudit';
+import { CLIENT_CUSTOMER_MANAGEMENT } from './prompts/clientCustomerManagement';
 
 export const PROMPTS = [
   LIGHTWEIGHT_BLOG_SYSTEM,
+  CLIENT_CUSTOMER_MANAGEMENT,
   UNUSED_ITEMS_AUDIT,
   PRE_LAUNCH_QA_AUDIT,
   INTERNAL_CRM_SYSTEM,
