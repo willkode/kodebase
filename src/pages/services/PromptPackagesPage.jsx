@@ -42,12 +42,12 @@ export default function PromptPackagesPage() {
       />
 
       <ServiceHero
-        badge="Kode Marketing Engine"
+        badge="Limited Time · 45% OFF All Packages"
         badgeIcon={Library}
         headline="Build a complete marketing engine with"
         highlightedText="pro-grade prompts"
         subheadline="The Kode Marketing Engine — a suite of professionally engineered prompt packages for social, email, SMS, and auto-blogging. Buy what you need, or get the all-in-one bundle."
-        priceCallout="One-Time Purchase · Lifetime Updates · Optional Done-For-You Setup"
+        priceCallout="🔥 45% OFF · One-Time Purchase · Lifetime Updates · Optional Done-For-You Setup"
         buttons={[
           { label: "Browse Packages", onClick: scrollToPackages },
           { label: "How It Works", onClick: () => document.getElementById("how-it-works")?.scrollIntoView({ behavior: "smooth" }) },
@@ -59,6 +59,11 @@ export default function PromptPackagesPage() {
       {/* Packages Grid */}
       <section id="packages" className="py-16">
         <div className="container mx-auto px-6 max-w-6xl">
+          <div className="flex justify-center mb-4">
+            <span className="inline-flex items-center gap-2 bg-green-600/15 border border-green-500/40 text-green-300 text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full">
+              🔥 Sale · 45% Off All Packages
+            </span>
+          </div>
           <h2 className="text-3xl font-bold text-white text-center mb-3">The Kode Marketing Engine</h2>
           <p className="text-gray-400 text-center max-w-2xl mx-auto mb-12">
             Buy a single system, or get the all-in-one bundle. Each package can be installed yourself or done-for-you.
@@ -96,13 +101,32 @@ export default function PromptPackagesPage() {
                 </div>
 
                 <div className="mb-5">
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-3xl font-bold text-white">{pkg.priceLabel}</span>
+                  <div className="flex items-baseline gap-2 flex-wrap">
+                    {pkg.salePercent ? (
+                      <>
+                        <span className="text-3xl font-bold text-white">{pkg.salePriceLabel}</span>
+                        <span className="text-lg text-gray-500 line-through">{pkg.priceLabel}</span>
+                        <span className="text-[10px] font-bold uppercase tracking-wider bg-green-600 text-white px-2 py-0.5 rounded-full">
+                          {pkg.salePercent}% Off
+                        </span>
+                      </>
+                    ) : (
+                      <span className="text-3xl font-bold text-white">{pkg.priceLabel}</span>
+                    )}
                     <span className="text-gray-500 text-sm">one-time</span>
                   </div>
                   {pkg.setup_total_label && (
                     <p className="text-xs text-gray-400 mt-1">
-                      Done-for-you setup: <span className="text-white font-semibold">{pkg.setup_total_label}</span> <span className="text-gray-500">(optional)</span>
+                      Done-for-you setup:{" "}
+                      {pkg.salePercent ? (
+                        <>
+                          <span className="text-white font-semibold">{pkg.saleSetupTotalLabel}</span>{" "}
+                          <span className="text-gray-500 line-through">{pkg.setup_total_label}</span>
+                        </>
+                      ) : (
+                        <span className="text-white font-semibold">{pkg.setup_total_label}</span>
+                      )}{" "}
+                      <span className="text-gray-500">(optional)</span>
                     </p>
                   )}
                 </div>

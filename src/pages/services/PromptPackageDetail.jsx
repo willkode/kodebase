@@ -59,7 +59,10 @@ export default function PromptPackageDetail() {
 
   const handleAddToCart = (mode) => {
     const isSetup = mode === "setup";
-    const amountCents = (isSetup ? pkg.setup_total : pkg.price) * 100;
+    const onSale = !!pkg.salePercent;
+    const diyPrice = onSale ? pkg.salePrice : pkg.price;
+    const setupPrice = onSale ? pkg.saleSetupTotal : pkg.setup_total;
+    const amountCents = Math.round((isSetup ? setupPrice : diyPrice) * 100);
     const label = isSetup ? `${pkg.name} (Done-For-You Setup)` : pkg.name;
     const description = isSetup
       ? `${pkg.short_description} Includes done-for-you setup in your Base44 app.`
@@ -135,9 +138,23 @@ export default function PromptPackageDetail() {
             <div className="bg-[#161b22] border border-gray-800 rounded-2xl p-6 h-fit lg:sticky lg:top-24">
               {/* DIY option */}
               <div className="mb-5">
-                <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Prompt Package</p>
-                <div className="flex items-baseline gap-2 mb-3">
-                  <span className="text-4xl font-bold text-white">{pkg.priceLabel}</span>
+                <div className="flex items-center justify-between mb-2">
+                  <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Prompt Package</p>
+                  {pkg.salePercent && (
+                    <span className="text-[10px] font-bold uppercase tracking-wider bg-green-600 text-white px-2 py-0.5 rounded-full">
+                      {pkg.salePercent}% Off
+                    </span>
+                  )}
+                </div>
+                <div className="flex items-baseline gap-2 mb-3 flex-wrap">
+                  {pkg.salePercent ? (
+                    <>
+                      <span className="text-4xl font-bold text-white">{pkg.salePriceLabel}</span>
+                      <span className="text-xl text-gray-500 line-through">{pkg.priceLabel}</span>
+                    </>
+                  ) : (
+                    <span className="text-4xl font-bold text-white">{pkg.priceLabel}</span>
+                  )}
                   <span className="text-gray-500 text-sm">one-time</span>
                 </div>
                 <Button
@@ -161,8 +178,15 @@ export default function PromptPackageDetail() {
                   <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
                     Done-For-You Setup <span className="text-gray-500 normal-case font-normal">(optional)</span>
                   </p>
-                  <div className="flex items-baseline gap-2 mb-3">
-                    <span className="text-3xl font-bold text-white">{pkg.setup_total_label}</span>
+                  <div className="flex items-baseline gap-2 mb-3 flex-wrap">
+                    {pkg.salePercent ? (
+                      <>
+                        <span className="text-3xl font-bold text-white">{pkg.saleSetupTotalLabel}</span>
+                        <span className="text-lg text-gray-500 line-through">{pkg.setup_total_label}</span>
+                      </>
+                    ) : (
+                      <span className="text-3xl font-bold text-white">{pkg.setup_total_label}</span>
+                    )}
                     <span className="text-gray-500 text-sm">total</span>
                   </div>
                   <Button
@@ -387,14 +411,14 @@ export default function PromptPackageDetail() {
               className="bg-red-600 hover:bg-red-500 text-white font-bold py-6 px-8 text-base rounded-lg shadow-lg shadow-red-500/25"
             >
               <ShoppingCart className="w-4 h-4 mr-2" />
-              Get {pkg.name} — {pkg.priceLabel}
+              Get {pkg.name} — {pkg.salePercent ? pkg.salePriceLabel : pkg.priceLabel}
             </Button>
             {pkg.setup_total_label && (
               <Button
                 onClick={() => handleAddToCart("setup")}
                 className="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold py-6 px-8 text-base rounded-lg"
               >
-                Done-For-You — {pkg.setup_total_label}
+                Done-For-You — {pkg.salePercent ? pkg.saleSetupTotalLabel : pkg.setup_total_label}
               </Button>
             )}
           </div>
@@ -416,7 +440,16 @@ export default function PromptPackageDetail() {
                 >
                   <h3 className="text-white font-semibold mb-1">{other.name}</h3>
                   <p className="text-gray-400 text-xs mb-3">{other.tagline}</p>
-                  <p className="text-white font-bold">{other.priceLabel}</p>
+                  <div className="flex items-baseline gap-2 flex-wrap">
+                    {other.salePercent ? (
+                      <>
+                        <p className="text-white font-bold">{other.salePriceLabel}</p>
+                        <p className="text-gray-500 text-xs line-through">{other.priceLabel}</p>
+                      </>
+                    ) : (
+                      <p className="text-white font-bold">{other.priceLabel}</p>
+                    )}
+                  </div>
                 </Link>
               ))}
           </div>

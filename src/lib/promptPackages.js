@@ -3,10 +3,32 @@
 //
 // Pricing model:
 //   price          = base prompt package price (DIY install)
-//   setup_addon    = additional cost for done-for-you setup
+//   setup_addon    = additional cost for done-for-you setup (labor)
 //   setup_total    = price + setup_addon (shown as "Done-for-you" total)
+//
+// Sale model:
+//   salePercent      = % off applied to the prompt package price ONLY (not setup labor)
+//   salePrice        = computed sale price for DIY
+//   saleSetupTotal   = salePrice + setup_addon
+//   *_label fields   = display strings
 
-export const promptPackages = [
+const SALE_PERCENT = 45;
+
+const buildSale = (pkg) => {
+  const salePrice = Math.round(pkg.price * (1 - SALE_PERCENT / 100) * 100) / 100;
+  const saleSetupTotal = Math.round((salePrice + pkg.setup_addon) * 100) / 100;
+  const fmt = (n) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
+  return {
+    ...pkg,
+    salePercent: SALE_PERCENT,
+    salePrice,
+    salePriceLabel: fmt(salePrice),
+    saleSetupTotal,
+    saleSetupTotalLabel: fmt(saleSetupTotal),
+  };
+};
+
+const basePackages = [
   {
     slug: "kode-marketing-engine-pro",
     name: "Kode Marketing Engine Pro",
@@ -154,6 +176,8 @@ export const promptPackages = [
     ],
   },
 ];
+
+export const promptPackages = basePackages.map(buildSale);
 
 export const getPromptPackageBySlug = (slug) =>
   promptPackages.find((p) => p.slug === slug) || null;
