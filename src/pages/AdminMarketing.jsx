@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { FileText, Video, Calendar, Zap, AlertTriangle, CheckCircle2, Filter, RefreshCw, MessageSquare, Send } from "lucide-react";
+import { FileText, Video, Calendar, Zap, AlertTriangle, CheckCircle2, Filter, RefreshCw, MessageSquare, Send, Sparkles } from "lucide-react";
 import SocialPostTab from "@/components/admin/SocialPostTab";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import ContentReviewCard from "@/components/admin/ContentReviewCard";
 import ContentEditModal from "@/components/admin/ContentEditModal";
 import ApproveAllProgressModal from "@/components/admin/ApproveAllProgressModal";
+import GenerateWithAIModal from "@/components/admin/GenerateWithAIModal";
 import toast from "react-hot-toast";
 
 const contentTypes = [
@@ -24,6 +25,7 @@ export default function AdminMarketing() {
   const [statusFilter, setStatusFilter] = useState("all");
   const [editItem, setEditItem] = useState(null);
   const [editType, setEditType] = useState(null);
+  const [showGenerateAI, setShowGenerateAI] = useState(false);
   const queryClient = useQueryClient();
 
   const { data: blogs = [], isLoading: blogsLoading } = useQuery({
@@ -249,6 +251,13 @@ export default function AdminMarketing() {
           </div>
           <div className="flex items-center gap-3">
             <Button
+              onClick={() => setShowGenerateAI(true)}
+              className="bg-red-600 hover:bg-red-700 text-white gap-2"
+            >
+              <Sparkles className="w-4 h-4" />
+              Generate with AI
+            </Button>
+            <Button
               onClick={handleFixStaleEvents}
               variant="outline"
               className="border-gray-700 text-gray-300 hover:bg-white/5 bg-transparent gap-2"
@@ -345,6 +354,20 @@ export default function AdminMarketing() {
         item={editItem}
         type={editType}
         onSave={handleSaveEdit}
+      />
+
+      {/* Generate with AI Modal */}
+      <GenerateWithAIModal
+        isOpen={showGenerateAI}
+        onClose={() => setShowGenerateAI(false)}
+        onSaved={(type) => {
+          if (type === "blog") {
+            queryClient.invalidateQueries(["admin-blogs"]);
+            setActiveTab("blog");
+          } else if (type === "social") {
+            setActiveTab("social");
+          }
+        }}
       />
     </div>
   );
