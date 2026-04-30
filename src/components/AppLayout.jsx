@@ -3,7 +3,7 @@ import GlitchPreloader from '@/components/GlitchPreloader';
 import { HelmetProvider } from 'react-helmet-async';
 import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { Search, Menu, X, ChevronDown, ArrowRight, Map, SearchCode, Sparkles, Terminal, BookOpen, Shield, Video, FileText, MonitorCheck, Headphones, Wrench, ShieldCheck, Users, Briefcase, Heart, Library, Bot, Target, Megaphone, Package, ShoppingCart } from 'lucide-react';
+import { Search, Menu, X, ChevronDown, ArrowRight, Map, SearchCode, Sparkles, Terminal, BookOpen, Shield, Video, FileText, MonitorCheck, Headphones, Wrench, ShieldCheck, Users, Briefcase, Heart, Library, Bot, Target, Megaphone, Package, ShoppingCart, Cpu } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
@@ -20,6 +20,7 @@ const navLinks = [
       { name: 'Videos', page: 'Videos', icon: Video, desc: 'Watch & learn' },
       { name: 'Guides', page: 'Resources', icon: BookOpen, desc: 'Step-by-step guides' },
       { name: 'Prompt Library', href: '/PromptLibrary', icon: Library, desc: 'Expert prompts by Will Kode', isNew: true },
+      { name: 'AI LLM Guide', href: '/learn/ai-llm-guide', icon: Cpu, desc: 'Pick the right model for the job', isNew: true },
       { name: 'SuperAgent', href: '/learn/superagent', icon: Bot, desc: 'Base44 AI Agent overview', isB44: true },
     ]
   },

@@ -112,6 +112,7 @@ import AdminAffiliates from '@/pages/admin/AdminAffiliates';
 import AdminAffiliateDetail from '@/pages/admin/AdminAffiliateDetail';
 import AdminAffiliatePayouts from '@/pages/admin/AdminAffiliatePayouts';
 import AdminNewsletter from '@/pages/AdminNewsletter';
+import AILLMGuide from '@/pages/AILLMGuide';
 
 // Manual pages config
 const Pages = {
@@ -383,6 +384,11 @@ const AuthenticatedApp = () => {
       <Route path="/admin/newsletter" element={
         <LayoutWrapper currentPageName="AdminNewsletter">
           <AdminNewsletter />
+        </LayoutWrapper>
+      } />
+      <Route path="/learn/ai-llm-guide" element={
+        <LayoutWrapper currentPageName="AILLMGuide">
+          <AILLMGuide />
         </LayoutWrapper>
       } />
       <Route path="/BlogPostDetail" element={
