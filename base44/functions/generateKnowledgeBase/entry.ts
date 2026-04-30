@@ -13,6 +13,92 @@ const ENTITY_SOURCES = [
   { name: 'PageSEO', category: 'Site Pages', limit: 200, fields: ['page_name', 'title', 'description'] },
 ];
 
+// Hardcoded service catalog — services live in code (pages/services/*), not entities,
+// so we document them here so the KB has dedicated, detailed articles for each.
+const SERVICES = [
+  {
+    name: 'Kode Sessions',
+    slug: 'kode-sessions',
+    path: '/services/kode-sessions',
+    tagline: '1-on-1 expert sessions with Will Kode.',
+    description: 'Live, focused 1-on-1 working sessions for Base44 / vibe-coding builders. Get unstuck on architecture, prompts, code review, deployment, security, or any Base44 question. Session packages are sold as one-time purchases and scheduled after checkout.',
+    bestFor: ['Builders stuck on a specific problem', 'Architecture or prompt review', 'Hands-on guidance from a 30-year developer'],
+    deliverables: ['Live screen-shared working session', 'Action items & follow-up notes', 'Optional recording'],
+  },
+  {
+    name: 'ER Service',
+    slug: 'er-service',
+    path: '/services/er-service',
+    tagline: 'Emergency app repair for broken or stuck Base44 apps.',
+    description: 'Fast-turnaround emergency repair when your app is broken, stuck, or behaving badly. Diagnose the issue, fix it, and document what happened so it doesn\'t recur. Best when something is on fire and you need an experienced developer in immediately.',
+    bestFor: ['Broken builds / errors blocking launch', 'Production bugs or regressions', 'Apps stuck mid-feature with no clear path forward'],
+    deliverables: ['Diagnosis of root cause', 'Working fix shipped to your app', 'Notes on what was changed and why'],
+  },
+  {
+    name: 'Security Audit + Fix',
+    slug: 'security-audit',
+    path: '/services/security-audit',
+    tagline: 'Full security review of your Base44 app, with fixes applied.',
+    description: 'Comprehensive security audit covering RLS rules, role logic, exposed entities, backend functions, secrets handling, and common Base44 misconfigurations. Includes the fixes — not just a report. Pairs well with KodeAudit (the free auditing tool) and Sentinel (ongoing monitoring).',
+    bestFor: ['Apps about to launch publicly', 'Apps storing user / customer data', 'Builders who want a professional second set of eyes on security'],
+    deliverables: ['Written audit report with severity ratings', 'Fixes applied directly in your app', 'Recommendations for ongoing monitoring (Sentinel / Sentinel Pro)'],
+  },
+  {
+    name: 'Sentinel Pro',
+    slug: 'sentinel-pro',
+    path: '/services/sentinel-pro',
+    tagline: 'Premium monitoring service built on top of Sentinel.',
+    description: 'Managed, premium tier of the Sentinel security monitoring system. Includes white-glove setup, monitored apps, real-time event alerts, sensitive-target watching, and ongoing tuning. Sentinel Pro is the done-for-you version of the free Sentinel tool.',
+    bestFor: ['Apps in production with real users', 'Builders who can\'t self-manage security alerting', 'Multi-app portfolios that need centralized monitoring'],
+    deliverables: ['Sentinel installed & configured in your app(s)', 'Email/webhook alerts wired up', 'Ongoing monitoring and review'],
+  },
+  {
+    name: 'KodeCare',
+    slug: 'kodecare',
+    path: '/services/kodecare',
+    tagline: 'Ongoing monthly support retainer for your Base44 app.',
+    description: 'Recurring monthly retainer that covers small fixes, tweaks, feature additions, and priority access to Will. KodeCare is for builders who want a developer on call without committing to a full custom project. Capacity is limited.',
+    bestFor: ['Active apps that need regular small changes', 'Founders who want a long-term technical partner', 'Builders who don\'t want to scope every fix individually'],
+    deliverables: ['Monthly hours/credits', 'Priority response on requests', 'Continuity across months — Will already knows your app'],
+  },
+  {
+    name: 'Hire Me',
+    slug: 'hire-me',
+    path: '/services/hire-me',
+    tagline: 'Custom project work — Will builds it for you.',
+    description: 'Full custom builds where Will Kode designs and ships the project for you. Used for larger MVPs, full apps, custom integrations, or anything outside the scope of an ER fix or session. Inquiry-based — scope and price discussed before kickoff.',
+    bestFor: ['Founders who want their app fully built', 'Complex integrations or custom backends', 'Projects that need senior-level architecture'],
+    deliverables: ['Scoped project plan', 'Fully built and shipped app/feature', 'Handoff documentation'],
+  },
+  {
+    name: 'Go To Market',
+    slug: 'go-to-market',
+    path: '/services/go-to-market',
+    tagline: 'Build your audience the right way before and after launch.',
+    description: 'Go-to-market strategy and execution help — combining 16+ years of marketing experience with technical execution. Covers positioning, audience-building, content systems, and launch strategy for your app or product.',
+    bestFor: ['Pre-launch founders with no audience yet', 'Apps that work but aren\'t getting users', 'Builders who want a marketing system, not random posting'],
+    deliverables: ['Positioning & audience plan', 'Content system setup', 'Launch playbook'],
+  },
+  {
+    name: 'Social Media Command Center',
+    slug: 'social-media-command-center',
+    path: '/services/social-media-command-center',
+    tagline: 'AI social media system installed inside your Base44 app.',
+    description: 'Full AI-powered social media operations system built directly into your Base44 app — generation, approval, scheduling, and publishing across platforms. Includes the Kode Social Studio prompt package wired up for live use, with done-for-you setup available.',
+    bestFor: ['Founders who post inconsistently', 'Teams that want approval workflows for AI content', 'Apps that need a real social system, not another tool'],
+    deliverables: ['Entities, pages, prompts installed in your app', 'Generation → approval → schedule → publish flow', 'Optional connected accounts (LinkedIn, X, etc.)'],
+  },
+  {
+    name: 'Prompt Packages',
+    slug: 'prompt-packages',
+    path: '/services/prompt-packages',
+    tagline: 'Pro-grade prompt libraries for builders.',
+    description: 'Curated, copyrighted prompt bundles for specific business systems — marketing engines, social studios, email/SMS engines, blog engines, and more. Sold as one-time DIY purchases or with optional done-for-you setup where Will installs the system into your Base44 app. Personal-use license, no reselling/repackaging.',
+    bestFor: ['Builders who want a real prompt-driven system', 'Founders who don\'t want to reinvent prompts from scratch', 'Anyone shipping AI-driven features in a Base44 app'],
+    deliverables: ['Full prompt package (PDF + usable prompts)', 'Lifetime updates as prompts improve', 'Optional done-for-you install package'],
+  },
+];
+
 function slugify(s) {
   return (s || '')
     .toLowerCase()
@@ -72,6 +158,76 @@ Site pages JSON: ${JSON.stringify(sitePages).slice(0, 12000)}`;
       created.push({ id: article.id, title: article.title });
     } catch (e) {
       errors.push({ source: 'overview', error: e.message });
+    }
+
+    // Services overview article (one article summarizing all services).
+    try {
+      const servicesPrompt = `You are documenting the KodeBase services catalog for an internal admin knowledge base.
+Write a clear Markdown article titled "Services Overview" that:
+- Opens with 2-3 sentences explaining that KodeBase offers a range of services from quick 1-on-1 sessions all the way to full custom builds, plus prompt packages and managed monitoring.
+- Adds a "## Services" section with one bullet per service: \`- **Service Name** (path) — tagline\`.
+- Adds a "## When to choose what" section that helps an admin quickly route a customer to the right service (e.g. "App is on fire → ER Service", "Want long-term help → KodeCare", "Pre-launch with no audience → Go To Market", etc.).
+- Be factual and admin-focused. No marketing fluff.
+
+Services JSON: ${JSON.stringify(SERVICES.map(s => ({ name: s.name, path: s.path, tagline: s.tagline }))).slice(0, 10000)}`;
+
+      const servicesOverview = await base44.asServiceRole.integrations.Core.InvokeLLM({ prompt: servicesPrompt });
+      const article = await base44.asServiceRole.entities.KnowledgeBaseArticle.create({
+        title: 'Services Overview',
+        slug: slugify('services-overview'),
+        category: 'Services',
+        summary: 'Catalog of every KodeBase service with quick routing guidance for admins.',
+        content: servicesOverview,
+        source_entities: ['Services (hardcoded)'],
+        source_count: SERVICES.length,
+        tags: ['services', 'overview'],
+        generation_batch_id: batchId,
+      });
+      created.push({ id: article.id, title: article.title, source: 'Services', count: SERVICES.length });
+    } catch (e) {
+      errors.push({ source: 'services-overview', error: e.message });
+    }
+
+    // Per-service detail articles.
+    for (const svc of SERVICES) {
+      try {
+        const prompt = `You are writing one section of an internal admin knowledge base for a KodeBase service page.
+Service: "${svc.name}"
+Page path: ${svc.path}
+Tagline: ${svc.tagline}
+
+Write a Markdown article that:
+1. Starts with a "## What it is" section — 2-4 sentences describing the service in plain language (use the description below as source of truth, do not invent features).
+2. Adds a "## Best for" section as a bullet list (use the provided "bestFor" items).
+3. Adds a "## What's included" section as a bullet list (use the provided "deliverables" items).
+4. Adds a "## How to talk about it" section with 2-3 short bullets an admin or support person could use when explaining the service to a customer.
+5. Ends with a "## Page" line that links to: ${svc.path}
+
+Be factual — only use the provided data. No marketing fluff or invented pricing.
+
+Service data JSON: ${JSON.stringify({
+          description: svc.description,
+          bestFor: svc.bestFor,
+          deliverables: svc.deliverables,
+        })}`;
+
+        const content = await base44.asServiceRole.integrations.Core.InvokeLLM({ prompt });
+
+        const article = await base44.asServiceRole.entities.KnowledgeBaseArticle.create({
+          title: `Service — ${svc.name}`,
+          slug: slugify(`service-${svc.slug}`),
+          category: 'Services',
+          summary: svc.tagline,
+          content,
+          source_entities: ['Services (hardcoded)'],
+          source_count: 1,
+          tags: ['service', svc.slug],
+          generation_batch_id: batchId,
+        });
+        created.push({ id: article.id, title: article.title, source: 'Service', slug: svc.slug });
+      } catch (e) {
+        errors.push({ source: `service:${svc.slug}`, error: e.message });
+      }
     }
 
     // Per-entity articles.
