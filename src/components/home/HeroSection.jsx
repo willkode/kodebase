@@ -8,16 +8,16 @@ const HERO_IMAGE =
 export default function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-[#070b16] min-h-[680px] lg:min-h-[760px]">
-      {/* Pink and blue blur effects behind image */}
+      {/* Pink and blue blur effects behind image — hidden on mobile */}
       <div
-        className="absolute top-1/4 right-[20%] w-[400px] h-[400px] bg-pink-500/30 rounded-full blur-[120px] pointer-events-none"
+        className="hidden md:block absolute top-1/4 right-[20%] w-[400px] h-[400px] bg-pink-500/30 rounded-full blur-[120px] pointer-events-none"
         aria-hidden="true" />
       <div
-        className="absolute bottom-1/4 right-[10%] w-[450px] h-[450px] bg-blue-500/25 rounded-full blur-[130px] pointer-events-none"
+        className="hidden md:block absolute bottom-1/4 right-[10%] w-[450px] h-[450px] bg-blue-500/25 rounded-full blur-[130px] pointer-events-none"
         aria-hidden="true" />
-      {/* Background image — scaled to full height, right-aligned */}
+      {/* Background image — scaled to full height, right-aligned. Hidden on mobile. */}
       <div
-        className="absolute inset-0 bg-no-repeat bg-right"
+        className="hidden md:block absolute inset-0 bg-no-repeat bg-right"
         style={{ backgroundImage: `url(${HERO_IMAGE})`, backgroundSize: 'auto 100%' }}
         aria-hidden="true" />
 
