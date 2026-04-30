@@ -9,6 +9,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { captureAffiliateRefFromUrl } from '@/lib/affiliateTracking';
 import NewsletterPopup from '@/components/NewsletterPopup';
+import PromptedAcademyBanner from '@/components/PromptedAcademyBanner';
 
 const navLinks = [
   { name: 'Home', href: '/' },
@@ -151,8 +152,13 @@ export default function AppLayout({ children, currentPageName }) {
     <div className="min-h-screen bg-[#0a0e17] text-white">
       <style>{`.container { max-width: 1300px !important; }`}</style>
       {showPreloader && <GlitchPreloader onComplete={handlePreloaderComplete} quick={!isFirstVisit} />}
+      {/* Top promo banner */}
+      <PromptedAcademyBanner />
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0a0e17]/95 backdrop-blur-md border-b border-gray-800/50">
+      <nav
+        className="fixed left-0 right-0 z-50 bg-[#0a0e17]/95 backdrop-blur-md border-b border-gray-800/50"
+        style={{ top: 'var(--prompted-banner-h, 0px)' }}
+      >
         <div className="container mx-auto px-6">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
@@ -380,7 +386,7 @@ export default function AppLayout({ children, currentPageName }) {
       </nav>
 
       {/* Main content */}
-      <main className="pt-20">
+      <main style={{ paddingTop: 'calc(5rem + var(--prompted-banner-h, 0px))' }}>
         {children}
       </main>
 
