@@ -38,10 +38,10 @@ export default function PromptedAcademyBanner() {
 
   return (
     <div
-      className="fixed top-0 left-0 right-0 z-[60] flex items-center justify-center px-4"
+      className="fixed top-0 left-0 right-0 z-[60] flex items-center justify-center px-4 border-b border-[#e8dfd1]"
       style={{
         height: `${BANNER_HEIGHT}px`,
-        background: 'linear-gradient(90deg, #E68A47 0%, #D97A35 100%)',
+        backgroundColor: '#f5efe6',
       }}
     >
       <a
@@ -50,14 +50,14 @@ export default function PromptedAcademyBanner() {
         rel="noopener noreferrer"
         className="flex items-center gap-2 text-[13px] sm:text-sm font-medium text-[#1a1410] hover:text-black transition-colors"
       >
-        <GraduationCap className="w-4 h-4 shrink-0" strokeWidth={2.5} />
+        <GraduationCap className="w-4 h-4 shrink-0 text-[#1a1410]" strokeWidth={2.5} />
         <span className="hidden sm:inline">
-          Level up your prompting skills at <span className="font-bold underline underline-offset-2">Prompted Academy</span>
+          Level up your prompting skills at <span className="font-bold text-[#c97a35] underline underline-offset-2 decoration-[#c97a35]">Prompted Academy</span>
         </span>
-        <span className="sm:hidden font-bold underline underline-offset-2">
+        <span className="sm:hidden font-bold text-[#c97a35] underline underline-offset-2 decoration-[#c97a35]">
           Visit Prompted Academy
         </span>
-        <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+        <ArrowRight className="w-3.5 h-3.5 shrink-0 text-[#c97a35]" />
       </a>
 
       <button
