@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { captureAffiliateRefFromUrl } from '@/lib/affiliateTracking';
+import NewsletterPopup from '@/components/NewsletterPopup';
 
 const navLinks = [
   { name: 'Home', href: '/' },
@@ -382,6 +383,9 @@ export default function AppLayout({ children, currentPageName }) {
       <main className="pt-20">
         {children}
       </main>
+
+      {/* Newsletter popup (15s delay, once per visitor) */}
+      <NewsletterPopup />
 
       {/* Footer */}
       <footer className="bg-[#080b12] border-t border-gray-800/50 pt-16 pb-8">

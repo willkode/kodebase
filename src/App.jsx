@@ -111,6 +111,7 @@ import AffiliateDashboard from '@/pages/affiliate/AffiliateDashboard';
 import AdminAffiliates from '@/pages/admin/AdminAffiliates';
 import AdminAffiliateDetail from '@/pages/admin/AdminAffiliateDetail';
 import AdminAffiliatePayouts from '@/pages/admin/AdminAffiliatePayouts';
+import AdminNewsletter from '@/pages/AdminNewsletter';
 
 // Manual pages config
 const Pages = {
@@ -377,6 +378,11 @@ const AuthenticatedApp = () => {
       <Route path="/admin/affiliates/:id" element={
         <LayoutWrapper currentPageName="AdminAffiliateDetail">
           <AdminAffiliateDetail />
+        </LayoutWrapper>
+      } />
+      <Route path="/admin/newsletter" element={
+        <LayoutWrapper currentPageName="AdminNewsletter">
+          <AdminNewsletter />
         </LayoutWrapper>
       } />
       <Route path="/BlogPostDetail" element={

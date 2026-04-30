@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { FileText, Video, Search, Calendar, Users, ChevronDown, ChevronUp, Megaphone, BarChart3, Zap, MessageSquarePlus, ShieldCheck, Shield, Sparkles, DollarSign, BookOpen } from 'lucide-react';
+import { FileText, Video, Search, Calendar, Users, ChevronDown, ChevronUp, Megaphone, BarChart3, Zap, MessageSquarePlus, ShieldCheck, Shield, Sparkles, DollarSign, BookOpen, Mail } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
@@ -19,6 +19,7 @@ const menuItems = [
   { name: 'Feedback', icon: MessageSquarePlus, href: '/admin/feedback' },
   { name: 'Affiliates', icon: DollarSign, href: '/admin/affiliates' },
   { name: 'Knowledge Base', icon: BookOpen, href: '/admin/knowledge-base' },
+  { name: 'Newsletter', icon: Mail, href: '/admin/newsletter' },
 ];
 
 export default function Admin() {
