@@ -8,6 +8,7 @@ import WhyKodeBase from "@/components/home2/WhyKodeBase";
 import Home2CTA from "@/components/home2/Home2CTA";
 import NextEvents from "@/components/home/NextEvents";
 import UpcomingStreams from "@/components/home2/UpcomingStreams";
+import LatestVideos from "@/components/home2/LatestVideos";
 import RecentContent from "@/components/home2/RecentContent";
 import AboutWillKode from "@/components/home2/AboutWillKode";
 
@@ -19,6 +20,7 @@ export default function Home2() {
       <SocialBar />
       <NextEvents />
       <UpcomingStreams />
+      <LatestVideos />
       <AboutWillKode />
       <ServicesShowcase />
       <ToolsShowcase />
