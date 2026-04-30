@@ -55,6 +55,34 @@ export default function Cart() {
     checkAuth();
   }, []);
 
+  // Auto-capture cart for logged-in users when they have items
+  useEffect(() => {
+    if (!user || items.length === 0) return;
+    const t = setTimeout(() => {
+      base44.functions.invoke('saveAbandonedCart', {
+        email: user.email,
+        full_name: user.full_name,
+        items,
+      }).catch(() => { /* non-blocking */ });
+    }, 1500);
+    return () => clearTimeout(t);
+  }, [user, items]);
+
+  // Auto-capture cart for guests when they enter a valid email
+  useEffect(() => {
+    if (user || !guestMode || items.length === 0) return;
+    const email = (formData.email || '').trim();
+    if (!email.includes('@') || email.length < 5) return;
+    const t = setTimeout(() => {
+      base44.functions.invoke('saveAbandonedCart', {
+        email,
+        full_name: formData.full_name || '',
+        items,
+      }).catch(() => { /* non-blocking */ });
+    }, 1500);
+    return () => clearTimeout(t);
+  }, [user, guestMode, formData.email, formData.full_name, items]);
+
   const handleProceedToIntake = () => {
     if (user && !intakeData.full_name && !intakeData.email) {
       setIntakeData(prev => ({
