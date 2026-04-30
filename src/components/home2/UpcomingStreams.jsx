@@ -13,10 +13,30 @@ export default function UpcomingStreams() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
-  const { data: events = [] } = useQuery({
-    queryKey: ['upcomingStreamsSection'],
-    queryFn: () => base44.entities.Event.filter({ status: 'upcoming' }, 'date', 4),
+  const { data: ytData } = useQuery({
+    queryKey: ['upcomingStreamsSection-youtube'],
+    queryFn: async () => {
+      const res = await base44.functions.invoke('getYouTubeChannelContent', {});
+      return res.data;
+    },
     staleTime: 5 * 60 * 1000,
+    refetchOnWindowFocus: false,
+  });
+
+  // Map YouTube upcoming livestreams into the same card shape the section already uses
+  const events = (ytData?.upcoming || []).slice(0, 4).map((v) => {
+    const start = v.scheduledStartTime ? new Date(v.scheduledStartTime) : null;
+    return {
+      id: v.id,
+      title: v.title,
+      date: start ? format(start, 'yyyy-MM-dd') : '',
+      time: start ? format(start, 'h:mm a') : '',
+      type: 'Live Build',
+      location: 'YouTube Live',
+      image: v.thumbnail,
+      url: v.url,
+      _start: start,
+    };
   });
 
   const formatEventDate = (dateStr) => {
