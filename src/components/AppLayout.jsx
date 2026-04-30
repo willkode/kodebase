@@ -52,7 +52,7 @@ const navLinks = [
       { name: 'Prompt Packages', href: '/services/prompt-packages', icon: Package, desc: 'Pro-grade prompt libraries for builders', isNew: true },
     ]
   },
-  { name: 'Events', href: '/events', badge: 'upcomingCount' },
+  { name: 'Events', href: '/events' },
   { name: 'Portfolio', href: '/portfolio' },
   { name: 'Community', page: 'Community' },
   { name: 'About', page: 'About' },
@@ -98,13 +98,6 @@ export default function AppLayout({ children, currentPageName }) {
     retry: false
   });
 
-  const { data: events = [] } = useQuery({
-    queryKey: ['events-nav-count'],
-    queryFn: () => base44.entities.Event.list('-date', 100),
-    staleTime: 5 * 60 * 1000,
-  });
-
-  const upcomingCount = events.filter(e => e.status === 'upcoming').length;
   const isLoggedIn = !!user;
   
   const location = useLocation();
@@ -255,9 +248,9 @@ export default function AppLayout({ children, currentPageName }) {
                     className={`${link.highlight ? 'text-red-500 hover:text-red-400' : 'text-gray-300 hover:text-white'} transition-colors text-sm font-medium relative group flex items-center gap-2`}
                   >
                     {link.name}
-                    {link.badge === 'upcomingCount' && upcomingCount > 0 && (
-                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-red-600 text-white">
-                        {upcomingCount}
+                    {link.name === 'Events' && (
+                      <span className="text-[10px] font-bold uppercase tracking-wider bg-red-600 text-white px-1.5 py-0.5 rounded-full leading-none">
+                        New
                       </span>
                     )}
                     <span className={`absolute -bottom-1 left-0 w-0 h-0.5 ${link.highlight ? 'bg-red-400' : 'bg-red-500'} transition-all group-hover:w-full`}></span>
