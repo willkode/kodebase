@@ -6,9 +6,11 @@ import { UNUSED_ITEMS_AUDIT } from './prompts/unusedItemsAudit';
 import { CLIENT_CUSTOMER_MANAGEMENT } from './prompts/clientCustomerManagement';
 import { SUPPORT_WORKFLOW } from './prompts/supportWorkflow';
 import { INTERNAL_TEAM_OPERATIONS } from './prompts/internalTeamOperations';
+import { ONBOARDING_RETENTION } from './prompts/onboardingRetention';
 
 export const PROMPTS = [
   LIGHTWEIGHT_BLOG_SYSTEM,
+  ONBOARDING_RETENTION,
   INTERNAL_TEAM_OPERATIONS,
   SUPPORT_WORKFLOW,
   CLIENT_CUSTOMER_MANAGEMENT,
