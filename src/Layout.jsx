@@ -53,6 +53,7 @@ const navLinks = [
     ]
   },
   { name: 'Community', page: 'Community' },
+  { name: 'Events', href: '/events' },
   { name: 'About', page: 'About' },
 ];
 
