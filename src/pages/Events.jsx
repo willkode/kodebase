@@ -4,6 +4,7 @@ import { base44 } from '@/api/base44Client';
 import { Calendar, Clock, MapPin, CheckCircle2, Sparkles } from 'lucide-react';
 import SEO from '@/components/SEO';
 import moment from 'moment';
+import YouTubeSection from '@/components/events/YouTubeSection';
 
 const TYPE_STYLES = {
   'Live Build': 'bg-red-500/15 text-red-300 border-red-500/30',
@@ -447,6 +448,9 @@ export default function Events() {
           )}
         </div>
       </section>
+
+      {/* YouTube channel content */}
+      <YouTubeSection />
     </div>
   );
 }
