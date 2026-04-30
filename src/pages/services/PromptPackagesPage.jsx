@@ -44,9 +44,9 @@ export default function PromptPackagesPage() {
       <ServiceHero
         badge="Limited Time · 45% OFF All Packages"
         badgeIcon={Library}
-        headline="Build a complete marketing engine with"
-        highlightedText="pro-grade prompts"
-        subheadline="The Kode Marketing Engine — a suite of professionally engineered prompt packages for social, email, SMS, and auto-blogging. Buy what you need, or get the all-in-one bundle."
+        headline="Scale your app with content engines that drive"
+        highlightedText="traffic and conversions"
+        subheadline="The Kode Marketing Engine gives you pro-grade prompt systems for social content, email, SMS, and auto-blogging — so you can attract users, nurture leads, and turn attention into growth. Buy only what you need, or get the complete all-in-one bundle."
         priceCallout="🔥 45% OFF · One-Time Purchase · Lifetime Updates · Optional Done-For-You Setup"
         buttons={[
           { label: "Browse Packages", onClick: scrollToPackages },
