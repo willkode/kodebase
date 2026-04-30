@@ -154,7 +154,7 @@ function FeaturedEventCard({ event }) {
   );
 }
 
-function EventCard({ event }) {
+function EventCard({ event, showLiveJoinTag = false }) {
   const d = formatDate(event.date);
   const typeStyle = TYPE_STYLES[event.type] || TYPE_STYLES['Live Build'];
   const cover = event.image || event.featured_image;
@@ -183,7 +183,16 @@ function EventCard({ event }) {
           <div className="text-xl font-black text-white leading-none mt-0.5">{d.day}</div>
         </div>
 
-        <div className="absolute top-3 right-3">
+        <div className="absolute top-3 right-3 flex flex-col items-end gap-2">
+          {showLiveJoinTag && (
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border bg-red-600 text-white border-red-500">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-white"></span>
+              </span>
+              Live Now - Join
+            </span>
+          )}
           <EventBadge event={event} />
         </div>
       </div>
@@ -259,49 +268,27 @@ function EmptyState({ filter }) {
 }
 
 export default function Events() {
-  const [filter, setFilter] = useState('all');
 
   const { data: events = [], isLoading } = useQuery({
     queryKey: ['events-public'],
     queryFn: () => base44.entities.Event.list('-date', 100),
   });
 
-  const { featured, filtered, counts } = useMemo(() => {
+  const { upcomingScheduledLives, pastAndCompleted } = useMemo(() => {
     const now = moment();
     const liveEvents = events.filter((e) => e.status === 'live');
-    const upcomingEvents = events
+    const upcomingScheduledLives = events
       .filter((e) => e.status === 'upcoming' && moment(e.date).isSameOrAfter(now, 'day'))
       .sort((a, b) => moment(a.date).valueOf() - moment(b.date).valueOf());
-    const pastEvents = events
+    const pastAndCompleted = events
       .filter((e) => e.status === 'completed' || (e.status === 'upcoming' && moment(e.date).isBefore(now, 'day')))
       .sort((a, b) => moment(b.date).valueOf() - moment(a.date).valueOf());
 
-    const featuredEvent = liveEvents[0] || upcomingEvents[0] || null;
-
-    let list = [];
-    if (filter === 'all') {
-      list = [...liveEvents, ...upcomingEvents, ...pastEvents].filter((e) => e.id !== featuredEvent?.id);
-    } else if (filter === 'upcoming') {
-      list = upcomingEvents.filter((e) => e.id !== featuredEvent?.id);
-    } else if (filter === 'live') {
-      list = liveEvents.filter((e) => e.id !== featuredEvent?.id);
-    } else if (filter === 'past') {
-      list = pastEvents;
-    }
-
     return {
-      featured: featuredEvent,
-      filtered: list,
-      counts: {
-        all: events.length,
-        upcoming: upcomingEvents.length,
-        live: liveEvents.length,
-        past: pastEvents.length,
-      },
+      upcomingScheduledLives: [...liveEvents, ...upcomingScheduledLives],
+      pastAndCompleted,
     };
-  }, [events, filter]);
-
-  const showFeatured = featured && filter !== 'past';
+  }, [events]);
 
   return (
     <div className="bg-[#0a0e17] min-h-screen">
@@ -325,125 +312,49 @@ export default function Events() {
               Events
             </h1>
             <p className="text-gray-400 text-lg leading-relaxed max-w-2xl mx-auto">
-              Workshops, live sessions, and community events from KodeBase.
+              Live streams and past broadcasts from KodeBase.
             </p>
-
-            {/* Quick stats */}
-            {!isLoading && events.length > 0 && (
-              <div className="flex items-center justify-center gap-6 sm:gap-10 mt-10 pt-8 border-t border-gray-800/60 max-w-md mx-auto">
-                <div className="text-center">
-                  <div className="text-2xl sm:text-3xl font-bold text-white">{counts.upcoming}</div>
-                  <div className="text-[11px] uppercase tracking-wider text-gray-500 mt-1">Upcoming</div>
-                </div>
-                <div className="w-px h-10 bg-gray-800"></div>
-                <div className="text-center">
-                  <div className="text-2xl sm:text-3xl font-bold text-white flex items-center justify-center gap-2">
-                    {counts.live}
-                    {counts.live > 0 && (
-                      <span className="relative flex h-2 w-2">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
-                      </span>
-                    )}
-                  </div>
-                  <div className="text-[11px] uppercase tracking-wider text-gray-500 mt-1">Live</div>
-                </div>
-                <div className="w-px h-10 bg-gray-800"></div>
-                <div className="text-center">
-                  <div className="text-2xl sm:text-3xl font-bold text-white">{counts.past}</div>
-                  <div className="text-[11px] uppercase tracking-wider text-gray-500 mt-1">Past</div>
-                </div>
-              </div>
-            )}
           </div>
         </div>
       </section>
 
-      {/* Featured Event */}
-      {!isLoading && showFeatured && (
-        <section className="relative pb-12">
-          <div className="container mx-auto px-6">
-            <div className="flex items-center gap-2 mb-5">
-              <div className="h-px flex-1 bg-gradient-to-r from-transparent to-gray-800"></div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-gray-500 px-3">
-                {featured.status === 'live' ? 'Happening Now' : 'Next Up'}
-              </span>
-              <div className="h-px flex-1 bg-gradient-to-l from-transparent to-gray-800"></div>
-            </div>
-            <FeaturedEventCard event={featured} />
-          </div>
-        </section>
-      )}
 
-      {/* Filters + Grid */}
+
+      {/* Upcoming Scheduled Lives + Current Lives */}
       <section className="pb-24">
         <div className="container mx-auto px-6">
-          {/* Filter tabs */}
-          <div className="flex items-center justify-between gap-4 mb-8 flex-wrap">
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              {filter === 'past' ? 'Past Events' : filter === 'live' ? 'Live Now' : filter === 'upcoming' ? 'Upcoming' : 'All Events'}
-            </h2>
-
-            <div className="inline-flex items-center gap-1 p-1 bg-[#161b22] border border-gray-800 rounded-full overflow-x-auto max-w-full">
-              {FILTERS.map((f) => {
-                const isActive = filter === f.key;
-                const count = counts[f.key];
-                return (
-                  <button
-                    key={f.key}
-                    onClick={() => setFilter(f.key)}
-                    className={`relative inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all whitespace-nowrap ${
-                      isActive
-                        ? 'bg-red-600 text-white shadow-lg shadow-red-600/20'
-                        : 'text-gray-400 hover:text-white'
-                    }`}
-                  >
-                    {f.key === 'live' && count > 0 && !isActive && (
-                      <span className="relative flex h-1.5 w-1.5">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-red-500"></span>
-                      </span>
-                    )}
-                    {f.label}
-                    {count > 0 && (
-                      <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[18px] text-center ${
-                        isActive ? 'bg-white/20 text-white' : 'bg-gray-800 text-gray-400'
-                      }`}>
-                        {count}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
+          {!isLoading && upcomingScheduledLives.length > 0 && (
+            <div className="mb-12">
+              <h2 className="text-xl sm:text-2xl font-bold text-white mb-6">Upcoming & Live</h2>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {upcomingScheduledLives.map((event) => (
+                  <EventCard key={event.id} event={event} showLiveJoinTag={event.status === 'live'} />
+                ))}
+              </div>
             </div>
-          </div>
+          )}
+
+          {/* Past Videos & Lives */}
+          {!isLoading && pastAndCompleted.length > 0 && (
+            <div>
+              <h2 className="text-xl sm:text-2xl font-bold text-white mb-6">Past Broadcasts & Videos</h2>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {pastAndCompleted.map((event) => (
+                  <EventCard key={event.id} event={event} />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Empty */}
+          {!isLoading && upcomingScheduledLives.length === 0 && pastAndCompleted.length === 0 && (
+            <EmptyState filter="all" />
+          )}
 
           {/* Loading */}
           {isLoading && (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {[...Array(6)].map((_, i) => <CardSkeleton key={i} />)}
-            </div>
-          )}
-
-          {/* Grid */}
-          {!isLoading && filtered.length > 0 && (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {filtered.map((event) => (
-                <EventCard key={event.id} event={event} />
-              ))}
-            </div>
-          )}
-
-          {/* Empty */}
-          {!isLoading && filtered.length === 0 && !showFeatured && (
-            <EmptyState filter={filter} />
-          )}
-
-          {!isLoading && filtered.length === 0 && showFeatured && filter !== 'all' && (
-            <div className="bg-[#161b22]/60 border border-gray-800/60 border-dashed rounded-2xl py-12 text-center">
-              <p className="text-gray-500 text-sm">
-                Nothing else in this view — see the {filter === 'live' ? 'live event' : 'next event'} above.
-              </p>
             </div>
           )}
         </div>
