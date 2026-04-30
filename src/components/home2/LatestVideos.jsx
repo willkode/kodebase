@@ -31,7 +31,12 @@ export default function LatestVideos() {
           <div className="grid lg:grid-cols-2 gap-6">
             {/* Featured Video - Left */}
             {featuredVideo && (
-              <div className="bg-[#1a2332] rounded-xl overflow-hidden border border-gray-800 hover:border-red-500/50 transition-all group">
+              <a
+                href={featuredVideo.youtube_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-[#1a2332] rounded-xl overflow-hidden border border-gray-800 hover:border-red-500/50 transition-all group block"
+              >
                 <div className="relative">
                   <img
                     src={featuredVideo.cover_image || `https://img.youtube.com/vi/${featuredVideo.youtube_url?.split('v=')[1]?.split('&')[0]}/maxresdefault.jpg`}
@@ -61,7 +66,7 @@ export default function LatestVideos() {
                     {featuredVideo.title}
                   </h3>
                 </div>
-              </div>
+              </a>
             )}
 
             {/* Side Videos - Right */}
