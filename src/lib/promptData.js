@@ -2,9 +2,11 @@ import { PRE_LAUNCH_QA_AUDIT } from './prompts/preLaunchQAAudit';
 import { LIGHTWEIGHT_BLOG_SYSTEM } from './prompts/lightweightBlogSystem';
 import { INTERNAL_CRM_SYSTEM } from './prompts/internalCrmSystem';
 import { AFFILIATE_SYSTEM } from './prompts/affiliateSystem';
+import { UNUSED_ITEMS_AUDIT } from './prompts/unusedItemsAudit';
 
 export const PROMPTS = [
   LIGHTWEIGHT_BLOG_SYSTEM,
+  UNUSED_ITEMS_AUDIT,
   PRE_LAUNCH_QA_AUDIT,
   INTERNAL_CRM_SYSTEM,
   AFFILIATE_SYSTEM,
