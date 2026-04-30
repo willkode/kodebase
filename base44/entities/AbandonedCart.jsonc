@@ -1,0 +1,103 @@
+{
+  "name": "AbandonedCart",
+  "type": "object",
+  "properties": {
+    "email": {
+      "type": "string",
+      "description": "Customer email"
+    },
+    "full_name": {
+      "type": "string"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "If logged-in user"
+    },
+    "items": {
+      "type": "array",
+      "description": "Cart items snapshot",
+      "items": {
+        "type": "object"
+      }
+    },
+    "items_summary": {
+      "type": "string",
+      "description": "Plain-text summary of items"
+    },
+    "total_cents": {
+      "type": "number",
+      "default": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "abandoned",
+        "recovered",
+        "completed",
+        "expired"
+      ],
+      "default": "active",
+      "description": "active=user still on site, abandoned=24h passed, recovered=they came back and paid, completed=paid, expired=72h+ no action"
+    },
+    "last_activity_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last time the cart was updated by the user"
+    },
+    "reminder_1h_sent": {
+      "type": "boolean",
+      "default": false
+    },
+    "reminder_1h_sent_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reminder_24h_sent": {
+      "type": "boolean",
+      "default": false
+    },
+    "reminder_24h_sent_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reminder_72h_sent": {
+      "type": "boolean",
+      "default": false
+    },
+    "reminder_72h_sent_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recovered_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "session_id": {
+      "type": "string",
+      "description": "Anonymous session ID for deduplication"
+    }
+  },
+  "required": [
+    "email",
+    "items"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

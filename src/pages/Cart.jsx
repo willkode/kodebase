@@ -77,6 +77,17 @@ export default function Cart() {
       alert('Please fill in required fields');
       return;
     }
+    // Capture abandoned cart at intent-to-checkout (works for guests too)
+    try {
+      await base44.functions.invoke('saveAbandonedCart', {
+        email: intakeData.email,
+        full_name: intakeData.full_name,
+        items,
+      });
+    } catch (e) {
+      // non-blocking
+      console.error('saveAbandonedCart failed:', e);
+    }
     setCheckoutStep('payment');
   };
 

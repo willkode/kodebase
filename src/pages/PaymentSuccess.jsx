@@ -60,6 +60,11 @@ export default function PaymentSuccess() {
           setPaymentData(res.data);
           setVerifying(false);
           if (res.data) {
+            // Mark abandoned cart as recovered/completed (non-blocking)
+            if (res.data.customer_email) {
+              base44.functions.invoke('markCartCompleted', { email: res.data.customer_email })
+                .catch(() => { /* non-blocking */ });
+            }
             trackEvent('purchase', {
               transaction_id: sid,
               value: res.data.amount_total ? res.data.amount_total / 100 : 0,
