@@ -101,11 +101,29 @@ Deno.serve(async (req) => {
 
     // Allow admin manual trigger OR scheduled automation
     let isManual = false;
+    let currentUser = null;
     try {
-      const user = await base44.auth.me();
-      isManual = user?.role === 'admin';
+      currentUser = await base44.auth.me();
+      isManual = currentUser?.role === 'admin';
     } catch (e) {
       // scheduled automation - no user context
+    }
+
+    // Admin test mode: send a single reminder email immediately for a specific cart+stage
+    let body = {};
+    try { body = await req.json(); } catch (_e) { /* no body */ }
+    if (body?.testCartId && body?.testStage && currentUser?.role === 'admin') {
+      const cart = await base44.asServiceRole.entities.AbandonedCart.filter({ id: body.testCartId });
+      if (!cart || cart.length === 0) {
+        return Response.json({ error: 'Cart not found' }, { status: 404 });
+      }
+      const stage = ['1h', '24h', '72h'].includes(body.testStage) ? body.testStage : '1h';
+      const { subject, html } = buildEmail({ stage, cart: cart[0] });
+      const result = await resend.emails.send({ from: FROM, to: cart[0].email, subject, html });
+      if (result.error) {
+        return Response.json({ error: result.error.message }, { status: 500 });
+      }
+      return Response.json({ success: true, test: true, stage, sent_to: cart[0].email });
     }
 
     const now = Date.now();

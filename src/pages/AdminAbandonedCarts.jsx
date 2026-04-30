@@ -91,6 +91,22 @@ export default function AdminAbandonedCarts() {
     queryClient.invalidateQueries(['abandoned-carts']);
   };
 
+  const handleSendTest = async (cart, stage) => {
+    try {
+      const res = await base44.functions.invoke('sendAbandonedCartReminders', {
+        testCartId: cart.id,
+        testStage: stage,
+      });
+      if (res.data?.success) {
+        toast.success(`${stage} test sent to ${cart.email}`);
+      } else {
+        toast.error(res.data?.error || 'Failed to send test');
+      }
+    } catch (err) {
+      toast.error('Error sending test');
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#0a0e17] py-10 px-6">
       <div className="max-w-6xl mx-auto">
@@ -206,14 +222,25 @@ export default function AdminAbandonedCarts() {
                         {c.last_activity_at ? moment(c.last_activity_at).fromNow() : '—'}
                       </td>
                       <td className="px-4 py-3 text-right">
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => handleDelete(c)}
-                          className="border-red-800/50 text-red-400 bg-transparent hover:bg-red-500/10 text-xs h-7 px-2"
-                        >
-                          <Trash2 className="w-3 h-3" />
-                        </Button>
+                        <div className="flex items-center justify-end gap-1">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => handleSendTest(c, '1h')}
+                            title="Send 1h test email now"
+                            className="border-gray-700 text-gray-300 bg-transparent hover:bg-white/5 text-xs h-7 px-2 gap-1"
+                          >
+                            <Send className="w-3 h-3" /> Test
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => handleDelete(c)}
+                            className="border-red-800/50 text-red-400 bg-transparent hover:bg-red-500/10 text-xs h-7 px-2"
+                          >
+                            <Trash2 className="w-3 h-3" />
+                          </Button>
+                        </div>
                       </td>
                     </tr>
                   ))}
