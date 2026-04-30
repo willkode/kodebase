@@ -346,10 +346,7 @@ export default function Events() {
             </div>
           )}
 
-          {/* Empty */}
-          {!isLoading && upcomingScheduledLives.length === 0 && pastAndCompleted.length === 0 && (
-            <EmptyState filter="all" />
-          )}
+
 
           {/* Loading */}
           {isLoading && (
