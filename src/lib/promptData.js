@@ -7,8 +7,10 @@ import { CLIENT_CUSTOMER_MANAGEMENT } from './prompts/clientCustomerManagement';
 import { SUPPORT_WORKFLOW } from './prompts/supportWorkflow';
 import { INTERNAL_TEAM_OPERATIONS } from './prompts/internalTeamOperations';
 import { ONBOARDING_RETENTION } from './prompts/onboardingRetention';
+import { CONVERSION_INTELLIGENCE_SYSTEM } from './prompts/conversionIntelligenceSystem';
 
 export const PROMPTS = [
+  CONVERSION_INTELLIGENCE_SYSTEM,
   LIGHTWEIGHT_BLOG_SYSTEM,
   ONBOARDING_RETENTION,
   INTERNAL_TEAM_OPERATIONS,

@@ -57,6 +57,30 @@
     "target_funnel_id": {
       "type": "string"
     },
+    "user_behavior": {
+      "type": "string",
+      "description": "The observed user behavior that triggered this recommendation"
+    },
+    "conversion_problem": {
+      "type": "string",
+      "description": "The likely root-cause conversion problem"
+    },
+    "suggested_fix": {
+      "type": "string",
+      "description": "The concrete fix to apply"
+    },
+    "why_it_helps": {
+      "type": "string",
+      "description": "The CRO reasoning behind why this fix should help"
+    },
+    "supports_offer": {
+      "type": "string",
+      "description": "Which product, service, or offer this recommendation supports"
+    },
+    "next_action": {
+      "type": "string",
+      "description": "The single next step the admin should take"
+    },
     "evidence": {
       "type": "array",
       "items": {
@@ -69,6 +93,11 @@
       "items": {
         "type": "string"
       }
+    },
+    "merged_from_count": {
+      "type": "number",
+      "default": 1,
+      "description": "How many similar raw recs were merged into this one"
     },
     "status": {
       "type": "string",
