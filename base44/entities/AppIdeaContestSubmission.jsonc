@@ -1,0 +1,73 @@
+{
+  "name": "AppIdeaContestSubmission",
+  "type": "object",
+  "properties": {
+    "full_name": {
+      "type": "string",
+      "description": "Name of the person submitting the idea"
+    },
+    "email": {
+      "type": "string",
+      "description": "Contact email for the submitter"
+    },
+    "app_name": {
+      "type": "string",
+      "description": "Optional name for the app idea"
+    },
+    "app_idea": {
+      "type": "string",
+      "description": "Summary of the app idea"
+    },
+    "problem": {
+      "type": "string",
+      "description": "The problem this app solves"
+    },
+    "target_users": {
+      "type": "string",
+      "description": "Who the app is for"
+    },
+    "why_pick": {
+      "type": "string",
+      "description": "Why this idea should be selected"
+    },
+    "youtube_permission": {
+      "type": "boolean",
+      "default": false,
+      "description": "Submitter agrees the build may be featured live on YouTube"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "submitted",
+        "selected",
+        "built",
+        "archived"
+      ],
+      "default": "submitted"
+    }
+  },
+  "required": [
+    "full_name",
+    "email",
+    "app_idea",
+    "youtube_permission"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

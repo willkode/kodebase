@@ -114,6 +114,7 @@ import AdminAffiliatePayouts from '@/pages/admin/AdminAffiliatePayouts';
 import AdminNewsletter from '@/pages/AdminNewsletter';
 import AILLMGuide from '@/pages/AILLMGuide';
 import AdminAbandonedCarts from '@/pages/AdminAbandonedCarts';
+import Contest from '@/pages/Contest';
 
 // Manual pages config
 const Pages = {
@@ -340,6 +341,11 @@ const AuthenticatedApp = () => {
       <Route path="/events" element={
         <LayoutWrapper currentPageName="Events">
           <Events />
+        </LayoutWrapper>
+      } />
+      <Route path="/contest" element={
+        <LayoutWrapper currentPageName="Contest">
+          <Contest />
         </LayoutWrapper>
       } />
       <Route path="/portfolio" element={
