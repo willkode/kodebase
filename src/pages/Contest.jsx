@@ -125,6 +125,14 @@ export default function Contest() {
       from_name: 'KodeBase Contest',
     }).catch(() => { /* non-blocking */ });
 
+    // Subscribe submitter to the newsletter (non-blocking)
+    base44.functions.invoke('subscribeToNewsletter', {
+      email: form.email,
+      first_name: (form.full_name || '').split(' ')[0] || '',
+      source: 'contest',
+      tags: ['contest'],
+    }).catch(() => { /* non-blocking */ });
+
     setForm(initialForm);
     setSubmitted(true);
     setIsSubmitting(false);
