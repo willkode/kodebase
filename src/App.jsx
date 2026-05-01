@@ -117,6 +117,10 @@ import AdminAbandonedCarts from '@/pages/AdminAbandonedCarts';
 import Contest from '@/pages/Contest';
 import AdminContestSubmissions from '@/pages/AdminContestSubmissions';
 import ConversionIntelligence from '@/pages/admin/ConversionIntelligence';
+import CIPagePerformance from '@/pages/admin/CIPagePerformance';
+import CIFunnels from '@/pages/admin/CIFunnels';
+import CIConversionGoals from '@/pages/admin/CIConversionGoals';
+import CISettingsPage from '@/pages/admin/CISettingsPage';
 import ConversionTrackerMount from '@/lib/ConversionTrackerMount';
 
 // Manual pages config
@@ -359,6 +363,26 @@ const AuthenticatedApp = () => {
       <Route path="/admin/conversion-intelligence" element={
         <LayoutWrapper currentPageName="ConversionIntelligence">
           <ConversionIntelligence />
+        </LayoutWrapper>
+      } />
+      <Route path="/admin/conversion-intelligence/pages" element={
+        <LayoutWrapper currentPageName="CIPagePerformance">
+          <CIPagePerformance />
+        </LayoutWrapper>
+      } />
+      <Route path="/admin/conversion-intelligence/funnels" element={
+        <LayoutWrapper currentPageName="CIFunnels">
+          <CIFunnels />
+        </LayoutWrapper>
+      } />
+      <Route path="/admin/conversion-intelligence/goals" element={
+        <LayoutWrapper currentPageName="CIConversionGoals">
+          <CIConversionGoals />
+        </LayoutWrapper>
+      } />
+      <Route path="/admin/conversion-intelligence/settings" element={
+        <LayoutWrapper currentPageName="CISettingsPage">
+          <CISettingsPage />
         </LayoutWrapper>
       } />
       <Route path="/portfolio" element={

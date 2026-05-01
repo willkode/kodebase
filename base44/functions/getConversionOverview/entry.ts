@@ -10,7 +10,9 @@ Deno.serve(async (req) => {
     }
 
     const url = new URL(req.url);
-    const days = Math.max(1, Math.min(90, parseInt(url.searchParams.get('days') || '30', 10)));
+    let body = {};
+    if (req.method === 'POST') { try { body = await req.json(); } catch { /* noop */ } }
+    const days = Math.max(1, Math.min(90, parseInt(body.days || url.searchParams.get('days') || '30', 10)));
     const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
 
     // Pull recent events (cap to keep this fast in Phase 1)

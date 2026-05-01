@@ -1,0 +1,74 @@
+{
+  "name": "ConversionGoal",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Goal name"
+    },
+    "description": {
+      "type": "string"
+    },
+    "goal_type": {
+      "type": "string",
+      "enum": [
+        "lead",
+        "purchase",
+        "form_submit",
+        "checkout_start",
+        "booked_call",
+        "email_signup",
+        "product_interest",
+        "service_interest",
+        "custom_event"
+      ]
+    },
+    "target_page_url": {
+      "type": "string",
+      "description": "Optional path to match (e.g. /services/kode-sessions)"
+    },
+    "target_event_name": {
+      "type": "string",
+      "description": "Optional UserEvent.event_name to match"
+    },
+    "target_event_type": {
+      "type": "string",
+      "description": "Optional UserEvent.event_type to match"
+    },
+    "value": {
+      "type": "number",
+      "default": 0,
+      "description": "Approx monetary value of this conversion"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "name",
+    "goal_type"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

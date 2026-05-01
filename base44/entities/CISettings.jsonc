@@ -1,0 +1,79 @@
+{
+  "name": "CISettings",
+  "type": "object",
+  "properties": {
+    "important_pages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Page paths the admin wants to prioritize in analysis"
+    },
+    "ignored_pages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Page paths to exclude from analytics aggregations"
+    },
+    "primary_cta_labels": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "CTA text labels considered primary (e.g. 'Get Started', 'Book Now')"
+    },
+    "tracked_products": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tracked_services": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recommendation_frequency": {
+      "type": "string",
+      "enum": [
+        "weekly",
+        "biweekly",
+        "monthly",
+        "manual"
+      ],
+      "default": "weekly"
+    },
+    "notify_email": {
+      "type": "string"
+    },
+    "notify_on_urgent": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  },
+  "required": []
+}
