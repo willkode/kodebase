@@ -78,6 +78,53 @@ export default function Contest() {
       status: 'submitted',
     });
 
+    // Notify Will via email (non-blocking — don't fail submission if email fails)
+    const escapeHtml = (str) =>
+      String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+    const row = (label, value) => `
+      <tr>
+        <td style="padding:10px 14px;border-bottom:1px solid #1f2937;color:#9ca3af;font-size:12px;text-transform:uppercase;letter-spacing:1px;width:180px;vertical-align:top;">${label}</td>
+        <td style="padding:10px 14px;border-bottom:1px solid #1f2937;color:#ffffff;font-size:14px;line-height:1.55;white-space:pre-wrap;">${escapeHtml(value) || '<span style="color:#6b7280;">—</span>'}</td>
+      </tr>`;
+
+    const body = `
+      <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0a0e17;padding:32px 16px;">
+        <div style="max-width:640px;margin:0 auto;background:#111827;border:1px solid #1f2937;border-radius:12px;overflow:hidden;">
+          <div style="background:linear-gradient(90deg,#dc2626,#f97316);height:4px;"></div>
+          <div style="padding:28px 28px 8px;">
+            <h1 style="color:#ffffff;font-size:22px;margin:0 0 6px;">New Contest Submission</h1>
+            <p style="color:#9ca3af;font-size:14px;margin:0;">Free App Build Contest — kodebase.us/contest</p>
+          </div>
+          <table style="width:100%;border-collapse:collapse;margin-top:12px;">
+            ${row('Name', form.full_name)}
+            ${row('Email', form.email)}
+            ${row('App Name', form.app_name)}
+            ${row('What it should do', form.app_idea)}
+            ${row('Problem it solves', form.problem)}
+            ${row('Target users', form.target_users)}
+            ${row('Why pick this', form.why_pick)}
+            ${row('YouTube permission', form.youtube_permission ? 'Yes' : 'No')}
+          </table>
+          <div style="padding:18px 28px;background:#0d1117;border-top:1px solid #1f2937;">
+            <p style="color:#6b7280;font-size:12px;margin:0;">Sent automatically from the Contest page.</p>
+          </div>
+        </div>
+      </div>
+    `;
+
+    base44.functions.invoke('sendEmail', {
+      to: 'iamwillkode@gmail.com',
+      subject: `New Contest Submission — ${form.app_name || form.full_name || 'Untitled idea'}`,
+      body,
+      from_name: 'KodeBase Contest',
+    }).catch(() => { /* non-blocking */ });
+
     setForm(initialForm);
     setSubmitted(true);
     setIsSubmitting(false);
