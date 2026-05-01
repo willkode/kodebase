@@ -354,7 +354,7 @@ export default function Contest() {
               </div>
             </motion.div>
           ) : (
-            <div className="relative">
+            <div className="relative max-w-[750px] mx-auto">
               <div className="absolute -inset-px bg-gradient-to-br from-red-500/20 via-transparent to-orange-500/10 rounded-3xl blur-sm pointer-events-none" />
               <form
                 onSubmit={handleSubmit}
