@@ -121,6 +121,7 @@ import CIPagePerformance from '@/pages/admin/CIPagePerformance';
 import CIFunnels from '@/pages/admin/CIFunnels';
 import CIConversionGoals from '@/pages/admin/CIConversionGoals';
 import CISettingsPage from '@/pages/admin/CISettingsPage';
+import CIRecommendations from '@/pages/admin/CIRecommendations';
 import ConversionTrackerMount from '@/lib/ConversionTrackerMount';
 
 // Manual pages config
@@ -383,6 +384,11 @@ const AuthenticatedApp = () => {
       <Route path="/admin/conversion-intelligence/settings" element={
         <LayoutWrapper currentPageName="CISettingsPage">
           <CISettingsPage />
+        </LayoutWrapper>
+      } />
+      <Route path="/admin/conversion-intelligence/recommendations" element={
+        <LayoutWrapper currentPageName="CIRecommendations">
+          <CIRecommendations />
         </LayoutWrapper>
       } />
       <Route path="/portfolio" element={

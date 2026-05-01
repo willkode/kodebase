@@ -101,7 +101,7 @@ export default function ConversionIntelligence() {
         </div>
 
         {/* Subnav */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-6">
           <Link to="/admin/conversion-intelligence/pages" className="bg-[#161b22] border border-gray-800 rounded-xl p-4 hover:border-red-500/50 transition-colors flex items-center gap-3">
             <span className="w-9 h-9 bg-red-500/20 rounded-lg flex items-center justify-center"><FileBarChart className="w-4 h-4 text-red-400" /></span>
             <div><div className="text-white font-semibold text-sm">Page Performance</div><div className="text-gray-500 text-xs">Per-page metrics & detail</div></div>
@@ -114,6 +114,10 @@ export default function ConversionIntelligence() {
             <span className="w-9 h-9 bg-red-500/20 rounded-lg flex items-center justify-center"><Target className="w-4 h-4 text-red-400" /></span>
             <div><div className="text-white font-semibold text-sm">Conversion Goals</div><div className="text-gray-500 text-xs">Define what counts as a win</div></div>
           </Link>
+          <Link to="/admin/conversion-intelligence/recommendations" className="bg-[#161b22] border border-gray-800 rounded-xl p-4 hover:border-red-500/50 transition-colors flex items-center gap-3">
+            <span className="w-9 h-9 bg-red-500/20 rounded-lg flex items-center justify-center"><Sparkles className="w-4 h-4 text-red-400" /></span>
+            <div><div className="text-white font-semibold text-sm">AI Recommendations</div><div className="text-gray-500 text-xs">Auto growth insights</div></div>
+          </Link>
           <Link to="/admin/conversion-intelligence/settings" className="bg-[#161b22] border border-gray-800 rounded-xl p-4 hover:border-red-500/50 transition-colors flex items-center gap-3">
             <span className="w-9 h-9 bg-red-500/20 rounded-lg flex items-center justify-center"><SettingsIcon className="w-4 h-4 text-red-400" /></span>
             <div><div className="text-white font-semibold text-sm">Settings</div><div className="text-gray-500 text-xs">Pages, CTAs & alerts</div></div>
@@ -123,8 +127,8 @@ export default function ConversionIntelligence() {
         <div className="bg-[#161b22] border border-gray-800 rounded-xl p-4 mb-6 flex items-start gap-3">
           <Sparkles className="w-4 h-4 text-red-400 mt-0.5" />
           <div className="text-sm text-gray-300">
-            <span className="text-white font-semibold">Phase 2 active.</span>{' '}
-            Page Performance, Funnels, Conversion Goals, and Settings are live. AI recommendations and scheduled analysis arrive in Phase 3.
+            <span className="text-white font-semibold">Phase 3 active.</span>{' '}
+            Conversion Intelligence now includes AI recommendations, scheduled weekly analysis, and urgent-priority email alerts.
           </div>
         </div>
 

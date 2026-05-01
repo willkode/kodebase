@@ -1,0 +1,124 @@
+{
+  "name": "CIRecommendation",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string",
+      "description": "One-paragraph plain-language explanation"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "page_optimization",
+        "cta_improvement",
+        "funnel_fix",
+        "traffic_quality",
+        "content_gap",
+        "conversion_lift",
+        "technical_issue",
+        "general"
+      ],
+      "default": "general"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "urgent",
+        "high",
+        "medium",
+        "low"
+      ],
+      "default": "medium"
+    },
+    "impact_estimate": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "default": "medium"
+    },
+    "effort_estimate": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "default": "medium"
+    },
+    "target_page_path": {
+      "type": "string"
+    },
+    "target_funnel_id": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Bullet list of metrics that support this recommendation"
+    },
+    "suggested_actions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "acknowledged",
+        "in_progress",
+        "implemented",
+        "dismissed"
+      ],
+      "default": "new"
+    },
+    "admin_notes": {
+      "type": "string"
+    },
+    "analysis_window_days": {
+      "type": "number",
+      "default": 7
+    },
+    "generation_batch_id": {
+      "type": "string"
+    },
+    "model_used": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "summary"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
