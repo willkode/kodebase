@@ -116,6 +116,8 @@ import AILLMGuide from '@/pages/AILLMGuide';
 import AdminAbandonedCarts from '@/pages/AdminAbandonedCarts';
 import Contest from '@/pages/Contest';
 import AdminContestSubmissions from '@/pages/AdminContestSubmissions';
+import ConversionIntelligence from '@/pages/admin/ConversionIntelligence';
+import ConversionTrackerMount from '@/lib/ConversionTrackerMount';
 
 // Manual pages config
 const Pages = {
@@ -354,6 +356,11 @@ const AuthenticatedApp = () => {
           <AdminContestSubmissions />
         </LayoutWrapper>
       } />
+      <Route path="/admin/conversion-intelligence" element={
+        <LayoutWrapper currentPageName="ConversionIntelligence">
+          <ConversionIntelligence />
+        </LayoutWrapper>
+      } />
       <Route path="/portfolio" element={
         <LayoutWrapper currentPageName="Portfolio">
           <Portfolio />
@@ -436,6 +443,7 @@ function App() {
             <Helmet></Helmet>
             <GoogleAnalytics />
             <NavigationTracker />
+            <ConversionTrackerMount />
             <AuthenticatedApp />
           </Router>
           <Toaster />

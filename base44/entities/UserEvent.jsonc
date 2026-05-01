@@ -1,0 +1,139 @@
+{
+  "name": "UserEvent",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Logged-in user id (if authenticated)"
+    },
+    "session_id": {
+      "type": "string",
+      "description": "Per-visit session identifier"
+    },
+    "anonymous_id": {
+      "type": "string",
+      "description": "Persistent visitor id (cookie/localStorage)"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "page_view",
+        "button_click",
+        "cta_click",
+        "form_start",
+        "form_submit",
+        "checkout_start",
+        "purchase",
+        "lead_created",
+        "service_view",
+        "product_view",
+        "pricing_view",
+        "blog_view",
+        "scroll_depth",
+        "time_on_page",
+        "exit_intent",
+        "search",
+        "download",
+        "video_play",
+        "external_link_click"
+      ]
+    },
+    "event_name": {
+      "type": "string",
+      "description": "Human-readable event label"
+    },
+    "page_url": {
+      "type": "string"
+    },
+    "page_path": {
+      "type": "string"
+    },
+    "page_title": {
+      "type": "string"
+    },
+    "page_type": {
+      "type": "string",
+      "enum": [
+        "homepage",
+        "landing_page",
+        "product_page",
+        "service_page",
+        "pricing_page",
+        "blog_post",
+        "resource_page",
+        "checkout_page",
+        "contact_page",
+        "dashboard_page",
+        "admin_page",
+        "other"
+      ]
+    },
+    "referrer": {
+      "type": "string"
+    },
+    "device_type": {
+      "type": "string",
+      "enum": [
+        "desktop",
+        "mobile",
+        "tablet",
+        "unknown"
+      ]
+    },
+    "browser": {
+      "type": "string"
+    },
+    "operating_system": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "utm_source": {
+      "type": "string"
+    },
+    "utm_medium": {
+      "type": "string"
+    },
+    "utm_campaign": {
+      "type": "string"
+    },
+    "utm_content": {
+      "type": "string"
+    },
+    "utm_term": {
+      "type": "string"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Free-form context (CTA label, scroll %, form id, etc.)"
+    }
+  },
+  "required": [
+    "event_type"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
