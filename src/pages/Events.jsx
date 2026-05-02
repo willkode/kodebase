@@ -1,11 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
-import { Calendar, Clock, MapPin, CheckCircle2, Sparkles } from 'lucide-react';
+import { Calendar, Clock, MapPin, CheckCircle2, Sparkles, Bell, ExternalLink } from 'lucide-react';
 import SEO from '@/components/SEO';
 import SchemaMarkup from '@/components/SchemaMarkup';
 import moment from 'moment';
 import YouTubeSection from '@/components/events/YouTubeSection';
+import EventReminderModal from '@/components/events/EventReminderModal';
 
 const TYPE_STYLES = {
   'Live Build': 'bg-red-500/15 text-red-300 border-red-500/30',
@@ -155,10 +156,12 @@ function FeaturedEventCard({ event }) {
   );
 }
 
-function EventCard({ event, showLiveJoinTag = false }) {
+function EventCard({ event, showLiveJoinTag = false, onSetReminder }) {
   const d = formatDate(event.date);
   const typeStyle = TYPE_STYLES[event.type] || TYPE_STYLES['Live Build'];
   const cover = event.image || event.featured_image;
+  const canRemind = event.status === 'upcoming' || event.status === 'live';
+  const hasStream = !!event.stream_url;
 
   return (
     <article className="group relative bg-[#161b22] border border-gray-800/80 rounded-2xl overflow-hidden hover:border-red-500/40 hover:-translate-y-0.5 transition-all duration-300">
@@ -229,6 +232,30 @@ function EventCard({ event, showLiveJoinTag = false }) {
             </span>
           )}
         </div>
+
+        {(canRemind || hasStream) && (
+          <div className="flex items-center gap-2 mt-4">
+            {canRemind && (
+              <button
+                type="button"
+                onClick={() => onSetReminder?.(event)}
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-white/5 text-red-300 border border-red-500/30 hover:bg-red-500/15 hover:border-red-500/50 hover:text-white text-xs font-bold uppercase tracking-wider transition-all"
+              >
+                <Bell className="w-3.5 h-3.5" /> Set Reminder
+              </button>
+            )}
+            {hasStream && (
+              <a
+                href={event.stream_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-lg shadow-red-600/20"
+              >
+                <ExternalLink className="w-3.5 h-3.5" /> Watch Event
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </article>
   );
@@ -269,6 +296,7 @@ function EmptyState({ filter }) {
 }
 
 export default function Events() {
+  const [reminderEvent, setReminderEvent] = useState(null);
 
   const { data: events = [], isLoading } = useQuery({
     queryKey: ['events-public'],
@@ -363,7 +391,12 @@ export default function Events() {
               <h2 className="text-xl sm:text-2xl font-bold text-white mb-6">Upcoming & Live</h2>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {upcomingScheduledLives.map((event) => (
-                  <EventCard key={event.id} event={event} showLiveJoinTag={event.status === 'live'} />
+                  <EventCard
+                    key={event.id}
+                    event={event}
+                    showLiveJoinTag={event.status === 'live'}
+                    onSetReminder={setReminderEvent}
+                  />
                 ))}
               </div>
             </div>
@@ -375,7 +408,7 @@ export default function Events() {
               <h2 className="text-xl sm:text-2xl font-bold text-white mb-6">Past Broadcasts & Videos</h2>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {pastAndCompleted.map((event) => (
-                  <EventCard key={event.id} event={event} />
+                  <EventCard key={event.id} event={event} onSetReminder={setReminderEvent} />
                 ))}
               </div>
             </div>
@@ -394,6 +427,13 @@ export default function Events() {
 
       {/* YouTube channel content */}
       <YouTubeSection />
+
+      {reminderEvent && (
+        <EventReminderModal
+          event={reminderEvent}
+          onClose={() => setReminderEvent(null)}
+        />
+      )}
     </div>
   );
 }
