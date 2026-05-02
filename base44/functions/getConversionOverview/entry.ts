@@ -13,41 +13,58 @@ Deno.serve(async (req) => {
     let body = {};
     if (req.method === 'POST') { try { body = await req.json(); } catch { /* noop */ } }
     const days = Math.max(1, Math.min(90, parseInt(body.days || url.searchParams.get('days') || '30', 10)));
-    const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
+    const sinceMs = Date.now() - days * 24 * 60 * 60 * 1000;
+    const within = (rec) => {
+      const d = rec?.created_date ? new Date(rec.created_date).getTime() : 0;
+      return d >= sinceMs;
+    };
 
-    // Pull recent events (cap to keep this fast in Phase 1)
-    const events = await base44.asServiceRole.entities.UserEvent
-      .filter({ created_date: { $gte: since } }, '-created_date', 5000)
-      .catch(() => []);
-    const sessions = await base44.asServiceRole.entities.UserSession
-      .filter({ created_date: { $gte: since } }, '-created_date', 5000)
-      .catch(() => []);
+    // Pull recent events/sessions (cap), then filter to window in code (SDK $gte filter is unreliable here)
+    const [eventsAll, sessionsAll] = await Promise.all([
+      base44.asServiceRole.entities.UserEvent.list('-created_date', 5000).catch(() => []),
+      base44.asServiceRole.entities.UserSession.list('-created_date', 5000).catch(() => []),
+    ]);
+    const events = eventsAll.filter(within);
+    const sessions = sessionsAll.filter(within);
 
     // Count conversions from existing entities (real conversions, not synthetic)
     const safeList = async (entity, q) => {
       try { return await base44.asServiceRole.entities[entity].filter(q, '-created_date', 1000); }
-      catch { return []; }
+      catch {
+        try { return await base44.asServiceRole.entities[entity].list('-created_date', 1000); }
+        catch { return []; }
+      }
     };
     const [paidOrders, leads, inquiries, newsletter, onboarding, sessionBookings, contestSubs, affiliates] = await Promise.all([
-      safeList('ServiceOrder', { payment_status: 'paid', created_date: { $gte: since } }),
-      safeList('CRMLead', { created_date: { $gte: since } }),
-      safeList('ServiceInquiry', { created_date: { $gte: since } }),
-      safeList('NewsletterSubscriber', { created_date: { $gte: since } }),
-      safeList('OnboardingBooking', { created_date: { $gte: since } }),
-      safeList('SessionBooking', { created_date: { $gte: since } }),
-      safeList('AppIdeaContestSubmission', { created_date: { $gte: since } }),
-      safeList('Affiliate', { created_date: { $gte: since } }),
+      safeList('ServiceOrder', { payment_status: 'paid' }),
+      safeList('CRMLead', {}),
+      safeList('ServiceInquiry', {}),
+      safeList('NewsletterSubscriber', {}),
+      safeList('OnboardingBooking', {}),
+      safeList('SessionBooking', {}),
+      safeList('AppIdeaContestSubmission', {}),
+      safeList('Affiliate', {}),
     ]);
 
+    const filterWindow = (arr) => (Array.isArray(arr) ? arr.filter(within) : []);
+    const paidOrdersW = filterWindow(paidOrders);
+    const leadsW = filterWindow(leads);
+    const inquiriesW = filterWindow(inquiries);
+    const newsletterW = filterWindow(newsletter);
+    const onboardingW = filterWindow(onboarding);
+    const sessionBookingsW = filterWindow(sessionBookings);
+    const contestSubsW = filterWindow(contestSubs);
+    const affiliatesW = filterWindow(affiliates);
+
     const conversions = {
-      paid_orders: paidOrders.length,
-      crm_leads: leads.length,
-      service_inquiries: inquiries.length,
-      newsletter_signups: newsletter.length,
-      onboarding_bookings: onboarding.length,
-      session_bookings: sessionBookings.length,
-      contest_submissions: contestSubs.length,
-      affiliate_signups: affiliates.length,
+      paid_orders: paidOrdersW.length,
+      crm_leads: leadsW.length,
+      service_inquiries: inquiriesW.length,
+      newsletter_signups: newsletterW.length,
+      onboarding_bookings: onboardingW.length,
+      session_bookings: sessionBookingsW.length,
+      contest_submissions: contestSubsW.length,
+      affiliate_signups: affiliatesW.length,
     };
     const totalConversions = Object.values(conversions).reduce((a, b) => a + b, 0);
 

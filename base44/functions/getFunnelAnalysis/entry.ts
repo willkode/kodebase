@@ -31,10 +31,17 @@ Deno.serve(async (req) => {
     const funnel = await base44.asServiceRole.entities.FunnelDefinition.get(funnelId).catch(() => null);
     if (!funnel) return Response.json({ error: 'funnel_not_found' }, { status: 404 });
 
-    const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
-    const events = await base44.asServiceRole.entities.UserEvent
-      .filter({ created_date: { $gte: since } }, 'created_date', 20000)
+    const sinceMs = Date.now() - days * 24 * 60 * 60 * 1000;
+    const eventsAll = await base44.asServiceRole.entities.UserEvent
+      .list('-created_date', 20000)
       .catch(() => []);
+    // Filter to window in code, then sort ascending by created_date for chronological funnel walking
+    const events = eventsAll
+      .filter((e) => {
+        const d = e?.created_date ? new Date(e.created_date).getTime() : 0;
+        return d >= sinceMs;
+      })
+      .sort((a, b) => new Date(a.created_date).getTime() - new Date(b.created_date).getTime());
 
     // Group events by session, in chronological order
     const bySession = new Map();

@@ -14,13 +14,19 @@ Deno.serve(async (req) => {
     let body = {};
     if (req.method === 'POST') { try { body = await req.json(); } catch { /* noop */ } }
     const days = Math.max(1, Math.min(90, parseInt(body.days || url.searchParams.get('days') || '30', 10)));
-    const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
+    const sinceMs = Date.now() - days * 24 * 60 * 60 * 1000;
+    const within = (rec) => {
+      const d = rec?.created_date ? new Date(rec.created_date).getTime() : 0;
+      return d >= sinceMs;
+    };
 
-    const [events, sessions, settingsArr] = await Promise.all([
-      base44.asServiceRole.entities.UserEvent.filter({ created_date: { $gte: since } }, '-created_date', 10000).catch(() => []),
-      base44.asServiceRole.entities.UserSession.filter({ created_date: { $gte: since } }, '-created_date', 10000).catch(() => []),
+    const [eventsAll, sessionsAll, settingsArr] = await Promise.all([
+      base44.asServiceRole.entities.UserEvent.list('-created_date', 10000).catch(() => []),
+      base44.asServiceRole.entities.UserSession.list('-created_date', 10000).catch(() => []),
       base44.asServiceRole.entities.CISettings.list('-created_date', 1).catch(() => []),
     ]);
+    const events = eventsAll.filter(within);
+    const sessions = sessionsAll.filter(within);
 
     const settings = settingsArr[0] || {};
     const ignored = new Set((settings.ignored_pages || []).map((p) => p.trim()));

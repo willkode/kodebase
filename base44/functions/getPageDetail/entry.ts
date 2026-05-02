@@ -16,11 +16,15 @@ Deno.serve(async (req) => {
     const days = Math.max(1, Math.min(90, parseInt(body.days || url.searchParams.get('days') || '30', 10)));
     if (!path) return Response.json({ error: 'missing_path' }, { status: 400 });
 
-    const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
+    const sinceMs = Date.now() - days * 24 * 60 * 60 * 1000;
 
-    const events = await base44.asServiceRole.entities.UserEvent
-      .filter({ page_path: path, created_date: { $gte: since } }, '-created_date', 5000)
+    const eventsAll = await base44.asServiceRole.entities.UserEvent
+      .filter({ page_path: path }, '-created_date', 5000)
       .catch(() => []);
+    const events = eventsAll.filter((e) => {
+      const d = e?.created_date ? new Date(e.created_date).getTime() : 0;
+      return d >= sinceMs;
+    });
 
     const summary = {
       page_path: path,
