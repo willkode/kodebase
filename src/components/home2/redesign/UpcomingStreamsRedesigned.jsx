@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
-import { Clock, MapPin, Video, Bell, X, Loader2, CheckCircle, ArrowRight, Radio, Calendar } from 'lucide-react';
+import { Clock, MapPin, Video, Bell, X, Loader2, CheckCircle, ArrowRight, Radio, Calendar, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import { format } from 'date-fns';
@@ -26,19 +26,26 @@ export default function UpcomingStreamsRedesigned() {
     refetchOnWindowFocus: false,
   });
 
-  const events = entityEvents
-    .map((e) => ({
-      id: e.id,
-      title: e.title,
-      date: e.date || '',
-      time: e.time || '',
-      type: e.type || 'Live Build',
-      location: e.location || 'YouTube Live',
-      image: e.image || e.featured_image,
-      url: e.stream_url,
-      isLive: e.status === 'live',
-    }))
-    .slice(0, 4);
+  const events = entityEvents.map((e) => ({
+    id: e.id,
+    title: e.title,
+    date: e.date || '',
+    time: e.time || '',
+    type: e.type || 'Live Build',
+    location: e.location || 'YouTube Live',
+    image: e.image || e.featured_image,
+    url: e.stream_url,
+    isLive: e.status === 'live',
+  }));
+
+  const scrollerRef = useRef(null);
+  const scrollBy = (dir) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const card = el.querySelector('[data-event-card]');
+    const cardWidth = card ? card.offsetWidth + 20 : 320;
+    el.scrollBy({ left: dir * cardWidth, behavior: 'smooth' });
+  };
 
   const formatEventDate = (dateStr) => {
     if (!dateStr) return '';
@@ -108,15 +115,41 @@ export default function UpcomingStreamsRedesigned() {
         </div>
 
         {/* Cards */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="relative">
+          {events.length > 4 && (
+            <>
+              <button
+                type="button"
+                onClick={() => scrollBy(-1)}
+                aria-label="Scroll left"
+                className="hidden md:flex absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 items-center justify-center rounded-full bg-[#161b22] border border-gray-700 text-white hover:bg-red-600 hover:border-red-500 transition-colors shadow-lg"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollBy(1)}
+                aria-label="Scroll right"
+                className="hidden md:flex absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 items-center justify-center rounded-full bg-[#161b22] border border-gray-700 text-white hover:bg-red-600 hover:border-red-500 transition-colors shadow-lg"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </>
+          )}
+          <div
+            ref={scrollerRef}
+            className="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 -mx-1 px-1"
+            style={{ scrollbarWidth: 'thin' }}
+          >
           {events.map((event, idx) => (
             <motion.div
               key={event.id}
+              data-event-card
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className={`group relative bg-gradient-to-br from-[#161b22] to-[#0f141c] border rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 ${
+              className={`group relative bg-gradient-to-br from-[#161b22] to-[#0f141c] border rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 snap-start flex-shrink-0 w-[85%] sm:w-[calc(50%-10px)] lg:w-[calc(25%-15px)] ${
                 event.isLive
                   ? 'border-red-500/60 hover:border-red-500 shadow-lg shadow-red-500/10'
                   : 'border-gray-800 hover:border-red-500/40 hover:shadow-lg hover:shadow-red-500/5'
@@ -181,6 +214,7 @@ export default function UpcomingStreamsRedesigned() {
               </div>
             </motion.div>
           ))}
+          </div>
         </div>
       </div>
 
