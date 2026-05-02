@@ -5,7 +5,7 @@ import { base44 } from '@/api/base44Client';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowLeft, Plus, Pencil, Trash2, Loader2 } from 'lucide-react';
+import { ArrowLeft, Plus, Pencil, Trash2, Loader2, Upload } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -28,6 +28,7 @@ export default function AdminVideos() {
   const [categoryOptions, setCategoryOptions] = useState(defaultCategoryOptions);
   const [newCategory, setNewCategory] = useState('');
   const [showAddCategory, setShowAddCategory] = useState(false);
+  const [uploadingCover, setUploadingCover] = useState(false);
   const [formData, setFormData] = useState({
     title: '',
     category: '',
@@ -296,13 +297,48 @@ export default function AdminVideos() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Cover Image URL</label>
-                <Input
-                  value={formData.cover_image}
-                  onChange={(e) => setFormData({ ...formData, cover_image: e.target.value })}
-                  placeholder="https://images.unsplash.com/..."
-                  className="bg-[#0a0e17] border-gray-700 text-white"
-                />
+                <label className="block text-sm font-medium text-gray-300 mb-2">Cover Image</label>
+                <div className="flex gap-2">
+                  <Input
+                    value={formData.cover_image}
+                    onChange={(e) => setFormData({ ...formData, cover_image: e.target.value })}
+                    placeholder="https://images.unsplash.com/... or upload"
+                    className="bg-[#0a0e17] border-gray-700 text-white"
+                  />
+                  <label className="flex items-center gap-2 px-3 bg-[#0a0e17] border border-gray-700 rounded-md text-gray-300 hover:text-white hover:border-gray-600 cursor-pointer text-sm whitespace-nowrap">
+                    {uploadingCover ? (
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                    ) : (
+                      <Upload className="w-4 h-4" />
+                    )}
+                    {uploadingCover ? 'Uploading...' : 'Upload'}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      disabled={uploadingCover}
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        setUploadingCover(true);
+                        try {
+                          const { file_url } = await base44.integrations.Core.UploadFile({ file });
+                          setFormData((prev) => ({ ...prev, cover_image: file_url }));
+                        } finally {
+                          setUploadingCover(false);
+                          e.target.value = '';
+                        }
+                      }}
+                    />
+                  </label>
+                </div>
+                {formData.cover_image && (
+                  <img
+                    src={formData.cover_image}
+                    alt="Cover preview"
+                    className="mt-2 w-full max-w-xs h-24 object-cover rounded border border-gray-700"
+                  />
+                )}
               </div>
 
               <div>
