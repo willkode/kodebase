@@ -35,6 +35,7 @@ export default function AdminEvents() {
     type: 'Live Build',
     image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop',
     featured_image: '',
+    stream_url: '',
     status: 'upcoming'
   });
 
@@ -110,6 +111,7 @@ export default function AdminEvents() {
         type: event.type || 'Live Build',
         image: event.image || 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop',
         featured_image: event.featured_image || '',
+        stream_url: event.stream_url || '',
         status: event.status || 'upcoming'
       });
     } else {
@@ -123,6 +125,7 @@ export default function AdminEvents() {
         type: 'Live Build',
         image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=100&h=100&fit=crop',
         featured_image: '',
+        stream_url: '',
         status: 'upcoming'
       });
     }
@@ -327,6 +330,18 @@ export default function AdminEvents() {
                   placeholder="YouTube Live"
                   className="bg-[#0f1923] border-gray-700 text-white"
                 />
+              </div>
+
+              <div>
+                <label className="block text-sm text-gray-400 mb-1">Stream URL</label>
+                <Input
+                  type="url"
+                  value={formData.stream_url}
+                  onChange={(e) => setFormData({ ...formData, stream_url: e.target.value })}
+                  placeholder="https://youtube.com/watch?v=..."
+                  className="bg-[#0f1923] border-gray-700 text-white"
+                />
+                <p className="text-xs text-gray-500 mt-1">Where viewers will access the live event.</p>
               </div>
 
               <div>

@@ -1,0 +1,100 @@
+{
+  "name": "Event",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Event title"
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "Event subtitle or description"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Event date"
+    },
+    "time": {
+      "type": "string",
+      "description": "Event time (e.g., 1:00 PM CST)"
+    },
+    "location": {
+      "type": "string",
+      "default": "YouTube Live",
+      "description": "Event location or platform"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "Live Build",
+        "Q&A",
+        "Workshop",
+        "Tutorial"
+      ],
+      "default": "Live Build"
+    },
+    "image": {
+      "type": "string",
+      "description": "Event thumbnail image URL"
+    },
+    "featured_image": {
+      "type": "string",
+      "description": "Featured image URL for the event"
+    },
+    "stream_url": {
+      "type": "string",
+      "description": "URL where viewers can access the live event (e.g., YouTube live link)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "upcoming",
+        "live",
+        "completed",
+        "cancelled"
+      ],
+      "default": "upcoming"
+    }
+  },
+  "required": [
+    "title",
+    "date",
+    "time"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.status": {
+            "$in": [
+              "upcoming",
+              "live",
+              "completed"
+            ]
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
