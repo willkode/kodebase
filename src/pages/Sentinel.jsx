@@ -207,6 +207,21 @@ export default function Sentinel() {
 
       {/* Get the Prompts */}
       <SentinelPromptsSection />
+
+      {/* Related: Security Audit service */}
+      <section className="py-12 border-t border-white/5">
+        <div className="container mx-auto px-6 max-w-3xl text-center">
+          <p className="text-gray-300 text-sm mb-3">
+            Already have an app live? Get a comprehensive review.
+          </p>
+          <Link
+            to="/services/security-audit"
+            className="inline-flex items-center gap-2 text-red-400 hover:text-red-300 font-semibold text-sm"
+          >
+            Get a full Security Audit + Fix <ChevronRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
     </div>);
 
 }

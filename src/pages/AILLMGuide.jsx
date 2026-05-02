@@ -1,6 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Sparkles, Brain, Wrench, Bug, Zap, Cpu, Layers } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Sparkles, Brain, Wrench, Bug, Zap, Cpu, Layers, ArrowRight } from 'lucide-react';
 
 const models = [
   {
@@ -169,6 +170,25 @@ export default function AILLMGuide() {
         {/* Footer note */}
         <div className="mt-12 max-w-3xl mx-auto text-center text-sm text-gray-500">
           Model behavior changes over time. Always test each model on your specific task — the "best" model is the one that gets your job done with the fewest retries.
+        </div>
+
+        {/* Related KodeBase resources */}
+        <div className="mt-12 max-w-4xl mx-auto bg-[#161b22] border border-gray-800 rounded-2xl p-6">
+          <h3 className="text-white font-bold text-lg mb-4 text-center">Build with the right prompts, too</h3>
+          <div className="grid sm:grid-cols-2 gap-4">
+            <Link to="/PromptLibrary" className="block bg-[#0d1117] border border-gray-800 rounded-xl p-5 hover:border-red-500/40 transition-colors">
+              <div className="text-red-400 font-semibold text-sm mb-1 flex items-center gap-2">
+                Free Prompt Library <ArrowRight className="w-4 h-4" />
+              </div>
+              <p className="text-gray-400 text-xs">Battle-tested prompts by Will Kode — copy, customize, ship.</p>
+            </Link>
+            <Link to="/services/prompt-packages" className="block bg-[#0d1117] border border-gray-800 rounded-xl p-5 hover:border-red-500/40 transition-colors">
+              <div className="text-red-400 font-semibold text-sm mb-1 flex items-center gap-2">
+                Prompt Packages <ArrowRight className="w-4 h-4" />
+              </div>
+              <p className="text-gray-400 text-xs">Pro-grade prompt systems for marketing, content, and growth.</p>
+            </Link>
+          </div>
         </div>
 
         {/* Prompted Academy CTA */}

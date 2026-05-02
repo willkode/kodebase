@@ -274,7 +274,15 @@ export default function About() {
                   Contact Us
                 </Button>
               </Link>
+              <Link to="/portfolio">
+                <Button variant="outline" className="border-white bg-transparent text-white hover:bg-white/10 px-8 py-6 text-lg rounded-lg">
+                  See My Portfolio
+                </Button>
+              </Link>
             </div>
+            <p className="text-gray-400 text-sm mt-6">
+              Want to earn for sharing KodeBase? <Link to="/affiliate" className="text-red-400 hover:text-red-300 font-medium">Join the affiliate program →</Link>
+            </p>
           </div>
         </div>
       </section>

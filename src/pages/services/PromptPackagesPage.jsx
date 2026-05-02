@@ -180,6 +180,23 @@ export default function PromptPackagesPage() {
           { label: "Browse Packages", onClick: scrollToPackages },
         ]}
       />
+
+      {/* Free Prompt Library link */}
+      <section className="pb-20 -mt-4">
+        <div className="container mx-auto px-6 max-w-3xl">
+          <div className="bg-[#161b22] border border-gray-800 rounded-2xl p-6 text-center">
+            <p className="text-gray-300 text-sm mb-3">
+              Looking for free prompts to get started?
+            </p>
+            <Link
+              to="/PromptLibrary"
+              className="inline-flex items-center gap-2 text-red-400 hover:text-red-300 font-semibold text-sm"
+            >
+              Browse the free Prompt Library <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

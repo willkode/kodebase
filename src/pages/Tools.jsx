@@ -136,6 +136,22 @@ export default function Tools() {
           { label: "Try KodeAudit Free", onClick: () => window.location.href = "/kodeaudit" },
         ]}
       />
+
+      {/* Power-user direct tool links */}
+      <section className="pb-20 -mt-4">
+        <div className="container mx-auto px-6 max-w-3xl">
+          <div className="bg-[#161b22] border border-gray-800 rounded-2xl p-6 text-center">
+            <p className="text-gray-300 text-sm mb-3">Already know what you need? Jump straight in:</p>
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
+              <Link to="/kodeaudit/tool" className="text-red-400 hover:text-red-300 font-semibold">Run KodeAudit →</Link>
+              <span className="text-gray-700">·</span>
+              <Link to="/PromptLibrary" className="text-red-400 hover:text-red-300 font-semibold">Browse Prompt Library →</Link>
+              <span className="text-gray-700">·</span>
+              <Link to="/learn/ai-llm-guide" className="text-red-400 hover:text-red-300 font-semibold">AI LLM Guide →</Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

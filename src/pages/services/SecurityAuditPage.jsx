@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { Shield, Lock, Eye, AlertTriangle, UserX, Database, Code, Server } from "lucide-react";
+import { Shield, Lock, Eye, AlertTriangle, UserX, Database, Code, Server, ArrowRight } from "lucide-react";
 import SEO from "@/components/SEO";
 import SchemaMarkup from "@/components/SchemaMarkup";
 import ServiceHero from "@/components/services/ServiceHero";
@@ -128,6 +128,26 @@ export default function SecurityAuditPage() {
           { label: "Get Audit + Fix", onClick: scrollToPricing },
         ]}
       />
+
+      {/* Free tools cross-link */}
+      <section className="pb-20 -mt-4">
+        <div className="container mx-auto px-6 max-w-3xl">
+          <div className="bg-[#161b22] border border-gray-800 rounded-2xl p-6 text-center">
+            <p className="text-gray-300 text-sm mb-3">
+              Want to scan for free first?
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <a href="/kodeaudit" className="inline-flex items-center gap-2 text-red-400 hover:text-red-300 font-semibold text-sm">
+                Run a free KodeAudit <ArrowRight className="w-4 h-4" />
+              </a>
+              <span className="text-gray-700">·</span>
+              <a href="/Sentinel" className="inline-flex items-center gap-2 text-red-400 hover:text-red-300 font-semibold text-sm">
+                Set up free Sentinel monitoring <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

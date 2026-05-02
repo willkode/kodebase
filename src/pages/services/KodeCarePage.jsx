@@ -203,7 +203,10 @@ export default function KodeCarePage() {
               Schedule a Call
             </button>
           </a>
-          <p className="text-gray-500 text-xs mt-4">Not sure which level fits? Let's talk through it.</p>
+          <p className="text-gray-500 text-xs mt-4">
+            Not sure which level fits? Let's talk through it.{" "}
+            <a href="/book/onboarding" className="text-red-400 hover:text-red-300 font-medium">Or book an onboarding slot →</a>
+          </p>
         </div>
       </section>
 

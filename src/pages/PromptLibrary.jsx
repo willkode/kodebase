@@ -219,6 +219,19 @@ export default function PromptLibrary() {
             <p>No prompts match your search</p>
           </div>
         )}
+
+        {/* Related: Prompt Packages */}
+        <div className="mt-16 max-w-4xl mx-auto bg-[#1a2332] border border-gray-800 rounded-2xl p-8 text-center">
+          <h3 className="text-xl font-bold text-white mb-2">Want pro-grade prompt systems?</h3>
+          <p className="text-gray-400 text-sm mb-5 max-w-xl mx-auto">
+            The Prompt Library is free. For complete, production-grade prompt engines built for shipping marketing systems, check out the Kode Marketing Engine packages.
+          </p>
+          <Link to="/services/prompt-packages">
+            <Button className="bg-red-600 hover:bg-red-700 text-white">
+              Browse Prompt Packages <ChevronRight className="w-4 h-4 ml-1" />
+            </Button>
+          </Link>
+        </div>
       </div>
     </div>
   );
