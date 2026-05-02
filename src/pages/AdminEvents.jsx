@@ -242,7 +242,7 @@ export default function AdminEvents() {
         </div>
 
         <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-          <DialogContent className="bg-[#1a2332] border-gray-800 text-white max-w-lg">
+          <DialogContent className="bg-[#1a2332] border-gray-800 text-white max-w-lg max-h-[90vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>{editingEvent ? 'Edit Event' : 'Add New Event'}</DialogTitle>
             </DialogHeader>
