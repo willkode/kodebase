@@ -100,6 +100,7 @@ import OpportunityDashboard from '@/pages/OpportunityDashboard';
 import PromptLibrary from '@/pages/PromptLibrary';
 import PromptDetail from '@/pages/PromptDetail';
 import SuperAgent from '@/pages/learn/SuperAgent';
+import AgentSkills from '@/pages/learn/AgentSkills';
 import RLSAuditor from '@/pages/RLSAuditor';
 import KodeAuditLP from '@/pages/KodeAuditLP';
 import Streams from '@/pages/Streams';
@@ -323,6 +324,11 @@ const AuthenticatedApp = () => {
       <Route path="/learn/superagent" element={
         <LayoutWrapper currentPageName="SuperAgent">
           <SuperAgent />
+        </LayoutWrapper>
+      } />
+      <Route path="/learn/agent-skills" element={
+        <LayoutWrapper currentPageName="AgentSkills">
+          <AgentSkills />
         </LayoutWrapper>
       } />
       <Route path="/cart" element={

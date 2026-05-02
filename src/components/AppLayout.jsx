@@ -18,7 +18,7 @@ const navLinks = [
     dropdown: [
       { name: 'Blog', page: 'Resources', icon: FileText, desc: 'Articles & tutorials' },
       { name: 'Videos', page: 'Videos', icon: Video, desc: 'Watch & learn' },
-      { name: 'Guides', page: 'Resources', icon: BookOpen, desc: 'Step-by-step guides' },
+      { name: 'Agent Skills', href: '/learn/agent-skills', icon: Sparkles, desc: 'Expert playbooks the AI uses on demand', isNew: true },
       { name: 'Prompt Library', href: '/PromptLibrary', icon: Library, desc: 'Expert prompts by Will Kode', isNew: true },
       { name: 'AI LLM Guide', href: '/learn/ai-llm-guide', icon: Cpu, desc: 'Pick the right model for the job', isNew: true },
       { name: 'SuperAgent', href: '/learn/superagent', icon: Bot, desc: 'Base44 AI Agent overview', isB44: true },
