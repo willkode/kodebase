@@ -1,61 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Sparkles, Wrench, Shield, BookOpen, MessageSquare, FileCheck, ArrowRight, Zap, Layers, Workflow } from 'lucide-react';
+import { Sparkles, ArrowRight, Zap, Workflow, MessageSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
-
-const SKILLS = [
-  {
-    icon: Sparkles,
-    name: 'compelling-copy',
-    title: 'Compelling Copy',
-    description: 'Generates friendly, benefit-led marketing copy for landing pages, CTAs, onboarding, and error messages.',
-    use_when: 'Writing hero sections, feature descriptions, email campaigns, product page copy, empty states, or any user-facing marketing content that needs a consistent, human voice.',
-  },
-  {
-    icon: Layers,
-    name: 'ui-ux-design-guide',
-    title: 'UI/UX Design Guide',
-    description: 'Provides priority-ordered UI/UX design rules covering accessibility, interaction, performance, layout, typography, color, animation, and data visualization.',
-    use_when: 'Building or reviewing pages and components, choosing color palettes or typography, selecting UI patterns, designing dashboards or landing pages, or verifying accessibility and performance standards.',
-  },
-  {
-    icon: BookOpen,
-    name: 'accessibility',
-    title: 'Accessibility (WCAG 2.1)',
-    description: 'Guides implementation of WCAG 2.1 accessibility standards covering contrast ratios, keyboard navigation, ARIA patterns, semantic HTML, form accessibility, and focus management.',
-    use_when: 'Making the app accessible, fixing accessibility issues, adding ARIA attributes, improving keyboard navigation, adding screen reader support, ensuring WCAG compliance, or auditing accessibility.',
-  },
-  {
-    icon: FileCheck,
-    name: 'code-reviewer',
-    title: 'Code Reviewer',
-    description: 'Conducts structured code reviews across correctness, readability, architecture, security, and performance.',
-    use_when: 'Reviewing pull requests, checking changes before merge, or evaluating code quality across multiple dimensions.',
-  },
-  {
-    icon: Shield,
-    name: 'security-audit',
-    title: 'Security Audit',
-    description: 'Enforces security checks on entity access rules, backend functions, rate limiting, user permissions, and privilege escalation paths during app creation, editing, and reviews.',
-    use_when: 'Building user management systems, backend functions, entity schemas, automations, or before shipping an app.',
-  },
-  {
-    icon: Shield,
-    name: 'security-auditor',
-    title: 'Security Auditor (Deep Scan)',
-    description: 'Identifies exploitable security vulnerabilities in application code and infrastructure through systematic review of input handling, authentication, data protection, and third-party integrations.',
-    use_when: 'You need a security audit, code review for vulnerabilities, threat analysis, hardening recommendations, or OWASP compliance checks.',
-  },
-  {
-    icon: Wrench,
-    name: 'test-engineer',
-    title: 'Test Engineer',
-    description: 'Provides test strategy, test writing patterns, and coverage analysis guidance.',
-    use_when: 'Designing test suites, writing tests for code, evaluating test coverage, or verifying bug fixes with tests.',
-  },
-];
+import AgentSkillCard from '@/components/learn/AgentSkillCard';
+import { AGENT_SKILLS } from '@/lib/agentSkillsData';
 
 const HOW_IT_WORKS = [
   {
@@ -177,31 +127,9 @@ export default function AgentSkills() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-5">
-            {SKILLS.map((skill) => (
-              <div
-                key={skill.name}
-                className="bg-[#111827] border border-gray-800 rounded-2xl p-6 hover:border-red-500/30 transition-colors"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-red-600/15 border border-red-500/30 flex items-center justify-center shrink-0">
-                    <skill.icon className="w-5 h-5 text-red-300" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2 flex-wrap mb-2">
-                      <h3 className="text-white font-semibold text-lg leading-tight">{skill.title}</h3>
-                      <code className="text-[11px] font-mono bg-[#0d1117] border border-gray-800 text-gray-400 px-2 py-0.5 rounded">
-                        {skill.name}
-                      </code>
-                    </div>
-                    <p className="text-gray-300 text-sm leading-relaxed mb-3">{skill.description}</p>
-                    <div className="text-xs text-gray-500">
-                      <span className="font-semibold text-gray-400 uppercase tracking-wider">Use when:</span>{' '}
-                      <span className="text-gray-400">{skill.use_when}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {AGENT_SKILLS.map((skill) => (
+              <AgentSkillCard key={skill.name} skill={skill} />
             ))}
           </div>
         </div>
