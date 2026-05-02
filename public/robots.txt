@@ -1,19 +1,15 @@
 User-agent: *
 Allow: /
 
-# Admin and private pages
-Disallow: /Admin
+# Private / authenticated areas
+Disallow: /cart
+Disallow: /Cart
 Disallow: /Dashboard
 Disallow: /Settings
+Disallow: /Admin
+Disallow: /admin/
 Disallow: /crm
 Disallow: /crm/
-Disallow: /admin/
-Disallow: /opportunities
-
-# Thank-you / confirmation pages (no SEO value)
 Disallow: /services/thank-you/
-Disallow: /PaymentSuccess
-Disallow: /PaymentCancelled
-Disallow: /cart
 
 Sitemap: https://kodebase.us/sitemap.xml
