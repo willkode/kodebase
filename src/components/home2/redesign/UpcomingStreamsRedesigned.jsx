@@ -15,48 +15,30 @@ export default function UpcomingStreamsRedesigned() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
-  const { data: ytData } = useQuery({
-    queryKey: ['upcomingStreamsSection-youtube'],
+  const { data: entityEvents = [] } = useQuery({
+    queryKey: ['upcomingStreamsSection-events'],
     queryFn: async () => {
-      const res = await base44.functions.invoke('getYouTubeChannelContent', {});
-      return res.data;
+      const liveOnes = await base44.entities.Event.filter({ status: 'live' }, 'date', 4);
+      const upcomingOnes = await base44.entities.Event.filter({ status: 'upcoming' }, 'date', 8);
+      return [...liveOnes, ...upcomingOnes];
     },
     staleTime: 5 * 60 * 1000,
     refetchOnWindowFocus: false,
   });
 
-  const liveVideo = ytData?.live;
-  const liveEvent = liveVideo
-    ? {
-        id: liveVideo.id,
-        title: liveVideo.title,
-        date: '',
-        time: 'Streaming now',
-        type: 'Live Build',
-        location: 'YouTube Live',
-        image: liveVideo.thumbnail,
-        url: liveVideo.url,
-        isLive: true,
-      }
-    : null;
-
-  const upcomingEvents = (ytData?.upcoming || []).map((v) => {
-    const start = v.scheduledStartTime ? new Date(v.scheduledStartTime) : null;
-    return {
-      id: v.id,
-      title: v.title,
-      date: start ? format(start, 'yyyy-MM-dd') : '',
-      time: start ? format(start, 'h:mm a') : '',
-      type: 'Live Build',
-      location: 'YouTube Live',
-      image: v.thumbnail,
-      url: v.url,
-      _start: start,
-      isLive: false,
-    };
-  });
-
-  const events = [...(liveEvent ? [liveEvent] : []), ...upcomingEvents].slice(0, 4);
+  const events = entityEvents
+    .map((e) => ({
+      id: e.id,
+      title: e.title,
+      date: e.date || '',
+      time: e.time || '',
+      type: e.type || 'Live Build',
+      location: e.location || 'YouTube Live',
+      image: e.image || e.featured_image,
+      url: e.stream_url,
+      isLive: e.status === 'live',
+    }))
+    .slice(0, 4);
 
   const formatEventDate = (dateStr) => {
     if (!dateStr) return '';
