@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Search, Clock, ArrowRight, BookOpen, Loader2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
+import SchemaMarkup from "@/components/SchemaMarkup";
 
 const STATIC_CATEGORIES = ['Tutorials', 'Guides', 'Case Studies', 'Tips & Tricks'];
 
@@ -125,6 +126,34 @@ export default function Resources() {
 
   return (
     <div className="bg-[#0a0e17] min-h-screen">
+      {dbPostsMapped.length > 0 && (
+        <SchemaMarkup schema={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          "name": "KodeBase Blog & Resources",
+          "itemListElement": dbPostsMapped.slice(0, 30).map((p, i) => ({
+            "@type": "ListItem",
+            "position": i + 1,
+            "url": `https://kodebase.us/resources/${(p.category || 'guides').toLowerCase().replace(/\s+&\s+/g, '-and-').replace(/\s+/g, '-')}/${p.slug}`,
+            "item": {
+              "@type": "BlogPosting",
+              "headline": p.title,
+              "description": p.excerpt,
+              "image": p.image,
+              "author": { "@type": "Person", "name": p.author },
+              "url": `https://kodebase.us/resources/${(p.category || 'guides').toLowerCase().replace(/\s+&\s+/g, '-and-').replace(/\s+/g, '-')}/${p.slug}`
+            }
+          }))
+        }} />
+      )}
+      <SchemaMarkup schema={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kodebase.us" },
+          { "@type": "ListItem", "position": 2, "name": "Resources", "item": "https://kodebase.us/Resources" }
+        ]
+      }} />
       <section className="relative pt-12 pb-16 overflow-hidden">
         <div className="absolute top-20 left-10 w-72 h-72 bg-red-600/20 rounded-full blur-[120px]"></div>
         <div className="absolute bottom-20 right-20 w-96 h-96 bg-rose-500/15 rounded-full blur-[150px]"></div>

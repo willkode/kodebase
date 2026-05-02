@@ -2,6 +2,7 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { Bug, Shield, Code, Wrench, FileText, Search, AlertTriangle, Layers, CheckCircle2 } from "lucide-react";
 import SEO from "@/components/SEO";
+import SchemaMarkup from "@/components/SchemaMarkup";
 import ServiceHero from "@/components/services/ServiceHero";
 import ServiceIncludes from "@/components/services/ServiceIncludes";
 import ServicePricingCards from "@/components/services/ServicePricingCards";
@@ -57,6 +58,29 @@ export default function ERServicePage() {
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
       <SEO pageName="ERService" title="ER Service — Fast App Audit + Fix Prompts" />
+      <SchemaMarkup schema={{
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "ER Service — App Audit + Fix",
+        "description": "Fast Base44 app audit with a written report and copy-paste fix prompts. Optional add-on for direct fix implementation.",
+        "provider": { "@id": "https://kodebase.us/#organization" },
+        "serviceType": "App Audit & Bug Fix",
+        "areaServed": "Worldwide",
+        "url": "https://kodebase.us/services/er-service",
+        "offers": [
+          { "@type": "Offer", "name": "ER Service Audit", "price": "50", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://kodebase.us/services/er-service" },
+          { "@type": "Offer", "name": "ER Service Audit + Fix", "price": "125", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://kodebase.us/services/er-service" }
+        ]
+      }} />
+      <SchemaMarkup schema={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kodebase.us" },
+          { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://kodebase.us/services" },
+          { "@type": "ListItem", "position": 3, "name": "ER Service", "item": "https://kodebase.us/services/er-service" }
+        ]
+      }} />
 
       <ServiceHero
         badge="Professional App Audit"

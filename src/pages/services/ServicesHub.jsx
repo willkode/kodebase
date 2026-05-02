@@ -60,6 +60,26 @@ export default function ServicesHub() {
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
       <SEO pageName="Services" title="Services — Work With Will Kode" />
+      <SchemaMarkup schema={{
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "KodeBase Services",
+        "description": "Live coding sessions, app audits, security reviews, and custom build help for vibe coders and founders.",
+        "itemListElement": services.map((s, i) => ({
+          "@type": "ListItem",
+          "position": i + 1,
+          "url": `https://kodebase.us${s.path}`,
+          "name": s.title
+        }))
+      }} />
+      <SchemaMarkup schema={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kodebase.us" },
+          { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://kodebase.us/services" }
+        ]
+      }} />
 
       {/* Hero */}
       <section className="relative pt-20 pb-16 overflow-hidden">

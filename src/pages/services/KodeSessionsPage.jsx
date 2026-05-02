@@ -55,6 +55,29 @@ export default function KodeSessionsPage() {
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
       <SEO pageName="KodeSessions" title="Kode Sessions — Live 1-on-1 with Will Kode" />
+      <SchemaMarkup schema={{
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "Kode Sessions",
+        "description": "Live 1-on-1 screen-share sessions with Will Kode for building, debugging, and improving your Base44 app.",
+        "provider": { "@id": "https://kodebase.us/#organization" },
+        "serviceType": "Software Development Consulting",
+        "areaServed": "Worldwide",
+        "url": "https://kodebase.us/services/kode-sessions",
+        "offers": [
+          { "@type": "Offer", "name": "1 Hour Kode Session", "price": "75", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://kodebase.us/services/kode-sessions" },
+          { "@type": "Offer", "name": "2 Hour Kode Session", "price": "150", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://kodebase.us/services/kode-sessions" }
+        ]
+      }} />
+      <SchemaMarkup schema={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kodebase.us" },
+          { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://kodebase.us/services" },
+          { "@type": "ListItem", "position": 3, "name": "Kode Sessions", "item": "https://kodebase.us/services/kode-sessions" }
+        ]
+      }} />
 
       <ServiceHero
         badge="Live 1-on-1 Sessions"

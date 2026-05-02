@@ -4,6 +4,7 @@ import { Heart, Clock, Zap, Code, Compass, Wrench, CheckCircle2 } from "lucide-r
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import SEO from "@/components/SEO";
+import SchemaMarkup from "@/components/SchemaMarkup";
 import ServiceHero from "@/components/services/ServiceHero";
 import ServiceIncludes from "@/components/services/ServiceIncludes";
 import ServicePricingCards from "@/components/services/ServicePricingCards";
@@ -106,6 +107,30 @@ export default function KodeCarePage() {
         title="KodeCare | Monthly Development, Support, and Growth Retainers"
         description="Monthly retainer for ongoing development, fixes, optimization, strategy, and technical execution."
       />
+      <SchemaMarkup schema={{
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "KodeCare — Monthly Support Retainer",
+        "description": "Monthly retainer for ongoing development, fixes, optimization, strategy, and technical execution at a discounted rate.",
+        "provider": { "@id": "https://kodebase.us/#organization" },
+        "serviceType": "Monthly Development Retainer",
+        "areaServed": "Worldwide",
+        "url": "https://kodebase.us/services/kodecare",
+        "offers": [
+          { "@type": "Offer", "name": "KodeCare 10", "price": "500", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://kodebase.us/services/kodecare" },
+          { "@type": "Offer", "name": "KodeCare 20", "price": "1000", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://kodebase.us/services/kodecare" },
+          { "@type": "Offer", "name": "KodeCare 40", "price": "2000", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://kodebase.us/services/kodecare" }
+        ]
+      }} />
+      <SchemaMarkup schema={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kodebase.us" },
+          { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://kodebase.us/services" },
+          { "@type": "ListItem", "position": 3, "name": "KodeCare", "item": "https://kodebase.us/services/kodecare" }
+        ]
+      }} />
 
       <ServiceHero
         badge="Monthly Support Retainer"

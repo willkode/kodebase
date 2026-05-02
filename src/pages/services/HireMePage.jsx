@@ -1,6 +1,7 @@
 import React from "react";
 import { Rocket, Code, Users, Zap, Wrench, Shield, Sparkles, Monitor } from "lucide-react";
 import SEO from "@/components/SEO";
+import SchemaMarkup from "@/components/SchemaMarkup";
 import ServiceHero from "@/components/services/ServiceHero";
 import ServiceIncludes from "@/components/services/ServiceIncludes";
 import ServiceProcess from "@/components/services/ServiceProcess";
@@ -63,6 +64,25 @@ export default function HireMePage() {
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
       <SEO pageName="HireMe" title="Hire Will Kode for Custom Projects" />
+      <SchemaMarkup schema={{
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "Hire Will Kode — Custom Projects",
+        "description": "Custom development work, advanced fixes, scoped builds, architecture cleanup, and AI integrations from a 30-year developer.",
+        "provider": { "@id": "https://kodebase.us/#organization" },
+        "serviceType": "Custom Software Development",
+        "areaServed": "Worldwide",
+        "url": "https://kodebase.us/services/hire-me"
+      }} />
+      <SchemaMarkup schema={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kodebase.us" },
+          { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://kodebase.us/services" },
+          { "@type": "ListItem", "position": 3, "name": "Hire Me", "item": "https://kodebase.us/services/hire-me" }
+        ]
+      }} />
 
       <ServiceHero
         badge="Custom Development"

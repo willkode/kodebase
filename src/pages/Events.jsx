@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Calendar, Clock, MapPin, CheckCircle2, Sparkles } from 'lucide-react';
 import SEO from '@/components/SEO';
+import SchemaMarkup from '@/components/SchemaMarkup';
 import moment from 'moment';
 import YouTubeSection from '@/components/events/YouTubeSection';
 
@@ -296,6 +297,40 @@ export default function Events() {
         title="Events — KodeBase"
         description="Upcoming events, workshops, and live sessions from KodeBase."
       />
+      {upcomingScheduledLives.length > 0 && (
+        <SchemaMarkup schema={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          "name": "KodeBase Upcoming & Live Events",
+          "itemListElement": upcomingScheduledLives.slice(0, 20).map((e, i) => ({
+            "@type": "ListItem",
+            "position": i + 1,
+            "item": {
+              "@type": "Event",
+              "name": e.title,
+              "description": e.subtitle || e.title,
+              "startDate": e.date,
+              "eventStatus": e.status === 'live' ? "https://schema.org/EventScheduled" : "https://schema.org/EventScheduled",
+              "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+              "location": {
+                "@type": "VirtualLocation",
+                "url": "https://www.youtube.com/@kodebaseofficial"
+              },
+              "image": e.featured_image || e.image,
+              "organizer": { "@id": "https://kodebase.us/#organization" },
+              "performer": { "@id": "https://kodebase.us/#person" }
+            }
+          }))
+        }} />
+      )}
+      <SchemaMarkup schema={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kodebase.us" },
+          { "@type": "ListItem", "position": 2, "name": "Events", "item": "https://kodebase.us/events" }
+        ]
+      }} />
 
       {/* Hero */}
       <section className="relative pt-12 pb-10 overflow-hidden">

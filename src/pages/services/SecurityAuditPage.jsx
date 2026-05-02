@@ -2,6 +2,7 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { Shield, Lock, Eye, AlertTriangle, UserX, Database, Code, Server } from "lucide-react";
 import SEO from "@/components/SEO";
+import SchemaMarkup from "@/components/SchemaMarkup";
 import ServiceHero from "@/components/services/ServiceHero";
 import ServiceIncludes from "@/components/services/ServiceIncludes";
 import ServicePricingCards from "@/components/services/ServicePricingCards";
@@ -41,6 +42,29 @@ export default function SecurityAuditPage() {
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
       <SEO pageName="SecurityAudit" title="Security Audit + Fix for Vibe-Coded Apps" />
+      <SchemaMarkup schema={{
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "Security Audit + Fix",
+        "description": "Security-focused review of your Base44 app — RLS rules, auth, role enforcement, data exposure, and backend function security.",
+        "provider": { "@id": "https://kodebase.us/#organization" },
+        "serviceType": "Application Security Audit",
+        "areaServed": "Worldwide",
+        "url": "https://kodebase.us/services/security-audit",
+        "offers": [
+          { "@type": "Offer", "name": "Security Audit", "price": "50", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://kodebase.us/services/security-audit" },
+          { "@type": "Offer", "name": "Security Audit + Fix", "price": "125", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://kodebase.us/services/security-audit" }
+        ]
+      }} />
+      <SchemaMarkup schema={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kodebase.us" },
+          { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://kodebase.us/services" },
+          { "@type": "ListItem", "position": 3, "name": "Security Audit + Fix", "item": "https://kodebase.us/services/security-audit" }
+        ]
+      }} />
 
       <ServiceHero
         badge="Security-Focused Audit"

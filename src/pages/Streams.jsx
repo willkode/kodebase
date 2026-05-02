@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { format } from 'date-fns';
 import SEO from '@/components/SEO';
+import SchemaMarkup from '@/components/SchemaMarkup';
 
 const getYouTubeId = (url) => {
   if (!url) return null;
@@ -45,6 +46,34 @@ export default function Streams() {
         title="Past Streams — KodeBase"
         description="Catch up on past live stream episodes from KodeBase. Watch replays of builds, Q&As, and tutorials with Will Kode."
       />
+      {episodes.length > 0 && (
+        <SchemaMarkup schema={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          "name": "KodeBase Stream Archive",
+          "itemListElement": episodes.slice(0, 30).map((ep, i) => ({
+            "@type": "ListItem",
+            "position": i + 1,
+            "item": {
+              "@type": "VideoObject",
+              "name": ep.title,
+              "description": ep.description || ep.title,
+              "thumbnailUrl": ep.cover_image || getYouTubeThumbnail(ep.youtube_url),
+              "uploadDate": ep.stream_date ? new Date(ep.stream_date).toISOString() : new Date(ep.created_date).toISOString(),
+              "contentUrl": ep.youtube_url,
+              "embedUrl": ep.youtube_url
+            }
+          }))
+        }} />
+      )}
+      <SchemaMarkup schema={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kodebase.us" },
+          { "@type": "ListItem", "position": 2, "name": "Streams", "item": "https://kodebase.us/streams" }
+        ]
+      }} />
 
       {/* Hero */}
       <section className="relative pt-12 pb-16 overflow-hidden">

@@ -5,6 +5,7 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { formatDistanceToNow } from 'date-fns';
 import StreamReminderModal from '../components/home/StreamReminderModal';
+import SchemaMarkup from '@/components/SchemaMarkup';
 
 const getYouTubeId = (url) => {
   if (!url) return null;
@@ -105,6 +106,34 @@ export default function Videos() {
 
   return (
     <div className="bg-[#0a0e17] min-h-screen">
+      {videos.length > 0 && (
+        <SchemaMarkup schema={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          "name": "KodeBase Video Library",
+          "itemListElement": videos.slice(0, 30).map((v, i) => ({
+            "@type": "ListItem",
+            "position": i + 1,
+            "item": {
+              "@type": "VideoObject",
+              "name": v.title,
+              "description": v.title,
+              "thumbnailUrl": v.cover_image || getYouTubeThumbnail(v.youtube_url),
+              "uploadDate": new Date(v.created_date).toISOString(),
+              "contentUrl": v.youtube_url,
+              "embedUrl": v.youtube_url
+            }
+          }))
+        }} />
+      )}
+      <SchemaMarkup schema={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kodebase.us" },
+          { "@type": "ListItem", "position": 2, "name": "Videos", "item": "https://kodebase.us/Videos" }
+        ]
+      }} />
       {/* Hero */}
       <section className="relative pt-12 pb-16 overflow-hidden">
         <div className="absolute top-20 left-10 w-72 h-72 bg-red-600/20 rounded-full blur-[120px]"></div>

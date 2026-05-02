@@ -2,6 +2,7 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { Target, CheckCircle2, MessageSquare, Linkedin, Twitter, Globe } from "lucide-react";
 import SEO from "@/components/SEO";
+import SchemaMarkup from "@/components/SchemaMarkup";
 import ServiceHero from "@/components/services/ServiceHero";
 import ServicePricingCards from "@/components/services/ServicePricingCards";
 import ServiceProcess from "@/components/services/ServiceProcess";
@@ -91,6 +92,29 @@ export default function GoToMarketPage() {
         pageName="GoToMarket"
         title="Go To Market Strategy — Build Your Audience Without Looking Spammy"
       />
+      <SchemaMarkup schema={{
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "Go To Market Strategy Sessions",
+        "description": "Live strategy sessions where Will Kode walks you through a proven Reddit, LinkedIn, and X go-to-market system.",
+        "provider": { "@id": "https://kodebase.us/#organization" },
+        "serviceType": "Marketing Strategy Consulting",
+        "areaServed": "Worldwide",
+        "url": "https://kodebase.us/services/go-to-market",
+        "offers": [
+          { "@type": "Offer", "name": "1 Hour GTM Session", "price": "100", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://kodebase.us/services/go-to-market" },
+          { "@type": "Offer", "name": "2 Hour GTM Session", "price": "200", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://kodebase.us/services/go-to-market" }
+        ]
+      }} />
+      <SchemaMarkup schema={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kodebase.us" },
+          { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://kodebase.us/services" },
+          { "@type": "ListItem", "position": 3, "name": "Go To Market", "item": "https://kodebase.us/services/go-to-market" }
+        ]
+      }} />
 
       <ServiceHero
         badge="Go To Market Strategy Sessions"

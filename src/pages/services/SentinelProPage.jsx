@@ -2,6 +2,7 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { Shield, Eye, Lock, Monitor, Bell, Wrench, Server, FileText } from "lucide-react";
 import SEO from "@/components/SEO";
+import SchemaMarkup from "@/components/SchemaMarkup";
 import ServiceHero from "@/components/services/ServiceHero";
 import ServiceIncludes from "@/components/services/ServiceIncludes";
 import ServicePricingCards from "@/components/services/ServicePricingCards";
@@ -41,6 +42,28 @@ export default function SentinelProPage() {
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
       <SEO pageName="SentinelPro" title="Sentinel Pro — Custom Setup + Security Hardening" />
+      <SchemaMarkup schema={{
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "Sentinel Pro Setup",
+        "description": "Custom Sentinel agent setup, console configuration, and full security hardening for serious Base44 apps.",
+        "provider": { "@id": "https://kodebase.us/#organization" },
+        "serviceType": "Application Security Setup",
+        "areaServed": "Worldwide",
+        "url": "https://kodebase.us/services/sentinel-pro",
+        "offers": [
+          { "@type": "Offer", "name": "Sentinel Pro Package", "price": "250", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://kodebase.us/services/sentinel-pro" }
+        ]
+      }} />
+      <SchemaMarkup schema={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kodebase.us" },
+          { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://kodebase.us/services" },
+          { "@type": "ListItem", "position": 3, "name": "Sentinel Pro", "item": "https://kodebase.us/services/sentinel-pro" }
+        ]
+      }} />
 
       <ServiceHero
         badge="Premium Security Package"

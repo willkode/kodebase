@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
 import SEO from '@/components/SEO';
+import SchemaMarkup from '@/components/SchemaMarkup';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -154,6 +155,37 @@ export default function Contest() {
         description="Submit your app idea for a chance to have Will Kode build it for free live on YouTube. One winning app idea is selected each week."
         url="https://kodebase.us/contest"
       />
+      <SchemaMarkup schema={{
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "KodeBase Free App Build Contest",
+        "description": "Weekly contest where Will Kode picks one community-submitted app idea and builds it live on YouTube — winner keeps the finished app.",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+        "startDate": "2026-05-02",
+        "location": {
+          "@type": "VirtualLocation",
+          "url": "https://www.youtube.com/@kodebaseofficial"
+        },
+        "organizer": { "@id": "https://kodebase.us/#organization" },
+        "performer": { "@id": "https://kodebase.us/#person" },
+        "url": "https://kodebase.us/contest",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://kodebase.us/contest"
+        }
+      }} />
+      <SchemaMarkup schema={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kodebase.us" },
+          { "@type": "ListItem", "position": 2, "name": "Contest", "item": "https://kodebase.us/contest" }
+        ]
+      }} />
 
       {/* HERO */}
       <section className="relative overflow-hidden">
