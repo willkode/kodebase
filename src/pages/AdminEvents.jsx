@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
-import { ArrowLeft, Plus, Pencil, Trash2, Calendar, Clock, MapPin, Bell } from 'lucide-react';
+import { ArrowLeft, Plus, Pencil, Trash2, Calendar, Clock, MapPin, Bell, Upload, Loader2 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -38,7 +38,24 @@ export default function AdminEvents() {
     status: 'upcoming'
   });
 
+  const [uploadingThumb, setUploadingThumb] = useState(false);
+  const [uploadingFeatured, setUploadingFeatured] = useState(false);
+
   const queryClient = useQueryClient();
+
+  const handleImageUpload = async (file, field) => {
+    if (!file) return;
+    const setUploading = field === 'image' ? setUploadingThumb : setUploadingFeatured;
+    setUploading(true);
+    try {
+      const { file_url } = await base44.integrations.Core.UploadFile({ file });
+      setFormData((prev) => ({ ...prev, [field]: file_url }));
+    } catch (err) {
+      alert('Upload failed. Please try again.');
+    } finally {
+      setUploading(false);
+    }
+  };
 
   const { data: events = [], isLoading } = useQuery({
     queryKey: ['events'],
@@ -313,23 +330,52 @@ export default function AdminEvents() {
               </div>
 
               <div>
-                <label className="block text-sm text-gray-400 mb-1">Thumbnail Image URL</label>
-                <Input
-                  value={formData.image}
-                  onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-                  placeholder="https://..."
-                  className="bg-[#0f1923] border-gray-700 text-white"
-                />
+                <label className="block text-sm text-gray-400 mb-1">Thumbnail Image</label>
+                <div className="flex gap-2">
+                  <Input
+                    value={formData.image}
+                    onChange={(e) => setFormData({ ...formData, image: e.target.value })}
+                    placeholder="https://... or upload"
+                    className="bg-[#0f1923] border-gray-700 text-white flex-1"
+                  />
+                  <label className="inline-flex items-center gap-2 px-3 rounded-md bg-[#0f1923] border border-gray-700 text-gray-300 hover:text-white hover:border-gray-600 cursor-pointer text-sm whitespace-nowrap">
+                    {uploadingThumb ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
+                    {uploadingThumb ? 'Uploading...' : 'Upload'}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      disabled={uploadingThumb}
+                      onChange={(e) => handleImageUpload(e.target.files?.[0], 'image')}
+                    />
+                  </label>
+                </div>
+                {formData.image && (
+                  <img src={formData.image} alt="Thumbnail preview" className="mt-2 rounded-lg max-h-24 object-cover" />
+                )}
               </div>
 
               <div>
-                <label className="block text-sm text-gray-400 mb-1">Featured Image URL</label>
-                <Input
-                  value={formData.featured_image}
-                  onChange={(e) => setFormData({ ...formData, featured_image: e.target.value })}
-                  placeholder="https://..."
-                  className="bg-[#0f1923] border-gray-700 text-white"
-                />
+                <label className="block text-sm text-gray-400 mb-1">Featured Image</label>
+                <div className="flex gap-2">
+                  <Input
+                    value={formData.featured_image}
+                    onChange={(e) => setFormData({ ...formData, featured_image: e.target.value })}
+                    placeholder="https://... or upload"
+                    className="bg-[#0f1923] border-gray-700 text-white flex-1"
+                  />
+                  <label className="inline-flex items-center gap-2 px-3 rounded-md bg-[#0f1923] border border-gray-700 text-gray-300 hover:text-white hover:border-gray-600 cursor-pointer text-sm whitespace-nowrap">
+                    {uploadingFeatured ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
+                    {uploadingFeatured ? 'Uploading...' : 'Upload'}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      disabled={uploadingFeatured}
+                      onChange={(e) => handleImageUpload(e.target.files?.[0], 'featured_image')}
+                    />
+                  </label>
+                </div>
                 {formData.featured_image && (
                   <img src={formData.featured_image} alt="Preview" className="mt-2 rounded-lg max-h-32 object-cover" />
                 )}
