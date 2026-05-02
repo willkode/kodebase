@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Sparkles, ArrowRight, Zap, Workflow, MessageSquare } from 'lucide-react';
+import { Sparkles, ArrowRight, Zap, Workflow, MessageSquare, Settings, Plus, FileText, Save } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
 import AgentSkillCard from '@/components/learn/AgentSkillCard';
@@ -130,6 +130,43 @@ export default function AgentSkills() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {AGENT_SKILLS.map((skill) => (
               <AgentSkillCard key={skill.name} skill={skill} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How to install instructions */}
+      <section className="py-16 border-b border-gray-800/50">
+        <div className="container mx-auto px-6">
+          <div className="max-w-3xl mb-8">
+            <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">How to install a skill in Base44</h2>
+            <p className="text-gray-400 text-sm">
+              Copy any skill prompt above, then follow these 4 steps to save it into your Base44 account.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { icon: Settings, num: '01', title: 'Open Settings', desc: 'Go to your Base44 settings page.' },
+              { icon: FileText, num: '02', title: 'Open Skills', desc: 'Click the Skills tab in settings.' },
+              { icon: Plus, num: '03', title: 'Add Skill', desc: 'Press "Add Skill" then choose "Start from scratch".' },
+              { icon: Save, num: '04', title: 'Paste & Save', desc: 'Paste the copied prompt and save the skill to your account.' },
+            ].map((step) => (
+              <div
+                key={step.num}
+                className="bg-[#111827] border border-gray-800 rounded-2xl p-5 hover:border-red-500/30 transition-colors"
+              >
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-9 h-9 rounded-xl bg-red-600/15 border border-red-500/30 flex items-center justify-center shrink-0">
+                    <step.icon className="w-4 h-4 text-red-300" />
+                  </div>
+                  <span className="text-[11px] font-bold tabular-nums tracking-[0.2em] text-gray-500">
+                    {step.num}
+                  </span>
+                </div>
+                <h3 className="text-white font-semibold mb-1 text-sm">{step.title}</h3>
+                <p className="text-gray-400 text-sm leading-relaxed">{step.desc}</p>
+              </div>
             ))}
           </div>
         </div>
