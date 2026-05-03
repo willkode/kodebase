@@ -61,15 +61,15 @@ export default function AboutWillKodeRedesigned() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-50px' }}
                 transition={{ duration: 0.5, delay: index * 0.08 }}
-                className="group relative bg-white dark:bg-gradient-to-br dark:from-[#1a2332] dark:to-[#141b28] border border-slate-200 dark:border-white/5 rounded-2xl p-6 hover:border-red-500/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-red-500/5 overflow-hidden"
+                className="group relative bg-[#01091d] dark:bg-gradient-to-br dark:from-[#1a2332] dark:to-[#141b28] border border-[#01091d] dark:border-white/5 rounded-2xl p-6 hover:border-red-500/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-red-500/5 overflow-hidden"
               >
                 {/* Hover accent */}
                 <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red-500/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="relative w-12 h-12 bg-gradient-to-br from-red-500/20 to-rose-500/10 rounded-xl flex items-center justify-center mb-4 border border-red-500/20 group-hover:border-red-500/40 group-hover:scale-110 transition-all">
                   <value.icon className="w-6 h-6 text-red-300" />
                 </div>
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">{value.title}</h3>
-                <p className="text-slate-600 dark:text-gray-400 text-sm leading-relaxed">{value.description}</p>
+                <h3 className="text-lg font-bold text-white mb-2">{value.title}</h3>
+                <p className="text-gray-300 dark:text-gray-400 text-sm leading-relaxed">{value.description}</p>
               </motion.div>
             ))}
           </div>
@@ -153,20 +153,20 @@ export default function AboutWillKodeRedesigned() {
               </div>
 
               {/* Core Skills card */}
-              <div className="relative bg-slate-50 dark:bg-gradient-to-br dark:from-[#1a2332] dark:to-[#0f141c] border border-slate-200 dark:border-white/5 rounded-2xl p-5 overflow-hidden">
+              <div className="relative bg-[#01091d] dark:bg-gradient-to-br dark:from-[#1a2332] dark:to-[#0f141c] border border-[#01091d] dark:border-white/5 rounded-2xl p-5 overflow-hidden">
                 <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red-500/30 to-transparent" />
-                <p className="text-xs text-red-700 dark:text-red-300 font-bold uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
+                <p className="text-xs text-red-300 dark:text-red-300 font-bold uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
                   <Cpu className="w-3.5 h-3.5" /> Core Skills
                 </p>
                 <div className="grid sm:grid-cols-2 gap-4">
                   {coreSkills.map((skill, index) => (
                     <div key={index} className="flex gap-3">
                       <div className="w-8 h-8 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <skill.icon className="w-4 h-4 text-red-700 dark:text-red-300" />
+                        <skill.icon className="w-4 h-4 text-red-300 dark:text-red-300" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-sm text-slate-900 dark:text-white font-semibold mb-0.5">{skill.category}</p>
-                        <p className="text-xs text-slate-600 dark:text-gray-400 leading-relaxed">{skill.items}</p>
+                        <p className="text-sm text-white font-semibold mb-0.5">{skill.category}</p>
+                        <p className="text-xs text-gray-300 dark:text-gray-400 leading-relaxed">{skill.items}</p>
                       </div>
                     </div>
                   ))}
