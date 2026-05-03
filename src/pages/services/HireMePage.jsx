@@ -278,57 +278,57 @@ export default function HireMePage() {
       } />
 
       {/* Process Steps - Enhanced */}
-      <section className="relative py-20 md:py-28 hidden">
-        <div className="container mx-auto px-6 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="max-w-2xl mx-auto text-center mb-16">
-            
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">How It Works</h2>
-            <p className="text-gray-400 text-lg">A straightforward process from inquiry to delivery.</p>
-          </motion.div>
+      
 
-          <div className="max-w-3xl mx-auto">
-            {[
-            { title: "Submit your project details", desc: "Fill out the intake form with everything you need." },
-            { title: "Will reviews the scope", desc: "Assessment of requirements and feasibility." },
-            { title: "If it's a fit, we connect", desc: "Schedule a call or move straight to quote." },
-            { title: "Proposal and timeline shared", desc: "Clear scope, pricing, and delivery timeline." },
-            { title: "Work begins", desc: "Kick off development once approved." }].
-            map((step, i) =>
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              viewport={{ once: true }}
-              className="flex gap-6 pb-8 last:pb-0">
-              
-                {/* Step Number */}
-                <div className="flex-shrink-0">
-                  <div className="flex items-center justify-center w-12 h-12 rounded-full bg-red-600 text-white font-bold text-lg">
-                    {i + 1}
-                  </div>
-                </div>
 
-                {/* Step Content */}
-                <div className="flex-1 pt-1">
-                  <h3 className="font-bold text-white text-lg mb-2">{step.title}</h3>
-                  <p className="text-gray-400">{step.desc}</p>
-                </div>
 
-                {/* Connector Line */}
-                {i < 4 &&
-              <div className="absolute left-[26px] top-[60px] w-0.5 h-20 bg-gradient-to-b from-red-600 to-transparent" />
-              }
-              </motion.div>
-            )}
-          </div>
-        </div>
-      </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
 
       {/* Form Section */}
       <ServiceForm
