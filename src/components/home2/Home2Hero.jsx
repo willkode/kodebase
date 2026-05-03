@@ -4,6 +4,13 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Zap, ChevronRight, Code2, Shield, Wrench } from "lucide-react";
+import { trackEvent } from '@/components/GoogleAnalytics';
+
+const trackCta = (params) => {
+  try {
+    trackEvent('cta_click', params);
+  } catch (_e) { /* non-blocking */ }
+};
 
 export default function Home2Hero() {
   const [glitch, setGlitch] = useState(false);
@@ -84,14 +91,14 @@ export default function Home2Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.3 }}
           >
-            <Link to={createPageUrl("Sentinel")}>
+            <Link to={createPageUrl("Sentinel")} onClick={() => trackCta({ cta_label: 'Get Sentinel', cta_location: 'home_hero_primary', destination: createPageUrl('Sentinel') })}>
               <Button className="bg-red-600 hover:bg-red-500 text-white px-8 py-6 text-base font-bold uppercase tracking-wider rounded-lg shadow-lg shadow-red-500/25 transition-all hover:shadow-red-500/40">
                 <Shield className="w-5 h-5 mr-2" />
                 Get Sentinel
                 <ChevronRight className="ml-2 w-5 h-5" />
               </Button>
             </Link>
-            <Link to={createPageUrl("Resources")}>
+            <Link to={createPageUrl("Resources")} onClick={() => trackCta({ cta_label: 'Browse Resources', cta_location: 'home_hero_secondary', destination: createPageUrl('Resources') })}>
               <Button variant="outline" className="border-gray-700 bg-transparent text-white hover:bg-white/5 hover:text-white px-8 py-6 text-base rounded-lg">
                 Browse Resources
               </Button>

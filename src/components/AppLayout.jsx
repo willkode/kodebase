@@ -11,6 +11,13 @@ import { useQuery } from "@tanstack/react-query";
 import { captureAffiliateRefFromUrl } from '@/lib/affiliateTracking';
 import NewsletterPopup from '@/components/NewsletterPopup';
 import PromptedAcademyBanner from '@/components/PromptedAcademyBanner';
+import { trackEvent } from '@/components/GoogleAnalytics';
+
+const trackCta = (params) => {
+  try {
+    trackEvent('cta_click', params);
+  } catch (_e) { /* non-blocking */ }
+};
 
 const navLinks = [
   { name: 'Home', href: '/' },
@@ -256,7 +263,10 @@ export default function AppLayout({ children, currentPageName }) {
                               <Link
                                 key={item.name}
                                 to={item.href || createPageUrl(item.page)}
-                                onClick={() => setOpenDropdown(null)}
+                                onClick={() => {
+                                  trackCta({ cta_label: item.name, cta_location: 'nav_dropdown', cta_section: link.name, destination: item.href || createPageUrl(item.page) });
+                                  setOpenDropdown(null);
+                                }}
                                 className="flex items-start gap-3 px-3 py-3 rounded-lg hover:bg-white/5 transition-colors group"
                               >
                                 {Icon && (
@@ -280,7 +290,10 @@ export default function AppLayout({ children, currentPageName }) {
                           <div className="mt-2 pt-3 border-t border-gray-700/50">
                             <Link
                               to={link.viewAllHref}
-                              onClick={() => setOpenDropdown(null)}
+                              onClick={() => {
+                                trackCta({ cta_label: link.viewAllLabel || 'View All', cta_location: 'nav_dropdown_view_all', cta_section: link.name, destination: link.viewAllHref });
+                                setOpenDropdown(null);
+                              }}
                               className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-red-400 hover:text-red-300 transition-colors group"
                             >
                               {link.viewAllLabel || 'View All'}
@@ -295,6 +308,7 @@ export default function AppLayout({ children, currentPageName }) {
                   <Link
                     key={link.name}
                     to={link.href || createPageUrl(link.page)}
+                    onClick={() => trackCta({ cta_label: link.name, cta_location: 'nav_top', destination: link.href || createPageUrl(link.page) })}
                     className={`${link.highlight ? 'text-red-500 hover:text-red-400' : 'text-gray-300 hover:text-white'} transition-colors text-sm font-medium relative group flex items-center gap-2`}
                   >
                     {link.name}
@@ -338,6 +352,7 @@ export default function AppLayout({ children, currentPageName }) {
               <Link
                 to="/cart"
                 aria-label={`Cart${cartCount > 0 ? ` (${cartCount} items)` : ''}`}
+                onClick={() => trackCta({ cta_label: 'Cart', cta_location: 'nav_cart_icon', destination: '/cart', cart_count: cartCount })}
                 className="relative p-2 text-red-500 hover:text-red-400 transition-colors"
               >
                 <ShoppingCart className="w-5 h-5" />
@@ -351,14 +366,17 @@ export default function AppLayout({ children, currentPageName }) {
               {/* Sign In / Dashboard Button */}
               <div className="hidden md:flex items-center">
                 {isLoggedIn ? (
-                  <Link to={createPageUrl('Dashboard')}>
+                  <Link to={createPageUrl('Dashboard')} onClick={() => trackCta({ cta_label: 'Dashboard', cta_location: 'nav_primary_button', destination: createPageUrl('Dashboard') })}>
                     <Button className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
                       Dashboard
                     </Button>
                   </Link>
                 ) : (
                   <Button 
-                    onClick={() => base44.auth.redirectToLogin()}
+                    onClick={() => {
+                      trackCta({ cta_label: 'Sign In', cta_location: 'nav_primary_button', destination: 'login' });
+                      base44.auth.redirectToLogin();
+                    }}
                     className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium"
                   >
                     Sign In
@@ -392,7 +410,10 @@ export default function AppLayout({ children, currentPageName }) {
                           key={item.name}
                           to={item.href || createPageUrl(item.page)}
                           className="flex items-center gap-3 py-2 pl-4 text-gray-400 hover:text-white transition-colors"
-                          onClick={() => setMobileMenuOpen(false)}
+                          onClick={() => {
+                            trackCta({ cta_label: item.name, cta_location: 'nav_mobile_dropdown', cta_section: link.name, destination: item.href || createPageUrl(item.page) });
+                            setMobileMenuOpen(false);
+                          }}
                         >
                           {Icon && <Icon className="w-4 h-4 text-gray-500" />}
                           {item.name}
@@ -403,7 +424,10 @@ export default function AppLayout({ children, currentPageName }) {
                       <Link
                         to={link.viewAllHref}
                         className="flex items-center gap-2 py-2 pl-4 text-sm text-red-400 hover:text-red-300 transition-colors"
-                        onClick={() => setMobileMenuOpen(false)}
+                        onClick={() => {
+                          trackCta({ cta_label: link.viewAllLabel || 'View All', cta_location: 'nav_mobile_view_all', cta_section: link.name, destination: link.viewAllHref });
+                          setMobileMenuOpen(false);
+                        }}
                       >
                         {link.viewAllLabel || 'View All'}
                         <ArrowRight className="w-3 h-3" />
@@ -415,7 +439,10 @@ export default function AppLayout({ children, currentPageName }) {
                     key={link.name}
                     to={link.href || createPageUrl(link.page)}
                     className="block py-2 text-gray-300 hover:text-white transition-colors font-medium"
-                    onClick={() => setMobileMenuOpen(false)}
+                    onClick={() => {
+                      trackCta({ cta_label: link.name, cta_location: 'nav_mobile_top', destination: link.href || createPageUrl(link.page) });
+                      setMobileMenuOpen(false);
+                    }}
                   >
                     {link.name}
                   </Link>
@@ -423,14 +450,20 @@ export default function AppLayout({ children, currentPageName }) {
               ))}
               <div className="pt-4 border-t border-gray-800">
                 {isLoggedIn ? (
-                  <Link to={createPageUrl('Dashboard')} className="block" onClick={() => setMobileMenuOpen(false)}>
+                  <Link to={createPageUrl('Dashboard')} className="block" onClick={() => {
+                    trackCta({ cta_label: 'Dashboard', cta_location: 'nav_mobile_primary_button', destination: createPageUrl('Dashboard') });
+                    setMobileMenuOpen(false);
+                  }}>
                     <Button className="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-lg font-medium">
                       Dashboard
                     </Button>
                   </Link>
                 ) : (
                   <Button 
-                    onClick={() => base44.auth.redirectToLogin()}
+                    onClick={() => {
+                      trackCta({ cta_label: 'Sign In', cta_location: 'nav_mobile_primary_button', destination: 'login' });
+                      base44.auth.redirectToLogin();
+                    }}
                     className="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-lg font-medium"
                   >
                     Sign In
@@ -484,34 +517,34 @@ export default function AppLayout({ children, currentPageName }) {
             <div>
               <h4 className="font-bold text-white mb-4">Learn</h4>
               <ul className="space-y-2">
-                <li><Link to="/Resources" className="text-gray-400 hover:text-white transition-colors text-sm">Blog</Link></li>
-                <li><Link to="/Videos" className="text-gray-400 hover:text-white transition-colors text-sm">Videos</Link></li>
-                <li><Link to="/Community" className="text-gray-400 hover:text-white transition-colors text-sm">Community</Link></li>
-                <li><Link to="/About" className="text-gray-400 hover:text-white transition-colors text-sm">About</Link></li>
+                <li><Link to="/Resources" onClick={() => trackCta({ cta_label: 'Blog', cta_location: 'footer_learn', destination: '/Resources' })} className="text-gray-400 hover:text-white transition-colors text-sm">Blog</Link></li>
+                <li><Link to="/Videos" onClick={() => trackCta({ cta_label: 'Videos', cta_location: 'footer_learn', destination: '/Videos' })} className="text-gray-400 hover:text-white transition-colors text-sm">Videos</Link></li>
+                <li><Link to="/Community" onClick={() => trackCta({ cta_label: 'Community', cta_location: 'footer_learn', destination: '/Community' })} className="text-gray-400 hover:text-white transition-colors text-sm">Community</Link></li>
+                <li><Link to="/About" onClick={() => trackCta({ cta_label: 'About', cta_location: 'footer_learn', destination: '/About' })} className="text-gray-400 hover:text-white transition-colors text-sm">About</Link></li>
               </ul>
             </div>
 
             <div>
               <h4 className="font-bold text-white mb-4">Services</h4>
               <ul className="space-y-2">
-                <li><Link to="/services/kode-sessions" className="text-gray-400 hover:text-white transition-colors text-sm">Kode Sessions</Link></li>
-                <li><Link to="/services/er-service" className="text-gray-400 hover:text-white transition-colors text-sm">ER Service</Link></li>
-                <li><Link to="/services/security-audit" className="text-gray-400 hover:text-white transition-colors text-sm">Security Audit</Link></li>
-                <li><Link to="/services/sentinel-pro" className="text-gray-400 hover:text-white transition-colors text-sm">Sentinel Pro</Link></li>
-                <li><Link to="/services/kodecare" className="text-gray-400 hover:text-white transition-colors text-sm">KodeCare</Link></li>
-                <li><Link to="/services/hire-me" className="text-gray-400 hover:text-white transition-colors text-sm">Hire Me</Link></li>
+                <li><Link to="/services/kode-sessions" onClick={() => trackCta({ cta_label: 'Kode Sessions', cta_location: 'footer_services', destination: '/services/kode-sessions' })} className="text-gray-400 hover:text-white transition-colors text-sm">Kode Sessions</Link></li>
+                <li><Link to="/services/er-service" onClick={() => trackCta({ cta_label: 'ER Service', cta_location: 'footer_services', destination: '/services/er-service' })} className="text-gray-400 hover:text-white transition-colors text-sm">ER Service</Link></li>
+                <li><Link to="/services/security-audit" onClick={() => trackCta({ cta_label: 'Security Audit', cta_location: 'footer_services', destination: '/services/security-audit' })} className="text-gray-400 hover:text-white transition-colors text-sm">Security Audit</Link></li>
+                <li><Link to="/services/sentinel-pro" onClick={() => trackCta({ cta_label: 'Sentinel Pro', cta_location: 'footer_services', destination: '/services/sentinel-pro' })} className="text-gray-400 hover:text-white transition-colors text-sm">Sentinel Pro</Link></li>
+                <li><Link to="/services/kodecare" onClick={() => trackCta({ cta_label: 'KodeCare', cta_location: 'footer_services', destination: '/services/kodecare' })} className="text-gray-400 hover:text-white transition-colors text-sm">KodeCare</Link></li>
+                <li><Link to="/services/hire-me" onClick={() => trackCta({ cta_label: 'Hire Me', cta_location: 'footer_services', destination: '/services/hire-me' })} className="text-gray-400 hover:text-white transition-colors text-sm">Hire Me</Link></li>
               </ul>
             </div>
 
             <div>
               <h4 className="font-bold text-white mb-4">Tools</h4>
               <ul className="space-y-2">
-                <li><Link to="/MVPMapper" className="text-gray-400 hover:text-white transition-colors text-sm">MVP Mapper</Link></li>
-                <li><Link to="/CodeReview" className="text-gray-400 hover:text-white transition-colors text-sm">Code Review</Link></li>
-                <li><Link to="/PromptAnalyzer" className="text-gray-400 hover:text-white transition-colors text-sm">Prompt Analyzer</Link></li>
-                <li><Link to="/PromptEngine" className="text-gray-400 hover:text-white transition-colors text-sm">Prompt Engine</Link></li>
-                <li><Link to="/APILibrary" className="text-gray-400 hover:text-white transition-colors text-sm">API Library</Link></li>
-                <li><Link to="/Sentinel" className="text-gray-400 hover:text-white transition-colors text-sm">Sentinel</Link></li>
+                <li><Link to="/MVPMapper" onClick={() => trackCta({ cta_label: 'MVP Mapper', cta_location: 'footer_tools', destination: '/MVPMapper' })} className="text-gray-400 hover:text-white transition-colors text-sm">MVP Mapper</Link></li>
+                <li><Link to="/CodeReview" onClick={() => trackCta({ cta_label: 'Code Review', cta_location: 'footer_tools', destination: '/CodeReview' })} className="text-gray-400 hover:text-white transition-colors text-sm">Code Review</Link></li>
+                <li><Link to="/PromptAnalyzer" onClick={() => trackCta({ cta_label: 'Prompt Analyzer', cta_location: 'footer_tools', destination: '/PromptAnalyzer' })} className="text-gray-400 hover:text-white transition-colors text-sm">Prompt Analyzer</Link></li>
+                <li><Link to="/PromptEngine" onClick={() => trackCta({ cta_label: 'Prompt Engine', cta_location: 'footer_tools', destination: '/PromptEngine' })} className="text-gray-400 hover:text-white transition-colors text-sm">Prompt Engine</Link></li>
+                <li><Link to="/APILibrary" onClick={() => trackCta({ cta_label: 'API Library', cta_location: 'footer_tools', destination: '/APILibrary' })} className="text-gray-400 hover:text-white transition-colors text-sm">API Library</Link></li>
+                <li><Link to="/Sentinel" onClick={() => trackCta({ cta_label: 'Sentinel', cta_location: 'footer_tools', destination: '/Sentinel' })} className="text-gray-400 hover:text-white transition-colors text-sm">Sentinel</Link></li>
               </ul>
             </div>
 
@@ -537,7 +570,7 @@ export default function AppLayout({ children, currentPageName }) {
             © {new Date().getFullYear()} KodeBase. All rights reserved.
           </p>
           <div className="flex items-center gap-6 text-sm text-gray-600">
-            <Link to="/affiliate" className="hover:text-white transition-colors">Affiliates</Link>
+            <Link to="/affiliate" onClick={() => trackCta({ cta_label: 'Affiliates', cta_location: 'footer_legal', destination: '/affiliate' })} className="hover:text-white transition-colors">Affiliates</Link>
             <a href="#" className="hover:text-white transition-colors">Privacy</a>
             <a href="#" className="hover:text-white transition-colors">Terms</a>
             <a href="#" className="hover:text-white transition-colors">Cookies</a>
