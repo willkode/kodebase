@@ -124,6 +124,7 @@ import CIConversionGoals from '@/pages/admin/CIConversionGoals';
 import CISettingsPage from '@/pages/admin/CISettingsPage';
 import CIRecommendations from '@/pages/admin/CIRecommendations';
 import ConversionTrackerMount from '@/lib/ConversionTrackerMount';
+import PremiumApps from '@/pages/PremiumApps';
 
 // Manual pages config
 const Pages = {
@@ -400,6 +401,11 @@ const AuthenticatedApp = () => {
       <Route path="/portfolio" element={
         <LayoutWrapper currentPageName="Portfolio">
           <Portfolio />
+        </LayoutWrapper>
+      } />
+      <Route path="/premium-apps" element={
+        <LayoutWrapper currentPageName="PremiumApps">
+          <PremiumApps />
         </LayoutWrapper>
       } />
       <Route path="/book/onboarding" element={

@@ -1,0 +1,126 @@
+{
+  "name": "PremiumApp",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name of the premium app"
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL-friendly identifier"
+    },
+    "tagline": {
+      "type": "string",
+      "description": "Short one-line tagline"
+    },
+    "description": {
+      "type": "string",
+      "description": "Full description of the app"
+    },
+    "category": {
+      "type": "string",
+      "description": "Category (e.g. Productivity, Marketing, Developer Tools)"
+    },
+    "price": {
+      "type": "number",
+      "description": "Price in USD"
+    },
+    "price_label": {
+      "type": "string",
+      "description": "Optional custom price label (e.g. 'Free', 'From $99', '$49/mo')"
+    },
+    "billing_type": {
+      "type": "string",
+      "enum": [
+        "one_time",
+        "subscription",
+        "free"
+      ],
+      "default": "one_time",
+      "description": "Billing model"
+    },
+    "cover_image": {
+      "type": "string",
+      "description": "Cover/thumbnail image URL"
+    },
+    "preview_url": {
+      "type": "string",
+      "description": "Live preview URL"
+    },
+    "purchase_url": {
+      "type": "string",
+      "description": "Purchase / external buy URL"
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Bullet-point features"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tags"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published",
+        "coming_soon"
+      ],
+      "default": "draft"
+    },
+    "is_featured": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this app is featured on the listing page"
+    },
+    "order_index": {
+      "type": "number",
+      "default": 0,
+      "description": "Display order"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.status": {
+            "$in": [
+              "published",
+              "coming_soon"
+            ]
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

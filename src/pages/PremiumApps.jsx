@@ -1,0 +1,230 @@
+import React from "react";
+import { useQuery } from "@tanstack/react-query";
+import { base44 } from "@/api/base44Client";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { Sparkles, ArrowRight, ExternalLink, Eye, Tag } from "lucide-react";
+import SEO from "@/components/SEO";
+
+function formatPrice(app) {
+  if (app.price_label) return app.price_label;
+  if (app.billing_type === "free" || app.price === 0) return "Free";
+  if (typeof app.price === "number") {
+    const formatted = `$${app.price.toFixed(2).replace(/\.00$/, "")}`;
+    return app.billing_type === "subscription" ? `${formatted}/mo` : formatted;
+  }
+  return "Contact for pricing";
+}
+
+function StatusBadge({ status }) {
+  if (status === "coming_soon") {
+    return (
+      <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider bg-yellow-500/15 text-yellow-300 border border-yellow-500/30 px-2 py-0.5 rounded-full">
+        Coming Soon
+      </span>
+    );
+  }
+  return null;
+}
+
+function AppCard({ app }) {
+  const isComingSoon = app.status === "coming_soon";
+  const buyHref = app.purchase_url || app.preview_url || "#";
+
+  return (
+    <div className="bg-[#111827] border border-gray-800 rounded-xl overflow-hidden flex flex-col hover:border-red-500/40 transition-colors">
+      <div className="aspect-[16/9] bg-[#0d1117] border-b border-gray-800 overflow-hidden">
+        {app.cover_image ? (
+          <img
+            src={app.cover_image}
+            alt={app.name}
+            className="w-full h-full object-cover"
+            loading="lazy"
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center text-gray-700">
+            <Sparkles className="w-10 h-10" />
+          </div>
+        )}
+      </div>
+
+      <div className="p-5 flex-1 flex flex-col">
+        <div className="flex items-start justify-between gap-3 mb-2">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 flex-wrap mb-1">
+              {app.category && (
+                <span className="text-[11px] font-medium uppercase tracking-wider text-red-400">
+                  {app.category}
+                </span>
+              )}
+              <StatusBadge status={app.status} />
+            </div>
+            <h3 className="text-lg font-bold text-white leading-tight">{app.name}</h3>
+          </div>
+          <div className="text-right shrink-0">
+            <div className="text-base font-bold text-white">{formatPrice(app)}</div>
+            {app.billing_type === "one_time" && app.price > 0 && (
+              <div className="text-[10px] text-gray-500 uppercase tracking-wider">One-time</div>
+            )}
+          </div>
+        </div>
+
+        {app.tagline && (
+          <p className="text-gray-400 text-sm mb-4 leading-relaxed">{app.tagline}</p>
+        )}
+
+        {Array.isArray(app.features) && app.features.length > 0 && (
+          <ul className="space-y-1.5 mb-5 text-sm text-gray-400">
+            {app.features.slice(0, 3).map((f, i) => (
+              <li key={i} className="flex items-start gap-2">
+                <span className="text-red-500 mt-0.5">•</span>
+                <span>{f}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div className="mt-auto flex items-center gap-2">
+          {!isComingSoon && buyHref !== "#" ? (
+            <a
+              href={buyHref}
+              target={buyHref.startsWith("http") ? "_blank" : undefined}
+              rel={buyHref.startsWith("http") ? "noopener noreferrer" : undefined}
+              className="flex-1"
+            >
+              <Button className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold">
+                {app.billing_type === "free" || app.price === 0 ? "Get It" : "Buy Now"}
+                <ArrowRight className="ml-2 w-4 h-4" />
+              </Button>
+            </a>
+          ) : (
+            <Button disabled className="flex-1 bg-gray-800 text-gray-500 cursor-not-allowed">
+              {isComingSoon ? "Coming Soon" : "Unavailable"}
+            </Button>
+          )}
+          {app.preview_url && !isComingSoon && (
+            <a
+              href={app.preview_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Preview ${app.name}`}
+              className="p-2.5 rounded-md border border-gray-700 text-gray-300 hover:text-white hover:border-gray-500 transition-colors"
+            >
+              <Eye className="w-4 h-4" />
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function PremiumApps() {
+  const { data: apps, isLoading } = useQuery({
+    queryKey: ["premium-apps"],
+    queryFn: async () => {
+      const list = await base44.entities.PremiumApp.filter(
+        { status: { $in: ["published", "coming_soon"] } },
+        "order_index"
+      );
+      return list || [];
+    },
+    initialData: [],
+  });
+
+  const featured = apps.filter((a) => a.is_featured);
+  const rest = apps.filter((a) => !a.is_featured);
+
+  return (
+    <div className="min-h-screen bg-[#0a0e17] text-white">
+      <SEO
+        pageName="PremiumApps"
+        title="Premium Apps"
+        description="Premium apps built for builders — buy ready-to-use apps you can deploy, customize, and ship faster."
+      />
+
+      {/* Hero */}
+      <section className="relative pt-16 pb-12 overflow-hidden">
+        <div className="absolute top-10 left-10 w-72 h-72 bg-red-600/15 rounded-full blur-[120px]" />
+        <div className="absolute bottom-0 right-10 w-96 h-96 bg-orange-500/10 rounded-full blur-[150px]" />
+        <div className="container mx-auto px-6 relative">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-2 mb-6">
+              <Sparkles className="w-4 h-4 text-red-400" />
+              <span className="text-sm text-gray-300">Premium Apps</span>
+            </div>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">
+              Premium Apps for{" "}
+              <span className="bg-gradient-to-r from-red-400 to-orange-400 bg-clip-text text-transparent">
+                Builders
+              </span>
+            </h1>
+            <p className="text-gray-300 text-lg leading-relaxed">
+              Production-ready apps you can buy, deploy, and customize. Built by Will Kode.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* List */}
+      <section className="pb-20">
+        <div className="container mx-auto px-6">
+          {isLoading ? (
+            <div className="flex justify-center py-24">
+              <div className="w-8 h-8 border-4 border-gray-700 border-t-red-500 rounded-full animate-spin" />
+            </div>
+          ) : apps.length === 0 ? (
+            <div className="bg-[#111827] border border-gray-800 rounded-xl p-12 text-center">
+              <Sparkles className="w-10 h-10 text-gray-600 mx-auto mb-4" />
+              <h3 className="text-xl font-bold text-white mb-2">More apps coming soon</h3>
+              <p className="text-gray-400 max-w-md mx-auto">
+                Premium apps are on the way. In the meantime, check out our{" "}
+                <Link to="/services" className="text-red-400 hover:text-red-300 underline">
+                  services
+                </Link>{" "}
+                or{" "}
+                <Link to="/Tools" className="text-red-400 hover:text-red-300 underline">
+                  free tools
+                </Link>
+                .
+              </p>
+            </div>
+          ) : (
+            <>
+              {featured.length > 0 && (
+                <div className="mb-12">
+                  <div className="flex items-center gap-2 mb-6">
+                    <Tag className="w-4 h-4 text-red-400" />
+                    <h2 className="text-sm font-bold uppercase tracking-wider text-red-400">
+                      Featured
+                    </h2>
+                  </div>
+                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {featured.map((app) => (
+                      <AppCard key={app.id} app={app} />
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {rest.length > 0 && (
+                <div>
+                  {featured.length > 0 && (
+                    <h2 className="text-sm font-bold uppercase tracking-wider text-gray-400 mb-6">
+                      All Apps
+                    </h2>
+                  )}
+                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {rest.map((app) => (
+                      <AppCard key={app.id} app={app} />
+                    ))}
+                  </div>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}

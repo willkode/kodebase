@@ -61,6 +61,7 @@ const navLinks = [
     ]
   },
   { name: 'Events', href: '/events' },
+  { name: 'Premium Apps', href: '/premium-apps' },
   { name: 'Portfolio', href: '/portfolio' },
   { name: 'Contest', href: '/contest' },
   { name: 'About', page: 'About' },
