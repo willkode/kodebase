@@ -22,9 +22,9 @@ export default function Home2() {
       <UpcomingStreamsRedesigned />
       <AboutWillKodeRedesigned />
       <WhyKodeBaseRedesigned />
+      <LatestVideosRedesigned />
       <ServicesShowcaseRedesigned />
       <ToolsShowcaseRedesigned />
-      <LatestVideosRedesigned />
       <RecentContentRedesigned />
       <Home2CTARedesigned />
     </div>
