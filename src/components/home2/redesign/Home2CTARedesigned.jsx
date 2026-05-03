@@ -53,7 +53,7 @@ export default function Home2CTARedesigned() {
 
           <div className="flex flex-wrap justify-center gap-4">
             <Link to={createPageUrl("Sentinel")}>
-              <Button className="bg-red-600 hover:bg-red-500 text-white px-8 py-7 text-base font-bold uppercase tracking-wider rounded-xl shadow-2xl shadow-red-600/40 hover:shadow-red-600/60 transition-all hover:-translate-y-0.5">
+              <Button className="bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-500 text-white px-8 py-7 text-base font-bold uppercase tracking-wider rounded-xl shadow-2xl shadow-red-600/40 hover:shadow-red-600/60 transition-all hover:-translate-y-0.5">
                 <Shield className="w-5 h-5 mr-2" />
                 Get Sentinel Free
                 <ChevronRight className="ml-2 w-5 h-5" />

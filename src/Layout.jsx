@@ -318,14 +318,14 @@ export default function Layout({ children, currentPageName }) {
               <div className="hidden md:flex items-center">
                 {isLoggedIn ? (
                   <Link to={createPageUrl('Dashboard')}>
-                    <Button className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                    <Button className="bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
                       Dashboard
                     </Button>
                   </Link>
                 ) : (
                   <Button 
                     onClick={() => base44.auth.redirectToLogin()}
-                    className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium"
+                    className="bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium"
                   >
                     Sign In
                   </Button>
@@ -390,14 +390,14 @@ export default function Layout({ children, currentPageName }) {
               <div className="pt-4 border-t border-gray-800">
                     {isLoggedIn ? (
                       <Link to={createPageUrl('Dashboard')} className="block" onClick={() => setMobileMenuOpen(false)}>
-                        <Button className="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-lg font-medium">
+                        <Button className="w-full bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-700 text-white py-3 rounded-lg font-medium">
                           Dashboard
                         </Button>
                       </Link>
                     ) : (
                       <Button 
                         onClick={() => base44.auth.redirectToLogin()}
-                        className="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-lg font-medium"
+                        className="w-full bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-700 text-white py-3 rounded-lg font-medium"
                       >
                         Sign In
                       </Button>
@@ -513,7 +513,7 @@ export default function Layout({ children, currentPageName }) {
                 placeholder="Your email"
                 className="flex-1 bg-[#1a2332] border border-gray-700 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-red-500"
               />
-              <Button className="bg-red-600 hover:bg-red-700 px-4 rounded-lg">
+              <Button className="bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-700 px-4 rounded-lg">
                 <ChevronDown className="w-4 h-4 rotate-[-90deg]" />
               </Button>
             </div>

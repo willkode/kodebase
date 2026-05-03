@@ -199,7 +199,7 @@ export default function UpcomingStreamsRedesigned() {
                     href={event.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1.5 w-full py-2.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-lg shadow-red-600/30"
+                    className="flex items-center justify-center gap-1.5 w-full py-2.5 rounded-lg bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-500 text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-lg shadow-red-600/30"
                   >
                     <Radio className="w-3.5 h-3.5" /> Watch Live
                   </a>
@@ -277,7 +277,7 @@ export default function UpcomingStreamsRedesigned() {
                   <Button
                     type="submit"
                     disabled={submitting}
-                    className="w-full bg-red-600 hover:bg-red-500 text-white py-3 rounded-lg font-bold uppercase tracking-wider disabled:opacity-50 shadow-lg shadow-red-600/30"
+                    className="w-full bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-500 text-white py-3 rounded-lg font-bold uppercase tracking-wider disabled:opacity-50 shadow-lg shadow-red-600/30"
                   >
                     {submitting ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Sending...</> : 'Get Reminder'}
                   </Button>

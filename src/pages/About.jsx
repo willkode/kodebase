@@ -265,7 +265,7 @@ export default function About() {
               Whether you're a solo builder, agency, or startup founder, we'd love to have you in the KodeBase community.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Button className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white px-8 py-6 text-lg font-semibold rounded-lg">
+              <Button className="bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-gradient-to-r dark:from-red-600 dark:to-red-700 dark:hover:from-red-700 dark:hover:to-red-800 text-white px-8 py-6 text-lg font-semibold rounded-lg">
                 Get Started Free
                 <ChevronRight className="ml-2 w-5 h-5" />
               </Button>

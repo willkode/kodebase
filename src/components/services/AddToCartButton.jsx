@@ -10,7 +10,7 @@ export default function AddToCartButton({
   amountCents = 0,
   details = {},
   description = '',
-  className = 'bg-red-600 hover:bg-red-700 text-white',
+  className = 'bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-700 text-white',
   disabled = false,
 }) {
   const navigate = useNavigate();

@@ -137,7 +137,7 @@ export default function ServicesShowcaseRedesigned() {
           transition={{ duration: 0.5, delay: 0.3 }}
         >
           <Link to="/services">
-            <Button className="bg-red-600 hover:bg-red-500 text-white px-8 py-6 text-sm font-bold uppercase tracking-wider rounded-lg shadow-lg shadow-red-600/30 hover:shadow-red-600/50 transition-all">
+            <Button className="bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-500 text-white px-8 py-6 text-sm font-bold uppercase tracking-wider rounded-lg shadow-lg shadow-red-600/30 hover:shadow-red-600/50 transition-all">
               View All Services
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>

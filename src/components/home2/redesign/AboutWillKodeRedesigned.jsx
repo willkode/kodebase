@@ -174,7 +174,7 @@ export default function AboutWillKodeRedesigned() {
               </div>
 
               <Link to="/About" className="inline-block">
-                <Button className="bg-red-600 hover:bg-red-500 text-white px-7 py-6 text-sm font-bold uppercase tracking-wider rounded-lg shadow-lg shadow-red-600/30 transition-all hover:shadow-red-600/50">
+                <Button className="bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-500 text-white px-7 py-6 text-sm font-bold uppercase tracking-wider rounded-lg shadow-lg shadow-red-600/30 transition-all hover:shadow-red-600/50">
                   Learn More About Will Kode <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </Link>

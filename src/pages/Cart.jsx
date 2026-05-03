@@ -305,7 +305,7 @@ export default function Cart() {
               <ShoppingCart className="w-16 h-16 text-slate-400 dark:text-gray-600 mx-auto mb-4" />
               <h2 className="text-xl font-semibold text-slate-700 dark:text-gray-300 mb-2">Your cart is empty</h2>
               <p className="text-slate-500 dark:text-gray-500 mb-6">Add services to get started</p>
-              <Button onClick={() => navigate('/services')} className="bg-red-600 hover:bg-red-700">
+              <Button onClick={() => navigate('/services')} className="bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-700">
                 Browse Services
               </Button>
             </div>
@@ -418,7 +418,7 @@ export default function Cart() {
                   <Button
                     onClick={handleProceedToIntake}
                     disabled={(!user && !guestMode) || (guestMode && (!formData.full_name || !formData.email)) || items.length === 0}
-                    className="w-full bg-red-600 hover:bg-red-700 text-white py-6 text-lg font-semibold disabled:opacity-50"
+                    className="w-full bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-700 text-white py-6 text-lg font-semibold disabled:opacity-50"
                   >
                     Proceed to Checkout
                   </Button>
@@ -469,7 +469,7 @@ export default function Cart() {
                 </Button>
                 <Button
                   onClick={handleIntakeSubmit}
-                  className="flex-1 bg-red-600 hover:bg-red-700 text-white py-6 font-semibold"
+                  className="flex-1 bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-700 text-white py-6 font-semibold"
                 >
                   Continue to Payment
                 </Button>
@@ -509,7 +509,7 @@ export default function Cart() {
                 <Button
                   onClick={handlePayment}
                   disabled={checkoutLoading}
-                  className="flex-1 bg-red-600 hover:bg-red-700 text-white py-6 font-semibold"
+                  className="flex-1 bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-700 text-white py-6 font-semibold"
                 >
                   {checkoutLoading ? (
                     <>

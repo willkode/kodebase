@@ -234,7 +234,7 @@ export default function Contest() {
 
               <div className="flex flex-wrap gap-3">
                 <a href="#submit-idea">
-                  <Button className="group bg-red-600 hover:bg-red-700 text-white px-7 py-6 font-bold rounded-xl shadow-lg shadow-red-900/30">
+                  <Button className="group bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-700 text-white px-7 py-6 font-bold rounded-xl shadow-lg shadow-red-900/30">
                     Submit My Idea{' '}
                     <ArrowRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-0.5" />
                   </Button>
@@ -379,7 +379,7 @@ export default function Contest() {
                 </p>
                 <Button
                   onClick={() => setSubmitted(false)}
-                  className="bg-red-600 hover:bg-red-700 text-white px-6 py-5 font-semibold rounded-xl"
+                  className="bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-700 text-white px-6 py-5 font-semibold rounded-xl"
                 >
                   Submit Another Idea
                 </Button>
@@ -561,7 +561,7 @@ export default function Contest() {
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="mt-7 w-full bg-red-600 hover:bg-red-700 disabled:opacity-80 text-white py-6 font-bold rounded-xl shadow-lg shadow-red-900/30 text-base"
+                  className="mt-7 w-full bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-700 disabled:opacity-80 text-white py-6 font-bold rounded-xl shadow-lg shadow-red-900/30 text-base"
                 >
                   {isSubmitting ? (
                     <>

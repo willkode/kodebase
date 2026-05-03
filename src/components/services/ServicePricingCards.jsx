@@ -40,7 +40,7 @@ export default function ServicePricingCards({ cards }) {
                 onClick={card.onCTA}
                 className={`w-full py-6 text-base font-semibold ${
                   card.featured
-                    ? "bg-red-600 hover:bg-red-700 text-white shadow-lg shadow-red-500/25"
+                    ? "bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-700 text-white shadow-lg shadow-red-500/25"
                     : "bg-slate-100 border border-slate-300 text-slate-900 hover:bg-slate-200 dark:bg-white/10 dark:border-white/20 dark:text-white dark:hover:bg-white/20"
                 }`}
               >
