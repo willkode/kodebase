@@ -117,6 +117,14 @@ function parseUtm(search) {
   return out;
 }
 
+function detectLanguage() {
+  try {
+    return localStorage.getItem('language') || navigator.language?.split('-')[0] || 'en';
+  } catch {
+    return 'en';
+  }
+}
+
 function buildContext() {
   const path = window.location.pathname;
   return {
@@ -127,6 +135,7 @@ function buildContext() {
     page_path: path,
     page_title: document.title,
     page_type: classifyPage(path),
+    language: detectLanguage(),
     referrer: document.referrer || '',
     device_type: detectDevice(),
     browser: detectBrowser(),

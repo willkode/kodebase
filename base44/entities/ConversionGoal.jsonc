@@ -35,6 +35,10 @@
       "type": "string",
       "description": "Optional UserEvent.event_type to match"
     },
+    "target_language": {
+      "type": "string",
+      "description": "Optional language code to track (e.g., es, de). Leave empty to track all languages."
+    },
     "value": {
       "type": "number",
       "default": 0,
