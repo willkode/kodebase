@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Map, Zap, ArrowRight, Layers, GitBranch, FileText, CheckCircle } from "lucide-react";
+import { trackEvent } from '@/components/GoogleAnalytics';
 
 const features = [
   { icon: <Layers className="w-6 h-6" />, title: 'Feature Breakdown', description: 'Break your idea into structured, buildable features' },
@@ -22,6 +23,13 @@ export default function MVPMapper() {
       base44.auth.redirectToLogin();
       return;
     }
+    try {
+      trackEvent('tool_started', {
+        tool_name: 'MVP Mapper',
+        tool_id: 'mvp_mapper',
+        has_input: !!idea.trim(),
+      });
+    } catch (_e) { /* non-blocking */ }
     navigate(`/MVPWizard?idea=${encodeURIComponent(idea)}`);
   };
 

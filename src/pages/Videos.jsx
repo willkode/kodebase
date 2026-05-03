@@ -6,6 +6,19 @@ import { base44 } from '@/api/base44Client';
 import { formatDistanceToNow } from 'date-fns';
 import StreamReminderModal from '../components/home/StreamReminderModal';
 import SchemaMarkup from '@/components/SchemaMarkup';
+import { trackEvent } from '@/components/GoogleAnalytics';
+
+const trackVideoPlay = (video, source) => {
+  try {
+    trackEvent('video_play', {
+      video_title: video?.title || '',
+      video_id: getYouTubeId(video?.youtube_url) || '',
+      video_url: video?.youtube_url || '',
+      video_category: video?.category || '',
+      source,
+    });
+  } catch (_e) { /* non-blocking */ }
+};
 
 const getYouTubeId = (url) => {
   if (!url) return null;
@@ -100,6 +113,18 @@ export default function Videos() {
     return matchesCategory && matchesSearch;
   }), [activeCategory, searchQuery, videos]);
 
+  // GA4: search event (debounced lightly via length check)
+  useEffect(() => {
+    const q = searchQuery.trim();
+    if (q.length < 3) return;
+    const t = setTimeout(() => {
+      try {
+        trackEvent('search', { search_term: q, search_scope: 'videos' });
+      } catch (_e) { /* non-blocking */ }
+    }, 800);
+    return () => clearTimeout(t);
+  }, [searchQuery]);
+
   const featuredVideo = filteredVideos[0];
   const sideVideos = filteredVideos.slice(1, 4);
   const remainingVideos = filteredVideos.slice(4);
@@ -161,6 +186,7 @@ export default function Videos() {
                     href={featuredVideo.youtube_url}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackVideoPlay(featuredVideo, 'featured')}
                     className="group relative rounded-2xl overflow-hidden bg-[#1a2332] border border-gray-800/50 hover:border-red-500/50 transition-all"
                   >
                     <div className="relative aspect-video">
@@ -219,6 +245,7 @@ export default function Videos() {
                         href={video.youtube_url}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() => trackVideoPlay(video, 'side_list')}
                         className="group flex gap-4 bg-[#1a2332] rounded-xl border border-gray-800/50 hover:border-red-500/50 transition-all overflow-hidden flex-1"
                       >
                         {/* Thumbnail */}
@@ -350,6 +377,7 @@ export default function Videos() {
                       href={video.youtube_url}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackVideoPlay(video, 'grid')}
                       className="group cursor-pointer"
                     >
                       <div className="relative rounded-xl overflow-hidden mb-3">

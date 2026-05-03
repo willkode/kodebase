@@ -1,4 +1,5 @@
 import React from 'react';
+import { trackEvent } from '@/components/GoogleAnalytics';
 
 const SOCIALS = [
   {
@@ -50,6 +51,18 @@ export default function SocialBar() {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => {
+                  try {
+                    trackEvent('click', {
+                      event_category: 'outbound',
+                      link_domain: (() => { try { return new URL(s.href).hostname; } catch { return ''; } })(),
+                      link_url: s.href,
+                      outbound: true,
+                      social_network: s.name,
+                      source: 'social_bar',
+                    });
+                  } catch (_e) { /* non-blocking */ }
+                }}
                 className="flex items-center gap-2 text-gray-300 hover:text-white transition-colors text-sm font-medium"
               >
                 <span aria-hidden="true">{s.svg}</span>

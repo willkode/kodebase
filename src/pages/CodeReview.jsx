@@ -16,6 +16,7 @@ import { ProAccessGate } from "@/components/ProAccessGate";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import toast from "react-hot-toast";
+import { trackEvent } from '@/components/GoogleAnalytics';
 
 function AISuggestionsPanel({ repos, selectedRepoId, workspaceId }) {
   const [suggestions, setSuggestions] = useState(null);
@@ -294,10 +295,24 @@ export default function CodeReview() {
 
   const startReviewMutation = useMutation({
     mutationFn: async (repoId) => {
+      try {
+        trackEvent('tool_started', {
+          tool_name: 'Code Review',
+          tool_id: 'code_review',
+          source: 'github_repo',
+        });
+      } catch (_e) { /* non-blocking */ }
       const response = await base44.functions.invoke('startCodeReview', { repo_id: repoId });
       return response.data;
     },
     onSuccess: () => {
+      try {
+        trackEvent('tool_completed', {
+          tool_name: 'Code Review',
+          tool_id: 'code_review',
+          source: 'github_repo',
+        });
+      } catch (_e) { /* non-blocking */ }
       toast.success('Code review started');
       queryClient.invalidateQueries(['standalone-latest-run']);
       queryClient.invalidateQueries(['standalone-issues']);
@@ -343,6 +358,13 @@ export default function CodeReview() {
   const scanUrlMutation = useMutation({
     mutationFn: async ({ runId, url }) => {
       setScanningUrlId(runId);
+      try {
+        trackEvent('tool_started', {
+          tool_name: 'Code Review',
+          tool_id: 'code_review',
+          source: 'url_scan',
+        });
+      } catch (_e) { /* non-blocking */ }
       const response = await base44.functions.invoke('scanUrlForReview', {
         project_id: 'standalone',
         url: url,
@@ -351,6 +373,13 @@ export default function CodeReview() {
       return response.data;
     },
     onSuccess: () => {
+      try {
+        trackEvent('tool_completed', {
+          tool_name: 'Code Review',
+          tool_id: 'code_review',
+          source: 'url_scan',
+        });
+      } catch (_e) { /* non-blocking */ }
       toast.success('URL scan completed');
       setScanningUrlId(null);
       queryClient.invalidateQueries(['standalone-scanned-urls']);

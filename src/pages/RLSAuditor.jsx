@@ -7,6 +7,7 @@ import SEO from '@/components/SEO';
 import { redirectToStripeCheckout } from '@/components/services/useStripeCheckout';
 import AuditProgressModal from '@/components/rls-auditor/AuditProgressModal';
 import CodeReviewFindings from '@/components/rls-auditor/CodeReviewFindings';
+import { trackEvent } from '@/components/GoogleAnalytics';
 
 const SEVERITY_STYLES = {
   HIGH: 'bg-red-500/15 border-red-500/40 text-red-300',
@@ -315,6 +316,14 @@ export default function RLSAuditor() {
       error: null, canClose: false,
     });
 
+    try {
+      trackEvent('tool_started', {
+        tool_name: 'KodeAudit',
+        tool_id: 'kode_audit',
+        has_repo: !!repoUrl.trim(),
+      });
+    } catch (_e) { /* non-blocking */ }
+
     let auditData = null;
     let fetchedRepoData = null;
     let allCodeFindings = [];
@@ -433,6 +442,16 @@ export default function RLSAuditor() {
       }
 
       updateProgress({ phase: 'complete', canClose: true });
+      try {
+        trackEvent('tool_completed', {
+          tool_name: 'KodeAudit',
+          tool_id: 'kode_audit',
+          rls_high: auditData?.totals?.high || 0,
+          rls_med: auditData?.totals?.med || 0,
+          code_issues: allCodeFindings.length,
+          had_repo: !!fetchedRepoData,
+        });
+      } catch (_e) { /* non-blocking */ }
     } catch (err) {
       const msg = err?.response?.data?.error || err?.response?.data?.detail || err?.message || 'Audit failed.';
       setError(msg);

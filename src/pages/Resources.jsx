@@ -6,6 +6,7 @@ import { Search, Clock, ArrowRight, BookOpen, Loader2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import SchemaMarkup from "@/components/SchemaMarkup";
+import { trackEvent } from '@/components/GoogleAnalytics';
 
 const STATIC_CATEGORIES = ['Tutorials', 'Guides', 'Case Studies', 'Tips & Tricks'];
 
@@ -88,6 +89,18 @@ export default function Resources() {
 
   // Merge hardcoded + DB posts, DB posts first
   const allPosts = useMemo(() => [...dbPostsMapped, ...posts], [dbPostsMapped]);
+
+  // GA4: search event for blog
+  React.useEffect(() => {
+    const q = searchQuery.trim();
+    if (q.length < 3) return;
+    const t = setTimeout(() => {
+      try {
+        trackEvent('search', { search_term: q, search_scope: 'blog' });
+      } catch (_e) { /* non-blocking */ }
+    }, 800);
+    return () => clearTimeout(t);
+  }, [searchQuery]);
 
   const filteredPosts = useMemo(() => allPosts.filter(post => {
     const matchesCategory = activeCategory === 'All' 

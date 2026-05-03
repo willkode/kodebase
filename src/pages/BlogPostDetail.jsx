@@ -7,6 +7,7 @@ import SchemaMarkup from '@/components/SchemaMarkup';
 import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
 import BlogMarkdownRenderer from '@/components/blog/BlogMarkdownRenderer';
+import { trackEvent } from '@/components/GoogleAnalytics';
 
 export default function BlogPostDetail() {
   const { slug: paramSlug } = useParams();
@@ -20,6 +21,19 @@ export default function BlogPostDetail() {
   });
 
   const post = posts[0];
+
+  // GA4: blog_post_view — fire once when the post loads
+  React.useEffect(() => {
+    if (!post) return;
+    try {
+      trackEvent('blog_post_view', {
+        post_title: post.title,
+        post_slug: post.slug,
+        post_category: post.categories?.[0] || '',
+        author: post.author || 'Will Kode',
+      });
+    } catch (_e) { /* non-blocking */ }
+  }, [post?.slug]);
 
   const handleShare = () => {
     if (navigator.share) {

@@ -4,6 +4,7 @@ import { Search, BookOpen, Copy, Check, Sparkles, Star, ChevronRight, Calendar }
 import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
 import { PROMPTS } from '@/lib/promptData';
+import { trackEvent } from '@/components/GoogleAnalytics';
 
 const CATEGORIES = ['All', 'App Building', 'UI', 'Debugging', 'Security', 'Prompting', 'Workflow', 'Agents'];
 
@@ -11,6 +12,25 @@ export default function PromptLibrary() {
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
   const [copiedId, setCopiedId] = useState(null);
+
+  // GA4: prompt_library_view on mount
+  React.useEffect(() => {
+    try {
+      trackEvent('prompt_library_view', { total_prompts: PROMPTS.length });
+    } catch (_e) { /* non-blocking */ }
+  }, []);
+
+  // GA4: search event
+  React.useEffect(() => {
+    const q = search.trim();
+    if (q.length < 3) return;
+    const t = setTimeout(() => {
+      try {
+        trackEvent('search', { search_term: q, search_scope: 'prompt_library' });
+      } catch (_e) { /* non-blocking */ }
+    }, 800);
+    return () => clearTimeout(t);
+  }, [search]);
 
   const filtered = useMemo(() => {
     return PROMPTS.filter(p => {
