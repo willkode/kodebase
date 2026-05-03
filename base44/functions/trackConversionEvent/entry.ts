@@ -44,6 +44,7 @@ Deno.serve(async (req) => {
       page_path: truncate(body.page_path, 300),
       page_title: truncate(body.page_title, 300),
       page_type: body.page_type || 'other',
+      language: truncate(body.language, 20) || 'en',
       referrer: truncate(body.referrer, 500),
       device_type: body.device_type || 'unknown',
       browser: truncate(body.browser, 40),
