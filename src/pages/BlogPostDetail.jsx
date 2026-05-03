@@ -31,17 +31,17 @@ export default function BlogPostDetail() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#0a0e17] flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-gray-700 border-t-red-500 rounded-full animate-spin" />
+      <div className="min-h-screen bg-white dark:bg-[#0a0e17] flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-slate-200 dark:border-gray-700 border-t-red-600 dark:border-t-red-500 rounded-full animate-spin" />
       </div>
     );
   }
 
   if (!post) {
     return (
-      <div className="min-h-screen bg-[#0a0e17] flex items-center justify-center">
+      <div className="min-h-screen bg-white dark:bg-[#0a0e17] flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-white mb-4">Post not found</h1>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">Post not found</h1>
           <Link to="/Resources">
             <Button className="bg-red-600 hover:bg-red-700 text-white">Back to Resources</Button>
           </Link>
@@ -51,7 +51,7 @@ export default function BlogPostDetail() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0a0e17]">
+    <div className="min-h-screen bg-white dark:bg-[#0a0e17]">
       <SEO
         pageName={post.slug}
         title={post.title}
@@ -106,7 +106,7 @@ export default function BlogPostDetail() {
 
       {/* Hero Section */}
       <div className="relative container mx-auto px-6 pt-8 max-w-5xl">
-        <Link to="/Resources" className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-8">
+        <Link to="/Resources" className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 dark:text-gray-400 dark:hover:text-white transition-colors mb-8">
           <ArrowLeft className="w-4 h-4" />
           Back to Resources
         </Link>
@@ -115,7 +115,7 @@ export default function BlogPostDetail() {
         {post.categories?.length > 0 && (
           <div className="flex flex-wrap gap-2 mb-5">
             {post.categories.map(cat => (
-              <span key={cat} className="bg-gradient-to-r from-red-600/20 to-orange-600/20 border border-red-500/30 text-red-400 text-xs font-semibold px-3 py-1.5 rounded-full">
+              <span key={cat} className="bg-gradient-to-r from-red-50 to-orange-50 border border-red-500/40 text-red-700 dark:from-red-600/20 dark:to-orange-600/20 dark:border-red-500/30 dark:text-red-400 text-xs font-semibold px-3 py-1.5 rounded-full">
                 {cat}
               </span>
             ))}
@@ -123,19 +123,19 @@ export default function BlogPostDetail() {
         )}
 
         {/* Title */}
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-6 leading-tight">
           {post.title}
         </h1>
 
         {/* Excerpt */}
         {post.excerpt && (
-          <p className="text-gray-400 text-lg leading-relaxed mb-6 max-w-3xl">
+          <p className="text-slate-600 dark:text-gray-400 text-lg leading-relaxed mb-6 max-w-3xl">
             {post.excerpt}
           </p>
         )}
 
         {/* Meta Card */}
-        <div className="bg-[#111827] border border-gray-800 rounded-xl p-5 mb-8">
+        <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-gray-800 rounded-xl p-5 mb-8 shadow-sm dark:shadow-none">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-5 text-sm">
               {post.author && (
@@ -144,12 +144,12 @@ export default function BlogPostDetail() {
                     {post.author.charAt(0)}
                   </div>
                   <div>
-                    <div className="text-white font-medium">{post.author}</div>
-                    <div className="text-gray-500 text-xs">Author</div>
+                    <div className="text-slate-900 dark:text-white font-medium">{post.author}</div>
+                    <div className="text-slate-500 dark:text-gray-500 text-xs">Author</div>
                   </div>
                 </div>
               )}
-              <div className="flex items-center gap-1.5 text-gray-400">
+              <div className="flex items-center gap-1.5 text-slate-600 dark:text-gray-400">
                 <Calendar className="w-4 h-4" />
                 {new Date(post.created_date).toLocaleDateString('en-US', { 
                   month: 'short', 
@@ -158,7 +158,7 @@ export default function BlogPostDetail() {
                 })}
               </div>
               {post.read_time && (
-                <div className="flex items-center gap-1.5 text-gray-400">
+                <div className="flex items-center gap-1.5 text-slate-600 dark:text-gray-400">
                   <Clock className="w-4 h-4" />
                   {post.read_time}
                 </div>
@@ -166,7 +166,7 @@ export default function BlogPostDetail() {
             </div>
             <button 
               onClick={handleShare} 
-              className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/5 border border-gray-800 hover:border-gray-700"
+              className="flex items-center gap-2 text-slate-600 hover:text-slate-900 dark:text-gray-400 dark:hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 border border-slate-200 dark:border-gray-800 hover:border-slate-300 dark:hover:border-gray-700"
             >
               <Share2 className="w-4 h-4" />
               Share
@@ -176,7 +176,7 @@ export default function BlogPostDetail() {
 
         {/* Featured Image */}
         {post.featured_image && (
-          <div className="rounded-2xl overflow-hidden border border-gray-800 shadow-2xl mb-10">
+          <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-gray-800 shadow-2xl mb-10">
             <img
               src={post.featured_image}
               alt={post.title}
@@ -223,19 +223,19 @@ export default function BlogPostDetail() {
           </Link>
         )}
 
-        <article className="bg-[#0d1117] border border-gray-800 rounded-2xl p-8 md:p-12 shadow-xl">
+        <article className="bg-white dark:bg-[#0d1117] border border-slate-200 dark:border-gray-800 rounded-2xl p-8 md:p-12 shadow-xl">
           <BlogMarkdownRenderer content={post.content} />
         </article>
 
         {/* Tags */}
         {post.tags?.length > 0 && (
-          <div className="mt-10 bg-[#111827] border border-gray-800 rounded-xl p-6">
-            <p className="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-3">Tags</p>
+          <div className="mt-10 bg-white dark:bg-[#111827] border border-slate-200 dark:border-gray-800 rounded-xl p-6 shadow-sm dark:shadow-none">
+            <p className="text-xs uppercase tracking-wider text-slate-500 dark:text-gray-500 font-semibold mb-3">Tags</p>
             <div className="flex flex-wrap gap-2">
               {post.tags.map(tag => (
                 <span 
                   key={tag} 
-                  className="bg-gray-800 text-gray-400 text-xs px-3 py-1.5 rounded-lg border border-gray-700 hover:border-red-500/50 hover:text-red-400 transition-colors cursor-pointer"
+                  className="bg-slate-100 text-slate-700 dark:bg-gray-800 dark:text-gray-400 text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-gray-700 hover:border-red-500/50 hover:text-red-700 dark:hover:text-red-400 transition-colors cursor-pointer"
                 >
                   #{tag}
                 </span>

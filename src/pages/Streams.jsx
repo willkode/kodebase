@@ -41,7 +41,7 @@ export default function Streams() {
   const rest = filteredEpisodes.slice(1);
 
   return (
-    <div className="bg-[#0a0e17] min-h-screen">
+    <div className="bg-white dark:bg-[#0a0e17] min-h-screen">
       <SEO
         title="Past Streams — KodeBase"
         description="Catch up on past live stream episodes from KodeBase. Watch replays of builds, Q&As, and tutorials with Will Kode."
@@ -82,12 +82,12 @@ export default function Streams() {
 
         <div className="container mx-auto px-6">
           <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 bg-red-600/20 border border-red-500/30 rounded-full px-4 py-2 mb-6">
-              <Play className="w-4 h-4 text-red-400 fill-red-400" />
-              <span className="text-sm text-red-300">Past Live Streams</span>
+            <div className="inline-flex items-center gap-2 bg-red-50 border border-red-500/30 dark:bg-red-600/20 rounded-full px-4 py-2 mb-6">
+              <Play className="w-4 h-4 text-red-700 dark:text-red-400 fill-red-700 dark:fill-red-400" />
+              <span className="text-sm text-red-700 dark:text-red-300">Past Live Streams</span>
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Stream Archive</h1>
-            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+            <h1 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4">Stream Archive</h1>
+            <p className="text-slate-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
               Catch up on past live episodes — builds, tutorials, and Q&amp;As with Will Kode.
             </p>
           </div>
@@ -101,20 +101,20 @@ export default function Streams() {
                 placeholder="Search episodes, topics, guests..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-[#1a2332] border border-gray-700 rounded-lg pl-12 pr-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-500"
+                className="w-full bg-white border border-slate-300 text-slate-900 placeholder-slate-400 dark:bg-[#1a2332] dark:border-gray-700 dark:text-white dark:placeholder-gray-500 rounded-lg pl-12 pr-4 py-3 focus:outline-none focus:border-red-500"
               />
             </div>
           </div>
 
           {isLoading ? (
-            <div className="text-center text-gray-400 py-12">Loading episodes...</div>
+            <div className="text-center text-slate-600 dark:text-gray-400 py-12">Loading episodes...</div>
           ) : filteredEpisodes.length === 0 ? (
             <div className="text-center py-16">
               <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-red-500/20 flex items-center justify-center">
-                <Play className="w-8 h-8 text-red-400" />
+                <Play className="w-8 h-8 text-red-700 dark:text-red-400" />
               </div>
-              <h3 className="text-white font-semibold mb-1">No episodes yet</h3>
-              <p className="text-gray-500 text-sm">Check back soon — past streams will appear here.</p>
+              <h3 className="text-slate-900 dark:text-white font-semibold mb-1">No episodes yet</h3>
+              <p className="text-slate-500 dark:text-gray-500 text-sm">Check back soon — past streams will appear here.</p>
             </div>
           ) : (
             <>
@@ -124,7 +124,7 @@ export default function Streams() {
                   href={featured.youtube_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group block rounded-2xl overflow-hidden bg-[#1a2332] border border-gray-800/50 hover:border-red-500/50 transition-all mb-10"
+                  className="group block rounded-2xl overflow-hidden bg-white dark:bg-[#1a2332] border border-slate-200 dark:border-gray-800/50 hover:border-red-500/50 transition-all mb-10 shadow-sm dark:shadow-none"
                 >
                   <div className="grid lg:grid-cols-2 gap-0">
                     <div className="relative aspect-video lg:aspect-auto">
@@ -152,13 +152,13 @@ export default function Streams() {
                     </div>
 
                     <div className="p-6 lg:p-8 flex flex-col justify-center">
-                      <h2 className="text-2xl lg:text-3xl font-bold text-white group-hover:text-red-400 transition-colors mb-3">
+                      <h2 className="text-2xl lg:text-3xl font-bold text-slate-900 dark:text-white group-hover:text-red-700 dark:group-hover:text-red-400 transition-colors mb-3">
                         {featured.title}
                       </h2>
                       {featured.description && (
-                        <p className="text-gray-400 mb-4 line-clamp-3">{featured.description}</p>
+                        <p className="text-slate-600 dark:text-gray-400 mb-4 line-clamp-3">{featured.description}</p>
                       )}
-                      <div className="flex flex-wrap items-center gap-4 text-sm text-gray-500 mb-4">
+                      <div className="flex flex-wrap items-center gap-4 text-sm text-slate-500 dark:text-gray-500 mb-4">
                         {featured.stream_date && (
                           <span className="flex items-center gap-1.5">
                             <Calendar className="w-4 h-4" />
@@ -181,7 +181,7 @@ export default function Streams() {
                       {featured.topics && featured.topics.length > 0 && (
                         <div className="flex flex-wrap gap-2">
                           {featured.topics.slice(0, 4).map(topic => (
-                            <span key={topic} className="bg-red-600/20 text-red-400 text-xs font-medium px-2 py-1 rounded">
+                            <span key={topic} className="bg-red-50 text-red-700 dark:bg-red-600/20 dark:text-red-400 text-xs font-medium px-2 py-1 rounded">
                               {topic}
                             </span>
                           ))}
@@ -201,7 +201,7 @@ export default function Streams() {
                       href={ep.youtube_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group rounded-xl overflow-hidden bg-[#1a2332] border border-gray-800/50 hover:border-red-500/50 transition-all"
+                      className="group rounded-xl overflow-hidden bg-white dark:bg-[#1a2332] border border-slate-200 dark:border-gray-800/50 hover:border-red-500/50 transition-all shadow-sm dark:shadow-none"
                     >
                       <div className="relative aspect-video">
                         <img
@@ -228,13 +228,13 @@ export default function Streams() {
                       </div>
 
                       <div className="p-5">
-                        <h3 className="font-bold text-white group-hover:text-red-400 transition-colors line-clamp-2 mb-2">
+                        <h3 className="font-bold text-slate-900 dark:text-white group-hover:text-red-700 dark:group-hover:text-red-400 transition-colors line-clamp-2 mb-2">
                           {ep.title}
                         </h3>
                         {ep.description && (
-                          <p className="text-gray-400 text-sm line-clamp-2 mb-3">{ep.description}</p>
+                          <p className="text-slate-600 dark:text-gray-400 text-sm line-clamp-2 mb-3">{ep.description}</p>
                         )}
-                        <div className="flex items-center justify-between text-xs text-gray-500">
+                        <div className="flex items-center justify-between text-xs text-slate-500 dark:text-gray-500">
                           <div className="flex items-center gap-3">
                             {ep.stream_date && (
                               <span className="flex items-center gap-1">
@@ -243,12 +243,12 @@ export default function Streams() {
                               </span>
                             )}
                           </div>
-                          <ExternalLink className="w-4 h-4 text-gray-600 group-hover:text-red-400 transition-colors" />
+                          <ExternalLink className="w-4 h-4 text-slate-400 dark:text-gray-600 group-hover:text-red-700 dark:group-hover:text-red-400 transition-colors" />
                         </div>
                         {ep.topics && ep.topics.length > 0 && (
-                          <div className="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-gray-800/60">
+                          <div className="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-slate-200 dark:border-gray-800/60">
                             {ep.topics.slice(0, 3).map(topic => (
-                              <span key={topic} className="bg-red-600/15 text-red-400 text-[11px] font-medium px-2 py-0.5 rounded">
+                              <span key={topic} className="bg-red-50 text-red-700 dark:bg-red-600/15 dark:text-red-400 text-[11px] font-medium px-2 py-0.5 rounded">
                                 {topic}
                               </span>
                             ))}

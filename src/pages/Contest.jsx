@@ -59,7 +59,7 @@ const HIGHLIGHTS = [
 const REQUIRED_FIELDS = ['full_name', 'email', 'app_idea', 'youtube_permission'];
 
 const fieldInputCls =
-  'bg-[#0d1117] border-gray-700 text-white placeholder:text-gray-500 focus:border-red-500/60 focus-visible:ring-red-500/20';
+  'bg-white border-slate-300 text-slate-900 placeholder:text-slate-400 dark:bg-[#0d1117] dark:border-gray-700 dark:text-white dark:placeholder:text-gray-500 focus:border-red-500/60 focus-visible:ring-red-500/20';
 
 export default function Contest() {
   const [form, setForm] = useState(initialForm);
@@ -149,7 +149,7 @@ export default function Contest() {
   }, [form]);
 
   return (
-    <div className="bg-[#0a0e17] min-h-screen text-white">
+    <div className="bg-white text-slate-900 dark:bg-[#0a0e17] dark:text-white min-h-screen">
       <SEO
         title="Free App Build Contest — KodeBase"
         description="Submit your app idea for a chance to have Will Kode build it for free live on YouTube. One winning app idea is selected each week."
@@ -220,14 +220,14 @@ export default function Contest() {
                 </span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-bold text-white mb-6 leading-[1.02] tracking-tight">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-bold text-slate-900 dark:text-white mb-6 leading-[1.02] tracking-tight">
                 Submit your app idea.{' '}
                 <span className="bg-gradient-to-r from-red-400 via-rose-400 to-orange-400 bg-clip-text text-transparent">
                   I might build it for free.
                 </span>
               </h1>
 
-              <p className="text-gray-300 text-lg leading-relaxed max-w-2xl mb-8">
+              <p className="text-slate-700 dark:text-gray-300 text-lg leading-relaxed max-w-2xl mb-8">
                 Every week, Will Kode will pick one app idea from the community, build it live on
                 YouTube, and give the finished app to the person who submitted it.
               </p>
@@ -244,14 +244,14 @@ export default function Contest() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Button className="border border-gray-700 bg-[#161b22] hover:bg-[#1a2332] text-white px-7 py-6 font-semibold rounded-xl">
+                  <Button className="border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 dark:border-gray-700 dark:bg-[#161b22] dark:hover:bg-[#1a2332] dark:text-white px-7 py-6 font-semibold rounded-xl">
                     <Youtube className="w-4 h-4 mr-1 text-red-400" /> Watch on YouTube
                   </Button>
                 </a>
               </div>
 
               {/* trust strip */}
-              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-gray-400">
+              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-600 dark:text-gray-400">
                 <div className="flex items-center gap-2">
                   <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
@@ -259,12 +259,12 @@ export default function Contest() {
                   </span>
                   <span>Submissions open now</span>
                 </div>
-                <span className="hidden sm:block w-px h-4 bg-gray-800" />
+                <span className="hidden sm:block w-px h-4 bg-slate-300 dark:bg-gray-800" />
                 <div className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-red-300" />
+                  <Sparkles className="w-4 h-4 text-red-700 dark:text-red-300" />
                   <span>1 winning idea selected each week</span>
                 </div>
-                <span className="hidden sm:block w-px h-4 bg-gray-800" />
+                <span className="hidden sm:block w-px h-4 bg-slate-300 dark:bg-gray-800" />
                 <div className="flex items-center gap-2">
                   <Gift className="w-4 h-4 text-red-300" />
                   <span>Winner keeps the finished app</span>
@@ -280,10 +280,10 @@ export default function Contest() {
               className="relative"
             >
               <div className="absolute -inset-px bg-gradient-to-br from-red-500/30 via-orange-500/10 to-transparent rounded-3xl blur-sm pointer-events-none" />
-              <div className="relative bg-[#111827]/90 backdrop-blur-md border border-gray-800 rounded-3xl p-6 sm:p-7">
+              <div className="relative bg-white dark:bg-[#111827]/90 backdrop-blur-md border border-slate-200 dark:border-gray-800 rounded-3xl p-6 sm:p-7 shadow-sm dark:shadow-none">
                 <div className="flex items-center gap-2 mb-5">
                   <div className="h-1.5 w-1.5 rounded-full bg-red-500" />
-                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-gray-400">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-600 dark:text-gray-400">
                     How it works
                   </span>
                 </div>
@@ -291,7 +291,7 @@ export default function Contest() {
                 <ol className="relative space-y-3">
                   {STEPS.map((item, i) => (
                     <li key={item.title} className="relative">
-                      <div className="flex gap-4 rounded-2xl border border-gray-800 bg-[#0d1117]/80 p-4 transition-colors hover:border-red-500/30">
+                      <div className="flex gap-4 rounded-2xl border border-slate-200 dark:border-gray-800 bg-slate-50 dark:bg-[#0d1117]/80 p-4 transition-colors hover:border-red-500/30">
                         <div className="relative">
                           <div className="w-11 h-11 rounded-xl bg-red-600/15 border border-red-500/30 flex items-center justify-center flex-shrink-0">
                             <item.icon className="w-5 h-5 text-red-300" />
@@ -301,8 +301,8 @@ export default function Contest() {
                           </span>
                         </div>
                         <div className="min-w-0">
-                          <h3 className="text-white font-semibold mb-1">{item.title}</h3>
-                          <p className="text-gray-400 text-sm leading-relaxed">{item.text}</p>
+                          <h3 className="text-slate-900 dark:text-white font-semibold mb-1">{item.title}</h3>
+                          <p className="text-slate-600 dark:text-gray-400 text-sm leading-relaxed">{item.text}</p>
                         </div>
                       </div>
                     </li>
@@ -315,7 +315,7 @@ export default function Contest() {
       </section>
 
       {/* HIGHLIGHTS */}
-      <section className="py-14 bg-[#0d1117] border-y border-gray-800/70">
+      <section className="py-14 bg-slate-50 dark:bg-[#0d1117] border-y border-slate-200 dark:border-gray-800/70">
         <div className="container mx-auto px-6">
           <div className="grid md:grid-cols-3 gap-5">
             {HIGHLIGHTS.map(([title, text], i) => (
@@ -325,13 +325,13 @@ export default function Contest() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-50px' }}
                 transition={{ duration: 0.4, delay: i * 0.05 }}
-                className="group relative bg-[#161b22] border border-gray-800 rounded-2xl p-6 hover:border-red-500/30 transition-colors"
+                className="group relative bg-white dark:bg-[#161b22] border border-slate-200 dark:border-gray-800 rounded-2xl p-6 hover:border-red-500/30 transition-colors shadow-sm dark:shadow-none"
               >
                 <div className="w-10 h-10 rounded-xl bg-green-500/10 border border-green-500/25 flex items-center justify-center mb-4">
                   <CheckCircle2 className="w-5 h-5 text-green-400" />
                 </div>
-                <h2 className="text-white text-lg font-bold mb-2">{title}</h2>
-                <p className="text-gray-400 text-sm leading-relaxed">{text}</p>
+                <h2 className="text-slate-900 dark:text-white text-lg font-bold mb-2">{title}</h2>
+                <p className="text-slate-600 dark:text-gray-400 text-sm leading-relaxed">{text}</p>
                 <div className="absolute inset-x-6 bottom-0 h-px bg-gradient-to-r from-transparent via-red-500/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
               </motion.div>
             ))}
@@ -350,10 +350,10 @@ export default function Contest() {
                 Entry Form
               </span>
             </div>
-            <h2 className="text-3xl md:text-5xl font-bold text-white mb-3 tracking-tight">
+            <h2 className="text-3xl md:text-5xl font-bold text-slate-900 dark:text-white mb-3 tracking-tight">
               Submit your app idea
             </h2>
-            <p className="text-gray-400 max-w-xl mx-auto">
+            <p className="text-slate-600 dark:text-gray-400 max-w-xl mx-auto">
               Give me enough detail to understand the app, the audience, and why it should be
               built.
             </p>
@@ -364,17 +364,17 @@ export default function Contest() {
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.35 }}
-              className="relative bg-[#111827] border border-green-500/30 rounded-3xl p-10 text-center overflow-hidden"
+              className="relative bg-white dark:bg-[#111827] border border-green-500/40 dark:border-green-500/30 rounded-3xl p-10 text-center overflow-hidden shadow-sm dark:shadow-none"
             >
               <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 via-transparent to-transparent pointer-events-none" />
               <div className="relative">
                 <div className="w-16 h-16 mx-auto mb-5 rounded-2xl bg-green-500/15 border border-green-500/30 flex items-center justify-center">
                   <CheckCircle2 className="w-8 h-8 text-green-400" />
                 </div>
-                <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
+                <h3 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-2">
                   Your idea was submitted.
                 </h3>
-                <p className="text-gray-300 mb-7 max-w-md mx-auto">
+                <p className="text-slate-600 dark:text-gray-300 mb-7 max-w-md mx-auto">
                   If your idea is selected, I’ll reach out using the email you provided.
                 </p>
                 <Button
@@ -390,17 +390,17 @@ export default function Contest() {
               <div className="absolute -inset-px bg-gradient-to-br from-red-500/20 via-transparent to-orange-500/10 rounded-3xl blur-sm pointer-events-none" />
               <form
                 onSubmit={handleSubmit}
-                className="relative bg-[#111827] border border-gray-800 rounded-3xl p-6 sm:p-8 lg:p-10"
+                className="relative bg-white dark:bg-[#111827] border border-slate-200 dark:border-gray-800 rounded-3xl p-6 sm:p-8 lg:p-10 shadow-sm dark:shadow-none"
               >
                 {/* Progress */}
                 <div className="mb-7">
                   <div className="flex items-center justify-between text-xs mb-2">
-                    <span className="font-semibold uppercase tracking-[0.16em] text-gray-400">
+                    <span className="font-semibold uppercase tracking-[0.16em] text-slate-600 dark:text-gray-400">
                       Required fields
                     </span>
-                    <span className="font-bold text-white tabular-nums">{completion}%</span>
+                    <span className="font-bold text-slate-900 dark:text-white tabular-nums">{completion}%</span>
                   </div>
-                  <div className="h-1.5 w-full rounded-full bg-[#0d1117] border border-gray-800 overflow-hidden">
+                  <div className="h-1.5 w-full rounded-full bg-slate-100 border border-slate-200 dark:bg-[#0d1117] dark:border-gray-800 overflow-hidden">
                     <motion.div
                       className="h-full bg-gradient-to-r from-red-500 to-orange-400"
                       animate={{ width: `${completion}%` }}
@@ -417,7 +417,7 @@ export default function Contest() {
                 >
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div className="space-y-2">
-                      <Label htmlFor="full_name" className="text-gray-200">
+                      <Label htmlFor="full_name" className="text-slate-700 dark:text-gray-200">
                         Your Name
                         <RequiredDot />
                       </Label>
@@ -431,7 +431,7 @@ export default function Contest() {
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="email" className="text-gray-200">
+                      <Label htmlFor="email" className="text-slate-700 dark:text-gray-200">
                         Email
                         <RequiredDot />
                       </Label>
@@ -458,7 +458,7 @@ export default function Contest() {
                 >
                   <div className="space-y-5">
                     <div className="space-y-2">
-                      <Label htmlFor="app_name" className="text-gray-200">
+                      <Label htmlFor="app_name" className="text-slate-700 dark:text-gray-200">
                         App Name
                       </Label>
                       <Input
@@ -471,7 +471,7 @@ export default function Contest() {
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="app_idea" className="text-gray-200">
+                      <Label htmlFor="app_idea" className="text-slate-700 dark:text-gray-200">
                         What should the app do?
                         <RequiredDot />
                       </Label>
@@ -486,7 +486,7 @@ export default function Contest() {
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="problem" className="text-gray-200">
+                      <Label htmlFor="problem" className="text-slate-700 dark:text-gray-200">
                         What problem does it solve?
                       </Label>
                       <Textarea
@@ -510,7 +510,7 @@ export default function Contest() {
                 >
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div className="space-y-2">
-                      <Label htmlFor="target_users" className="text-gray-200">
+                      <Label htmlFor="target_users" className="text-slate-700 dark:text-gray-200">
                         Who is it for?
                       </Label>
                       <Textarea
@@ -522,7 +522,7 @@ export default function Contest() {
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="why_pick" className="text-gray-200">
+                      <Label htmlFor="why_pick" className="text-slate-700 dark:text-gray-200">
                         Why should this idea be picked?
                       </Label>
                       <Textarea
@@ -540,8 +540,8 @@ export default function Contest() {
                 <label
                   className={`mt-7 flex items-start gap-3 rounded-2xl border p-4 text-sm cursor-pointer transition-colors ${
                     form.youtube_permission
-                      ? 'border-red-500/40 bg-red-500/5 text-gray-200'
-                      : 'border-gray-800 bg-[#0d1117] text-gray-300 hover:border-gray-700'
+                      ? 'border-red-500/40 bg-red-50 text-slate-700 dark:bg-red-500/5 dark:text-gray-200'
+                      : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 dark:border-gray-800 dark:bg-[#0d1117] dark:text-gray-300 dark:hover:border-gray-700'
                   }`}
                 >
                   <input
@@ -596,9 +596,9 @@ function FieldGroup({ step, title, description, children }) {
           {step}
         </span>
         <div>
-          <h3 className="text-white font-semibold text-base sm:text-lg leading-tight">{title}</h3>
+          <h3 className="text-slate-900 dark:text-white font-semibold text-base sm:text-lg leading-tight">{title}</h3>
           {description && (
-            <p className="text-gray-500 text-sm mt-0.5">{description}</p>
+            <p className="text-slate-500 dark:text-gray-500 text-sm mt-0.5">{description}</p>
           )}
         </div>
       </div>
@@ -608,7 +608,7 @@ function FieldGroup({ step, title, description, children }) {
 }
 
 function Divider() {
-  return <div className="my-8 h-px bg-gradient-to-r from-transparent via-gray-800 to-transparent" />;
+  return <div className="my-8 h-px bg-gradient-to-r from-transparent via-slate-200 dark:via-gray-800 to-transparent" />;
 }
 
 function RequiredDot() {
