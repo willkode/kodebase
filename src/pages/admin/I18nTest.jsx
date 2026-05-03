@@ -29,7 +29,7 @@ const LANGUAGES = [
   { code: 'hi', name: 'Hindi' },
 ];
 
-const TEST_KEYS = ['home', 'about', 'services', 'contact', 'login', 'signup', 'logout', 'save', 'cancel', 'delete', 'edit'];
+const TEST_KEYS = ['common.home', 'common.about', 'common.services', 'common.contact', 'common.login', 'common.signup', 'common.logout', 'common.save', 'common.cancel', 'common.delete', 'common.edit'];
 
 export default function I18nTest() {
   const { i18n } = useTranslation();
@@ -40,10 +40,14 @@ export default function I18nTest() {
     for (const lang of LANGUAGES) {
       await i18n.changeLanguage(lang.code);
       const translations = i18n.getResourceBundle(lang.code, 'translation');
-      const loaded = TEST_KEYS.map((key) => ({
-        key,
-        value: translations?.[key] || null,
-      }));
+      const loaded = TEST_KEYS.map((key) => {
+        const parts = key.split('.');
+        let value = translations;
+        for (const part of parts) {
+          value = value?.[part];
+        }
+        return { key, value: value || null };
+      });
       const passCount = loaded.filter((t) => t.value).length;
       results[lang.code] = {
         name: lang.name,
