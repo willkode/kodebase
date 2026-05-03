@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { Link } from "react-router-dom";
@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Sparkles, ArrowRight, ExternalLink, Eye, Tag } from "lucide-react";
 import SEO from "@/components/SEO";
 import AddToCartButton from "@/components/services/AddToCartButton";
+import { trackEvent } from "@/components/GoogleAnalytics";
 
 function formatPrice(app) {
   if (app.price_label) return app.price_label;
@@ -132,6 +133,11 @@ function AppCard({ app }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View demo of ${app.name}`}
+              onClick={() => trackEvent('premium_app_view_demo', {
+                app_name: app.name,
+                app_slug: app.slug,
+                preview_url: app.preview_url,
+              })}
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-gray-700 text-gray-200 hover:text-white hover:border-gray-500 transition-colors text-sm font-medium"
             >
               <Eye className="w-4 h-4" />
@@ -159,6 +165,15 @@ export default function PremiumApps() {
 
   const featured = apps.filter((a) => a.is_featured);
   const rest = apps.filter((a) => !a.is_featured);
+
+  useEffect(() => {
+    if (!isLoading) {
+      trackEvent('premium_apps_page_viewed', {
+        total_apps: apps.length,
+        featured_count: featured.length,
+      });
+    }
+  }, [isLoading, apps.length, featured.length]);
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
