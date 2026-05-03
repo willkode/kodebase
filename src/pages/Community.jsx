@@ -26,7 +26,7 @@ export default function Community() {
   return (
     <>
       <SEO pageName="Community" title="KodeBase Community" description="Join the KodeBase Discord — a free community for vibe coders building with AI." />
-      <div className="bg-white text-slate-900 dark:bg-[#0a0e17] dark:text-white min-h-screen">
+      <div className="bg-[#0a0e17] min-h-screen text-white">
 
         {/* Hero */}
         <section className="relative pt-28 pb-24 overflow-hidden">
@@ -47,11 +47,11 @@ export default function Community() {
                 className="text-5xl md:text-7xl font-black leading-tight mb-6"
                 style={{ fontFamily: '"Saira Semi Condensed", sans-serif' }}
               >
-                <span className="text-slate-900 dark:text-white">Build Together. </span>
+                <span className="text-white">Build Together. </span>
                 <span className="text-[#5865F2]">Grow Together.</span>
               </h1>
 
-              <p className="text-slate-600 dark:text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+              <p className="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
                 A free Discord community for vibe coders learning to build full-stack apps with AI. Ask questions, share projects, and level up alongside fellow builders.
               </p>
 
@@ -68,7 +68,7 @@ export default function Community() {
         </section>
 
         {/* Perks */}
-        <section className="py-20 border-t border-slate-200 dark:border-white/5">
+        <section className="py-20 border-t border-white/5">
           <div className="container mx-auto px-6 max-w-5xl">
             <motion.div
               className="text-center mb-12"
@@ -80,10 +80,10 @@ export default function Community() {
                 className="text-3xl sm:text-4xl font-black uppercase mb-3"
                 style={{ fontFamily: '"Saira Semi Condensed", sans-serif' }}
               >
-                <span className="text-slate-900 dark:text-white">Why </span>
-                <span className="text-red-600 dark:text-red-500">Join?</span>
+                <span className="text-white">Why </span>
+                <span className="text-red-500">Join?</span>
               </h2>
-              <p className="text-slate-600 dark:text-gray-400 max-w-xl mx-auto">Everything you get when you become part of the KodeBase community.</p>
+              <p className="text-gray-400 max-w-xl mx-auto">Everything you get when you become part of the KodeBase community.</p>
             </motion.div>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -94,13 +94,13 @@ export default function Community() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.08 }}
-                  className={`bg-white dark:bg-[#111827] border ${perk.border} rounded-xl p-6 shadow-sm dark:shadow-none`}
+                  className={`bg-[#111827] border ${perk.border} rounded-xl p-6`}
                 >
                   <div className={`w-11 h-11 rounded-lg ${perk.bg} flex items-center justify-center mb-4`}>
                     <perk.icon className={`w-5 h-5 ${perk.color}`} />
                   </div>
-                  <h3 className="text-slate-900 dark:text-white font-bold mb-2">{perk.title}</h3>
-                  <p className="text-slate-600 dark:text-gray-500 text-sm leading-relaxed">{perk.desc}</p>
+                  <h3 className="text-white font-bold mb-2">{perk.title}</h3>
+                  <p className="text-gray-500 text-sm leading-relaxed">{perk.desc}</p>
                 </motion.div>
               ))}
             </div>
@@ -108,7 +108,7 @@ export default function Community() {
         </section>
 
         {/* Channels */}
-        <section className="py-20 bg-slate-50 dark:bg-[#0d1220] border-t border-slate-200 dark:border-white/5">
+        <section className="py-20 bg-[#0d1220] border-t border-white/5">
           <div className="container mx-auto px-6 max-w-4xl">
             <motion.div
               className="text-center mb-12"
@@ -120,10 +120,10 @@ export default function Community() {
                 className="text-3xl sm:text-4xl font-black uppercase mb-3"
                 style={{ fontFamily: '"Saira Semi Condensed", sans-serif' }}
               >
-                <span className="text-slate-900 dark:text-white">Inside the </span>
+                <span className="text-white">Inside the </span>
                 <span className="text-[#5865F2]">Server</span>
               </h2>
-              <p className="text-slate-600 dark:text-gray-400 max-w-xl mx-auto">Active channels built for builders at every stage.</p>
+              <p className="text-gray-400 max-w-xl mx-auto">Active channels built for builders at every stage.</p>
             </motion.div>
 
             <div className="grid sm:grid-cols-2 gap-3">
@@ -134,12 +134,12 @@ export default function Community() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.07 }}
-                  className="flex items-start gap-4 bg-white dark:bg-[#111827] border border-slate-200 dark:border-gray-800 rounded-xl p-5 hover:border-[#5865F2]/40 transition-colors shadow-sm dark:shadow-none"
+                  className="flex items-start gap-4 bg-[#111827] border border-gray-800 rounded-xl p-5 hover:border-[#5865F2]/40 transition-colors"
                 >
                   <span className="text-2xl leading-none mt-0.5">{ch.emoji}</span>
                   <div>
-                    <p className="text-[#4752C4] dark:text-[#7289da] font-mono font-semibold text-sm mb-1">{ch.name}</p>
-                    <p className="text-slate-600 dark:text-gray-400 text-sm leading-relaxed">{ch.desc}</p>
+                    <p className="text-[#7289da] font-mono font-semibold text-sm mb-1">{ch.name}</p>
+                    <p className="text-gray-400 text-sm leading-relaxed">{ch.desc}</p>
                   </div>
                 </motion.div>
               ))}
@@ -158,12 +158,12 @@ export default function Community() {
               viewport={{ once: true }}
             >
               <h2
-                className="text-4xl sm:text-5xl font-black uppercase mb-4 text-slate-900 dark:text-white"
+                className="text-4xl sm:text-5xl font-black uppercase mb-4 text-white"
                 style={{ fontFamily: '"Saira Semi Condensed", sans-serif' }}
               >
                 Ready to Build?
               </h2>
-              <p className="text-slate-600 dark:text-gray-400 text-lg mb-8">
+              <p className="text-gray-400 text-lg mb-8">
                 It's free. It's open. Your next breakthrough might be one conversation away.
               </p>
               <a href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">

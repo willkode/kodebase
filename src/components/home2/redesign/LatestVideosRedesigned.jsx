@@ -24,7 +24,7 @@ export default function LatestVideosRedesigned() {
     v.cover_image || `https://img.youtube.com/vi/${v.youtube_url?.split('v=')[1]?.split('&')[0]}/maxresdefault.jpg`;
 
   return (
-    <section className="relative py-20 bg-slate-50 dark:bg-[#0d1117] overflow-hidden">
+    <section className="relative py-20 bg-[#0d1117] overflow-hidden">
       {/* Decorative background */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{
@@ -47,7 +47,7 @@ export default function LatestVideosRedesigned() {
           />
           <Link
             to="/Videos"
-            className="group inline-flex items-center gap-2 self-start text-sm font-semibold text-red-700 hover:text-red-800 dark:text-red-300 dark:hover:text-white transition-colors px-4 py-2 rounded-lg border border-red-500/30 bg-red-500/5 hover:bg-red-500/15 hover:border-red-500/50 whitespace-nowrap"
+            className="group inline-flex items-center gap-2 self-start text-sm font-semibold text-red-300 hover:text-white transition-colors px-4 py-2 rounded-lg border border-red-500/30 bg-red-500/5 hover:bg-red-500/15 hover:border-red-500/50 whitespace-nowrap"
           >
             View All <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
@@ -64,7 +64,7 @@ export default function LatestVideosRedesigned() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="relative group block bg-[#01091d] dark:bg-gradient-to-br dark:from-[#1a2332] dark:to-[#0f141c] rounded-2xl overflow-hidden border border-[#01091d] dark:border-gray-800 hover:border-red-500/50 transition-all duration-300 hover:shadow-2xl hover:shadow-red-500/10"
+              className="relative group block bg-gradient-to-br from-[#1a2332] to-[#0f141c] rounded-2xl overflow-hidden border border-gray-800 hover:border-red-500/50 transition-all duration-300 hover:shadow-2xl hover:shadow-red-500/10"
             >
               <div className="relative aspect-video overflow-hidden">
                 <img
@@ -117,7 +117,7 @@ export default function LatestVideosRedesigned() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="group bg-[#01091d] dark:bg-gradient-to-br dark:from-[#1a2332] dark:to-[#0f141c] rounded-2xl overflow-hidden border border-[#01091d] dark:border-gray-800 hover:border-red-500/50 transition-all duration-300 flex gap-4 p-4 hover:shadow-lg hover:shadow-red-500/5"
+                className="group bg-gradient-to-br from-[#1a2332] to-[#0f141c] rounded-2xl overflow-hidden border border-gray-800 hover:border-red-500/50 transition-all duration-300 flex gap-4 p-4 hover:shadow-lg hover:shadow-red-500/5"
               >
                 <div className="relative w-40 sm:w-44 shrink-0 aspect-video">
                   <img

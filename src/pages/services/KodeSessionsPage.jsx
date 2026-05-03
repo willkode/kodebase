@@ -53,7 +53,7 @@ export default function KodeSessionsPage() {
     },
   ];
   return (
-    <div className="min-h-screen bg-white text-slate-900 dark:bg-[#0a0e17] dark:text-white">
+    <div className="min-h-screen bg-[#0a0e17] text-white">
       <SEO pageName="KodeSessions" title="Kode Sessions — Live 1-on-1 with Will Kode" />
       <SchemaMarkup schema={{
         "@context": "https://schema.org",
@@ -92,23 +92,23 @@ export default function KodeSessionsPage() {
         ]}
       />
 
-      <section className="py-20 border-t border-slate-200 dark:border-white/5 bg-white dark:bg-transparent">
+      <section className="py-20 border-t border-white/5">
         <div className="container mx-auto px-6">
           <h2 className="text-2xl sm:text-3xl font-black uppercase text-center mb-4">
-            <span className="text-slate-900 dark:text-white">What Happens in a </span>
-            <span className="text-red-600 dark:text-red-500">Kode Session</span>
+            <span className="text-white">What Happens in a </span>
+            <span className="text-red-500">Kode Session</span>
           </h2>
-          <p className="text-slate-700 dark:text-gray-400 text-center max-w-2xl mx-auto mb-12">
+          <p className="text-gray-400 text-center max-w-2xl mx-auto mb-12">
             Each session focuses on your highest-impact needs. We scope the work together at the start.
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
             {sessionIncludes.map((item) => {
               const Icon = item.icon;
               return (
-                <div key={item.title} className="bg-white dark:bg-[#0f1524] border border-slate-200 dark:border-white/5 rounded-xl p-5 hover:border-red-500/40 transition-colors shadow-sm dark:shadow-none">
-                  <Icon className="w-6 h-6 text-red-700 dark:text-red-400 mb-3" />
-                  <h3 className="text-slate-900 dark:text-white font-bold text-sm mb-2">{item.title}</h3>
-                  <p className="text-slate-700 dark:text-gray-400 text-xs leading-relaxed">{item.desc}</p>
+                <div key={item.title} className="bg-[#0f1524] border border-white/5 rounded-xl p-5 hover:border-red-500/30 transition-colors">
+                  <Icon className="w-6 h-6 text-red-400 mb-3" />
+                  <h3 className="text-white font-bold text-sm mb-2">{item.title}</h3>
+                  <p className="text-gray-400 text-xs leading-relaxed">{item.desc}</p>
                 </div>
               );
             })}
@@ -121,32 +121,32 @@ export default function KodeSessionsPage() {
       </div>
 
       {/* KodeCare Feature Card */}
-      <section className="pb-16 -mt-8 bg-white dark:bg-transparent">
+      <section className="pb-16 -mt-8">
         <div className="container mx-auto px-6">
           <div className="max-w-3xl mx-auto">
-            <div className="relative rounded-2xl p-8 md:p-10 bg-gradient-to-br from-red-50 to-orange-50 border border-red-500/30 dark:from-red-600/10 dark:to-orange-600/5 dark:border-red-500/20">
+            <div className="relative rounded-2xl p-8 md:p-10 bg-gradient-to-br from-red-600/10 to-orange-600/5 border border-red-500/20">
               <div className="flex flex-col md:flex-row md:items-center gap-8">
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-3">
                     <div className="w-10 h-10 rounded-xl bg-red-500/20 flex items-center justify-center">
-                      <Heart className="w-5 h-5 text-red-700 dark:text-red-400" />
+                      <Heart className="w-5 h-5 text-red-400" />
                     </div>
-                    <h3 className="text-xl font-bold text-slate-900 dark:text-white">KodeCare</h3>
+                    <h3 className="text-xl font-bold text-white">KodeCare</h3>
                     <span className="bg-red-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wide">Save 33%</span>
                   </div>
-                  <p className="text-slate-700 dark:text-gray-300 mb-4">Ongoing monthly support for active builders. Get dedicated weekly time slots, priority scheduling, and continuous project guidance — all at a reduced hourly rate.</p>
-                  <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700 dark:text-gray-400">
-                    <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-green-600 dark:text-green-400" /> $50/hr (vs $75)</span>
-                    <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-green-600 dark:text-green-400" /> 10hr minimum/month</span>
-                    <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-green-600 dark:text-green-400" /> Priority scheduling</span>
-                    <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-green-600 dark:text-green-400" /> Dedicated weekly slots</span>
+                  <p className="text-gray-300 mb-4">Ongoing monthly support for active builders. Get dedicated weekly time slots, priority scheduling, and continuous project guidance — all at a reduced hourly rate.</p>
+                  <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-400">
+                    <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-green-400" /> $50/hr (vs $75)</span>
+                    <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-green-400" /> 10hr minimum/month</span>
+                    <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-green-400" /> Priority scheduling</span>
+                    <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-green-400" /> Dedicated weekly slots</span>
                   </div>
                 </div>
                 <div className="flex flex-col items-center md:items-end gap-2 shrink-0">
-                  <div className="text-4xl font-bold text-slate-900 dark:text-white">$50<span className="text-lg font-normal text-slate-600 dark:text-gray-400">/hr</span></div>
-                  <p className="text-xs text-slate-600 dark:text-gray-500">10hr minimum/month</p>
+                  <div className="text-4xl font-bold text-white">$50<span className="text-lg font-normal text-gray-400">/hr</span></div>
+                  <p className="text-xs text-gray-500">10hr minimum/month</p>
                   <a href="/services/kodecare">
-                    <Button className="mt-2 bg-slate-100 border border-slate-300 text-slate-900 hover:bg-slate-200 dark:bg-white/10 dark:border-white/20 dark:text-white dark:hover:bg-white/20 px-8 py-5 text-base font-semibold">
+                    <Button className="mt-2 bg-white/10 border border-white/20 text-white hover:bg-white/20 px-8 py-5 text-base font-semibold">
                       Learn More
                     </Button>
                   </a>
@@ -178,10 +178,10 @@ export default function KodeSessionsPage() {
       />
 
       {/* Post-payment note */}
-      <section className="pb-12 -mt-4 bg-white dark:bg-transparent">
+      <section className="pb-12 -mt-4">
         <div className="container mx-auto px-6 max-w-3xl">
-          <div className="bg-blue-50 border border-blue-500/30 dark:bg-blue-500/10 dark:border-blue-500/20 rounded-xl px-6 py-4 text-center">
-            <p className="text-blue-800 dark:text-blue-300 text-sm">After payment, you'll complete your details and we'll schedule your session.</p>
+          <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl px-6 py-4 text-center">
+            <p className="text-blue-300 text-sm">After payment, you'll complete your details and we'll schedule your session.</p>
           </div>
         </div>
       </section>

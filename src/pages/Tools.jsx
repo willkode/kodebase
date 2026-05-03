@@ -54,7 +54,7 @@ export default function Tools() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 dark:bg-[#0a0e17] dark:text-white">
+    <div className="min-h-screen bg-[#0a0e17] text-white">
       <SEO pageName="Tools" />
 
       <ServiceHero
@@ -80,14 +80,14 @@ export default function Tools() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="bg-white dark:bg-[#161b22] border border-slate-200 dark:border-gray-800 rounded-2xl p-6 flex flex-col hover:border-slate-300 dark:hover:border-gray-700 transition-colors shadow-sm dark:shadow-none"
+                className="bg-[#161b22] border border-gray-800 rounded-2xl p-6 flex flex-col hover:border-gray-700 transition-colors"
               >
-                <t.icon className="w-8 h-8 text-red-700 dark:text-red-400 mb-4" />
-                <h3 className="text-slate-900 dark:text-white font-bold text-lg mb-2">{t.title}</h3>
-                <p className="text-slate-700 dark:text-gray-400 text-sm mb-4 flex-1">{t.desc}</p>
-                <p className="text-slate-900 dark:text-gray-200 font-semibold text-sm mb-4">{t.price}</p>
+                <t.icon className="w-8 h-8 text-red-400 mb-4" />
+                <h3 className="text-white font-bold text-lg mb-2">{t.title}</h3>
+                <p className="text-gray-400 text-sm mb-4 flex-1">{t.desc}</p>
+                <p className="text-gray-200 font-semibold text-sm mb-4">{t.price}</p>
                 <Link to={t.path}>
-                  <Button className="w-full bg-slate-100 border border-slate-300 text-slate-900 hover:bg-slate-200 dark:bg-white/10 dark:border-white/20 dark:text-white dark:hover:bg-white/20">
+                  <Button className="w-full bg-white/10 border border-white/20 text-white hover:bg-white/20">
                     {t.cta} <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </Link>
@@ -97,14 +97,14 @@ export default function Tools() {
         </div>
       </section>
 
-      <section className="py-16 bg-slate-50 dark:bg-[#0d1117]">
+      <section className="py-16 bg-[#0d1117]">
         <div className="container mx-auto px-6 max-w-3xl">
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white text-center mb-10">Which Tool Is Right for You?</h2>
+          <h2 className="text-3xl font-bold text-white text-center mb-10">Which Tool Is Right for You?</h2>
           <div className="space-y-3">
             {guidePairs.map((g, i) => (
-              <Link to={g.path} key={i} className="flex items-center justify-between bg-white dark:bg-[#161b22] border border-slate-200 dark:border-gray-800 rounded-xl px-6 py-4 hover:border-slate-300 dark:hover:border-gray-700 transition-colors group shadow-sm dark:shadow-none">
-                <span className="text-slate-700 dark:text-gray-300 text-sm">{g.need}</span>
-                <span className="text-red-700 dark:text-red-400 font-semibold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+              <Link to={g.path} key={i} className="flex items-center justify-between bg-[#161b22] border border-gray-800 rounded-xl px-6 py-4 hover:border-gray-700 transition-colors group">
+                <span className="text-gray-300 text-sm">{g.need}</span>
+                <span className="text-red-400 font-semibold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
                   {g.answer} <ArrowRight className="w-4 h-4" />
                 </span>
               </Link>
@@ -138,16 +138,16 @@ export default function Tools() {
       />
 
       {/* Power-user direct tool links */}
-      <section className="pb-20 -mt-4 bg-white dark:bg-transparent">
+      <section className="pb-20 -mt-4">
         <div className="container mx-auto px-6 max-w-3xl">
-          <div className="bg-white dark:bg-[#161b22] border border-slate-200 dark:border-gray-800 rounded-2xl p-6 text-center shadow-sm dark:shadow-none">
-            <p className="text-slate-700 dark:text-gray-300 text-sm mb-3">Already know what you need? Jump straight in:</p>
+          <div className="bg-[#161b22] border border-gray-800 rounded-2xl p-6 text-center">
+            <p className="text-gray-300 text-sm mb-3">Already know what you need? Jump straight in:</p>
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
-              <Link to="/kodeaudit/tool" className="text-red-700 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 font-semibold">Run KodeAudit →</Link>
-              <span className="text-slate-400 dark:text-gray-700">·</span>
-              <Link to="/PromptLibrary" className="text-red-700 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 font-semibold">Browse Prompt Library →</Link>
-              <span className="text-slate-400 dark:text-gray-700">·</span>
-              <Link to="/learn/ai-llm-guide" className="text-red-700 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 font-semibold">AI LLM Guide →</Link>
+              <Link to="/kodeaudit/tool" className="text-red-400 hover:text-red-300 font-semibold">Run KodeAudit →</Link>
+              <span className="text-gray-700">·</span>
+              <Link to="/PromptLibrary" className="text-red-400 hover:text-red-300 font-semibold">Browse Prompt Library →</Link>
+              <span className="text-gray-700">·</span>
+              <Link to="/learn/ai-llm-guide" className="text-red-400 hover:text-red-300 font-semibold">AI LLM Guide →</Link>
             </div>
           </div>
         </div>

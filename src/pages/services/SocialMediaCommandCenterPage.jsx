@@ -195,7 +195,7 @@ export default function SocialMediaCommandCenterPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 dark:bg-[#0a0e17] dark:text-white">
+    <div className="min-h-screen bg-[#0a0e17] text-white">
       <SEO
         pageName="SocialMediaCommandCenter"
         title="AI Social Media Command Center for Base44 Apps"
@@ -216,46 +216,46 @@ export default function SocialMediaCommandCenterPage() {
       />
 
       {/* Supporting Copy / Trust */}
-      <section className="pb-4 -mt-4 bg-white dark:bg-transparent">
+      <section className="pb-4 -mt-4">
         <div className="container mx-auto px-6 max-w-3xl text-center">
-          <p className="text-slate-700 dark:text-gray-400 text-sm leading-relaxed">
+          <p className="text-gray-400 text-sm leading-relaxed">
             Most businesses struggle to post consistently because social media takes too much time — captions, images, hashtags, scheduling, approvals, and platform-specific formatting. This service solves that by adding a complete AI-powered content system inside your app. No more scattered tools. No more blank-page content stress. No more jumping between apps.
           </p>
-          <p className="text-slate-600 dark:text-gray-500 text-xs mt-4">
+          <p className="text-gray-500 text-xs mt-4">
             Built for Base44 app owners, agencies, SaaS builders, coaches, local businesses, and service providers.
           </p>
         </div>
       </section>
 
       {/* Problem Section */}
-      <section className="py-16 bg-slate-50 dark:bg-[#0d1117]">
+      <section className="py-16 bg-[#0d1117]">
         <div className="container mx-auto px-6 max-w-4xl">
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white text-center mb-4">Social Media Should Not Feel Like a Full-Time Job</h2>
-          <p className="text-slate-700 dark:text-gray-400 text-center max-w-2xl mx-auto mb-10 leading-relaxed">
+          <h2 className="text-3xl font-bold text-white text-center mb-4">Social Media Should Not Feel Like a Full-Time Job</h2>
+          <p className="text-gray-400 text-center max-w-2xl mx-auto mb-10 leading-relaxed">
             Your clients and users know they need to post more — but the process is messy. Coming up with ideas, writing captions, creating images, formatting for each platform, remembering when to post, and tracking what's already gone live. Most businesses post randomly, stop completely, or pay for another expensive tool that doesn't connect to their actual workflow.
           </p>
           <div className="grid sm:grid-cols-2 gap-3 max-w-3xl mx-auto">
             {painPoints.map((point, i) => (
-              <div key={i} className="flex items-start gap-3 bg-white dark:bg-[#161b22] border border-slate-200 dark:border-gray-800 rounded-lg px-5 py-4 shadow-sm dark:shadow-none">
-                <Zap className="w-5 h-5 text-red-700 dark:text-red-400 flex-shrink-0 mt-0.5" />
-                <span className="text-slate-700 dark:text-gray-300 text-sm">{point}</span>
+              <div key={i} className="flex items-start gap-3 bg-[#161b22] border border-gray-800 rounded-lg px-5 py-4">
+                <Zap className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
+                <span className="text-gray-300 text-sm">{point}</span>
               </div>
             ))}
           </div>
-          <p className="text-center text-slate-700 dark:text-gray-300 text-sm mt-10 max-w-2xl mx-auto">
+          <p className="text-center text-gray-300 text-sm mt-10 max-w-2xl mx-auto">
             Your Base44 app can become the place where all of that gets handled.
           </p>
         </div>
       </section>
 
       {/* Solution Section */}
-      <section className="py-16 bg-white dark:bg-transparent">
+      <section className="py-16">
         <div className="container mx-auto px-6 max-w-3xl text-center">
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">Add a Complete AI Social Media System Inside Your App</h2>
-          <p className="text-slate-700 dark:text-gray-300 leading-relaxed mb-3">
+          <h2 className="text-3xl font-bold text-white mb-4">Add a Complete AI Social Media System Inside Your App</h2>
+          <p className="text-gray-300 leading-relaxed mb-3">
             I'll build a custom social media management dashboard directly into your Base44 app. Your users can generate posts with AI, create image prompts or AI visuals, organize campaigns, review drafts, approve content, schedule posts, and track publishing activity from one clean dashboard.
           </p>
-          <p className="text-slate-600 dark:text-gray-400 leading-relaxed">
+          <p className="text-gray-400 leading-relaxed">
             This turns your app into more than software — it becomes a content engine.
           </p>
         </div>
@@ -266,27 +266,27 @@ export default function SocialMediaCommandCenterPage() {
       </div>
 
       {/* Detailed Feature Blocks */}
-      <section className="py-16 bg-slate-50 dark:bg-[#0d1117]">
+      <section className="py-16 bg-[#0d1117]">
         <div className="container mx-auto px-6 max-w-5xl">
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white text-center mb-12">Every Feature, In Detail</h2>
+          <h2 className="text-3xl font-bold text-white text-center mb-12">Every Feature, In Detail</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {featureBlocks.map((block, i) => {
               const Icon = block.icon;
               return (
-                <div key={i} className="bg-white dark:bg-[#161b22] border border-slate-200 dark:border-gray-800 rounded-2xl p-6 flex flex-col shadow-sm dark:shadow-none">
+                <div key={i} className="bg-[#161b22] border border-gray-800 rounded-2xl p-6 flex flex-col">
                   <div className="flex items-start gap-3 mb-4">
                     <div className="w-11 h-11 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center flex-shrink-0">
-                      <Icon className="w-5 h-5 text-red-700 dark:text-red-400" />
+                      <Icon className="w-5 h-5 text-red-400" />
                     </div>
                     <div>
-                      <p className="text-xs font-semibold text-red-700 dark:text-red-400 uppercase tracking-wider mb-1">{block.title}</p>
-                      <h3 className="text-lg font-bold text-slate-900 dark:text-white leading-tight">{block.headline}</h3>
+                      <p className="text-xs font-semibold text-red-400 uppercase tracking-wider mb-1">{block.title}</p>
+                      <h3 className="text-lg font-bold text-white leading-tight">{block.headline}</h3>
                     </div>
                   </div>
-                  <p className="text-slate-700 dark:text-gray-400 text-sm leading-relaxed mb-5">{block.copy}</p>
+                  <p className="text-gray-400 text-sm leading-relaxed mb-5">{block.copy}</p>
                   <div className="flex flex-wrap gap-2 mt-auto">
                     {block.items.map((item, j) => (
-                      <span key={j} className="bg-slate-100 border border-slate-200 text-slate-700 dark:bg-[#0d1117] dark:border-gray-800 dark:text-gray-300 text-xs rounded-full px-3 py-1.5">
+                      <span key={j} className="bg-[#0d1117] border border-gray-800 text-gray-300 text-xs rounded-full px-3 py-1.5">
                         {item}
                       </span>
                     ))}
@@ -300,9 +300,9 @@ export default function SocialMediaCommandCenterPage() {
 
       <ServiceBestFit title="Built for Apps That Need Content Automation" items={bestFitItems} />
 
-      <section className="pb-8 -mt-4 bg-white dark:bg-transparent">
+      <section className="pb-8 -mt-4">
         <div className="container mx-auto px-6 max-w-2xl text-center">
-          <p className="text-slate-700 dark:text-gray-400 text-sm leading-relaxed">
+          <p className="text-gray-400 text-sm leading-relaxed">
             If your users need to create and publish content, this system can become one of the most valuable parts of your app.
           </p>
         </div>
@@ -322,10 +322,10 @@ export default function SocialMediaCommandCenterPage() {
 
       {/* Pricing */}
       <div id="pricing">
-        <section className="pt-8 pb-2 bg-white dark:bg-transparent">
+        <section className="pt-8 pb-2">
           <div className="container mx-auto px-6 max-w-3xl text-center">
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-3">One Plan. Everything Included.</h2>
-            <p className="text-slate-700 dark:text-gray-400 text-sm">A complete AI social media system — built directly into your Base44 app.</p>
+            <h2 className="text-3xl font-bold text-white mb-3">One Plan. Everything Included.</h2>
+            <p className="text-gray-400 text-sm">A complete AI social media system — built directly into your Base44 app.</p>
           </div>
         </section>
         <ServicePricingCards cards={pricingCards} />

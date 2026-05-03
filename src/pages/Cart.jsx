@@ -247,8 +247,8 @@ export default function Cart() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-white dark:bg-[#0a0e17] flex items-center justify-center">
-        <Loader2 className="w-6 h-6 animate-spin text-red-600 dark:text-red-500" />
+      <div className="min-h-screen bg-[#0a0e17] flex items-center justify-center">
+        <Loader2 className="w-6 h-6 animate-spin text-red-500" />
       </div>
     );
   }
@@ -258,7 +258,7 @@ export default function Cart() {
   return (
     <>
       <SEO pageName="Cart" title="Shopping Cart" />
-      <div className="min-h-screen bg-white text-slate-900 dark:bg-[#0a0e17] dark:text-white pt-24">
+      <div className="min-h-screen bg-[#0a0e17] text-white pt-24">
         <div className="container mx-auto px-6 max-w-2xl">
           {/* Step Indicator */}
           <div className="flex items-center justify-center gap-2 mb-12">
@@ -267,12 +267,12 @@ export default function Cart() {
                 <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${
                   checkoutStep === step ? 'bg-red-600 text-white' :
                   ['cart', 'intake', 'payment'].indexOf(checkoutStep) > i ? 'bg-green-600 text-white' :
-                  'bg-slate-200 text-slate-500 dark:bg-gray-700 dark:text-gray-400'
+                  'bg-gray-700 text-gray-400'
                 }`}>
                   {i + 1}
                 </div>
-                <span className="text-sm capitalize text-slate-600 dark:text-gray-400">{step}</span>
-                {i < 2 && <div className={`w-8 h-0.5 ${['cart', 'intake', 'payment'].indexOf(checkoutStep) > i ? 'bg-green-600' : 'bg-slate-200 dark:bg-gray-700'}`} />}
+                <span className="text-sm capitalize text-gray-400">{step}</span>
+                {i < 2 && <div className={`w-8 h-0.5 ${['cart', 'intake', 'payment'].indexOf(checkoutStep) > i ? 'bg-green-600' : 'bg-gray-700'}`} />}
               </div>
             ))}
           </div>
@@ -287,13 +287,13 @@ export default function Cart() {
                   navigate('/');
                 }
               }}
-              className="flex items-center gap-2 text-slate-600 hover:text-slate-900 dark:text-gray-400 dark:hover:text-white transition-colors mb-4"
+              className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-4"
             >
               <ArrowLeft className="w-4 h-4" />
               {checkoutStep === 'cart' ? 'Continue Shopping' : 'Back to Cart'}
             </button>
             <h1 className="text-4xl font-bold flex items-center gap-3">
-              <ShoppingCart className="w-8 h-8 text-red-600 dark:text-red-500" />
+              <ShoppingCart className="w-8 h-8 text-red-500" />
               {checkoutStep === 'cart' && 'Shopping Cart'}
               {checkoutStep === 'intake' && 'Your Details'}
               {checkoutStep === 'payment' && 'Payment'}
@@ -301,11 +301,11 @@ export default function Cart() {
           </div>
 
           {checkoutStep === 'cart' && (items.length === 0 ? (
-            <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-gray-800 rounded-xl p-12 text-center shadow-sm dark:shadow-none">
-              <ShoppingCart className="w-16 h-16 text-slate-400 dark:text-gray-600 mx-auto mb-4" />
-              <h2 className="text-xl font-semibold text-slate-700 dark:text-gray-300 mb-2">Your cart is empty</h2>
-              <p className="text-slate-500 dark:text-gray-500 mb-6">Add services to get started</p>
-              <Button onClick={() => navigate('/services')} className="bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-700">
+            <div className="bg-[#111827] border border-gray-800 rounded-xl p-12 text-center">
+              <ShoppingCart className="w-16 h-16 text-gray-600 mx-auto mb-4" />
+              <h2 className="text-xl font-semibold text-gray-300 mb-2">Your cart is empty</h2>
+              <p className="text-gray-500 mb-6">Add services to get started</p>
+              <Button onClick={() => navigate('/services')} className="bg-red-600 hover:bg-red-700">
                 Browse Services
               </Button>
             </div>
@@ -314,31 +314,31 @@ export default function Cart() {
               {/* Cart Items */}
               <div className="lg:col-span-2 space-y-4">
                 {items.map(item => (
-                  <div key={item.id} className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-gray-800 rounded-xl p-6 shadow-sm dark:shadow-none">
+                  <div key={item.id} className="bg-[#111827] border border-gray-800 rounded-xl p-6">
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex-1">
-                        <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{item.service_name || item.serviceType}</h3>
-                        {item.description && <p className="text-sm text-slate-600 dark:text-gray-400 mt-1">{item.description}</p>}
+                        <h3 className="text-lg font-semibold text-white">{item.service_name || item.serviceType}</h3>
+                        {item.description && <p className="text-sm text-gray-400 mt-1">{item.description}</p>}
                       </div>
                       <button
                         onClick={() => removeFromCart(item.id)}
-                        className="text-slate-400 hover:text-red-600 dark:text-gray-400 dark:hover:text-red-500 transition-colors p-2"
+                        className="text-gray-400 hover:text-red-500 transition-colors p-2"
                       >
                         <Trash2 className="w-5 h-5" />
                       </button>
                     </div>
                     {item.details && (
-                      <div className="text-sm text-slate-600 dark:text-gray-400 space-y-1 mb-4 bg-slate-50 dark:bg-[#0d1117] p-3 rounded">
+                      <div className="text-sm text-gray-400 space-y-1 mb-4 bg-[#0d1117] p-3 rounded">
                         {Object.entries(item.details).map(([key, value]) => (
                           <div key={key} className="flex justify-between">
                             <span className="capitalize">{key}:</span>
-                            <span className="text-slate-900 dark:text-gray-300">{value}</span>
+                            <span className="text-gray-300">{value}</span>
                           </div>
                         ))}
                       </div>
                     )}
                     <div className="text-right">
-                      <div className="text-2xl font-bold text-slate-900 dark:text-white">
+                      <div className="text-2xl font-bold text-white">
                         ${((item.amount_cents || 0) / 100).toFixed(2)}
                       </div>
                     </div>
@@ -348,15 +348,15 @@ export default function Cart() {
 
               {/* Summary & Checkout */}
               <div className="lg:col-span-1">
-                <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-gray-800 rounded-xl p-6 sticky top-24 shadow-sm dark:shadow-none">
-                  <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-6">Order Summary</h2>
+                <div className="bg-[#111827] border border-gray-800 rounded-xl p-6 sticky top-24">
+                  <h2 className="text-lg font-semibold text-white mb-6">Order Summary</h2>
 
-                  <div className="space-y-2 mb-6 pb-6 border-b border-slate-200 dark:border-gray-800">
-                    <div className="flex justify-between text-slate-600 dark:text-gray-400">
+                  <div className="space-y-2 mb-6 pb-6 border-b border-gray-800">
+                    <div className="flex justify-between text-gray-400">
                       <span>Subtotal</span>
                       <span>${(total / 100).toFixed(2)}</span>
                     </div>
-                    <div className="flex justify-between text-lg font-semibold text-slate-900 dark:text-white">
+                    <div className="flex justify-between text-lg font-semibold text-white">
                       <span>Total</span>
                       <span>${(total / 100).toFixed(2)}</span>
                     </div>
@@ -364,7 +364,7 @@ export default function Cart() {
 
                   {!user && !guestMode ? (
                     <div className="space-y-3 mb-6">
-                      <h3 className="font-semibold text-slate-900 dark:text-white text-sm">Sign in to checkout</h3>
+                      <h3 className="font-semibold text-white text-sm">Sign in to checkout</h3>
                       <Button
                         onClick={() => base44.auth.redirectToLogin()}
                         className="w-full bg-blue-600 hover:bg-blue-700 text-white"
@@ -380,35 +380,35 @@ export default function Cart() {
                     </div>
                   ) : !user && guestMode ? (
                     <div className="space-y-4 mb-6">
-                      <h3 className="font-semibold text-slate-900 dark:text-white text-sm">Guest Checkout</h3>
+                      <h3 className="font-semibold text-white text-sm">Guest Checkout</h3>
                       <Input
                         placeholder="Full Name *"
-                        className="bg-white border-slate-300 text-slate-900 placeholder:text-slate-400 dark:bg-[#0d1117] dark:border-gray-700 dark:text-white dark:placeholder:text-gray-500"
+                        className="bg-[#0d1117] border-gray-700 text-white placeholder:text-gray-500"
                         value={formData.full_name}
                         onChange={(e) => setFormData(prev => ({ ...prev, full_name: e.target.value }))}
                       />
                       <Input
                         type="email"
                         placeholder="Email *"
-                        className="bg-white border-slate-300 text-slate-900 placeholder:text-slate-400 dark:bg-[#0d1117] dark:border-gray-700 dark:text-white dark:placeholder:text-gray-500"
+                        className="bg-[#0d1117] border-gray-700 text-white placeholder:text-gray-500"
                         value={formData.email}
                         onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
                       />
                       <button
                         onClick={() => setGuestMode(false)}
-                        className="text-xs text-slate-500 hover:text-slate-700 dark:text-gray-500 dark:hover:text-gray-300"
+                        className="text-xs text-gray-500 hover:text-gray-300"
                       >
                         ← Back to sign in options
                       </button>
                     </div>
                   ) : (
-                    <div className="bg-slate-50 dark:bg-[#0d1117] rounded-lg p-4 mb-6">
-                      <p className="text-sm text-slate-600 dark:text-gray-400">Signed in as:</p>
-                      <p className="font-semibold text-slate-900 dark:text-white">{user.full_name}</p>
-                      <p className="text-sm text-slate-600 dark:text-gray-400">{user.email}</p>
+                    <div className="bg-[#0d1117] rounded-lg p-4 mb-6">
+                      <p className="text-sm text-gray-400">Signed in as:</p>
+                      <p className="font-semibold text-white">{user.full_name}</p>
+                      <p className="text-sm text-gray-400">{user.email}</p>
                       <button
                         onClick={() => base44.auth.logout()}
-                        className="text-xs text-slate-500 hover:text-slate-700 dark:text-gray-500 dark:hover:text-gray-300 mt-2"
+                        className="text-xs text-gray-500 hover:text-gray-300 mt-2"
                       >
                         Sign out
                       </button>
@@ -418,7 +418,7 @@ export default function Cart() {
                   <Button
                     onClick={handleProceedToIntake}
                     disabled={(!user && !guestMode) || (guestMode && (!formData.full_name || !formData.email)) || items.length === 0}
-                    className="w-full bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-700 text-white py-6 text-lg font-semibold disabled:opacity-50"
+                    className="w-full bg-red-600 hover:bg-red-700 text-white py-6 text-lg font-semibold disabled:opacity-50"
                   >
                     Proceed to Checkout
                   </Button>
@@ -429,12 +429,12 @@ export default function Cart() {
 
           {/* Intake Form Step */}
           {checkoutStep === 'intake' && (
-            <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-gray-800 rounded-xl p-8 max-w-xl mx-auto shadow-sm dark:shadow-none">
-              <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Your Information</h2>
+            <div className="bg-[#111827] border border-gray-800 rounded-xl p-8 max-w-xl mx-auto">
+              <h2 className="text-2xl font-bold text-white mb-6">Your Information</h2>
               <div className="space-y-4 mb-8">
                 <Input
                   placeholder="Full Name *"
-                  className="bg-white border-slate-300 text-slate-900 placeholder:text-slate-400 dark:bg-[#0d1117] dark:border-gray-700 dark:text-white dark:placeholder:text-gray-500"
+                  className="bg-[#0d1117] border-gray-700 text-white placeholder:text-gray-500"
                   value={intakeData.full_name || ''}
                   onChange={(e) => setIntakeData(prev => ({ ...prev, full_name: e.target.value }))}
                   required
@@ -442,20 +442,20 @@ export default function Cart() {
                 <Input
                   type="email"
                   placeholder="Email *"
-                  className="bg-white border-slate-300 text-slate-900 placeholder:text-slate-400 dark:bg-[#0d1117] dark:border-gray-700 dark:text-white dark:placeholder:text-gray-500"
+                  className="bg-[#0d1117] border-gray-700 text-white placeholder:text-gray-500"
                   value={intakeData.email || ''}
                   onChange={(e) => setIntakeData(prev => ({ ...prev, email: e.target.value }))}
                   required
                 />
                 <Input
                   placeholder="Company (optional)"
-                  className="bg-white border-slate-300 text-slate-900 placeholder:text-slate-400 dark:bg-[#0d1117] dark:border-gray-700 dark:text-white dark:placeholder:text-gray-500"
+                  className="bg-[#0d1117] border-gray-700 text-white placeholder:text-gray-500"
                   value={intakeData.company || ''}
                   onChange={(e) => setIntakeData(prev => ({ ...prev, company: e.target.value }))}
                 />
                 <textarea
                   placeholder="Additional notes (optional)"
-                  className="w-full bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 dark:bg-[#0d1117] dark:border-gray-700 dark:text-white dark:placeholder:text-gray-500 rounded-lg p-3 min-h-[100px] focus:outline-none focus:border-red-500"
+                  className="w-full bg-[#0d1117] border border-gray-700 text-white placeholder:text-gray-500 rounded-lg p-3 min-h-[100px] focus:outline-none focus:border-red-500"
                   value={intakeData.notes || ''}
                   onChange={(e) => setIntakeData(prev => ({ ...prev, notes: e.target.value }))}
                 />
@@ -469,7 +469,7 @@ export default function Cart() {
                 </Button>
                 <Button
                   onClick={handleIntakeSubmit}
-                  className="flex-1 bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-700 text-white py-6 font-semibold"
+                  className="flex-1 bg-red-600 hover:bg-red-700 text-white py-6 font-semibold"
                 >
                   Continue to Payment
                 </Button>
@@ -479,24 +479,24 @@ export default function Cart() {
 
           {/* Payment Step */}
           {checkoutStep === 'payment' && (
-            <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-gray-800 rounded-xl p-8 max-w-xl mx-auto shadow-sm dark:shadow-none">
-              <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Payment Summary</h2>
+            <div className="bg-[#111827] border border-gray-800 rounded-xl p-8 max-w-xl mx-auto">
+              <h2 className="text-2xl font-bold text-white mb-6">Payment Summary</h2>
 
-              <div className="bg-slate-50 dark:bg-[#0d1117] rounded-lg p-4 mb-6 space-y-3">
+              <div className="bg-[#0d1117] rounded-lg p-4 mb-6 space-y-3">
                 {items.map(item => (
-                  <div key={item.id} className="flex justify-between text-slate-700 dark:text-gray-300">
+                  <div key={item.id} className="flex justify-between text-gray-300">
                     <span>{item.service_name || item.serviceType}</span>
                     <span className="font-semibold">${((item.amount_cents || 0) / 100).toFixed(2)}</span>
                   </div>
                 ))}
-                <div className="border-t border-slate-200 dark:border-gray-700 pt-3 flex justify-between text-slate-900 dark:text-white font-bold">
+                <div className="border-t border-gray-700 pt-3 flex justify-between text-white font-bold">
                   <span>Total</span>
                   <span>${(total / 100).toFixed(2)}</span>
                 </div>
               </div>
 
-              <div className="bg-blue-50 border border-blue-200 dark:bg-blue-500/10 dark:border-blue-500/20 rounded-lg p-4 mb-6">
-                <p className="text-blue-800 dark:text-blue-300 text-sm">You'll be redirected to our secure payment page to complete your payment.</p>
+              <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4 mb-6">
+                <p className="text-blue-300 text-sm">You'll be redirected to our secure payment page to complete your payment.</p>
               </div>
 
               <div className="flex gap-3">
@@ -509,7 +509,7 @@ export default function Cart() {
                 <Button
                   onClick={handlePayment}
                   disabled={checkoutLoading}
-                  className="flex-1 bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-700 text-white py-6 font-semibold"
+                  className="flex-1 bg-red-600 hover:bg-red-700 text-white py-6 font-semibold"
                 >
                   {checkoutLoading ? (
                     <>

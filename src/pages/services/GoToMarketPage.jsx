@@ -87,7 +87,7 @@ export default function GoToMarketPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 dark:bg-[#0a0e17] dark:text-white">
+    <div className="min-h-screen bg-[#0a0e17] text-white">
       <SEO
         pageName="GoToMarket"
         title="Go To Market Strategy — Build Your Audience Without Looking Spammy"
@@ -130,23 +130,23 @@ export default function GoToMarketPage() {
       />
 
       {/* Strategy Pillars */}
-      <section className="gtm-strategy-section py-20 border-t border-slate-200 dark:border-white/5 bg-white dark:bg-transparent">
+      <section className="gtm-strategy-section py-20 border-t border-white/5">
         <div className="container mx-auto px-6">
           <h2 className="text-2xl sm:text-3xl font-black uppercase text-center mb-4">
-            <span className="text-slate-900 dark:text-white">The </span>
-            <span className="text-red-600 dark:text-red-500">3-Platform Framework</span>
+            <span className="text-white">The </span>
+            <span className="text-red-500">3-Platform Framework</span>
           </h2>
-          <p className="text-slate-700 dark:text-gray-400 text-center max-w-2xl mx-auto mb-12">
+          <p className="text-gray-400 text-center max-w-2xl mx-auto mb-12">
             Most builders promote too early, on the wrong platform, in the wrong way. This system fixes that.
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
             {pillars.map((item) => {
               const Icon = item.icon;
               return (
-                <div key={item.title} className="bg-white dark:bg-[#0f1524] border border-slate-200 dark:border-white/5 rounded-xl p-5 hover:border-red-500/40 transition-colors shadow-sm dark:shadow-none">
-                  <Icon className="w-6 h-6 text-red-700 dark:text-red-400 mb-3" />
-                  <h3 className="text-slate-900 dark:text-white font-bold text-sm mb-2">{item.title}</h3>
-                  <p className="text-slate-700 dark:text-gray-400 text-xs leading-relaxed">{item.desc}</p>
+                <div key={item.title} className="bg-[#0f1524] border border-white/5 rounded-xl p-5 hover:border-red-500/30 transition-colors">
+                  <Icon className="w-6 h-6 text-red-400 mb-3" />
+                  <h3 className="text-white font-bold text-sm mb-2">{item.title}</h3>
+                  <p className="text-gray-400 text-xs leading-relaxed">{item.desc}</p>
                 </div>
               );
             })}
@@ -155,11 +155,11 @@ export default function GoToMarketPage() {
       </section>
 
       {/* The Core Rule */}
-      <section className="py-16 bg-slate-50 dark:bg-[#0d1117]">
+      <section className="py-16 bg-[#0d1117]">
         <div className="container mx-auto px-6 max-w-3xl">
-          <div className="bg-gradient-to-br from-red-50 to-orange-50 border border-red-500/30 dark:from-red-600/10 dark:to-orange-600/5 dark:border-red-500/20 rounded-2xl p-8 md:p-10">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">The Core Rule Will Teaches</h2>
-            <p className="text-slate-700 dark:text-gray-300 text-base leading-relaxed mb-6">
+          <div className="bg-gradient-to-br from-red-600/10 to-orange-600/5 border border-red-500/20 rounded-2xl p-8 md:p-10">
+            <h2 className="text-xl font-bold text-white mb-4">The Core Rule Will Teaches</h2>
+            <p className="text-gray-300 text-base leading-relaxed mb-6">
               Platforms reward people who fit the culture — not people who show up and yell "look at my app."
             </p>
             <div className="grid sm:grid-cols-2 gap-4">
@@ -172,8 +172,8 @@ export default function GoToMarketPage() {
                 "Consistency beats intensity every time",
               ].map((rule, i) => (
                 <div key={i} className="flex items-start gap-3">
-                  <CheckCircle2 className="w-4 h-4 text-green-600 dark:text-green-400 flex-shrink-0 mt-0.5" />
-                  <span className="text-slate-700 dark:text-gray-300 text-sm">{rule}</span>
+                  <CheckCircle2 className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                  <span className="text-gray-300 text-sm">{rule}</span>
                 </div>
               ))}
             </div>

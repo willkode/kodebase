@@ -7,7 +7,7 @@ import { Shield, ChevronRight, Play, Sparkles } from "lucide-react";
 
 export default function Home2CTARedesigned() {
   return (
-    <section className="relative py-24 lg:py-32 bg-white dark:bg-[#0a0e17] border-t border-slate-200 dark:border-white/5 overflow-hidden">
+    <section className="relative py-24 lg:py-32 bg-[#0a0e17] border-t border-white/5 overflow-hidden">
       {/* Multi-layer ambient glows */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-red-600/15 rounded-full blur-[200px] pointer-events-none" />
       <div className="absolute top-1/4 right-10 w-[400px] h-[400px] bg-rose-500/10 rounded-full blur-[140px] pointer-events-none" />
@@ -41,19 +41,19 @@ export default function Home2CTARedesigned() {
             className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase mb-5 leading-[1.05] tracking-tight"
             style={{ fontFamily: '"Saira Semi Condensed", sans-serif' }}
           >
-            <span className="text-slate-900 dark:text-white">Ready to Secure </span>
+            <span className="text-white">Ready to Secure </span>
             <span className="bg-gradient-to-r from-red-500 via-rose-400 to-orange-400 bg-clip-text text-transparent">
               Your Apps?
             </span>
           </h2>
 
-          <p className="text-slate-700 dark:text-gray-300 text-base sm:text-lg max-w-xl mx-auto mb-10 leading-relaxed">
+          <p className="text-gray-300 text-base sm:text-lg max-w-xl mx-auto mb-10 leading-relaxed">
             Deploy Sentinel in minutes. Protect your Base44 apps with AI-powered threat detection today.
           </p>
 
           <div className="flex flex-wrap justify-center gap-4">
             <Link to={createPageUrl("Sentinel")}>
-              <Button className="bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-500 text-white px-8 py-7 text-base font-bold uppercase tracking-wider rounded-xl shadow-2xl shadow-red-600/40 hover:shadow-red-600/60 transition-all hover:-translate-y-0.5">
+              <Button className="bg-red-600 hover:bg-red-500 text-white px-8 py-7 text-base font-bold uppercase tracking-wider rounded-xl shadow-2xl shadow-red-600/40 hover:shadow-red-600/60 transition-all hover:-translate-y-0.5">
                 <Shield className="w-5 h-5 mr-2" />
                 Get Sentinel Free
                 <ChevronRight className="ml-2 w-5 h-5" />
@@ -62,7 +62,7 @@ export default function Home2CTARedesigned() {
             <Link to={createPageUrl("Videos")}>
               <Button
                 variant="outline"
-                className="border-slate-300 bg-white text-slate-900 hover:bg-slate-100 hover:text-slate-900 dark:border-white/15 dark:bg-white/5 dark:backdrop-blur-md dark:text-white dark:hover:bg-white/10 dark:hover:text-white px-8 py-7 text-base font-bold uppercase tracking-wider rounded-xl transition-all hover:-translate-y-0.5"
+                className="border-white/15 bg-white/5 backdrop-blur-md text-white hover:bg-white/10 hover:text-white px-8 py-7 text-base font-bold uppercase tracking-wider rounded-xl transition-all hover:-translate-y-0.5"
               >
                 <Play className="w-5 h-5 mr-2" />
                 Watch Tutorials
@@ -71,7 +71,7 @@ export default function Home2CTARedesigned() {
           </div>
 
           {/* Trust strip */}
-          <div className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs text-slate-500 dark:text-gray-500">
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs text-gray-500">
             <div className="flex items-center gap-2">
               <span className="relative flex h-1.5 w-1.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75" />
@@ -79,9 +79,9 @@ export default function Home2CTARedesigned() {
               </span>
               <span className="uppercase tracking-wider font-semibold">Live Monitoring</span>
             </div>
-            <span className="hidden sm:block w-px h-3 bg-slate-300 dark:bg-gray-700" />
+            <span className="hidden sm:block w-px h-3 bg-gray-700" />
             <span className="uppercase tracking-wider font-semibold">No Credit Card Required</span>
-            <span className="hidden sm:block w-px h-3 bg-slate-300 dark:bg-gray-700" />
+            <span className="hidden sm:block w-px h-3 bg-gray-700" />
             <span className="uppercase tracking-wider font-semibold">Built by Will Kode</span>
           </div>
         </motion.div>

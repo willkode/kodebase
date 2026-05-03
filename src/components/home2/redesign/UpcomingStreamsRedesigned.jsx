@@ -90,7 +90,7 @@ export default function UpcomingStreamsRedesigned() {
   if (events.length === 0) return null;
 
   return (
-    <section className="relative py-20 bg-white dark:bg-[#0a0e17] overflow-hidden">
+    <section className="relative py-20 bg-[#0a0e17] overflow-hidden">
       {/* Ambient glow */}
       <div className="absolute -top-32 left-1/4 w-[500px] h-[500px] bg-red-600/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-rose-500/8 rounded-full blur-[120px] pointer-events-none" />
@@ -108,7 +108,7 @@ export default function UpcomingStreamsRedesigned() {
           />
           <Link
             to="/Events"
-            className="group inline-flex items-center gap-2 self-start text-sm font-semibold text-red-700 hover:text-red-800 dark:text-red-300 dark:hover:text-white transition-colors px-4 py-2 rounded-lg border border-red-500/30 bg-red-500/5 hover:bg-red-500/15 hover:border-red-500/50 whitespace-nowrap"
+            className="group inline-flex items-center gap-2 self-start text-sm font-semibold text-red-300 hover:text-white transition-colors px-4 py-2 rounded-lg border border-red-500/30 bg-red-500/5 hover:bg-red-500/15 hover:border-red-500/50 whitespace-nowrap"
           >
             View All Events <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
@@ -122,7 +122,7 @@ export default function UpcomingStreamsRedesigned() {
                 type="button"
                 onClick={() => scrollBy(-1)}
                 aria-label="Scroll left"
-                className="hidden md:flex absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 items-center justify-center rounded-full bg-white border border-slate-300 text-slate-700 hover:bg-red-600 hover:border-red-500 hover:text-white dark:bg-[#161b22] dark:border-gray-700 dark:text-white transition-colors shadow-lg"
+                className="hidden md:flex absolute -left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 items-center justify-center rounded-full bg-[#161b22] border border-gray-700 text-white hover:bg-red-600 hover:border-red-500 transition-colors shadow-lg"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -130,7 +130,7 @@ export default function UpcomingStreamsRedesigned() {
                 type="button"
                 onClick={() => scrollBy(1)}
                 aria-label="Scroll right"
-                className="hidden md:flex absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 items-center justify-center rounded-full bg-white border border-slate-300 text-slate-700 hover:bg-red-600 hover:border-red-500 hover:text-white dark:bg-[#161b22] dark:border-gray-700 dark:text-white transition-colors shadow-lg"
+                className="hidden md:flex absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 items-center justify-center rounded-full bg-[#161b22] border border-gray-700 text-white hover:bg-red-600 hover:border-red-500 transition-colors shadow-lg"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -149,10 +149,10 @@ export default function UpcomingStreamsRedesigned() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className={`group relative bg-[#01091d] dark:bg-gradient-to-br dark:from-[#161b22] dark:to-[#0f141c] border rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 snap-start flex-shrink-0 w-[85%] sm:w-[calc(50%-10px)] lg:w-[calc(25%-15px)] ${
+              className={`group relative bg-gradient-to-br from-[#161b22] to-[#0f141c] border rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 snap-start flex-shrink-0 w-[85%] sm:w-[calc(50%-10px)] lg:w-[calc(25%-15px)] ${
                 event.isLive
                   ? 'border-red-500/60 hover:border-red-500 shadow-lg shadow-red-500/10'
-                  : 'border-[#01091d] dark:border-gray-800 hover:border-red-500/40 hover:shadow-lg hover:shadow-red-500/5'
+                  : 'border-gray-800 hover:border-red-500/40 hover:shadow-lg hover:shadow-red-500/5'
               }`}
             >
               <div className="relative aspect-video overflow-hidden">
@@ -162,7 +162,7 @@ export default function UpcomingStreamsRedesigned() {
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
-
+                <div className="absolute inset-0 bg-gradient-to-t from-[#161b22] via-[#161b22]/40 to-transparent" />
 
                 {event.isLive ? (
                   <span className="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md flex items-center gap-1.5 bg-red-600 text-white shadow-lg shadow-red-600/40">
@@ -181,16 +181,16 @@ export default function UpcomingStreamsRedesigned() {
               </div>
 
               <div className="p-5 flex flex-col flex-1">
-                <h3 className="text-white font-bold text-sm leading-snug mb-3 flex-1 line-clamp-2 group-hover:text-red-200 dark:group-hover:text-red-200 transition-colors">
+                <h3 className="text-white font-bold text-sm leading-snug mb-3 flex-1 line-clamp-2 group-hover:text-red-200 transition-colors">
                   {event.title}
                 </h3>
                 <div className="space-y-1.5 mb-4">
-                  <div className="flex items-center gap-2 text-xs text-gray-300 dark:text-gray-400">
-                    <Clock className="w-3.5 h-3.5 text-red-400 dark:text-red-400/80 flex-shrink-0" />
+                  <div className="flex items-center gap-2 text-xs text-gray-400">
+                    <Clock className="w-3.5 h-3.5 text-red-400/80 flex-shrink-0" />
                     <span>{event.isLive ? 'Streaming now' : `${formatEventDate(event.date)} · ${event.time}`}</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-gray-300 dark:text-gray-400">
-                    <MapPin className="w-3.5 h-3.5 text-red-400 dark:text-red-400/80 flex-shrink-0" />
+                  <div className="flex items-center gap-2 text-xs text-gray-400">
+                    <MapPin className="w-3.5 h-3.5 text-red-400/80 flex-shrink-0" />
                     <span>{event.location || 'YouTube Live'}</span>
                   </div>
                 </div>
@@ -199,14 +199,14 @@ export default function UpcomingStreamsRedesigned() {
                     href={event.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1.5 w-full py-2.5 rounded-lg bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-500 text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-lg shadow-red-600/30"
+                    className="flex items-center justify-center gap-1.5 w-full py-2.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-lg shadow-red-600/30"
                   >
                     <Radio className="w-3.5 h-3.5" /> Watch Live
                   </a>
                 ) : (
                   <button
                     onClick={() => handleSetReminder(event)}
-                    className="flex items-center justify-center gap-1.5 w-full py-2.5 rounded-lg bg-white/5 text-red-300 border border-red-500/40 hover:bg-red-500/15 hover:border-red-500/50 hover:text-white dark:bg-white/5 dark:text-red-300 dark:border-red-500/40 dark:hover:bg-red-500/15 dark:hover:border-red-500/50 dark:hover:text-white text-xs font-bold uppercase tracking-wider transition-all"
+                    className="flex items-center justify-center gap-1.5 w-full py-2.5 rounded-lg bg-white/5 text-red-300 border border-red-500/30 hover:bg-red-500/15 hover:border-red-500/50 hover:text-white text-xs font-bold uppercase tracking-wider transition-all"
                   >
                     <Bell className="w-3.5 h-3.5" /> Set Reminder
                   </button>
@@ -277,7 +277,7 @@ export default function UpcomingStreamsRedesigned() {
                   <Button
                     type="submit"
                     disabled={submitting}
-                    className="w-full bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-500 text-white py-3 rounded-lg font-bold uppercase tracking-wider disabled:opacity-50 shadow-lg shadow-red-600/30"
+                    className="w-full bg-red-600 hover:bg-red-500 text-white py-3 rounded-lg font-bold uppercase tracking-wider disabled:opacity-50 shadow-lg shadow-red-600/30"
                   >
                     {submitting ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Sending...</> : 'Get Reminder'}
                   </Button>

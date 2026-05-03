@@ -32,9 +32,9 @@ const coreSkills = [
 
 export default function AboutWillKodeRedesigned() {
   return (
-    <div className="bg-white dark:bg-[#0a0e17]">
+    <div className="bg-[#0a0e17]">
       {/* Values Section */}
-      <section className="relative py-20 lg:py-28 bg-slate-50 dark:bg-[#0f1923] overflow-hidden">
+      <section className="relative py-20 lg:py-28 bg-[#0f1923] overflow-hidden">
         {/* Background grid + glow */}
         <div className="absolute inset-0 opacity-[0.04] pointer-events-none"
           style={{
@@ -61,7 +61,7 @@ export default function AboutWillKodeRedesigned() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-50px' }}
                 transition={{ duration: 0.5, delay: index * 0.08 }}
-                className="group relative bg-[#01091d] dark:bg-gradient-to-br dark:from-[#1a2332] dark:to-[#141b28] border border-[#01091d] dark:border-white/5 rounded-2xl p-6 hover:border-red-500/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-red-500/5 overflow-hidden"
+                className="group relative bg-gradient-to-br from-[#1a2332] to-[#141b28] border border-white/5 rounded-2xl p-6 hover:border-red-500/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-red-500/5 overflow-hidden"
               >
                 {/* Hover accent */}
                 <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red-500/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -69,7 +69,7 @@ export default function AboutWillKodeRedesigned() {
                   <value.icon className="w-6 h-6 text-red-300" />
                 </div>
                 <h3 className="text-lg font-bold text-white mb-2">{value.title}</h3>
-                <p className="text-gray-300 dark:text-gray-400 text-sm leading-relaxed">{value.description}</p>
+                <p className="text-gray-400 text-sm leading-relaxed">{value.description}</p>
               </motion.div>
             ))}
           </div>
@@ -134,16 +134,16 @@ export default function AboutWillKodeRedesigned() {
               </span>
 
               <h2
-                className="text-3xl lg:text-5xl font-black uppercase text-slate-900 dark:text-white leading-[1.05] tracking-tight"
+                className="text-3xl lg:text-5xl font-black uppercase text-white leading-[1.05] tracking-tight"
                 style={{ fontFamily: '"Saira Semi Condensed", sans-serif' }}
               >
                 Senior IT & AI Leader
-                <span className="block bg-gradient-to-r from-red-600 via-rose-500 to-orange-500 dark:from-red-400 dark:via-rose-400 dark:to-orange-400 bg-clip-text text-transparent">
+                <span className="block bg-gradient-to-r from-red-400 via-rose-400 to-orange-400 bg-clip-text text-transparent">
                   Base44 Partner & Moderator
                 </span>
               </h2>
 
-              <div className="space-y-4 text-slate-700 dark:text-gray-300 leading-relaxed">
+              <div className="space-y-4 text-gray-300 leading-relaxed">
                 <p>
                   30+ years running servers, networks, and software projects from planning to production. Built and led teams, owned uptime and security, and delivered full-stack apps and automation.
                 </p>
@@ -153,20 +153,20 @@ export default function AboutWillKodeRedesigned() {
               </div>
 
               {/* Core Skills card */}
-              <div className="relative bg-[#01091d] dark:bg-gradient-to-br dark:from-[#1a2332] dark:to-[#0f141c] border border-[#01091d] dark:border-white/5 rounded-2xl p-5 overflow-hidden">
+              <div className="relative bg-gradient-to-br from-[#1a2332] to-[#0f141c] border border-white/5 rounded-2xl p-5 overflow-hidden">
                 <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red-500/30 to-transparent" />
-                <p className="text-xs text-red-300 dark:text-red-300 font-bold uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
+                <p className="text-xs text-red-300 font-bold uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
                   <Cpu className="w-3.5 h-3.5" /> Core Skills
                 </p>
                 <div className="grid sm:grid-cols-2 gap-4">
                   {coreSkills.map((skill, index) => (
                     <div key={index} className="flex gap-3">
                       <div className="w-8 h-8 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <skill.icon className="w-4 h-4 text-red-300 dark:text-red-300" />
+                        <skill.icon className="w-4 h-4 text-red-300" />
                       </div>
                       <div className="min-w-0">
                         <p className="text-sm text-white font-semibold mb-0.5">{skill.category}</p>
-                        <p className="text-xs text-gray-300 dark:text-gray-400 leading-relaxed">{skill.items}</p>
+                        <p className="text-xs text-gray-400 leading-relaxed">{skill.items}</p>
                       </div>
                     </div>
                   ))}
@@ -174,7 +174,7 @@ export default function AboutWillKodeRedesigned() {
               </div>
 
               <Link to="/About" className="inline-block">
-                <Button className="bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-500 text-white px-7 py-6 text-sm font-bold uppercase tracking-wider rounded-lg shadow-lg shadow-red-600/30 transition-all hover:shadow-red-600/50">
+                <Button className="bg-red-600 hover:bg-red-500 text-white px-7 py-6 text-sm font-bold uppercase tracking-wider rounded-lg shadow-lg shadow-red-600/30 transition-all hover:shadow-red-600/50">
                   Learn More About Will Kode <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </Link>

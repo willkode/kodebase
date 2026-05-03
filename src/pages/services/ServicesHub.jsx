@@ -59,7 +59,7 @@ const faqItems = [
 
 export default function ServicesHub() {
   return (
-    <div className="min-h-screen bg-white text-slate-900 dark:bg-[#0a0e17] dark:text-white">
+    <div className="min-h-screen bg-[#0a0e17] text-white">
       <SEO pageName="Services" title="Services — Work With Will Kode" />
       <SchemaMarkup schema={{
         "@context": "https://schema.org",
@@ -88,10 +88,10 @@ export default function ServicesHub() {
         <div className="absolute bottom-20 right-20 w-96 h-96 bg-purple-500/10 rounded-full blur-[150px]" />
         <div className="container mx-auto px-6 relative">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 text-slate-900 dark:text-white">
-              Work With <span className="bg-gradient-to-r from-red-600 to-orange-500 dark:from-red-400 dark:to-orange-400 bg-clip-text text-transparent">Will Kode</span>
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white">
+              Work With <span className="bg-gradient-to-r from-red-400 to-orange-400 bg-clip-text text-transparent">Will Kode</span>
             </h1>
-            <p className="text-slate-700 dark:text-gray-300 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+            <p className="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
               Live coding sessions, app audits, security reviews, and custom build help for vibe coders and founders.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
@@ -101,7 +101,7 @@ export default function ServicesHub() {
                 </Button>
               </Link>
               <a href="#compare">
-                <Button className="bg-slate-100 border border-slate-300 text-slate-900 hover:bg-slate-200 dark:bg-white/10 dark:border-white/20 dark:text-white dark:hover:bg-white/20 px-8 py-6 text-base font-semibold">
+                <Button className="bg-white/10 border border-white/20 text-white hover:bg-white/20 px-8 py-6 text-base font-semibold">
                   Compare Services
                 </Button>
               </a>
@@ -121,26 +121,26 @@ export default function ServicesHub() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="bg-white dark:bg-[#161b22] border border-slate-200 dark:border-gray-800 rounded-2xl overflow-hidden flex flex-col hover:border-slate-300 dark:hover:border-gray-700 transition-colors shadow-sm dark:shadow-none"
+                className="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden flex flex-col hover:border-gray-700 transition-colors"
               >
-                <div className="relative aspect-[16/9] overflow-hidden bg-slate-100 dark:bg-[#0a0e17]">
+                <div className="relative aspect-[16/9] overflow-hidden bg-[#0a0e17]">
                   <img
                     src={s.image}
                     alt={s.title}
                     loading="lazy"
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-white/30 via-transparent to-transparent dark:from-[#161b22] dark:via-transparent dark:to-transparent" />
-                  <div className="absolute top-3 left-3 w-9 h-9 rounded-lg bg-black/60 backdrop-blur-sm border border-white/10 flex items-center justify-center">
-                    <s.icon className="w-4 h-4 text-red-300" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#161b22] via-transparent to-transparent" />
+                  <div className="absolute top-3 left-3 w-9 h-9 rounded-lg bg-black/50 backdrop-blur-sm border border-white/10 flex items-center justify-center">
+                    <s.icon className="w-4 h-4 text-red-400" />
                   </div>
                 </div>
                 <div className="p-6 flex flex-col flex-1">
-                <h3 className="text-slate-900 dark:text-white font-bold text-lg mb-2">{s.title}</h3>
-                <p className="text-slate-700 dark:text-gray-400 text-sm mb-4 flex-1">{s.desc}</p>
-                <p className="text-slate-900 dark:text-gray-200 font-semibold text-sm mb-4">{s.price}</p>
+                <h3 className="text-white font-bold text-lg mb-2">{s.title}</h3>
+                <p className="text-gray-400 text-sm mb-4 flex-1">{s.desc}</p>
+                <p className="text-gray-200 font-semibold text-sm mb-4">{s.price}</p>
                 <Link to={s.path}>
-                  <Button className="w-full bg-slate-100 border border-slate-300 text-slate-900 hover:bg-slate-200 dark:bg-white/10 dark:border-white/20 dark:text-white dark:hover:bg-white/20">
+                  <Button className="w-full bg-white/10 border border-white/20 text-white hover:bg-white/20">
                     {s.cta} <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </Link>
@@ -152,22 +152,22 @@ export default function ServicesHub() {
       </section>
 
       {/* Prompt Packages */}
-      <section className="py-16 bg-slate-50 dark:bg-[#0d1117]">
+      <section className="py-16 bg-[#0d1117]">
         <div className="container mx-auto px-6">
           <div className="max-w-5xl mx-auto">
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
               <div>
-                <div className="flex items-center gap-2 text-red-700 dark:text-red-400 text-xs font-semibold uppercase tracking-wider mb-3">
+                <div className="flex items-center gap-2 text-red-400 text-xs font-semibold uppercase tracking-wider mb-3">
                   <Package className="w-4 h-4" />
                   Prompt Packages
                 </div>
-                <h2 className="text-3xl font-bold text-slate-900 dark:text-white">Pro-Grade Prompt Libraries</h2>
-                <p className="text-slate-700 dark:text-gray-400 text-sm mt-2 max-w-xl">
+                <h2 className="text-3xl font-bold text-white">Pro-Grade Prompt Libraries</h2>
+                <p className="text-gray-400 text-sm mt-2 max-w-xl">
                   Ready-to-use prompt systems you can drop into your Base44 app — DIY install or done-for-you setup.
                 </p>
               </div>
               <Link to="/services/prompt-packages">
-                <Button className="bg-slate-100 border border-slate-300 text-slate-900 hover:bg-slate-200 dark:bg-white/10 dark:border-white/20 dark:text-white dark:hover:bg-white/20 whitespace-nowrap">
+                <Button className="bg-white/10 border border-white/20 text-white hover:bg-white/20 whitespace-nowrap">
                   View All Packages <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </Link>
@@ -181,16 +181,16 @@ export default function ServicesHub() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.08 }}
-                  className="bg-white dark:bg-[#161b22] border border-slate-200 dark:border-gray-800 rounded-2xl overflow-hidden flex flex-col hover:border-slate-300 dark:hover:border-gray-700 transition-colors shadow-sm dark:shadow-none"
+                  className="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden flex flex-col hover:border-gray-700 transition-colors"
                 >
-                  <div className="relative aspect-[16/9] overflow-hidden bg-slate-100 dark:bg-[#0a0e17]">
+                  <div className="relative aspect-[16/9] overflow-hidden bg-[#0a0e17]">
                     <img
                       src={p.card_image}
                       alt={p.name}
                       loading="lazy"
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-white/30 via-transparent to-transparent dark:from-[#161b22] dark:via-transparent dark:to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#161b22] via-transparent to-transparent" />
                     {p.badge && (
                       <div className="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-red-600 text-white text-[10px] font-bold uppercase tracking-wider">
                         {p.badge}
@@ -198,16 +198,16 @@ export default function ServicesHub() {
                     )}
                   </div>
                   <div className="p-6 flex flex-col flex-1">
-                    <h3 className="text-slate-900 dark:text-white font-bold text-lg mb-1">{p.name}</h3>
-                    <p className="text-slate-600 dark:text-gray-500 text-xs mb-3">{p.tagline}</p>
-                    <p className="text-slate-700 dark:text-gray-400 text-sm mb-4 flex-1">{p.short_description}</p>
-                    <p className="text-slate-900 dark:text-gray-200 font-semibold text-sm mb-4">
-                      {p.priceLabel} <span className="text-slate-600 dark:text-gray-500 font-normal">DIY</span>
-                      <span className="text-slate-500 dark:text-gray-600"> · </span>
-                      {p.setup_total_label} <span className="text-slate-600 dark:text-gray-500 font-normal">setup</span>
+                    <h3 className="text-white font-bold text-lg mb-1">{p.name}</h3>
+                    <p className="text-gray-500 text-xs mb-3">{p.tagline}</p>
+                    <p className="text-gray-400 text-sm mb-4 flex-1">{p.short_description}</p>
+                    <p className="text-gray-200 font-semibold text-sm mb-4">
+                      {p.priceLabel} <span className="text-gray-500 font-normal">DIY</span>
+                      <span className="text-gray-600"> · </span>
+                      {p.setup_total_label} <span className="text-gray-500 font-normal">setup</span>
                     </p>
                     <Link to={`/services/prompt-packages/${p.slug}`}>
-                      <Button className="w-full bg-slate-100 border border-slate-300 text-slate-900 hover:bg-slate-200 dark:bg-white/10 dark:border-white/20 dark:text-white dark:hover:bg-white/20">
+                      <Button className="w-full bg-white/10 border border-white/20 text-white hover:bg-white/20">
                         View Package <ArrowRight className="w-4 h-4 ml-2" />
                       </Button>
                     </Link>
@@ -220,14 +220,14 @@ export default function ServicesHub() {
       </section>
 
       {/* Which Service Is Right */}
-      <section className="py-16 bg-slate-50 dark:bg-[#0d1117]" id="compare">
+      <section className="py-16 bg-[#0d1117]" id="compare">
         <div className="container mx-auto px-6 max-w-3xl">
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white text-center mb-10">Which Service Is Right for You?</h2>
+          <h2 className="text-3xl font-bold text-white text-center mb-10">Which Service Is Right for You?</h2>
           <div className="space-y-3">
             {guidePairs.map((g, i) => (
-              <Link to={g.path} key={i} className="flex items-center justify-between bg-white dark:bg-[#161b22] border border-slate-200 dark:border-gray-800 rounded-xl px-6 py-4 hover:border-slate-300 dark:hover:border-gray-700 transition-colors group shadow-sm dark:shadow-none">
-                <span className="text-slate-700 dark:text-gray-300 text-sm">{g.need}</span>
-                <span className="text-red-700 dark:text-red-400 font-semibold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+              <Link to={g.path} key={i} className="flex items-center justify-between bg-[#161b22] border border-gray-800 rounded-xl px-6 py-4 hover:border-gray-700 transition-colors group">
+                <span className="text-gray-300 text-sm">{g.need}</span>
+                <span className="text-red-400 font-semibold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
                   {g.answer} <ArrowRight className="w-4 h-4" />
                 </span>
               </Link>
@@ -237,14 +237,14 @@ export default function ServicesHub() {
       </section>
 
       {/* Pricing Summary */}
-      <section className="py-16 bg-white dark:bg-transparent">
+      <section className="py-16">
         <div className="container mx-auto px-6 max-w-3xl">
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white text-center mb-10">Pricing at a Glance</h2>
-          <div className="bg-white dark:bg-[#161b22] border border-slate-200 dark:border-gray-800 rounded-xl overflow-hidden shadow-sm dark:shadow-none">
+          <h2 className="text-3xl font-bold text-white text-center mb-10">Pricing at a Glance</h2>
+          <div className="bg-[#161b22] border border-gray-800 rounded-xl overflow-hidden">
             {pricingSummary.map((p, i) => (
-              <div key={i} className={`flex items-center justify-between px-6 py-4 ${i !== pricingSummary.length - 1 ? 'border-b border-slate-200 dark:border-gray-800' : ''}`}>
-                <span className="text-slate-700 dark:text-gray-300 text-sm">{p.name}</span>
-                <span className="text-slate-900 dark:text-white font-semibold text-sm">{p.price}</span>
+              <div key={i} className={`flex items-center justify-between px-6 py-4 ${i !== pricingSummary.length - 1 ? 'border-b border-gray-800' : ''}`}>
+                <span className="text-gray-300 text-sm">{p.name}</span>
+                <span className="text-white font-semibold text-sm">{p.price}</span>
               </div>
             ))}
           </div>
@@ -252,9 +252,9 @@ export default function ServicesHub() {
       </section>
 
       {/* Process */}
-      <section className="py-16 bg-slate-50 dark:bg-[#0d1117]">
+      <section className="py-16 bg-[#0d1117]">
         <div className="container mx-auto px-6 max-w-3xl">
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white text-center mb-10">How It Works</h2>
+          <h2 className="text-3xl font-bold text-white text-center mb-10">How It Works</h2>
           <div className="grid sm:grid-cols-4 gap-6">
             {[
               { step: "01", title: "Choose", desc: "Pick the service that fits your need" },
@@ -263,9 +263,9 @@ export default function ServicesHub() {
               { step: "04", title: "Get Started", desc: "Receive confirmation and next steps" },
             ].map((s, i) => (
               <div key={i} className="text-center">
-                <div className="w-12 h-12 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-700 dark:text-red-400 font-bold text-sm mx-auto mb-3">{s.step}</div>
-                <h3 className="text-slate-900 dark:text-white font-semibold text-sm mb-1">{s.title}</h3>
-                <p className="text-slate-700 dark:text-gray-400 text-xs">{s.desc}</p>
+                <div className="w-12 h-12 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400 font-bold text-sm mx-auto mb-3">{s.step}</div>
+                <h3 className="text-white font-semibold text-sm mb-1">{s.title}</h3>
+                <p className="text-gray-400 text-xs">{s.desc}</p>
               </div>
             ))}
           </div>

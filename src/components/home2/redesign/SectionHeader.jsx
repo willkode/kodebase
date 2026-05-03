@@ -36,13 +36,13 @@ export default function SectionHeader({
         className="text-3xl sm:text-4xl lg:text-[44px] font-black uppercase tracking-tight leading-[1.05] mb-4"
         style={{ fontFamily: '"Saira Semi Condensed", sans-serif' }}
       >
-        <span className="text-slate-900 dark:text-white">{titleStart} </span>
-        <span className="bg-gradient-to-r from-red-600 via-rose-500 to-orange-500 dark:from-red-500 dark:via-rose-400 dark:to-orange-400 bg-clip-text text-transparent">
+        <span className="text-white">{titleStart} </span>
+        <span className="bg-gradient-to-r from-red-500 via-rose-400 to-orange-400 bg-clip-text text-transparent">
           {titleAccent}
         </span>
       </h2>
       {description && (
-        <p className="text-slate-600 dark:text-gray-400 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+        <p className="text-gray-400 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
           {description}
         </p>
       )}

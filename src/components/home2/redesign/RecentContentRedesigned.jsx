@@ -18,7 +18,7 @@ export default function RecentContentRedesigned() {
   if (!posts.length) return null;
 
   return (
-    <section className="relative py-20 lg:py-24 bg-white dark:bg-[#0a0e17] overflow-hidden">
+    <section className="relative py-20 lg:py-24 bg-[#0a0e17] overflow-hidden">
       <div className="absolute -top-32 left-1/4 w-[400px] h-[400px] bg-red-600/8 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="container mx-auto px-6 relative z-10">
@@ -33,7 +33,7 @@ export default function RecentContentRedesigned() {
           />
           <Link
             to="/Resources"
-            className="group inline-flex items-center gap-2 self-start text-sm font-semibold text-red-700 hover:text-red-800 dark:text-red-300 dark:hover:text-white transition-colors px-4 py-2 rounded-lg border border-red-500/30 bg-red-500/5 hover:bg-red-500/15 hover:border-red-500/50 whitespace-nowrap"
+            className="group inline-flex items-center gap-2 self-start text-sm font-semibold text-red-300 hover:text-white transition-colors px-4 py-2 rounded-lg border border-red-500/30 bg-red-500/5 hover:bg-red-500/15 hover:border-red-500/50 whitespace-nowrap"
           >
             View All <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
@@ -50,16 +50,16 @@ export default function RecentContentRedesigned() {
             >
               <Link
                 to={`/resources/${(post.categories?.[0] || 'guides').toLowerCase().replace(/\s+/g, '-')}/${post.slug}`}
-                className="group relative block bg-[#01091d] dark:bg-gradient-to-br dark:from-[#1a2332] dark:to-[#0f141c] rounded-2xl overflow-hidden border border-[#01091d] dark:border-gray-800 hover:border-red-500/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-red-500/5 h-full flex flex-col"
+                className="group relative block bg-gradient-to-br from-[#1a2332] to-[#0f141c] rounded-2xl overflow-hidden border border-gray-800 hover:border-red-500/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-red-500/5 h-full flex flex-col"
               >
-                <div className="relative aspect-video overflow-hidden bg-[#01091d] dark:bg-[#0a0e17]">
+                <div className="relative aspect-video overflow-hidden bg-[#0a0e17]">
                   <img
                     src={post.featured_image}
                     alt={post.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#01091d] dark:from-[#1a2332] via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1a2332] via-transparent to-transparent" />
                   {post.categories?.[0] && (
                     <div className="absolute top-3 left-3">
                       <span className="bg-black/70 backdrop-blur-sm text-red-300 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/10">
@@ -72,7 +72,7 @@ export default function RecentContentRedesigned() {
                   <h3 className="font-bold text-white group-hover:text-red-200 transition-colors line-clamp-2 mb-3 leading-snug flex-1">
                     {post.title}
                   </h3>
-                  <div className="flex items-center justify-between text-gray-400 dark:text-gray-500 text-xs pt-3 border-t border-white/10 dark:border-white/5">
+                  <div className="flex items-center justify-between text-gray-500 text-xs pt-3 border-t border-white/5">
                     <span className="font-medium">{post.author}</span>
                     {post.read_time && (
                       <span className="flex items-center gap-1.5">

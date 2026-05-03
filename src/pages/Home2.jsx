@@ -14,7 +14,7 @@ import Home2CTARedesigned from "@/components/home2/redesign/Home2CTARedesigned";
 
 export default function Home2() {
   return (
-    <div className="bg-white dark:bg-[#0a0e17]">
+    <div className="bg-[#0a0e17]">
       <SEO pageName="Home2" />
       <HeroSection />
       <SocialBar />

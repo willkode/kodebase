@@ -25,7 +25,7 @@ const colorMap = {
 
 export default function ToolsShowcaseRedesigned() {
   return (
-    <section className="relative py-20 lg:py-24 bg-slate-50 dark:bg-[#0d1117] border-t border-slate-200 dark:border-white/5 overflow-hidden">
+    <section className="relative py-20 lg:py-24 bg-[#0d1117] border-t border-white/5 overflow-hidden">
       {/* Background pattern */}
       <div
         className="absolute inset-0 opacity-[0.04] pointer-events-none"
@@ -58,7 +58,7 @@ export default function ToolsShowcaseRedesigned() {
                 transition={{ duration: 0.55, delay: i * 0.07 }}
               >
                 <Link to={createPageUrl(tool.page)}>
-                  <div className={`group relative bg-white dark:bg-gradient-to-br dark:from-[#141b28] dark:to-[#0d121c] border ${colors.border} rounded-2xl h-full transition-all duration-300 cursor-pointer relative overflow-hidden hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/40`}>
+                  <div className={`group relative bg-gradient-to-br from-[#141b28] to-[#0d121c] border ${colors.border} rounded-2xl h-full transition-all duration-300 cursor-pointer relative overflow-hidden hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/40`}>
                     {tool.image && (
                       <div className="relative w-full aspect-[16/9] overflow-hidden bg-[#0a0e17]">
                         <img
@@ -82,11 +82,11 @@ export default function ToolsShowcaseRedesigned() {
                     </span>
 
                     <div className="p-6">
-                      <h3 className="text-slate-900 dark:text-white font-bold text-lg mb-2 group-hover:text-red-700 dark:group-hover:text-red-200 transition-colors">
+                      <h3 className="text-white font-bold text-lg mb-2 group-hover:text-red-200 transition-colors">
                         {tool.name}
                       </h3>
-                      <p className="text-slate-600 dark:text-gray-400 text-sm leading-relaxed mb-4 line-clamp-3">{tool.desc}</p>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-300 group-hover:gap-3 transition-all">
+                      <p className="text-gray-400 text-sm leading-relaxed mb-4 line-clamp-3">{tool.desc}</p>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-red-300 group-hover:gap-3 transition-all">
                         Open Tool <ArrowRight className="w-3.5 h-3.5" />
                       </span>
                     </div>

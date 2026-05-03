@@ -114,11 +114,11 @@ export default function BookOnboarding() {
   return (
     <>
       <SEO pageName="BookOnboarding" title="Book Your Onboarding Call" />
-      <div className="min-h-screen bg-white text-slate-900 dark:bg-[#0a0e17] dark:text-white pt-12 pb-20">
+      <div className="min-h-screen bg-[#0a0e17] text-white pt-12 pb-20">
         <div className="container mx-auto px-6 max-w-3xl">
           <button
             onClick={() => navigate(-1)}
-            className="flex items-center gap-2 text-slate-600 hover:text-slate-900 dark:text-gray-400 dark:hover:text-white transition-colors mb-6 text-sm"
+            className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-6 text-sm"
           >
             <ArrowLeft className="w-4 h-4" />
             Back
@@ -126,21 +126,21 @@ export default function BookOnboarding() {
 
           <div className="mb-8">
             <h1 className="text-3xl md:text-4xl font-bold flex items-center gap-3 mb-2">
-              <CalendarIcon className="w-7 h-7 text-red-600 dark:text-red-500" />
+              <CalendarIcon className="w-7 h-7 text-red-500" />
               Book Your Onboarding Call
             </h1>
-            <p className="text-slate-600 dark:text-gray-400">
-              Pick a 30-minute time that works for you. I'll use this call to get access to your Base44 app and install your prompt package. Times shown in <span className="text-slate-900 dark:text-white font-medium">Central Time</span>.
+            <p className="text-gray-400">
+              Pick a 30-minute time that works for you. I'll use this call to get access to your Base44 app and install your prompt package. Times shown in <span className="text-white">Central Time</span>.
             </p>
           </div>
 
           {confirmation ? (
-            <div className="bg-white dark:bg-[#111827] border border-green-500/40 dark:border-green-500/30 rounded-xl p-6 shadow-sm dark:shadow-none">
+            <div className="bg-[#111827] border border-green-500/30 rounded-xl p-6">
               <div className="flex items-start gap-3 mb-4">
                 <CheckCircle2 className="w-6 h-6 text-green-400 flex-shrink-0 mt-0.5" />
                 <div>
-                  <h2 className="text-xl font-semibold text-slate-900 dark:text-white mb-1">You're booked!</h2>
-                  <p className="text-slate-600 dark:text-gray-300 text-sm">
+                  <h2 className="text-xl font-semibold text-white mb-1">You're booked!</h2>
+                  <p className="text-gray-300 text-sm">
                     {formatDayLabel(confirmation.start)} at {formatTimeLabel(confirmation.start)} CT
                   </p>
                 </div>
@@ -153,28 +153,28 @@ export default function BookOnboarding() {
                   </Button>
                 </a>
               )}
-              <p className="text-xs text-slate-500 dark:text-gray-500">
+              <p className="text-xs text-gray-500">
                 A calendar invite has been sent to your email. Reply to that email if you need to reschedule.
               </p>
             </div>
           ) : (
-            <div className="bg-white dark:bg-[#111827] border border-slate-200 dark:border-gray-800 rounded-xl p-6 shadow-sm dark:shadow-none">
+            <div className="bg-[#111827] border border-gray-800 rounded-xl p-6">
               {loading && (
-                <div className="flex items-center justify-center py-10 text-slate-600 dark:text-gray-400 text-sm">
+                <div className="flex items-center justify-center py-10 text-gray-400 text-sm">
                   <Loader2 className="w-5 h-5 animate-spin mr-2" />
                   Loading available times...
                 </div>
               )}
 
               {!loading && error && (
-                <div className="bg-yellow-50 border border-yellow-300 dark:bg-yellow-500/10 dark:border-yellow-500/20 rounded-md p-4 text-yellow-800 dark:text-yellow-200 text-sm flex items-start gap-2 mb-4">
+                <div className="bg-yellow-500/10 border border-yellow-500/20 rounded-md p-4 text-yellow-200 text-sm flex items-start gap-2 mb-4">
                   <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
                   <p>{error}</p>
                 </div>
               )}
 
               {!loading && !error && dayList.length === 0 && (
-                <p className="text-slate-600 dark:text-gray-400 text-sm">
+                <p className="text-gray-400 text-sm">
                   No available times in the next two weeks. Reply to your confirmation email and we'll coordinate manually.
                 </p>
               )}
@@ -183,7 +183,7 @@ export default function BookOnboarding() {
                 <div className="grid md:grid-cols-2 gap-6">
                   {/* Day list */}
                   <div>
-                    <h3 className="text-sm font-semibold text-slate-700 dark:text-gray-300 uppercase tracking-wider mb-3">Choose a day</h3>
+                    <h3 className="text-sm font-semibold text-gray-300 uppercase tracking-wider mb-3">Choose a day</h3>
                     <div className="space-y-2 max-h-[420px] overflow-y-auto pr-1">
                       {dayList.map((key) => {
                         const sample = slotsByDay.get(key)[0].start;
@@ -195,11 +195,11 @@ export default function BookOnboarding() {
                             className={`w-full text-left px-4 py-3 rounded-lg border transition-colors ${
                               active
                                 ? 'bg-red-600 border-red-500 text-white'
-                                : 'bg-white border-slate-200 text-slate-800 hover:border-slate-400 dark:bg-[#0d1117] dark:border-gray-800 dark:text-gray-200 dark:hover:border-gray-600'
+                                : 'bg-[#0d1117] border-gray-800 text-gray-200 hover:border-gray-600'
                             }`}
                           >
                             <div className="font-semibold">{formatDayLabel(sample)}</div>
-                            <div className={`text-xs ${active ? 'text-red-100' : 'text-slate-500 dark:text-gray-500'}`}>
+                            <div className={`text-xs ${active ? 'text-red-100' : 'text-gray-500'}`}>
                               {slotsByDay.get(key).length} times available
                             </div>
                           </button>
@@ -210,7 +210,7 @@ export default function BookOnboarding() {
 
                   {/* Time list */}
                   <div>
-                    <h3 className="text-sm font-semibold text-slate-700 dark:text-gray-300 uppercase tracking-wider mb-3">Choose a time</h3>
+                    <h3 className="text-sm font-semibold text-gray-300 uppercase tracking-wider mb-3">Choose a time</h3>
                     {selectedDay && (
                       <div className="grid grid-cols-2 gap-2 max-h-[420px] overflow-y-auto pr-1">
                         {slotsByDay.get(selectedDay).map((s) => {
@@ -223,7 +223,7 @@ export default function BookOnboarding() {
                               className={`px-3 py-2 rounded-lg border text-sm transition-colors ${
                                 active
                                   ? 'bg-red-600 border-red-500 text-white'
-                                  : 'bg-white border-slate-200 text-slate-800 hover:border-slate-400 dark:bg-[#0d1117] dark:border-gray-800 dark:text-gray-200 dark:hover:border-gray-600'
+                                  : 'bg-[#0d1117] border-gray-800 text-gray-200 hover:border-gray-600'
                               }`}
                             >
                               {formatTimeLabel(s.start)}
@@ -237,16 +237,16 @@ export default function BookOnboarding() {
               )}
 
               {!loading && selectedSlot && (
-                <div className="mt-6 pt-6 border-t border-slate-200 dark:border-gray-800">
-                  <label className="block text-sm font-semibold text-slate-700 dark:text-gray-300 mb-2">
-                    Anything I should know before the call? <span className="text-slate-500 dark:text-gray-500 font-normal">(optional)</span>
+                <div className="mt-6 pt-6 border-t border-gray-800">
+                  <label className="block text-sm font-semibold text-gray-300 mb-2">
+                    Anything I should know before the call? <span className="text-gray-500 font-normal">(optional)</span>
                   </label>
                   <textarea
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     rows={3}
                     placeholder="App URL, what you're trying to accomplish, etc."
-                    className="w-full bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 dark:bg-[#0d1117] dark:border-gray-700 dark:text-white dark:placeholder:text-gray-500 rounded-lg p-3 focus:outline-none focus:border-red-500 mb-4"
+                    className="w-full bg-[#0d1117] border border-gray-700 text-white placeholder:text-gray-500 rounded-lg p-3 focus:outline-none focus:border-red-500 mb-4"
                   />
                   <Button
                     onClick={handleConfirm}
