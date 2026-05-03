@@ -149,10 +149,10 @@ export default function UpcomingStreamsRedesigned() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className={`group relative bg-white dark:bg-gradient-to-br dark:from-[#161b22] dark:to-[#0f141c] border rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 snap-start flex-shrink-0 w-[85%] sm:w-[calc(50%-10px)] lg:w-[calc(25%-15px)] ${
+              className={`group relative bg-[#01091d] dark:bg-gradient-to-br dark:from-[#161b22] dark:to-[#0f141c] border rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 snap-start flex-shrink-0 w-[85%] sm:w-[calc(50%-10px)] lg:w-[calc(25%-15px)] ${
                 event.isLive
                   ? 'border-red-500/60 hover:border-red-500 shadow-lg shadow-red-500/10'
-                  : 'border-slate-200 dark:border-gray-800 hover:border-red-500/40 hover:shadow-lg hover:shadow-red-500/5'
+                  : 'border-[#01091d] dark:border-gray-800 hover:border-red-500/40 hover:shadow-lg hover:shadow-red-500/5'
               }`}
             >
               <div className="relative aspect-video overflow-hidden">
@@ -181,16 +181,16 @@ export default function UpcomingStreamsRedesigned() {
               </div>
 
               <div className="p-5 flex flex-col flex-1">
-                <h3 className="text-slate-900 dark:text-white font-bold text-sm leading-snug mb-3 flex-1 line-clamp-2 group-hover:text-red-700 dark:group-hover:text-red-200 transition-colors">
+                <h3 className="text-white font-bold text-sm leading-snug mb-3 flex-1 line-clamp-2 group-hover:text-red-200 dark:group-hover:text-red-200 transition-colors">
                   {event.title}
                 </h3>
                 <div className="space-y-1.5 mb-4">
-                  <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-gray-400">
-                    <Clock className="w-3.5 h-3.5 text-red-600 dark:text-red-400/80 flex-shrink-0" />
+                  <div className="flex items-center gap-2 text-xs text-gray-300 dark:text-gray-400">
+                    <Clock className="w-3.5 h-3.5 text-red-400 dark:text-red-400/80 flex-shrink-0" />
                     <span>{event.isLive ? 'Streaming now' : `${formatEventDate(event.date)} · ${event.time}`}</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-gray-400">
-                    <MapPin className="w-3.5 h-3.5 text-red-600 dark:text-red-400/80 flex-shrink-0" />
+                  <div className="flex items-center gap-2 text-xs text-gray-300 dark:text-gray-400">
+                    <MapPin className="w-3.5 h-3.5 text-red-400 dark:text-red-400/80 flex-shrink-0" />
                     <span>{event.location || 'YouTube Live'}</span>
                   </div>
                 </div>
@@ -206,7 +206,7 @@ export default function UpcomingStreamsRedesigned() {
                 ) : (
                   <button
                     onClick={() => handleSetReminder(event)}
-                    className="flex items-center justify-center gap-1.5 w-full py-2.5 rounded-lg bg-[#01091d] text-white border border-[#01091d] hover:bg-[#0a1a3a] hover:border-[#0a1a3a] dark:bg-white/5 dark:text-red-300 dark:border-red-500/40 dark:hover:bg-red-500/15 dark:hover:border-red-500/50 dark:hover:text-white text-xs font-bold uppercase tracking-wider transition-all"
+                    className="flex items-center justify-center gap-1.5 w-full py-2.5 rounded-lg bg-white/5 text-red-300 border border-red-500/40 hover:bg-red-500/15 hover:border-red-500/50 hover:text-white dark:bg-white/5 dark:text-red-300 dark:border-red-500/40 dark:hover:bg-red-500/15 dark:hover:border-red-500/50 dark:hover:text-white text-xs font-bold uppercase tracking-wider transition-all"
                   >
                     <Bell className="w-3.5 h-3.5" /> Set Reminder
                   </button>
