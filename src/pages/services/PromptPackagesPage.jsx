@@ -34,7 +34,7 @@ export default function PromptPackagesPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0a0e17] text-white">
+    <div className="min-h-screen bg-white text-slate-900 dark:bg-[#0a0e17] dark:text-white">
       <SEO
         pageName="PromptPackages"
         title="Kode Marketing Engine — Prompt Packages by KodeBase"
@@ -57,15 +57,15 @@ export default function PromptPackagesPage() {
       <ServiceIncludes title="Why Prompt Packages?" items={includesItems} columns={4} />
 
       {/* Packages Grid */}
-      <section id="packages" className="py-16">
+      <section id="packages" className="py-16 bg-white dark:bg-transparent">
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="flex justify-center mb-4">
-            <span className="inline-flex items-center gap-2 bg-green-600/15 border border-green-500/40 text-green-300 text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full">
+            <span className="inline-flex items-center gap-2 bg-green-50 border border-green-500/40 text-green-700 dark:bg-green-600/15 dark:text-green-300 text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full">
               🔥 Sale · 45% Off All Packages
             </span>
           </div>
-          <h2 className="text-3xl font-bold text-white text-center mb-3">The Kode Marketing Engine</h2>
-          <p className="text-gray-400 text-center max-w-2xl mx-auto mb-12">
+          <h2 className="text-3xl font-bold text-slate-900 dark:text-white text-center mb-3">The Kode Marketing Engine</h2>
+          <p className="text-slate-700 dark:text-gray-400 text-center max-w-2xl mx-auto mb-12">
             Buy a single system, or get the all-in-one bundle. Each package can be installed yourself or done-for-you.
           </p>
 
@@ -73,8 +73,8 @@ export default function PromptPackagesPage() {
             {promptPackages.map((pkg) => (
               <div
                 key={pkg.slug}
-                className={`relative bg-[#161b22] border rounded-2xl overflow-hidden flex flex-col ${
-                  pkg.badge ? "border-red-500/40" : "border-gray-800"
+                className={`relative bg-white dark:bg-[#161b22] border rounded-2xl overflow-hidden flex flex-col shadow-sm dark:shadow-none ${
+                  pkg.badge ? "border-red-500/40" : "border-slate-200 dark:border-gray-800"
                 }`}
               >
                 {pkg.badge && (
@@ -84,7 +84,7 @@ export default function PromptPackagesPage() {
                 )}
 
                 {pkg.card_image && (
-                  <div className="aspect-video bg-[#0d1117] overflow-hidden border-b border-gray-800">
+                  <div className="aspect-video bg-slate-100 dark:bg-[#0d1117] overflow-hidden border-b border-slate-200 dark:border-gray-800">
                     <img
                       src={pkg.card_image}
                       alt={pkg.name}
@@ -96,47 +96,47 @@ export default function PromptPackagesPage() {
 
                 <div className="p-6 flex flex-col flex-1">
                 <div className="mb-4">
-                  <h3 className="text-xl font-bold text-white mb-1">{pkg.name}</h3>
-                  <p className="text-gray-400 text-sm">{pkg.tagline}</p>
+                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1">{pkg.name}</h3>
+                  <p className="text-slate-700 dark:text-gray-400 text-sm">{pkg.tagline}</p>
                 </div>
 
                 <div className="mb-5">
                   <div className="flex items-baseline gap-2 flex-wrap">
                     {pkg.salePercent ? (
                       <>
-                        <span className="text-3xl font-bold text-white">{pkg.salePriceLabel}</span>
-                        <span className="text-lg text-gray-500 line-through">{pkg.priceLabel}</span>
+                        <span className="text-3xl font-bold text-slate-900 dark:text-white">{pkg.salePriceLabel}</span>
+                        <span className="text-lg text-slate-500 dark:text-gray-500 line-through">{pkg.priceLabel}</span>
                         <span className="text-[10px] font-bold uppercase tracking-wider bg-green-600 text-white px-2 py-0.5 rounded-full">
                           {pkg.salePercent}% Off
                         </span>
                       </>
                     ) : (
-                      <span className="text-3xl font-bold text-white">{pkg.priceLabel}</span>
+                      <span className="text-3xl font-bold text-slate-900 dark:text-white">{pkg.priceLabel}</span>
                     )}
-                    <span className="text-gray-500 text-sm">one-time</span>
+                    <span className="text-slate-600 dark:text-gray-500 text-sm">one-time</span>
                   </div>
                   {pkg.setup_total_label && (
-                    <p className="text-xs text-gray-400 mt-1">
+                    <p className="text-xs text-slate-700 dark:text-gray-400 mt-1">
                       Done-for-you setup:{" "}
                       {pkg.salePercent ? (
                         <>
-                          <span className="text-white font-semibold">{pkg.saleSetupTotalLabel}</span>{" "}
-                          <span className="text-gray-500 line-through">{pkg.setup_total_label}</span>
+                          <span className="text-slate-900 dark:text-white font-semibold">{pkg.saleSetupTotalLabel}</span>{" "}
+                          <span className="text-slate-500 dark:text-gray-500 line-through">{pkg.setup_total_label}</span>
                         </>
                       ) : (
-                        <span className="text-white font-semibold">{pkg.setup_total_label}</span>
+                        <span className="text-slate-900 dark:text-white font-semibold">{pkg.setup_total_label}</span>
                       )}{" "}
-                      <span className="text-gray-500">(optional)</span>
+                      <span className="text-slate-500 dark:text-gray-500">(optional)</span>
                     </p>
                   )}
                 </div>
 
-                <p className="text-gray-300 text-sm leading-relaxed mb-5">{pkg.short_description}</p>
+                <p className="text-slate-700 dark:text-gray-300 text-sm leading-relaxed mb-5">{pkg.short_description}</p>
 
                 <ul className="space-y-2 mb-6 flex-1">
                   {pkg.features.slice(0, 5).map((feat, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-gray-300">
-                      <CheckCircle2 className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" />
+                    <li key={i} className="flex items-start gap-2 text-sm text-slate-700 dark:text-gray-300">
+                      <CheckCircle2 className="w-4 h-4 text-green-600 dark:text-green-400 flex-shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -147,7 +147,7 @@ export default function PromptPackagesPage() {
                   className={`flex items-center justify-center gap-2 w-full py-3 rounded-lg font-semibold text-sm transition-colors ${
                     pkg.badge
                       ? "bg-red-600 hover:bg-red-500 text-white"
-                      : "bg-white/10 hover:bg-white/20 text-white border border-white/20"
+                      : "bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300 dark:bg-white/10 dark:hover:bg-white/20 dark:text-white dark:border-white/20"
                   }`}
                 >
                   View Package <ArrowRight className="w-4 h-4" />
@@ -182,15 +182,15 @@ export default function PromptPackagesPage() {
       />
 
       {/* Free Prompt Library link */}
-      <section className="pb-20 -mt-4">
+      <section className="pb-20 -mt-4 bg-white dark:bg-transparent">
         <div className="container mx-auto px-6 max-w-3xl">
-          <div className="bg-[#161b22] border border-gray-800 rounded-2xl p-6 text-center">
-            <p className="text-gray-300 text-sm mb-3">
+          <div className="bg-white dark:bg-[#161b22] border border-slate-200 dark:border-gray-800 rounded-2xl p-6 text-center shadow-sm dark:shadow-none">
+            <p className="text-slate-700 dark:text-gray-300 text-sm mb-3">
               Looking for free prompts to get started?
             </p>
             <Link
               to="/PromptLibrary"
-              className="inline-flex items-center gap-2 text-red-400 hover:text-red-300 font-semibold text-sm"
+              className="inline-flex items-center gap-2 text-red-700 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 font-semibold text-sm"
             >
               Browse the free Prompt Library <ArrowRight className="w-4 h-4" />
             </Link>
