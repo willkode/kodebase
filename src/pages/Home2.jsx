@@ -20,11 +20,11 @@ export default function Home2() {
       <SocialBar />
       <NextEvents />
       <UpcomingStreamsRedesigned />
-      <LatestVideosRedesigned />
       <AboutWillKodeRedesigned />
       <ServicesShowcaseRedesigned />
       <ToolsShowcaseRedesigned />
       <WhyKodeBaseRedesigned />
+      <LatestVideosRedesigned />
       <RecentContentRedesigned />
       <Home2CTARedesigned />
     </div>
