@@ -217,9 +217,14 @@ export default function AppLayout({ children, currentPageName }) {
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2">
               <img
+                src="https://media.base44.com/images/public/6929fb00a7a87c74088419c3/47d0614cf_KodeBase-Logo-Light.png"
+                alt="KodeBase"
+                className="h-10 w-auto dark:hidden"
+              />
+              <img
                 src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/7feb47fe7_kode-base-logo-white.png"
                 alt="KodeBase"
-                className="h-10 w-auto dark:invert-0 invert"
+                className="h-10 w-auto hidden dark:block"
               />
             </Link>
 
@@ -461,9 +466,14 @@ export default function AppLayout({ children, currentPageName }) {
             <div className="lg:col-span-2">
               <Link to="/" className="flex items-center gap-2 mb-4">
                 <img
+                  src="https://media.base44.com/images/public/6929fb00a7a87c74088419c3/47d0614cf_KodeBase-Logo-Light.png"
+                  alt="KodeBase"
+                  className="h-10 w-auto dark:hidden"
+                />
+                <img
                   src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/7feb47fe7_kode-base-logo-white.png"
                   alt="KodeBase"
-                  className="h-10 w-auto dark:invert-0 invert"
+                  className="h-10 w-auto hidden dark:block"
                 />
               </Link>
               <p className="text-slate-600 dark:text-gray-500 mb-6 max-w-sm">
