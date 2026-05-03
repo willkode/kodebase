@@ -21,9 +21,9 @@ export default function Home2() {
       <NextEvents />
       <UpcomingStreamsRedesigned />
       <AboutWillKodeRedesigned />
+      <WhyKodeBaseRedesigned />
       <ServicesShowcaseRedesigned />
       <ToolsShowcaseRedesigned />
-      <WhyKodeBaseRedesigned />
       <LatestVideosRedesigned />
       <RecentContentRedesigned />
       <Home2CTARedesigned />
