@@ -206,7 +206,7 @@ export default function UpcomingStreamsRedesigned() {
                 ) : (
                   <button
                     onClick={() => handleSetReminder(event)}
-                    className="flex items-center justify-center gap-1.5 w-full py-2.5 rounded-lg bg-red-50 text-red-700 border border-red-500/40 hover:bg-red-100 hover:border-red-500/60 hover:text-red-800 dark:bg-white/5 dark:text-red-300 dark:hover:bg-red-500/15 dark:hover:border-red-500/50 dark:hover:text-white text-xs font-bold uppercase tracking-wider transition-all"
+                    className="flex items-center justify-center gap-1.5 w-full py-2.5 rounded-lg bg-blue-600 text-white border border-blue-600 hover:bg-blue-700 hover:border-blue-700 dark:bg-blue-600 dark:text-white dark:hover:bg-blue-700 dark:hover:border-blue-700 text-xs font-bold uppercase tracking-wider transition-all"
                   >
                     <Bell className="w-3.5 h-3.5" /> Set Reminder
                   </button>
