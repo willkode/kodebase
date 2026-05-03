@@ -1,5 +1,6 @@
 import React from "react";
-import { Rocket, Code, Users, Zap, Wrench, Shield, Sparkles, Monitor } from "lucide-react";
+import { Rocket, Code, Users, Zap, Wrench, Shield, Sparkles, Monitor, ArrowRight, CheckCircle2 } from "lucide-react";
+import { motion } from "framer-motion";
 import SEO from "@/components/SEO";
 import SchemaMarkup from "@/components/SchemaMarkup";
 import ServiceHero from "@/components/services/ServiceHero";
@@ -10,6 +11,7 @@ import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
 import ServiceForm from "@/components/services/ServiceForm";
 import { trackEvent } from "@/components/GoogleAnalytics";
+import { Button } from "@/components/ui/button";
 
 const scrollToForm = () => document.getElementById("form")?.scrollIntoView({ behavior: "smooth" });
 
@@ -76,7 +78,7 @@ export default function HireMePage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0a0e17] text-white">
+    <div className="min-h-screen bg-[#0a0e17] text-white overflow-hidden">
       <SEO pageName="HireMe" title="Hire Will Kode for Custom Projects" />
       <SchemaMarkup schema={{
         "@context": "https://schema.org",
@@ -98,41 +100,175 @@ export default function HireMePage() {
         ]
       }} />
 
-      <ServiceHero
-        badge="Custom Development"
-        badgeIcon={Rocket}
-        headline="Hire Will Kode for"
-        highlightedText="Custom Projects"
-        subheadline="Need custom help beyond audits and live sessions? Tell me what you're building and I'll quote the work."
-        priceCallout="Custom Quote — Based on scope & timeline"
-        buttons={[
-          { label: "Request a Quote", onClick: scrollToForm },
-          { label: "Tell Me About Your Project", onClick: scrollToForm },
-        ]}
-      />
+      {/* Premium Hero */}
+      <section className="relative pt-24 pb-20 md:pt-32 md:pb-28 overflow-hidden">
+        {/* Ambient Background */}
+        <div className="absolute -top-40 -left-40 w-96 h-96 bg-red-600/20 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-orange-500/15 rounded-full blur-[100px] pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 w-96 h-96 bg-red-500/5 rounded-full blur-[150px] pointer-events-none -translate-x-1/2 -translate-y-1/2" />
 
-      <ServiceIncludes title="What I Help With" items={helpWith} />
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="max-w-4xl mx-auto">
+            {/* Badge */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/30 rounded-full px-4 py-2 mb-8"
+            >
+              <Rocket className="w-4 h-4 text-red-400" />
+              <span className="text-sm font-semibold text-red-300">Custom Development</span>
+            </motion.div>
 
-      {/* Experience Stats — matches service-page card style */}
-      <section className="py-16">
-        <div className="container mx-auto px-6">
-          <h2 className="text-3xl font-bold text-white text-center mb-10">30 Years of Experience Behind Every Project</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
+            {/* Main Headline */}
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-5xl md:text-7xl font-bold mb-6 leading-tight"
+            >
+              <span className="text-white">Custom projects built by a</span>
+              <br />
+              <span className="bg-gradient-to-r from-red-400 via-orange-400 to-red-400 bg-clip-text text-transparent">
+                30-year developer
+              </span>
+            </motion.h1>
+
+            {/* Subheadline */}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="text-lg md:text-xl text-gray-300 mb-8 max-w-2xl leading-relaxed"
+            >
+              Need custom help beyond audits and live sessions? Tell me what you're building and I'll quote the work. From MVPs to architecture cleanup, I handle complex projects end-to-end.
+            </motion.p>
+
+            {/* CTA Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="flex flex-col sm:flex-row gap-4 mb-12"
+            >
+              <button
+                onClick={scrollToForm}
+                className="group inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white font-bold px-8 py-4 rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-red-600/40 hover:-translate-y-1"
+              >
+                Request a Quote
+                <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+              </button>
+              <button
+                onClick={scrollToForm}
+                className="group inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white font-semibold px-8 py-4 rounded-lg border border-white/20 hover:border-white/40 transition-all duration-300"
+              >
+                Tell Me About Your Project
+              </button>
+            </motion.div>
+
+            {/* Price Callout */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="inline-flex items-center gap-3 bg-white/5 border border-white/10 rounded-lg px-5 py-3 backdrop-blur-sm"
+            >
+              <div className="w-2 h-2 rounded-full bg-red-400" />
+              <span className="text-gray-200">
+                <span className="font-semibold text-white">Custom Quote</span> — Tailored to your scope & timeline
+              </span>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* What I Help With - Redesigned */}
+      <section className="relative py-20 md:py-28">
+        <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
+        <div className="container mx-auto px-6 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="max-w-2xl mx-auto text-center mb-16"
+          >
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">What I Help With</h2>
+            <p className="text-gray-400 text-lg">From full-stack builds to specialized fixes, here's what I tackle.</p>
+          </motion.div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+            {helpWith.map((item, i) => {
+              const Icon = item.icon;
+              return (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: i * 0.08 }}
+                  viewport={{ once: true }}
+                  className="group bg-gradient-to-br from-white/8 to-white/3 border border-white/10 hover:border-red-500/40 rounded-xl p-6 transition-all duration-300 hover:bg-red-500/10 hover:shadow-lg hover:shadow-red-500/10 hover:-translate-y-2"
+                >
+                  <div className="w-12 h-12 bg-red-500/20 rounded-lg flex items-center justify-center mb-4 group-hover:bg-red-500/30 transition-colors">
+                    <Icon className="w-6 h-6 text-red-400" />
+                  </div>
+                  <h3 className="font-bold text-white mb-2 group-hover:text-red-300 transition-colors">{item.title}</h3>
+                  <p className="text-gray-400 text-sm group-hover:text-gray-300 transition-colors">{item.desc}</p>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Experience Stats - Premium Redesign */}
+      <section className="relative py-20 md:py-28">
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/3 to-transparent pointer-events-none" />
+        <div className="container mx-auto px-6 relative z-10">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="text-4xl md:text-5xl font-bold text-white text-center mb-16"
+          >
+            30 Years of{" "}
+            <span className="bg-gradient-to-r from-red-400 to-orange-400 bg-clip-text text-transparent">
+              Proven Results
+            </span>
+          </motion.h2>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
             {[
-              { value: "30+", label: "Years Experience" },
-              { value: "130+", label: "Apps Built" },
-              { value: "500+", label: "Clients Served" },
-              { value: "16+", label: "Years Marketing" },
+              { value: "30+", label: "Years Experience", icon: "📅" },
+              { value: "130+", label: "Apps Built", icon: "🚀" },
+              { value: "500+", label: "Clients Served", icon: "👥" },
+              { value: "16+", label: "Years Marketing", icon: "📈" },
             ].map((stat, i) => (
-              <div key={i} className="bg-[#161b22] border border-gray-800 rounded-xl p-6 text-center">
-                <div className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-red-400 to-orange-400 bg-clip-text text-transparent mb-2">{stat.value}</div>
-                <div className="text-gray-400 text-sm">{stat.label}</div>
-              </div>
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                viewport={{ once: true }}
+                className="group relative bg-gradient-to-br from-white/8 to-white/3 border border-white/10 hover:border-red-500/40 rounded-2xl p-8 text-center transition-all duration-300 hover:bg-red-500/10 hover:shadow-lg hover:shadow-red-500/10 overflow-hidden"
+              >
+                <div className="absolute inset-0 bg-gradient-to-br from-red-500/0 to-orange-500/0 group-hover:from-red-500/5 group-hover:to-orange-500/5 transition-all duration-300" />
+                <div className="relative">
+                  <div className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-red-400 to-orange-400 bg-clip-text text-transparent mb-3">
+                    {stat.value}
+                  </div>
+                  <div className="text-gray-400 text-sm font-medium group-hover:text-gray-300 transition-colors">
+                    {stat.label}
+                  </div>
+                </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
+      {/* Best Fit Section */}
       <ServiceBestFit items={[
         "Ongoing project work",
         "Complex builds",
@@ -141,14 +277,60 @@ export default function HireMePage() {
         "Founders who need hands-on guidance",
       ]} />
 
-      <ServiceProcess steps={[
-        { title: "Submit your project details", desc: "Fill out the intake form with everything you need." },
-        { title: "Will reviews the scope", desc: "Assessment of requirements and feasibility." },
-        { title: "If it's a fit, we connect", desc: "Schedule a call or move straight to quote." },
-        { title: "Proposal and timeline shared", desc: "Clear scope, pricing, and delivery timeline." },
-        { title: "Work begins", desc: "Kick off development once approved." },
-      ]} />
+      {/* Process Steps - Enhanced */}
+      <section className="relative py-20 md:py-28">
+        <div className="container mx-auto px-6 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="max-w-2xl mx-auto text-center mb-16"
+          >
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">How It Works</h2>
+            <p className="text-gray-400 text-lg">A straightforward process from inquiry to delivery.</p>
+          </motion.div>
 
+          <div className="max-w-3xl mx-auto">
+            {[
+              { title: "Submit your project details", desc: "Fill out the intake form with everything you need." },
+              { title: "Will reviews the scope", desc: "Assessment of requirements and feasibility." },
+              { title: "If it's a fit, we connect", desc: "Schedule a call or move straight to quote." },
+              { title: "Proposal and timeline shared", desc: "Clear scope, pricing, and delivery timeline." },
+              { title: "Work begins", desc: "Kick off development once approved." },
+            ].map((step, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+                viewport={{ once: true }}
+                className="flex gap-6 pb-8 last:pb-0"
+              >
+                {/* Step Number */}
+                <div className="flex-shrink-0">
+                  <div className="flex items-center justify-center w-12 h-12 rounded-full bg-red-600 text-white font-bold text-lg">
+                    {i + 1}
+                  </div>
+                </div>
+
+                {/* Step Content */}
+                <div className="flex-1 pt-1">
+                  <h3 className="font-bold text-white text-lg mb-2">{step.title}</h3>
+                  <p className="text-gray-400">{step.desc}</p>
+                </div>
+
+                {/* Connector Line */}
+                {i < 4 && (
+                  <div className="absolute left-[26px] top-[60px] w-0.5 h-20 bg-gradient-to-b from-red-600 to-transparent" />
+                )}
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Form Section */}
       <ServiceForm
         title="Request a Quote"
         subtitle="Tell me about your project and I'll get back to you within 48 hours with next steps."
@@ -159,21 +341,65 @@ export default function HireMePage() {
         twoColumn
       />
 
-      <ServiceFAQ items={[
-        { q: "What types of projects do you take?", a: "Web apps, MVPs, SaaS products, internal tools, AI integrations, security hardening, and architecture cleanup." },
-        { q: "How soon do you respond?", a: "Typically within 48 hours for quote requests." },
-        { q: "Do you offer fixed quotes?", a: "Yes, for well-defined scope. For exploratory work, I offer hourly Kode Sessions first." },
-        { q: "Can I start with a session first?", a: "Absolutely. Many clients start with a Kode Session to define scope before moving to a full project." },
-        { q: "Do you work with agencies?", a: "Yes. I work with agencies, founders, and teams of all sizes." },
-      ]} />
+      {/* FAQ Section */}
+      <section className="relative py-20 md:py-28">
+        <div className="container mx-auto px-6 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="max-w-2xl mx-auto text-center mb-16"
+          >
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">Common Questions</h2>
+            <p className="text-gray-400 text-lg">Everything you need to know about working together.</p>
+          </motion.div>
 
-      <ServiceCTA
-        headline="Need custom help? Send over your project and I'll review it."
-        buttons={[
-          { label: "Request a Quote", onClick: scrollToForm },
-          { label: "Book a Kode Session Instead", onClick: () => window.location.href = "/services/kode-sessions" },
-        ]}
-      />
+          <ServiceFAQ items={[
+            { q: "What types of projects do you take?", a: "Web apps, MVPs, SaaS products, internal tools, AI integrations, security hardening, and architecture cleanup." },
+            { q: "How soon do you respond?", a: "Typically within 48 hours for quote requests." },
+            { q: "Do you offer fixed quotes?", a: "Yes, for well-defined scope. For exploratory work, I offer hourly Kode Sessions first." },
+            { q: "Can I start with a session first?", a: "Absolutely. Many clients start with a Kode Session to define scope before moving to a full project." },
+            { q: "Do you work with agencies?", a: "Yes. I work with agencies, founders, and teams of all sizes." },
+          ]} />
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="relative py-20 md:py-28">
+        <div className="absolute -top-40 -right-40 w-96 h-96 bg-red-600/20 rounded-full blur-[120px] pointer-events-none" />
+        <div className="container mx-auto px-6 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="max-w-3xl mx-auto bg-gradient-to-br from-white/10 to-white/5 border border-white/20 rounded-2xl p-8 md:p-12 text-center"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+              Ready to ship something great?
+            </h2>
+            <p className="text-gray-300 text-lg mb-8">
+              Send over your project details and I'll get back to you with next steps.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <button
+                onClick={scrollToForm}
+                className="group inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white font-bold px-8 py-4 rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-red-600/40 hover:-translate-y-1"
+              >
+                Request a Quote
+                <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+              </button>
+              <button
+                onClick={() => window.location.href = "/services/kode-sessions"}
+                className="group inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white font-semibold px-8 py-4 rounded-lg border border-white/20 hover:border-white/40 transition-all duration-300"
+              >
+                Book a Kode Session Instead
+              </button>
+            </div>
+          </motion.div>
+        </div>
+      </section>
     </div>
   );
 }
