@@ -26,8 +26,8 @@ export default function HeroSection() {
       {/* Content */}
       <div className="relative z-10 container mx-auto px-6">
         <div className="max-w-2xl pt-16 pb-20 lg:pt-24 lg:pb-28">
-          <p className="text-cyan-400 text-xs sm:text-sm font-bold uppercase tracking-[0.25em] mb-5">
-            Welcome to
+          <p className="text-rose-200 mb-5 text-xs font-bold uppercase tracking-[0.25em] sm:text-sm">WELCOME TO
+
           </p>
           <h1 className="font-heading font-black leading-[0.9] tracking-tight mb-6 text-6xl sm:text-7xl lg:text-8xl">
             <span className="block text-white">Kode</span>
@@ -38,7 +38,7 @@ export default function HeroSection() {
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <Link
-              to="/services" className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold uppercase tracking-wider text-sm px-7 py-4 rounded-md shadow-lg shadow-red-600/30 transition-colors">VIEW SERVICES
+              to="/services" className="inline-flex items-center gap-2 bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-700 text-white font-bold uppercase tracking-wider text-sm px-7 py-4 rounded-md shadow-lg shadow-red-600/30 transition-colors">VIEW SERVICES
             </Link>
             <Link
               to="/About" className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold uppercase tracking-wider text-sm px-7 py-4 rounded-md transition-colors">ABOUT ME
