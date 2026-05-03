@@ -3,46 +3,46 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowRight, Users, MessageSquare, Zap, Award, Code, TrendingUp, Bot, Target, Rocket,
-  Server, Cpu, Cloud, Code2,
-} from 'lucide-react';
+  Server, Cpu, Cloud, Code2 } from
+'lucide-react';
 import { Button } from '@/components/ui/button';
 import SectionHeader from './SectionHeader';
 
 const values = [
-  { icon: Users, title: 'Developer-First', description: 'Built by developers, for developers. We understand your workflow and challenges.' },
-  { icon: MessageSquare, title: 'Community Driven', description: 'Your feedback shapes our platform. We grow together as a community.' },
-  { icon: Zap, title: 'Speed & Efficiency', description: 'Tools designed to accelerate your development process, not slow it down.' },
-  { icon: Award, title: 'Quality First', description: 'Every feature is tested and refined to meet professional standards.' },
-];
+{ icon: Users, title: 'Developer-First', description: 'Built by developers, for developers. We understand your workflow and challenges.' },
+{ icon: MessageSquare, title: 'Community Driven', description: 'Your feedback shapes our platform. We grow together as a community.' },
+{ icon: Zap, title: 'Speed & Efficiency', description: 'Tools designed to accelerate your development process, not slow it down.' },
+{ icon: Award, title: 'Quality First', description: 'Every feature is tested and refined to meet professional standards.' }];
+
 
 const expertise = [
-  { icon: TrendingUp, label: 'Growth & SEO' },
-  { icon: Code, label: 'Full-Stack Dev' },
-  { icon: Bot, label: 'AI & Automation' },
-  { icon: Target, label: 'Infrastructure' },
-  { icon: Rocket, label: 'Base44 Partner' },
-];
+{ icon: TrendingUp, label: 'Growth & SEO' },
+{ icon: Code, label: 'Full-Stack Dev' },
+{ icon: Bot, label: 'AI & Automation' },
+{ icon: Target, label: 'Infrastructure' },
+{ icon: Rocket, label: 'Base44 Partner' }];
+
 
 const coreSkills = [
-  { icon: Server, category: 'Infrastructure & Security', items: 'Linux/Windows, DNS, firewalls, SSL/TLS, IAM/RBAC, backups, monitoring' },
-  { icon: Bot, category: 'AI & Automation', items: 'Base44 agents, prompts, retrieval, task orchestration, internal tools' },
-  { icon: Cloud, category: 'Cloud & Edge', items: 'Cloudflare Workers/D1/KV/R2, serverless functions, cron, webhooks' },
-  { icon: Code2, category: 'Software', items: 'JavaScript/TypeScript, Node/Deno, Python, REST APIs, Stripe/Paddle, PostgreSQL' },
-];
+{ icon: Server, category: 'Infrastructure & Security', items: 'Linux/Windows, DNS, firewalls, SSL/TLS, IAM/RBAC, backups, monitoring' },
+{ icon: Bot, category: 'AI & Automation', items: 'Base44 agents, prompts, retrieval, task orchestration, internal tools' },
+{ icon: Cloud, category: 'Cloud & Edge', items: 'Cloudflare Workers/D1/KV/R2, serverless functions, cron, webhooks' },
+{ icon: Code2, category: 'Software', items: 'JavaScript/TypeScript, Node/Deno, Python, REST APIs, Stripe/Paddle, PostgreSQL' }];
+
 
 export default function AboutWillKodeRedesigned() {
   return (
     <div className="bg-[#0a0e17]">
       {/* Values Section */}
-      <section className="relative py-20 lg:py-28 bg-[#0f1923] overflow-hidden">
+      <section className="relative py-20 lg:py-28 bg-[#0f1923] overflow-hidden hidden">
         {/* Background grid + glow */}
         <div className="absolute inset-0 opacity-[0.04] pointer-events-none"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px)',
-            backgroundSize: '64px 64px',
-          }}
-        />
+        style={{
+          backgroundImage:
+          'linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px)',
+          backgroundSize: '64px 64px'
+        }} />
+        
         <div className="absolute -top-32 -right-32 w-[500px] h-[500px] bg-red-600/10 rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute -bottom-32 -left-32 w-[400px] h-[400px] bg-rose-500/8 rounded-full blur-[120px] pointer-events-none" />
 
@@ -50,19 +50,19 @@ export default function AboutWillKodeRedesigned() {
           <SectionHeader
             eyebrow="OUR VALUES"
             titleStart="What Drives Us"
-            titleAccent="Every Day"
-          />
+            titleAccent="Every Day" />
+          
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {values.map((value, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.5, delay: index * 0.08 }}
-                className="group relative bg-gradient-to-br from-[#1a2332] to-[#141b28] border border-white/5 rounded-2xl p-6 hover:border-red-500/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-red-500/5 overflow-hidden"
-              >
+            {values.map((value, index) =>
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.5, delay: index * 0.08 }}
+              className="group relative bg-gradient-to-br from-[#1a2332] to-[#141b28] border border-white/5 rounded-2xl p-6 hover:border-red-500/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-red-500/5 overflow-hidden">
+              
                 {/* Hover accent */}
                 <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red-500/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                 <div className="relative w-12 h-12 bg-gradient-to-br from-red-500/20 to-rose-500/10 rounded-xl flex items-center justify-center mb-4 border border-red-500/20 group-hover:border-red-500/40 group-hover:scale-110 transition-all">
@@ -71,7 +71,7 @@ export default function AboutWillKodeRedesigned() {
                 <h3 className="text-lg font-bold text-white mb-2">{value.title}</h3>
                 <p className="text-gray-400 text-sm leading-relaxed">{value.description}</p>
               </motion.div>
-            ))}
+            )}
           </div>
         </div>
       </section>
@@ -88,29 +88,29 @@ export default function AboutWillKodeRedesigned() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
-              className="relative"
-            >
+              className="relative">
+              
               <div className="absolute -inset-4 bg-gradient-to-br from-red-500/20 via-rose-500/10 to-transparent rounded-3xl blur-2xl pointer-events-none" />
               <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-red-900/30 to-rose-900/30 border border-red-500/20 shadow-2xl shadow-red-900/20">
                 <img
                   src="https://media.base44.com/images/public/6929fb00a7a87c74088419c3/ef981c1e3_will-kode-profile-2.png"
                   alt="Will Kode"
-                  className="w-full aspect-square object-cover object-top"
-                />
+                  className="w-full aspect-square object-cover object-top" />
+                
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a0e17] via-[#0a0e17]/30 to-transparent" />
 
                 {/* Expertise badges floating at bottom */}
                 <div className="absolute bottom-6 left-6 right-6">
                   <div className="flex flex-wrap gap-2">
-                    {expertise.map((item, index) => (
-                      <div
-                        key={index}
-                        className="bg-[#0a0e17]/95 backdrop-blur-md border border-red-500/20 rounded-full px-3 py-1.5 flex items-center gap-2 hover:border-red-500/50 transition-colors"
-                      >
+                    {expertise.map((item, index) =>
+                    <div
+                      key={index}
+                      className="bg-[#0a0e17]/95 backdrop-blur-md border border-red-500/20 rounded-full px-3 py-1.5 flex items-center gap-2 hover:border-red-500/50 transition-colors">
+                      
                         <item.icon className="w-3 h-3 text-red-400" />
                         <span className="text-xs text-gray-200 font-medium">{item.label}</span>
                       </div>
-                    ))}
+                    )}
                   </div>
                 </div>
               </div>
@@ -126,8 +126,8 @@ export default function AboutWillKodeRedesigned() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.1 }}
-              className="space-y-6"
-            >
+              className="space-y-6">
+              
               <span className="inline-flex items-center gap-2 px-3 py-1 text-[10px] uppercase tracking-[0.28em] font-bold text-red-300 border border-red-500/30 bg-red-500/10 rounded-full">
                 <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse" />
                 ABOUT WILL KODE
@@ -135,8 +135,8 @@ export default function AboutWillKodeRedesigned() {
 
               <h2
                 className="text-3xl lg:text-5xl font-black uppercase text-white leading-[1.05] tracking-tight"
-                style={{ fontFamily: '"Saira Semi Condensed", sans-serif' }}
-              >
+                style={{ fontFamily: '"Saira Semi Condensed", sans-serif' }}>
+                
                 Senior IT & AI Leader
                 <span className="block bg-gradient-to-r from-red-400 via-rose-400 to-orange-400 bg-clip-text text-transparent">
                   Base44 Partner & Moderator
@@ -159,8 +159,8 @@ export default function AboutWillKodeRedesigned() {
                   <Cpu className="w-3.5 h-3.5" /> Core Skills
                 </p>
                 <div className="grid sm:grid-cols-2 gap-4">
-                  {coreSkills.map((skill, index) => (
-                    <div key={index} className="flex gap-3">
+                  {coreSkills.map((skill, index) =>
+                  <div key={index} className="flex gap-3">
                       <div className="w-8 h-8 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
                         <skill.icon className="w-4 h-4 text-red-300" />
                       </div>
@@ -169,7 +169,7 @@ export default function AboutWillKodeRedesigned() {
                         <p className="text-xs text-gray-400 leading-relaxed">{skill.items}</p>
                       </div>
                     </div>
-                  ))}
+                  )}
                 </div>
               </div>
 
@@ -182,6 +182,6 @@ export default function AboutWillKodeRedesigned() {
           </div>
         </div>
       </section>
-    </div>
-  );
+    </div>);
+
 }
