@@ -113,6 +113,7 @@ import AdminAffiliates from '@/pages/admin/AdminAffiliates';
 import AdminAffiliateDetail from '@/pages/admin/AdminAffiliateDetail';
 import AdminAffiliatePayouts from '@/pages/admin/AdminAffiliatePayouts';
 import AdminNewsletter from '@/pages/AdminNewsletter';
+import AdminNewsletterPopupPreview from '@/pages/AdminNewsletterPopupPreview';
 import AILLMGuide from '@/pages/AILLMGuide';
 import AdminAbandonedCarts from '@/pages/AdminAbandonedCarts';
 import Contest from '@/pages/Contest';
@@ -446,6 +447,11 @@ const AuthenticatedApp = () => {
       <Route path="/admin/newsletter" element={
         <LayoutWrapper currentPageName="AdminNewsletter">
           <AdminNewsletter />
+        </LayoutWrapper>
+      } />
+      <Route path="/admin/newsletter-popup-preview" element={
+        <LayoutWrapper currentPageName="AdminNewsletterPopupPreview">
+          <AdminNewsletterPopupPreview />
         </LayoutWrapper>
       } />
       <Route path="/learn/ai-llm-guide" element={

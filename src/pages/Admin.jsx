@@ -20,6 +20,7 @@ const menuItems = [
   { name: 'Affiliates', icon: DollarSign, href: '/admin/affiliates' },
   { name: 'Knowledge Base', icon: BookOpen, href: '/admin/knowledge-base' },
   { name: 'Newsletter', icon: Mail, href: '/admin/newsletter' },
+  { name: 'Newsletter Popup', icon: Mail, href: '/admin/newsletter-popup-preview' },
   { name: 'Abandoned Carts', icon: ShoppingCart, href: '/admin/abandoned-carts' },
   { name: 'Contest Submissions', icon: Trophy, href: '/admin/contest-submissions' },
   { name: 'Conversion Intelligence', icon: Activity, href: '/admin/conversion-intelligence' },

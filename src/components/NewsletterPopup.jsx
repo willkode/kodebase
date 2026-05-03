@@ -9,8 +9,8 @@ const STORAGE_KEY = 'kb_newsletter_popup_seen';
 const DELAY_MS = 15000;
 // Once per visitor — don't show again unless localStorage is cleared
 
-export default function NewsletterPopup() {
-  const [open, setOpen] = useState(false);
+export default function NewsletterPopup({ forceOpen = false, previewMode = false }) {
+  const [open, setOpen] = useState(forceOpen);
   const [email, setEmail] = useState('');
   const [firstName, setFirstName] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -18,6 +18,10 @@ export default function NewsletterPopup() {
   const [error, setError] = useState('');
 
   useEffect(() => {
+    if (forceOpen) {
+      setOpen(true);
+      return;
+    }
     if (typeof window === 'undefined') return;
     try {
       if (localStorage.getItem(STORAGE_KEY)) return;
@@ -30,9 +34,10 @@ export default function NewsletterPopup() {
     }, DELAY_MS);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [forceOpen]);
 
   const markSeen = () => {
+    if (previewMode) return;
     try {
       localStorage.setItem(STORAGE_KEY, '1');
     } catch (e) {
@@ -50,6 +55,10 @@ export default function NewsletterPopup() {
     setError('');
     if (!email.trim()) {
       setError('Please enter your email');
+      return;
+    }
+    if (previewMode) {
+      setSuccess(true);
       return;
     }
     setSubmitting(true);
