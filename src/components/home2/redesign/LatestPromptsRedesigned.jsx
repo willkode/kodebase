@@ -36,11 +36,11 @@ export default function LatestPromptsRedesigned() {
               <p className="text-sm text-gray-400 mt-1">Fresh expert prompts from the Prompt Library</p>
             </div>
           </div>
-          <Link to="/PromptLibrary">
-            <Button variant="ghost" className="text-gray-300 hover:text-white hover:bg-white/5 gap-2">
-              View All
-              <ArrowRight className="w-4 h-4" />
-            </Button>
+          <Link
+            to="/PromptLibrary"
+            className="group inline-flex items-center gap-2 self-start text-sm font-semibold text-red-300 hover:text-white transition-colors px-4 py-2 rounded-lg border border-red-500/30 bg-red-500/5 hover:bg-red-500/15 hover:border-red-500/50 whitespace-nowrap"
+          >
+            View All Prompts <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
 
