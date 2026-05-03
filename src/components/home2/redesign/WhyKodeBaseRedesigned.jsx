@@ -4,26 +4,26 @@ import { Rocket, Users, Lightbulb, Heart } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 
 const reasons = [
-  {
-    icon: Rocket,
-    title: "Ship Faster",
-    desc: "Stop guessing. Use battle-tested tools, prompts, and workflows designed specifically for the Base44 platform.",
-  },
-  {
-    icon: Users,
-    title: "Built by a Builder",
-    desc: "Created by Will Kode — 30 years of dev experience distilled into tools that actually solve real problems.",
-  },
-  {
-    icon: Lightbulb,
-    title: "Always Free Resources",
-    desc: "Guides, videos, prompt templates, and community support — no paywall on the essentials.",
-  },
-];
+{
+  icon: Rocket,
+  title: "Ship Faster",
+  desc: "Stop guessing. Use battle-tested tools, prompts, and workflows designed specifically for the Base44 platform."
+},
+{
+  icon: Users,
+  title: "Built by a Builder",
+  desc: "Created by Will Kode — 30 years of dev experience distilled into tools that actually solve real problems."
+},
+{
+  icon: Lightbulb,
+  title: "Always Free Resources",
+  desc: "Guides, videos, prompt templates, and community support — no paywall on the essentials."
+}];
+
 
 export default function WhyKodeBaseRedesigned() {
   return (
-    <section className="relative py-20 lg:py-24 bg-[#0a0e17] border-t border-white/5 overflow-hidden">
+    <section className="relative py-20 lg:py-24 bg-[#0a0e17] border-t border-white/5 overflow-hidden hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-red-600/10 rounded-full blur-[160px] pointer-events-none" />
 
       <div className="container mx-auto px-6 relative z-10">
@@ -31,19 +31,19 @@ export default function WhyKodeBaseRedesigned() {
           eyebrow={<><Heart className="w-3 h-3" /> Why Choose Us</>}
           titleStart="Why"
           titleAccent="KodeBase"
-          description="The go-to resource hub for every Base44 builder."
-        />
+          description="The go-to resource hub for every Base44 builder." />
+        
 
         <div className="grid md:grid-cols-3 gap-6">
-          {reasons.map((r, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.55, delay: i * 0.1 }}
-              className="group relative bg-gradient-to-br from-[#141b28] to-[#0d121c] border border-white/5 rounded-2xl p-8 text-center hover:border-red-500/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-red-500/10 overflow-hidden"
-            >
+          {reasons.map((r, i) =>
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.55, delay: i * 0.1 }}
+            className="group relative bg-gradient-to-br from-[#141b28] to-[#0d121c] border border-white/5 rounded-2xl p-8 text-center hover:border-red-500/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-red-500/10 overflow-hidden">
+            
               {/* Top accent */}
               <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red-500/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
 
@@ -61,9 +61,9 @@ export default function WhyKodeBaseRedesigned() {
               <h3 className="text-white font-bold text-xl mb-3">{r.title}</h3>
               <p className="text-gray-400 text-sm leading-relaxed">{r.desc}</p>
             </motion.div>
-          ))}
+          )}
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 }
