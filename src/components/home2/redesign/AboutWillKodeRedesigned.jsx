@@ -34,47 +34,47 @@ export default function AboutWillKodeRedesigned() {
   return (
     <div className="bg-[#0a0e17]">
       {/* Values Section */}
-      <section className="relative py-20 lg:py-28 bg-[#0f1923] overflow-hidden hidden">
-        {/* Background grid + glow */}
-        <div className="absolute inset-0 opacity-[0.04] pointer-events-none"
-        style={{
-          backgroundImage:
-          'linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px)',
-          backgroundSize: '64px 64px'
-        }} />
-        
-        <div className="absolute -top-32 -right-32 w-[500px] h-[500px] bg-red-600/10 rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute -bottom-32 -left-32 w-[400px] h-[400px] bg-rose-500/8 rounded-full blur-[120px] pointer-events-none" />
+      
 
-        <div className="container mx-auto px-6 relative z-10">
-          <SectionHeader
-            eyebrow="OUR VALUES"
-            titleStart="What Drives Us"
-            titleAccent="Every Day" />
-          
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {values.map((value, index) =>
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.5, delay: index * 0.08 }}
-              className="group relative bg-gradient-to-br from-[#1a2332] to-[#141b28] border border-white/5 rounded-2xl p-6 hover:border-red-500/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-red-500/5 overflow-hidden">
-              
-                {/* Hover accent */}
-                <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red-500/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div className="relative w-12 h-12 bg-gradient-to-br from-red-500/20 to-rose-500/10 rounded-xl flex items-center justify-center mb-4 border border-red-500/20 group-hover:border-red-500/40 group-hover:scale-110 transition-all">
-                  <value.icon className="w-6 h-6 text-red-300" />
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2">{value.title}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">{value.description}</p>
-              </motion.div>
-            )}
-          </div>
-        </div>
-      </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
 
       {/* About Will Kode Section */}
       <section className="relative py-20 lg:py-28 overflow-hidden">
