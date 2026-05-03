@@ -5,6 +5,12 @@ import SEO from "@/components/SEO";
 // Edit this list to add or update your apps.
 const apps = [
   {
+    title: "Reddit Sonar",
+    description: "Moderation tool for the Base44 subreddit. Scans latest posts and comments for rule violations, with deep user insights to spot spammers and bots.",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/e251088a8_image.png",
+    tags: ["Moderation", "Reddit", "Insights", "Bots"]
+  },
+  {
     title: "KodeOS",
     description: "The ultimate toolkit for vibecoders — prompts, AI model APIs, agent kits, and MCP servers, all in one place. The curated toolkit that turns vibecoding into shipping.",
     image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/bd0bd6e0e_67aacf7ce_screenshot.png",
