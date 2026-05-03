@@ -1,0 +1,15 @@
+{
+  "common": {
+    "home": "Domů",
+    "about": "O nás",
+    "services": "Služby",
+    "contact": "Kontakt",
+    "login": "Přihlášení",
+    "signup": "Registrace",
+    "logout": "Odhlášení",
+    "save": "Uložit",
+    "cancel": "Zrušit",
+    "delete": "Smazat",
+    "edit": "Upravit"
+  }
+}

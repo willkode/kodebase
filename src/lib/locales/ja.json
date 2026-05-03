@@ -1,0 +1,15 @@
+{
+  "common": {
+    "home": "ホーム",
+    "about": "について",
+    "services": "サービス",
+    "contact": "お問い合わせ",
+    "login": "ログイン",
+    "signup": "サインアップ",
+    "logout": "ログアウト",
+    "save": "保存",
+    "cancel": "キャンセル",
+    "delete": "削除",
+    "edit": "編集"
+  }
+}

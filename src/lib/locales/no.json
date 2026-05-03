@@ -1,0 +1,15 @@
+{
+  "common": {
+    "home": "Hjem",
+    "about": "Om",
+    "services": "Tjenester",
+    "contact": "Kontakt",
+    "login": "Logg inn",
+    "signup": "Registrer",
+    "logout": "Logg ut",
+    "save": "Lagre",
+    "cancel": "Avbryt",
+    "delete": "Slett",
+    "edit": "Rediger"
+  }
+}

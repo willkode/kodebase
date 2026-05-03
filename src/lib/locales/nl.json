@@ -1,0 +1,15 @@
+{
+  "common": {
+    "home": "Startpagina",
+    "about": "Over",
+    "services": "Services",
+    "contact": "Contact",
+    "login": "Inloggen",
+    "signup": "Aanmelden",
+    "logout": "Uitloggen",
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "delete": "Verwijderen",
+    "edit": "Bewerken"
+  }
+}

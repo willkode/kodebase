@@ -1,0 +1,15 @@
+{
+  "common": {
+    "home": "Home",
+    "about": "Chi siamo",
+    "services": "Servizi",
+    "contact": "Contatti",
+    "login": "Accedi",
+    "signup": "Registrati",
+    "logout": "Esci",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "delete": "Elimina",
+    "edit": "Modifica"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "common": {
+    "home": "홈",
+    "about": "정보",
+    "services": "서비스",
+    "contact": "문의",
+    "login": "로그인",
+    "signup": "가입",
+    "logout": "로그아웃",
+    "save": "저장",
+    "cancel": "취소",
+    "delete": "삭제",
+    "edit": "편집"
+  }
+}

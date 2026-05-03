@@ -1,0 +1,15 @@
+{
+  "common": {
+    "home": "Beranda",
+    "about": "Tentang",
+    "services": "Layanan",
+    "contact": "Kontak",
+    "login": "Masuk",
+    "signup": "Daftar",
+    "logout": "Keluar",
+    "save": "Simpan",
+    "cancel": "Batal",
+    "delete": "Hapus",
+    "edit": "Sunting"
+  }
+}
