@@ -38,6 +38,25 @@ export default function Cart() {
     }
   }, []);
 
+  // GA4: view_cart — fire once when cart has items
+  useEffect(() => {
+    if (items.length === 0) return;
+    try {
+      const value = items.reduce((sum, i) => sum + (i.amount_cents || 0), 0) / 100;
+      trackEvent('view_cart', {
+        currency: 'USD',
+        value,
+        items: items.map(i => ({
+          item_name: i.service_name || i.serviceType || 'Service',
+          item_category: i.serviceType || 'service',
+          quantity: 1,
+          price: (i.amount_cents || 0) / 100,
+        })),
+      });
+    } catch (_e) { /* non-blocking */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items.length === 0]);
+
   useEffect(() => {
     const checkAuth = async () => {
       try {
@@ -220,6 +239,22 @@ export default function Cart() {
 
       localStorage.setItem('checkoutIntakeData', JSON.stringify(intakeData));
       localStorage.setItem('checkoutItem', JSON.stringify(item));
+
+      // GA4: add_payment_info — fired right before redirect to payment provider
+      try {
+        const value = (item.amount_cents || 0) / 100;
+        trackEvent('add_payment_info', {
+          currency: 'USD',
+          value,
+          payment_type: 'square',
+          items: [{
+            item_name: item.service_name || item.serviceType || 'Service',
+            item_category: item.serviceType || 'service',
+            quantity: 1,
+            price: value,
+          }],
+        });
+      } catch (_e) { /* non-blocking */ }
 
       await redirectToCheckout({
         service_name: item.service_name || item.serviceType,

@@ -28,6 +28,31 @@ export default function PaymentSuccess() {
         .then((rows) => {
           const ord = rows?.[0];
           if (!ord) return;
+
+          // GA4: purchase event for Square orders (Stripe uses session_id branch below).
+          // Only fire on a confirmed paid order, and only once per page load.
+          try {
+            if (ord.payment_status === 'paid' && !window.__ga_square_purchase_fired) {
+              window.__ga_square_purchase_fired = true;
+              const value = Number(ord.price || 0);
+              trackEvent('purchase', {
+                transaction_id: ord.id,
+                value,
+                currency: 'USD',
+                items: [{
+                  item_name: ord.package_name || ord.service_type || 'Service',
+                  item_category: ord.service_type || 'service',
+                  quantity: 1,
+                  price: value,
+                }],
+              });
+              if (ord.email) {
+                base44.functions.invoke('markCartCompleted', { email: ord.email })
+                  .catch(() => { /* non-blocking */ });
+              }
+            }
+          } catch (_e) { /* non-blocking */ }
+
           const serviceType = (ord.service_type || '').toLowerCase();
           const isPromptPackage = serviceType.includes('prompt package') || serviceType === 'prompt_package';
           if (!isPromptPackage) return;
