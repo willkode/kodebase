@@ -125,7 +125,7 @@ export default function Resources() {
   }, [allPosts, categories, featuredPost]);
 
   return (
-    <div className="bg-[#0a0e17] min-h-screen">
+    <div className="bg-white dark:bg-[#0a0e17] min-h-screen">
       {dbPostsMapped.length > 0 && (
         <SchemaMarkup schema={{
           "@context": "https://schema.org",
@@ -160,12 +160,12 @@ export default function Resources() {
 
         <div className="container mx-auto px-6">
           <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 bg-red-600/20 border border-red-500/30 rounded-full px-4 py-2 mb-6">
-              <BookOpen className="w-4 h-4 text-red-400" />
-              <span className="text-sm text-red-300">Resource Library</span>
+            <div className="inline-flex items-center gap-2 bg-red-600/15 dark:bg-red-600/20 border border-red-500/30 rounded-full px-4 py-2 mb-6">
+              <BookOpen className="w-4 h-4 text-red-700 dark:text-red-400" />
+              <span className="text-sm text-red-700 dark:text-red-300">Resource Library</span>
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Blog & Resources</h1>
-            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+            <h1 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4">Blog & Resources</h1>
+            <p className="text-slate-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
               Guides, tutorials, and insights to help you build better apps faster
             </p>
           </div>
@@ -175,7 +175,7 @@ export default function Resources() {
             <Link
               to={`/resources/${(featuredPost.category || 'guides').toLowerCase().replace(/\s+&\s+/g, '-and-').replace(/\s+/g, '-')}/${featuredPost.slug}`}
               onClick={() => window.scrollTo(0, 0)}
-              className="grid lg:grid-cols-2 gap-0 mb-12 bg-[#1a2332] rounded-2xl overflow-hidden border border-gray-800 hover:border-red-500/50 transition-colors group block"
+              className="grid lg:grid-cols-2 gap-0 mb-12 bg-white dark:bg-[#1a2332] rounded-2xl overflow-hidden border border-slate-200 dark:border-gray-800 hover:border-red-500/50 transition-colors group block shadow-sm dark:shadow-none"
             >
               <img 
                 src={featuredPost.image} 
@@ -184,10 +184,10 @@ export default function Resources() {
               />
               <div className="p-6 md:p-8 flex flex-col justify-center">
                 <span className="inline-block bg-red-600 text-white text-xs px-3 py-1 rounded-full mb-4 w-fit">Featured</span>
-                <span className="text-red-400 text-sm font-medium mb-2">{featuredPost.category}</span>
-                <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-white mb-4 group-hover:text-red-400 transition-colors">{featuredPost.title}</h2>
-                <p className="text-gray-400 mb-6">{featuredPost.excerpt}</p>
-                <div className="flex items-center gap-4 text-gray-500 text-sm mb-6">
+                <span className="text-red-700 dark:text-red-400 text-sm font-medium mb-2">{featuredPost.category}</span>
+                <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-slate-900 dark:text-white mb-4 group-hover:text-red-700 dark:group-hover:text-red-400 transition-colors">{featuredPost.title}</h2>
+                <p className="text-slate-600 dark:text-gray-400 mb-6">{featuredPost.excerpt}</p>
+                <div className="flex items-center gap-4 text-slate-500 dark:text-gray-500 text-sm mb-6">
                   <span>{featuredPost.author}</span>
                   <span>{featuredPost.date}</span>
                   <span className="flex items-center gap-1"><Clock className="w-4 h-4" /> {featuredPost.readTime}</span>
@@ -202,27 +202,27 @@ export default function Resources() {
           )}
 
           {/* Newsletter Signup */}
-          <div className="mb-12 bg-[#1a2332] border border-gray-800 rounded-2xl p-6 md:p-8 max-h-[250px] flex items-center">
+          <div className="mb-12 bg-slate-50 dark:bg-[#1a2332] border border-slate-200 dark:border-gray-800 rounded-2xl p-6 md:p-8 max-h-[250px] flex items-center">
             <div className="w-full max-w-3xl mx-auto">
               <div className="flex items-center gap-6">
-                <div className="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center shrink-0">
-                  <BookOpen className="w-6 h-6 text-gray-400" />
+                <div className="w-12 h-12 bg-slate-200 dark:bg-gray-800 rounded-lg flex items-center justify-center shrink-0">
+                  <BookOpen className="w-6 h-6 text-slate-600 dark:text-gray-400" />
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-xl font-bold text-white mb-2">
+                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
                     Never Miss a Resource
                   </h3>
-                  <p className="text-gray-400 text-sm mb-4">
+                  <p className="text-slate-600 dark:text-gray-400 text-sm mb-4">
                     Get the latest guides and tutorials delivered to your inbox.
                   </p>
                   <form className="flex gap-3">
                     <input 
                       type="email" 
                       placeholder="Enter your email"
-                      className="flex-1 bg-[#0a0e17] border border-gray-700 rounded-lg px-4 h-11 text-white placeholder-gray-500 focus:outline-none focus:border-gray-600"
+                      className="flex-1 bg-white dark:bg-[#0a0e17] border border-slate-300 dark:border-gray-700 rounded-lg px-4 h-11 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-gray-500 focus:outline-none focus:border-slate-400 dark:focus:border-gray-600"
                       required
                     />
-                    <Button type="submit" className="bg-gray-700 hover:bg-gray-600 text-white px-6 h-11 rounded-lg font-medium">
+                    <Button type="submit" className="bg-slate-700 hover:bg-slate-800 dark:bg-gray-700 dark:hover:bg-gray-600 text-white px-6 h-11 rounded-lg font-medium">
                       Subscribe
                     </Button>
                   </form>
@@ -240,19 +240,19 @@ export default function Resources() {
               <div className="lg:sticky lg:top-24 space-y-5">
                 {/* Search */}
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 dark:text-gray-500" />
                   <input
                     type="text"
                     placeholder="Search articles..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full bg-[#1a2332] border border-gray-700 rounded-lg pl-10 pr-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-red-500"
+                    className="w-full bg-white dark:bg-[#1a2332] border border-slate-300 dark:border-gray-700 rounded-lg pl-10 pr-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-gray-500 focus:outline-none focus:border-red-500"
                   />
                 </div>
 
                 {/* Category Tags */}
                 <div>
-                  <h3 className="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-3">Categories</h3>
+                  <h3 className="text-xs uppercase tracking-wider text-slate-600 dark:text-gray-500 font-semibold mb-3">Categories</h3>
                   <div className="flex flex-col gap-2">
                     {categories.filter(cat => cat === 'All' || (categoryCounts[cat] || 0) > 0).map(category => (
                       <button
@@ -261,11 +261,11 @@ export default function Resources() {
                         className={`px-3 py-1.5 rounded-lg text-xs font-medium text-left transition-colors border flex items-center justify-between ${
                           activeCategory === category
                             ? 'bg-red-600 text-white border-red-600'
-                            : 'bg-[#1a2332] text-gray-400 border-gray-700/50 hover:text-white hover:border-gray-600'
+                            : 'bg-white dark:bg-[#1a2332] text-slate-700 dark:text-gray-400 border-slate-200 dark:border-gray-700/50 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-gray-600'
                         }`}
                       >
                         <span>{category}</span>
-                        <span className={`text-xs ${activeCategory === category ? 'text-white/80' : 'text-gray-500'}`}>
+                        <span className={`text-xs ${activeCategory === category ? 'text-white/80' : 'text-slate-500 dark:text-gray-500'}`}>
                           {categoryCounts[category] || 0}
                         </span>
                       </button>
@@ -288,7 +288,7 @@ export default function Resources() {
                     ? `/resources/${(post.category || 'guides').toLowerCase().replace(/\s+&\s+/g, '-and-').replace(/\s+/g, '-')}/${post.slug}`
                     : createPageUrl(post.slug || 'Resources');
                   return (
-                  <Link key={post.id} to={postUrl} onClick={() => window.scrollTo(0, 0)} className="bg-[#1a2332] rounded-xl overflow-hidden border border-gray-800 hover:border-red-500/50 transition-colors group cursor-pointer block">
+                  <Link key={post.id} to={postUrl} onClick={() => window.scrollTo(0, 0)} className="bg-white dark:bg-[#1a2332] rounded-xl overflow-hidden border border-slate-200 dark:border-gray-800 hover:border-red-500/50 transition-colors group cursor-pointer block shadow-sm dark:shadow-none">
                     <div className="relative overflow-hidden">
                       <img 
                         src={post.image} 
@@ -296,17 +296,17 @@ export default function Resources() {
                         className="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                       <div className="absolute top-3 left-3">
-                        <span className="bg-[#0a0e17]/80 text-red-400 text-xs px-3 py-1 rounded-full">
+                        <span className="bg-white/90 text-red-700 dark:bg-[#0a0e17]/80 dark:text-red-400 text-xs px-3 py-1 rounded-full font-medium">
                           {post.category}
                         </span>
                       </div>
                     </div>
                     <div className="p-5">
-                      <h3 className="font-semibold text-white group-hover:text-red-400 transition-colors line-clamp-2 mb-2">
+                      <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-red-700 dark:group-hover:text-red-400 transition-colors line-clamp-2 mb-2">
                         {post.title}
                       </h3>
-                      <p className="text-gray-500 text-sm line-clamp-2 mb-4">{post.excerpt}</p>
-                      <div className="flex items-center justify-between text-gray-500 text-xs">
+                      <p className="text-slate-600 dark:text-gray-500 text-sm line-clamp-2 mb-4">{post.excerpt}</p>
+                      <div className="flex items-center justify-between text-slate-500 dark:text-gray-500 text-xs">
                         <span>{post.date}</span>
                         <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {post.readTime}</span>
                       </div>
@@ -316,7 +316,7 @@ export default function Resources() {
                 })}
               </div>
               {!isLoading && filteredPosts.filter(p => p.id !== featuredPost?.id && !p.series).length === 0 && (
-                <div className="text-center py-16 text-gray-500">
+                <div className="text-center py-16 text-slate-500 dark:text-gray-500">
                   <p className="text-lg">No articles found</p>
                   <p className="text-sm mt-1">Try a different search or category</p>
                 </div>

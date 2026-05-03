@@ -105,7 +105,7 @@ export default function Videos() {
   const remainingVideos = filteredVideos.slice(4);
 
   return (
-    <div className="bg-[#0a0e17] min-h-screen">
+    <div className="bg-white dark:bg-[#0a0e17] min-h-screen">
       {videos.length > 0 && (
         <SchemaMarkup schema={{
           "@context": "https://schema.org",
@@ -141,17 +141,17 @@ export default function Videos() {
 
         <div className="container mx-auto px-6">
           <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Video Library</h1>
-            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+            <h1 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4">Video Library</h1>
+            <p className="text-slate-600 dark:text-gray-400 text-lg max-w-2xl mx-auto">
               Learn vibe coding through tutorials, live streams, and complete app builds
             </p>
           </div>
 
           {/* Featured Section - 2 Column Layout */}
           {isLoading ? (
-            <div className="text-center text-gray-400 py-12">Loading videos...</div>
+            <div className="text-center text-slate-600 dark:text-gray-400 py-12">Loading videos...</div>
           ) : filteredVideos.length === 0 ? (
-            <div className="text-center text-gray-400 py-12">No videos found</div>
+            <div className="text-center text-slate-600 dark:text-gray-400 py-12">No videos found</div>
           ) : (
             <>
               <div className="grid lg:grid-cols-2 gap-6 mb-10">
@@ -161,7 +161,7 @@ export default function Videos() {
                     href={featuredVideo.youtube_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group relative rounded-2xl overflow-hidden bg-[#1a2332] border border-gray-800/50 hover:border-red-500/50 transition-all"
+                    className="group relative rounded-2xl overflow-hidden bg-white dark:bg-[#1a2332] border border-slate-200 dark:border-gray-800/50 hover:border-red-500/50 transition-all shadow-sm dark:shadow-none"
                   >
                     <div className="relative aspect-video">
                       <img 
@@ -170,7 +170,7 @@ export default function Videos() {
                         loading="lazy"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#1a2332] via-transparent to-transparent"></div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent dark:from-[#1a2332] dark:via-transparent dark:to-transparent"></div>
                       
                       {/* Play button overlay */}
                       <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
@@ -188,20 +188,20 @@ export default function Videos() {
                     
                     <div className="p-6">
                       {featuredVideo.category && (
-                        <span className="inline-block bg-red-600/20 text-red-400 text-xs font-medium px-2 py-1 rounded mb-3">
+                        <span className="inline-block bg-red-600/15 dark:bg-red-600/20 text-red-700 dark:text-red-400 text-xs font-medium px-2 py-1 rounded mb-3">
                           {featuredVideo.category}
                         </span>
                       )}
-                      <h3 className="text-xl lg:text-2xl font-bold text-white group-hover:text-red-400 transition-colors mb-3">
+                      <h3 className="text-xl lg:text-2xl font-bold text-slate-900 dark:text-white group-hover:text-red-700 dark:group-hover:text-red-400 transition-colors mb-3">
                         {featuredVideo.title}
                       </h3>
-                      <div className="flex items-center gap-4 text-sm text-gray-500">
+                      <div className="flex items-center gap-4 text-sm text-slate-600 dark:text-gray-500">
                         <span className="flex items-center gap-1">
                           <User className="w-4 h-4" />
                           Will Kode
                         </span>
                         {featuredVideo.tags && featuredVideo.tags.length > 0 && (
-                          <span className="text-red-400">{featuredVideo.tags[0]}</span>
+                          <span className="text-red-700 dark:text-red-400">{featuredVideo.tags[0]}</span>
                         )}
                       </div>
                     </div>
@@ -219,7 +219,7 @@ export default function Videos() {
                         href={video.youtube_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex gap-4 bg-[#1a2332] rounded-xl border border-gray-800/50 hover:border-red-500/50 transition-all overflow-hidden flex-1"
+                        className="group flex gap-4 bg-white dark:bg-[#1a2332] rounded-xl border border-slate-200 dark:border-gray-800/50 hover:border-red-500/50 transition-all overflow-hidden flex-1 shadow-sm dark:shadow-none"
                       >
                         {/* Thumbnail */}
                         <div className="relative w-40 md:w-48 flex-shrink-0">
@@ -239,14 +239,14 @@ export default function Videos() {
                         {/* Content */}
                         <div className="flex-1 py-4 pr-4 flex flex-col justify-center">
                           {video.category && (
-                            <span className="inline-block bg-red-600/20 text-red-400 text-xs font-medium px-2 py-0.5 rounded mb-2 w-fit">
+                            <span className="inline-block bg-red-600/15 dark:bg-red-600/20 text-red-700 dark:text-red-400 text-xs font-medium px-2 py-0.5 rounded mb-2 w-fit">
                               {video.category}
                             </span>
                           )}
-                          <h4 className="font-bold text-white group-hover:text-red-400 transition-colors line-clamp-2 mb-2">
+                          <h4 className="font-bold text-slate-900 dark:text-white group-hover:text-red-700 dark:group-hover:text-red-400 transition-colors line-clamp-2 mb-2">
                             {video.title}
                           </h4>
-                          <div className="flex items-center gap-3 text-xs text-gray-500">
+                          <div className="flex items-center gap-3 text-xs text-slate-600 dark:text-gray-500">
                             <span>Will Kode</span>
                             {video.tags && video.tags.length > 0 && (
                               <>
@@ -259,7 +259,7 @@ export default function Videos() {
                         
                         {/* Arrow */}
                         <div className="flex items-center pr-4">
-                          <ExternalLink className="w-4 h-4 text-gray-600 group-hover:text-red-400 transition-colors" />
+                          <ExternalLink className="w-4 h-4 text-slate-500 dark:text-gray-600 group-hover:text-red-700 dark:group-hover:text-red-400 transition-colors" />
                         </div>
                       </a>
                     );
@@ -269,15 +269,15 @@ export default function Videos() {
 
               {/* Upcoming Stream Bar */}
               {nextEvent && (
-                <div className="bg-gradient-to-r from-[#1a2332] to-[#1f2940] rounded-xl p-4 lg:p-5 flex flex-col lg:flex-row items-center justify-between gap-4 border border-gray-800/50 mb-8">
+                <div className="bg-slate-50 dark:bg-gradient-to-r dark:from-[#1a2332] dark:to-[#1f2940] rounded-xl p-4 lg:p-5 flex flex-col lg:flex-row items-center justify-between gap-4 border border-slate-200 dark:border-gray-800/50 mb-8">
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-full bg-gradient-to-br from-red-500 to-rose-500 flex items-center justify-center flex-shrink-0">
                       <Play className="w-5 h-5 text-white fill-white ml-0.5" />
                     </div>
                     <div>
-                      <span className="text-red-400 text-sm font-medium">Upcoming Stream</span>
-                      <h3 className="text-lg font-bold text-white">{nextEvent.title}</h3>
-                      <p className="text-gray-400 text-sm">{nextEvent.type || 'Workshop'} • {nextEvent.location || 'YouTube Live'}</p>
+                      <span className="text-red-700 dark:text-red-400 text-sm font-medium">Upcoming Stream</span>
+                      <h3 className="text-lg font-bold text-slate-900 dark:text-white">{nextEvent.title}</h3>
+                      <p className="text-slate-600 dark:text-gray-400 text-sm">{nextEvent.type || 'Workshop'} • {nextEvent.location || 'YouTube Live'}</p>
                     </div>
                   </div>
 
@@ -290,14 +290,14 @@ export default function Videos() {
                     ].map((item, idx) => (
                       <React.Fragment key={item.label}>
                         <div className="text-center">
-                          <div className="bg-[#1a2332] border border-gray-700/50 rounded-lg px-3 py-2 min-w-[50px]">
-                            <span className="text-xl font-bold font-mono text-white">
+                          <div className="bg-white dark:bg-[#1a2332] border border-slate-300 dark:border-gray-700/50 rounded-lg px-3 py-2 min-w-[50px]">
+                            <span className="text-xl font-bold font-mono text-slate-900 dark:text-white">
                               {String(item.value).padStart(2, '0')}
                             </span>
                           </div>
-                          <span className="text-[10px] text-gray-500 mt-1 block">{item.label}</span>
+                          <span className="text-[10px] text-slate-600 dark:text-gray-500 mt-1 block">{item.label}</span>
                         </div>
-                        {idx < 3 && <span className="text-xl text-gray-600 font-bold mt-[-16px]">:</span>}
+                        {idx < 3 && <span className="text-xl text-slate-400 dark:text-gray-600 font-bold mt-[-16px]">:</span>}
                       </React.Fragment>
                     ))}
                   </div>
@@ -315,13 +315,13 @@ export default function Videos() {
               {/* Search & Filter */}
               <div className="flex flex-col md:flex-row gap-4 mb-8">
                 <div className="relative flex-1">
-                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
+                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500 dark:text-gray-500" />
                   <input
                     type="text"
                     placeholder="Search videos..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full bg-[#1a2332] border border-gray-700 rounded-lg pl-12 pr-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-500"
+                    className="w-full bg-white dark:bg-[#1a2332] border border-slate-300 dark:border-gray-700 rounded-lg pl-12 pr-4 py-3 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-gray-500 focus:outline-none focus:border-red-500"
                   />
                 </div>
                 <div className="flex gap-2 overflow-x-auto pb-2">
@@ -332,7 +332,7 @@ export default function Videos() {
                       className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                         activeCategory === category
                           ? 'bg-red-600 text-white'
-                          : 'bg-[#1a2332] text-gray-400 hover:text-white'
+                          : 'bg-white dark:bg-[#1a2332] text-slate-700 dark:text-gray-400 border border-slate-200 dark:border-transparent hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
                       {category}
@@ -369,10 +369,10 @@ export default function Videos() {
                           </div>
                         )}
                       </div>
-                      <h3 className="font-semibold text-white group-hover:text-red-400 transition-colors line-clamp-2 mb-2">
+                      <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-red-700 dark:group-hover:text-red-400 transition-colors line-clamp-2 mb-2">
                         {video.title}
                       </h3>
-                      <div className="flex items-center gap-3 text-gray-500 text-sm">
+                      <div className="flex items-center gap-3 text-slate-600 dark:text-gray-500 text-sm">
                         <span>{formatDistanceToNow(new Date(video.created_date), { addSuffix: true })}</span>
                       </div>
                     </a>
