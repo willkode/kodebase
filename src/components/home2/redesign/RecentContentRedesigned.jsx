@@ -33,7 +33,7 @@ export default function RecentContentRedesigned() {
           />
           <Link
             to="/Resources"
-            className="group inline-flex items-center gap-2 self-start text-sm font-semibold text-red-300 hover:text-white transition-colors px-4 py-2 rounded-lg border border-red-500/30 bg-red-500/5 hover:bg-red-500/15 hover:border-red-500/50 whitespace-nowrap"
+            className="group inline-flex items-center gap-2 self-start text-sm font-semibold text-red-700 hover:text-red-800 dark:text-red-300 dark:hover:text-white transition-colors px-4 py-2 rounded-lg border border-red-500/30 bg-red-500/5 hover:bg-red-500/15 hover:border-red-500/50 whitespace-nowrap"
           >
             View All <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
