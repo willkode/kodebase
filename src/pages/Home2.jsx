@@ -5,6 +5,7 @@ import SocialBar from "@/components/home/SocialBar";
 import NextEvents from "@/components/home/NextEvents";
 import UpcomingStreamsRedesigned from "@/components/home2/redesign/UpcomingStreamsRedesigned";
 import LatestVideosRedesigned from "@/components/home2/redesign/LatestVideosRedesigned";
+import LatestPromptsRedesigned from "@/components/home2/redesign/LatestPromptsRedesigned";
 import AboutWillKodeRedesigned from "@/components/home2/redesign/AboutWillKodeRedesigned";
 import ServicesShowcaseRedesigned from "@/components/home2/redesign/ServicesShowcaseRedesigned";
 import ToolsShowcaseRedesigned from "@/components/home2/redesign/ToolsShowcaseRedesigned";
@@ -23,6 +24,7 @@ export default function Home2() {
       <AboutWillKodeRedesigned />
       <WhyKodeBaseRedesigned />
       <LatestVideosRedesigned />
+      <LatestPromptsRedesigned />
       <ServicesShowcaseRedesigned />
       <ToolsShowcaseRedesigned />
       <RecentContentRedesigned />
