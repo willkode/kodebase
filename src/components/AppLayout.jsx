@@ -4,7 +4,7 @@ import SchemaMarkup from '@/components/SchemaMarkup';
 import { HelmetProvider } from 'react-helmet-async';
 import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { Search, Menu, X, ChevronDown, ArrowRight, Map, SearchCode, Sparkles, Terminal, BookOpen, Shield, Video, FileText, MonitorCheck, Headphones, Wrench, ShieldCheck, Users, Briefcase, Heart, Library, Bot, Target, Megaphone, Package, ShoppingCart, Cpu } from 'lucide-react';
+import { Search, Menu, X, ChevronDown, ArrowRight, Map, SearchCode, Sparkles, Terminal, BookOpen, Shield, Video, FileText, MonitorCheck, Headphones, Wrench, ShieldCheck, Users, Briefcase, Heart, Library, Bot, Target, Megaphone, Package, ShoppingCart, Cpu, Calendar } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
@@ -26,6 +26,7 @@ const navLinks = [
     dropdown: [
       { name: 'Blog', page: 'Resources', icon: FileText, desc: 'Articles & tutorials' },
       { name: 'Videos', page: 'Videos', icon: Video, desc: 'Watch & learn' },
+      { name: 'Events', href: '/events', icon: Calendar, desc: 'Upcoming live events' },
       { name: 'Agent Skills', href: '/learn/agent-skills', icon: Sparkles, desc: 'Expert playbooks the AI uses on demand', isNew: true },
       { name: 'Prompt Library', href: '/PromptLibrary', icon: Library, desc: 'Expert prompts by Will Kode', isNew: true },
       { name: 'AI LLM Guide', href: '/learn/ai-llm-guide', icon: Cpu, desc: 'Pick the right model for the job', isNew: true },
@@ -55,16 +56,15 @@ const navLinks = [
       { name: 'Security Audit + Fix', href: '/services/security-audit', icon: ShieldCheck, desc: 'Full security review' },
       { name: 'Sentinel Pro', href: '/services/sentinel-pro', icon: MonitorCheck, desc: 'Premium monitoring', isNew: true },
       { name: 'KodeCare', href: '/services/kodecare', icon: Heart, desc: 'Ongoing monthly support retainers' },
-      { name: 'Hire Me', href: '/services/hire-me', icon: Briefcase, desc: 'Custom project work' },
       { name: 'Go To Market', href: '/services/go-to-market', icon: Target, desc: 'Build your audience the right way' },
       { name: 'Prompt Packages', href: '/services/prompt-packages', icon: Package, desc: 'Pro-grade prompt libraries for builders', isNew: true },
     ]
   },
-  { name: 'Events', href: '/events' },
   { name: 'Premium Apps', href: '/premium-apps' },
   { name: 'Portfolio', href: '/portfolio' },
   { name: 'Contest', href: '/contest' },
   { name: 'About', page: 'About' },
+  { name: 'Hire Me', href: '/services/hire-me', highlight: true },
 ];
 
 export default function AppLayout({ children, currentPageName }) {
@@ -310,7 +310,7 @@ export default function AppLayout({ children, currentPageName }) {
                     key={link.name}
                     to={link.href || createPageUrl(link.page)}
                     onClick={() => trackCta({ cta_label: link.name, cta_location: 'nav_top', destination: link.href || createPageUrl(link.page) })}
-                    className={`${link.highlight ? 'text-red-500 hover:text-red-400' : 'text-gray-300 hover:text-white'} transition-colors text-sm font-medium relative group flex items-center gap-2`}
+                    className={`${link.highlight ? 'text-red-500 hover:text-red-400 font-bold' : 'text-gray-300 hover:text-white font-medium'} transition-colors text-sm relative group flex items-center gap-2`}
                   >
                     {link.name}
                     {link.name === 'Events' && (
@@ -439,7 +439,7 @@ export default function AppLayout({ children, currentPageName }) {
                   <Link
                     key={link.name}
                     to={link.href || createPageUrl(link.page)}
-                    className="block py-2 text-gray-300 hover:text-white transition-colors font-medium"
+                    className={`block py-2 transition-colors ${link.highlight ? 'text-red-500 hover:text-red-400 font-bold' : 'text-gray-300 hover:text-white font-medium'}`}
                     onClick={() => {
                       trackCta({ cta_label: link.name, cta_location: 'nav_mobile_top', destination: link.href || createPageUrl(link.page) });
                       setMobileMenuOpen(false);
