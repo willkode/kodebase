@@ -136,9 +136,11 @@ function buildContext() {
 }
 
 // Send via backend (no RLS issues, server adds geo/IP-based fields if available)
-const send = safe(async (payload) => {
-  await base44.functions.invoke('trackConversionEvent', payload);
-});
+const send = (payload) => {
+  base44.functions.invoke('trackConversionEvent', payload).catch(() => {
+    // Analytics must never surface errors or aborted requests to users.
+  });
+};
 
 const trackEvent = safe((event_type, event_name, metadata = {}) => {
   if (!_ctx) return;
