@@ -41,7 +41,7 @@ const SOCIALS = [
 
 export default function SocialBar() {
   return (
-    <section className="w-full bg-[#0d1320] border-y border-white/5">
+    <section className="w-full bg-slate-100 dark:bg-[#0d1320] border-y border-slate-200 dark:border-white/5">
       <div className="container mx-auto px-6" style={{ paddingTop: '35px', paddingBottom: '35px' }}>
         <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 sm:gap-x-12 lg:gap-x-16">
           {SOCIALS.map((s) => (
@@ -50,7 +50,7 @@ export default function SocialBar() {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-gray-300 hover:text-white transition-colors text-sm font-medium"
+                className="flex items-center gap-2 text-slate-700 hover:text-slate-900 dark:text-gray-300 dark:hover:text-white transition-colors text-sm font-medium"
               >
                 <span aria-hidden="true">{s.svg}</span>
                 <span>{s.name}</span>

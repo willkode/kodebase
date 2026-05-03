@@ -67,7 +67,7 @@ const accentMap = {
 
 export default function ServicesShowcaseRedesigned() {
   return (
-    <section className="relative py-20 lg:py-24 bg-[#0a0e17] border-t border-white/5 overflow-hidden">
+    <section className="relative py-20 lg:py-24 bg-white dark:bg-[#0a0e17] border-t border-slate-200 dark:border-white/5 overflow-hidden">
       {/* Ambient background */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-red-600/8 rounded-full blur-[160px] pointer-events-none" />
 
@@ -92,7 +92,7 @@ export default function ServicesShowcaseRedesigned() {
               >
                 <Link
                   to={service.href}
-                  className={`group relative block h-full bg-gradient-to-br from-[#141b28] to-[#0d121c] border ${colors.border} rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/40`}
+                  className={`group relative block h-full bg-white dark:bg-gradient-to-br dark:from-[#141b28] dark:to-[#0d121c] border ${colors.border} rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/40`}
                 >
                   {/* Top accent line on hover */}
                   <div className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent ${colors.glow.replace('from-', 'via-').replace('/20', '/60')} to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
@@ -115,10 +115,10 @@ export default function ServicesShowcaseRedesigned() {
                   )}
 
                   <div className="p-6">
-                    <h3 className="text-white font-bold text-lg mb-2 group-hover:text-red-200 transition-colors">
+                    <h3 className="text-slate-900 dark:text-white font-bold text-lg mb-2 group-hover:text-red-700 dark:group-hover:text-red-200 transition-colors">
                       {service.title}
                     </h3>
-                    <p className="text-gray-400 text-sm leading-relaxed mb-5 line-clamp-3">{service.desc}</p>
+                    <p className="text-slate-600 dark:text-gray-400 text-sm leading-relaxed mb-5 line-clamp-3">{service.desc}</p>
                     <span className={`inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider ${colors.icon} group-hover:gap-3 transition-all`}>
                       Learn More <ArrowRight className="w-3.5 h-3.5" />
                     </span>
