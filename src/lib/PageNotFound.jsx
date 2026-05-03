@@ -1,9 +1,12 @@
-import { useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
+import { useLocation, Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
+import { motion } from 'framer-motion';
+import { ArrowRight, Home } from 'lucide-react';
+import { trackEvent } from '@/components/GoogleAnalytics';
 
-
-export default function PageNotFound({}) {
+export default function PageNotFound() {
     const location = useLocation();
     const pageName = location.pathname.substring(1);
 
@@ -18,58 +21,104 @@ export default function PageNotFound({}) {
             }
         }
     });
+
+    // Track 404 in GA4
+    useEffect(() => {
+        try {
+            trackEvent('page_not_found', {
+                page_path: location.pathname,
+                page_name: pageName || '(root)',
+                event_category: '404_error',
+            });
+        } catch (_e) { /* non-blocking */ }
+    }, [location.pathname, pageName]);
     
     return (
-        <div className="min-h-screen flex items-center justify-center p-6 bg-slate-50">
-            <div className="max-w-md w-full">
-                <div className="text-center space-y-6">
+        <div className="min-h-screen bg-[#0a0e17] text-white overflow-hidden flex items-center justify-center p-6">
+            {/* Ambient Background */}
+            <div className="absolute -top-40 -left-40 w-96 h-96 bg-red-600/20 rounded-full blur-[120px] pointer-events-none" />
+            <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-orange-500/15 rounded-full blur-[100px] pointer-events-none" />
+
+            <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                className="max-w-2xl w-full relative z-10"
+            >
+                <div className="text-center space-y-8">
                     {/* 404 Error Code */}
-                    <div className="space-y-2">
-                        <h1 className="text-7xl font-light text-slate-300">404</h1>
-                        <div className="h-0.5 w-16 bg-slate-200 mx-auto"></div>
-                    </div>
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.6, delay: 0.1 }}
+                        className="space-y-4"
+                    >
+                        <div className="text-8xl md:text-9xl font-bold bg-gradient-to-br from-red-400 via-orange-400 to-red-400 bg-clip-text text-transparent">
+                            404
+                        </div>
+                        <div className="h-1 w-24 bg-gradient-to-r from-red-500 to-orange-500 mx-auto rounded-full" />
+                    </motion.div>
                     
                     {/* Main Message */}
-                    <div className="space-y-3">
-                        <h2 className="text-2xl font-medium text-slate-800">
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6, delay: 0.2 }}
+                        className="space-y-4"
+                    >
+                        <h2 className="text-4xl md:text-5xl font-bold text-white">
                             Page Not Found
                         </h2>
-                        <p className="text-slate-600 leading-relaxed">
-                            The page <span className="font-medium text-slate-700">"{pageName}"</span> could not be found in this application.
+                        <p className="text-gray-300 text-lg leading-relaxed max-w-md mx-auto">
+                            The page <span className="font-semibold text-red-300">"{pageName}"</span> doesn't exist. Let's get you back on track.
                         </p>
-                    </div>
+                    </motion.div>
                     
                     {/* Admin Note */}
-                    {isFetched && authData.isAuthenticated && authData.user?.role === 'admin' && (
-                        <div className="mt-8 p-4 bg-slate-100 rounded-lg border border-slate-200">
-                            <div className="flex items-start space-x-3">
-                                <div className="flex-shrink-0 w-5 h-5 rounded-full bg-orange-100 flex items-center justify-center mt-0.5">
-                                    <div className="w-2 h-2 rounded-full bg-orange-400"></div>
+                    {isFetched && authData?.isAuthenticated && authData.user?.role === 'admin' && (
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6, delay: 0.3 }}
+                            className="mt-8 p-5 bg-amber-500/15 border border-amber-500/30 rounded-xl"
+                        >
+                            <div className="flex items-start gap-3">
+                                <div className="w-5 h-5 rounded-full bg-amber-500/30 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <div className="w-2 h-2 rounded-full bg-amber-400" />
                                 </div>
-                                <div className="text-left space-y-1">
-                                    <p className="text-sm font-medium text-slate-700">Admin Note</p>
-                                    <p className="text-sm text-slate-600 leading-relaxed">
-                                        This could mean that the AI hasn't implemented this page yet. Ask it to implement it in the chat.
+                                <div className="text-left">
+                                    <p className="font-semibold text-amber-300 text-sm">Admin Note</p>
+                                    <p className="text-amber-200/80 text-sm leading-relaxed">
+                                        This page might not be implemented yet. Ask the AI to build it in the chat.
                                     </p>
                                 </div>
                             </div>
-                        </div>
+                        </motion.div>
                     )}
                     
-                    {/* Action Button */}
-                    <div className="pt-6">
+                    {/* Action Buttons */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6, delay: 0.4 }}
+                        className="pt-6 flex flex-col sm:flex-row gap-4 justify-center"
+                    >
+                        <Link to="/" className="flex-1 sm:flex-none">
+                            <button className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white font-bold px-8 py-4 rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-red-600/40 hover:-translate-y-1 group">
+                                <Home className="w-5 h-5 transition-transform group-hover:scale-110" />
+                                Go Home
+                                <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+                            </button>
+                        </Link>
                         <button 
-                            onClick={() => window.location.href = '/'} 
-                            className="inline-flex items-center px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 hover:border-slate-300 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-500"
+                            onClick={() => window.history.back()}
+                            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white font-semibold px-8 py-4 rounded-lg border border-white/20 hover:border-white/40 transition-all duration-300"
                         >
-                            <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                            </svg>
-                            Go Home
+                            Go Back
                         </button>
-                    </div>
+                    </motion.div>
                 </div>
-            </div>
+            </motion.div>
         </div>
-    )
+    );
 }
