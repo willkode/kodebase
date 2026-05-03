@@ -474,7 +474,11 @@ const AuthenticatedApp = () => {
           <BlogPostDetail />
         </LayoutWrapper>
       } />
-      <Route path="*" element={<PageNotFound />} />
+      <Route path="*" element={
+        <LayoutWrapper currentPageName="NotFound">
+          <PageNotFound />
+        </LayoutWrapper>
+      } />
     </Routes>
     </ErrorBoundary>
   );
