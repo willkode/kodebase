@@ -9,7 +9,6 @@ import AddToCartButton from "@/components/services/AddToCartButton";
 import { trackEvent } from "@/components/GoogleAnalytics";
 
 function formatPrice(app) {
-  if (app.price_label) return app.price_label;
   if (app.billing_type === "free" || app.price === 0) return "Free";
   if (typeof app.price === "number") {
     const formatted = `$${app.price.toFixed(2).replace(/\.00$/, "")}`;
@@ -17,6 +16,11 @@ function formatPrice(app) {
   }
   return "Contact for pricing";
 }
+
+// AgencyOS launch promo — original price shown struck through
+const ORIGINAL_PRICES = {
+  "agencyos-premium": 297,
+};
 
 function StatusBadge({ status }) {
   if (status === "coming_soon") {
@@ -67,8 +71,18 @@ function AppCard({ app }) {
             <h3 className="text-lg font-bold text-white leading-tight">{app.name}</h3>
           </div>
           <div className="text-right shrink-0">
-            <div className="text-base font-bold text-white">{formatPrice(app)}</div>
-            {app.billing_type === "one_time" && app.price > 0 && (
+            {ORIGINAL_PRICES[app.slug] && app.price < ORIGINAL_PRICES[app.slug] && (
+              <div className="text-xs text-gray-500 line-through leading-none mb-0.5">
+                ${ORIGINAL_PRICES[app.slug]}
+              </div>
+            )}
+            <div className="text-base font-bold text-white leading-tight">{formatPrice(app)}</div>
+            {app.price_label && (
+              <div className="inline-block mt-1 text-[10px] font-bold uppercase tracking-wider bg-red-500/15 text-red-300 border border-red-500/30 px-2 py-0.5 rounded-full">
+                {app.price_label}
+              </div>
+            )}
+            {!app.price_label && app.billing_type === "one_time" && app.price > 0 && (
               <div className="text-[10px] text-gray-500 uppercase tracking-wider">One-time</div>
             )}
           </div>
