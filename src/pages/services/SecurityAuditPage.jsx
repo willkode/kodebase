@@ -40,7 +40,7 @@ export default function SecurityAuditPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0e17] text-white">
+    <div className="min-h-screen bg-white text-slate-900 dark:bg-[#0a0e17] dark:text-white">
       <SEO pageName="SecurityAudit" title="Security Audit + Fix for Vibe-Coded Apps" />
       <SchemaMarkup schema={{
         "@context": "https://schema.org",
@@ -130,18 +130,18 @@ export default function SecurityAuditPage() {
       />
 
       {/* Free tools cross-link */}
-      <section className="pb-20 -mt-4">
+      <section className="pb-20 -mt-4 bg-white dark:bg-transparent">
         <div className="container mx-auto px-6 max-w-3xl">
-          <div className="bg-[#161b22] border border-gray-800 rounded-2xl p-6 text-center">
-            <p className="text-gray-300 text-sm mb-3">
+          <div className="bg-white dark:bg-[#161b22] border border-slate-200 dark:border-gray-800 rounded-2xl p-6 text-center shadow-sm dark:shadow-none">
+            <p className="text-slate-700 dark:text-gray-300 text-sm mb-3">
               Want to scan for free first?
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
-              <a href="/kodeaudit" className="inline-flex items-center gap-2 text-red-400 hover:text-red-300 font-semibold text-sm">
+              <a href="/kodeaudit" className="inline-flex items-center gap-2 text-red-700 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 font-semibold text-sm">
                 Run a free KodeAudit <ArrowRight className="w-4 h-4" />
               </a>
-              <span className="text-gray-700">·</span>
-              <a href="/Sentinel" className="inline-flex items-center gap-2 text-red-400 hover:text-red-300 font-semibold text-sm">
+              <span className="text-slate-400 dark:text-gray-700">·</span>
+              <a href="/Sentinel" className="inline-flex items-center gap-2 text-red-700 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 font-semibold text-sm">
                 Set up free Sentinel monitoring <ArrowRight className="w-4 h-4" />
               </a>
             </div>

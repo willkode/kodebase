@@ -150,12 +150,12 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
     <section className="py-20" id="form">
       <div className="container mx-auto px-6">
         <div className={`${containerWidth} mx-auto`}>
-          <h2 className="text-3xl font-bold text-white text-center mb-3">{title}</h2>
-          {subtitle && <p className="text-gray-400 text-center mb-8 max-w-2xl mx-auto">{subtitle}</p>}
+          <h2 className="text-3xl font-bold text-slate-900 dark:text-white text-center mb-3">{title}</h2>
+          {subtitle && <p className="text-slate-700 dark:text-gray-400 text-center mb-8 max-w-2xl mx-auto">{subtitle}</p>}
           {!subtitle && <div className="mb-8" />}
 
           {!user && (
-            <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-4 text-blue-300 text-sm mb-8">
+            <div className="bg-blue-50 border border-blue-500/30 dark:bg-blue-500/10 dark:border-blue-500/20 rounded-xl p-4 text-blue-800 dark:text-blue-300 text-sm mb-8">
               <p className="mb-3">You must create an account to request this service.</p>
               <Button onClick={() => base44.auth.redirectToLogin()} className="bg-blue-600 hover:bg-blue-700 text-white w-full">
                 Create Account & Sign In
@@ -163,10 +163,10 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className={`bg-[#161b22] border border-gray-800 rounded-xl ${formPadding}`} disabled={!user}>
+          <form onSubmit={handleSubmit} className={`bg-white dark:bg-[#161b22] border border-slate-200 dark:border-gray-800 rounded-xl ${formPadding} shadow-sm dark:shadow-none`} disabled={!user}>
             <div className={gridClass}>
               {fields.map((field) => {
-                const commonClass = `bg-[#0d1117] border-gray-700 text-white placeholder:text-gray-500 ${inputSize}`;
+                const commonClass = `bg-white border-slate-300 text-slate-900 placeholder:text-slate-500 dark:bg-[#0d1117] dark:border-gray-700 dark:text-white dark:placeholder:text-gray-500 ${inputSize}`;
                 const spanClass = twoColumn && (field.fullWidth || field.type === "textarea") ? "md:col-span-2" : "";
                 // Auto-fill from user data if field name matches
                 const autoFilledValue = (() => {
@@ -193,7 +193,7 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
                     return (
                       <Textarea
                         placeholder={field.placeholder}
-                        className={`bg-[#0d1117] border-gray-700 text-white placeholder:text-gray-500 ${textareaSize}`}
+                        className={`bg-white border-slate-300 text-slate-900 placeholder:text-slate-500 dark:bg-[#0d1117] dark:border-gray-700 dark:text-white dark:placeholder:text-gray-500 ${textareaSize}`}
                         value={autoFilledValue}
                         onChange={(e) => set(field.name, e.target.value)}
                         required={field.required}
@@ -214,7 +214,7 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
 
                 return twoColumn ? (
                   <div key={field.name} className={wrapperClass}>
-                    {field.label && <label className="block text-sm font-medium text-gray-300 mb-2">{field.label}{field.required && <span className="text-red-400 ml-1">*</span>}</label>}
+                    {field.label && <label className="block text-sm font-medium text-slate-700 dark:text-gray-300 mb-2">{field.label}{field.required && <span className="text-red-700 dark:text-red-400 ml-1">*</span>}</label>}
                     {fieldEl}
                   </div>
                 ) : (

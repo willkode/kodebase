@@ -40,7 +40,7 @@ export default function SentinelProPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0e17] text-white">
+    <div className="min-h-screen bg-white text-slate-900 dark:bg-[#0a0e17] dark:text-white">
       <SEO pageName="SentinelPro" title="Sentinel Pro — Custom Setup + Security Hardening" />
       <SchemaMarkup schema={{
         "@context": "https://schema.org",

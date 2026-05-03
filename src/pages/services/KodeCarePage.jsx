@@ -101,7 +101,7 @@ export default function KodeCarePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#0a0e17] text-white">
+    <div className="min-h-screen bg-white text-slate-900 dark:bg-[#0a0e17] dark:text-white">
       <SEO
         pageName="KodeCare"
         title="KodeCare | Monthly Development, Support, and Growth Retainers"
@@ -178,12 +178,12 @@ export default function KodeCarePage() {
       </div>
 
       {/* Pricing notes */}
-      <section className="pb-16 -mt-8">
+      <section className="pb-16 -mt-8 bg-white dark:bg-transparent">
         <div className="container mx-auto px-6 max-w-3xl space-y-3 text-center">
-          <p className="text-gray-300 text-sm">
-            Standard hourly rate: <span className="text-white font-semibold">$75/hr</span> · KodeCare retainer rate: <span className="text-red-400 font-semibold">$50/hr</span>
+          <p className="text-slate-700 dark:text-gray-300 text-sm">
+            Standard hourly rate: <span className="text-slate-900 dark:text-white font-semibold">$75/hr</span> · KodeCare retainer rate: <span className="text-red-700 dark:text-red-400 font-semibold">$50/hr</span>
           </p>
-          <p className="text-gray-500 text-xs leading-relaxed max-w-xl mx-auto">
+          <p className="text-slate-600 dark:text-gray-500 text-xs leading-relaxed max-w-xl mx-auto">
             KodeCare retainers reserve dedicated monthly capacity and are billed in advance. Unused hours expire at the end of the billing cycle and do not roll over.
           </p>
         </div>
@@ -192,10 +192,10 @@ export default function KodeCarePage() {
       <ServiceFAQ items={faqItems} />
 
       {/* Book a Call section */}
-      <section className="py-16 bg-[#0d1117]" id="call-section">
+      <section className="py-16 bg-slate-50 dark:bg-[#0d1117]" id="call-section">
         <div className="container mx-auto px-6 max-w-xl text-center">
-          <h2 className="text-2xl font-bold text-white mb-4">Book a KodeCare Call</h2>
-          <p className="text-gray-300 text-sm mb-6">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">Book a KodeCare Call</h2>
+          <p className="text-slate-700 dark:text-gray-300 text-sm mb-6">
             Let's talk through what you need, how much ongoing support makes sense, and which plan fits best.
           </p>
           <a href="mailto:will@kodeagency.us?subject=KodeCare%20Call%20Request">
@@ -203,9 +203,9 @@ export default function KodeCarePage() {
               Schedule a Call
             </button>
           </a>
-          <p className="text-gray-500 text-xs mt-4">
+          <p className="text-slate-600 dark:text-gray-500 text-xs mt-4">
             Not sure which level fits? Let's talk through it.{" "}
-            <a href="/book/onboarding" className="text-red-400 hover:text-red-300 font-medium">Or book an onboarding slot →</a>
+            <a href="/book/onboarding" className="text-red-700 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 font-medium">Or book an onboarding slot →</a>
           </p>
         </div>
       </section>

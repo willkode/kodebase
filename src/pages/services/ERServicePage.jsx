@@ -56,7 +56,7 @@ export default function ERServicePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0e17] text-white">
+    <div className="min-h-screen bg-white text-slate-900 dark:bg-[#0a0e17] dark:text-white">
       <SEO pageName="ERService" title="ER Service — Fast App Audit + Fix Prompts" />
       <SchemaMarkup schema={{
         "@context": "https://schema.org",
@@ -98,14 +98,14 @@ export default function ERServicePage() {
       <ServiceIncludes title="What's Included" items={includes} columns={3} />
 
       {/* What I Check */}
-      <section className="py-16">
+      <section className="py-16 bg-white dark:bg-transparent">
         <div className="container mx-auto px-6">
-          <h2 className="text-3xl font-bold text-white text-center mb-10">What I Check</h2>
+          <h2 className="text-3xl font-bold text-slate-900 dark:text-white text-center mb-10">What I Check</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
             {checkItems.map((item, i) => (
-              <div key={i} className="bg-[#161b22] border border-gray-800 rounded-xl p-5">
-                <h3 className="text-white font-semibold text-sm mb-1">{item.title}</h3>
-                <p className="text-gray-400 text-xs">{item.desc}</p>
+              <div key={i} className="bg-white dark:bg-[#161b22] border border-slate-200 dark:border-gray-800 rounded-xl p-5 shadow-sm dark:shadow-none">
+                <h3 className="text-slate-900 dark:text-white font-semibold text-sm mb-1">{item.title}</h3>
+                <p className="text-slate-700 dark:text-gray-400 text-xs">{item.desc}</p>
               </div>
             ))}
           </div>

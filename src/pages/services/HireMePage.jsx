@@ -62,7 +62,7 @@ const formFields = [
 
 export default function HireMePage() {
   return (
-    <div className="min-h-screen bg-[#0a0e17] text-white">
+    <div className="min-h-screen bg-white text-slate-900 dark:bg-[#0a0e17] dark:text-white">
       <SEO pageName="HireMe" title="Hire Will Kode for Custom Projects" />
       <SchemaMarkup schema={{
         "@context": "https://schema.org",
@@ -100,9 +100,9 @@ export default function HireMePage() {
       <ServiceIncludes title="What I Help With" items={helpWith} />
 
       {/* Experience Stats — matches service-page card style */}
-      <section className="py-16">
+      <section className="py-16 bg-white dark:bg-transparent">
         <div className="container mx-auto px-6">
-          <h2 className="text-3xl font-bold text-white text-center mb-10">30 Years of Experience Behind Every Project</h2>
+          <h2 className="text-3xl font-bold text-slate-900 dark:text-white text-center mb-10">30 Years of Experience Behind Every Project</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
             {[
               { value: "30+", label: "Years Experience" },
@@ -110,9 +110,9 @@ export default function HireMePage() {
               { value: "500+", label: "Clients Served" },
               { value: "16+", label: "Years Marketing" },
             ].map((stat, i) => (
-              <div key={i} className="bg-[#161b22] border border-gray-800 rounded-xl p-6 text-center">
-                <div className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-red-400 to-orange-400 bg-clip-text text-transparent mb-2">{stat.value}</div>
-                <div className="text-gray-400 text-sm">{stat.label}</div>
+              <div key={i} className="bg-white dark:bg-[#161b22] border border-slate-200 dark:border-gray-800 rounded-xl p-6 text-center shadow-sm dark:shadow-none">
+                <div className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-red-600 to-orange-500 dark:from-red-400 dark:to-orange-400 bg-clip-text text-transparent mb-2">{stat.value}</div>
+                <div className="text-slate-700 dark:text-gray-400 text-sm">{stat.label}</div>
               </div>
             ))}
           </div>
