@@ -28,11 +28,6 @@
         "other"
       ]
     },
-    "language": {
-      "type": "string",
-      "description": "Language code (en, es, de, fr, etc.)",
-      "default": "en"
-    },
     "total_views": {
       "type": "number",
       "default": 0

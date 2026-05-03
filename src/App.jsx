@@ -118,7 +118,6 @@ import AILLMGuide from '@/pages/AILLMGuide';
 import AdminAbandonedCarts from '@/pages/AdminAbandonedCarts';
 import Contest from '@/pages/Contest';
 import AdminContestSubmissions from '@/pages/AdminContestSubmissions';
-import I18nTest from '@/pages/admin/I18nTest';
 import ConversionIntelligence from '@/pages/admin/ConversionIntelligence';
 import CIPagePerformance from '@/pages/admin/CIPagePerformance';
 import CIFunnels from '@/pages/admin/CIFunnels';
@@ -463,11 +462,6 @@ const AuthenticatedApp = () => {
       <Route path="/admin/abandoned-carts" element={
         <LayoutWrapper currentPageName="AdminAbandonedCarts">
           <AdminAbandonedCarts />
-        </LayoutWrapper>
-      } />
-      <Route path="/admin/i18n-test" element={
-        <LayoutWrapper currentPageName="I18nTest">
-          <I18nTest />
         </LayoutWrapper>
       } />
       <Route path="/BlogPostDetail" element={

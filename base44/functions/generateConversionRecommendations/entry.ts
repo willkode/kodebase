@@ -36,9 +36,8 @@ Deno.serve(async (req) => {
     const trackedProducts = settings.tracked_products || [];
     const trackedServices = settings.tracked_services || [];
 
-    // Aggregate per-page and per-language metrics (compact summary for the LLM)
+    // Aggregate per-page metrics (compact summary for the LLM)
     const pageMap = new Map();
-    const languagePageMap = new Map();
     const ensure = (path) => {
       if (!pageMap.has(path)) {
         pageMap.set(path, {
@@ -51,50 +50,24 @@ Deno.serve(async (req) => {
           time_samples: [],
           scroll_50: 0,
           top_ctas: {},
-          languages: {},
         });
       }
       return pageMap.get(path);
     };
-    const ensureLanguagePage = (path, lang) => {
-      const key = `${path}::${lang}`;
-      if (!languagePageMap.has(key)) {
-        languagePageMap.set(key, {
-          path,
-          language: lang,
-          views: 0,
-          visitors: new Set(),
-          conversions: 0,
-        });
-      }
-      return languagePageMap.get(key);
-    };
 
     for (const e of events) {
       const path = e.page_path || '/';
-      const lang = e.language || 'en';
       if (ignored.has(path)) continue;
       const b = ensure(path);
-      const lp = ensureLanguagePage(path, lang);
-      
       if (e.event_type === 'page_view') {
         b.views += 1;
-        lp.views += 1;
-        if (e.anonymous_id) {
-          b.visitors.add(e.anonymous_id);
-          lp.visitors.add(e.anonymous_id);
-        }
-        if (!b.languages[lang]) b.languages[lang] = 0;
-        b.languages[lang] += 1;
+        if (e.anonymous_id) b.visitors.add(e.anonymous_id);
       } else if (e.event_type === 'cta_click') {
         b.cta += 1;
         const label = (e.event_name || 'cta').slice(0, 60);
         b.top_ctas[label] = (b.top_ctas[label] || 0) + 1;
       } else if (e.event_type === 'form_start') b.form_starts += 1;
-      else if (e.event_type === 'form_submit') {
-        b.form_submits += 1;
-        lp.conversions += 1;
-      }
+      else if (e.event_type === 'form_submit') b.form_submits += 1;
       else if (e.event_type === 'scroll_depth' && e.metadata?.percent === 50) b.scroll_50 += 1;
       else if (e.event_type === 'time_on_page' && typeof e.metadata?.seconds === 'number') b.time_samples.push(e.metadata.seconds);
     }
@@ -142,28 +115,6 @@ Deno.serve(async (req) => {
       .sort((a, b) => b.views - a.views)
       .slice(0, 25);
 
-    // Language summary for analysis
-    const languageSummary = [...languagePageMap.values()]
-      .reduce((acc, lp) => {
-        if (!acc[lp.language]) {
-          acc[lp.language] = { views: 0, visitors: new Set(), conversions: 0, pages: [] };
-        }
-        acc[lp.language].views += lp.views;
-        acc[lp.language].conversions += lp.conversions;
-        lp.visitors.forEach((v) => acc[lp.language].visitors.add(v));
-        acc[lp.language].pages.push(lp.path);
-        return acc;
-      }, {});
-
-    const languageStats = Object.entries(languageSummary).map(([lang, data]) => ({
-      language: lang,
-      views: data.views,
-      unique_visitors: data.visitors.size,
-      conversions: data.conversions,
-      conversion_rate: data.views ? +((data.conversions / data.views) * 100).toFixed(2) : 0,
-      pages_with_traffic: [...new Set(data.pages)].length,
-    }));
-
     const funnelSummary = funnels.slice(0, 5).map((f) => ({
       id: f.id,
       name: f.name,
@@ -195,8 +146,6 @@ Deno.serve(async (req) => {
     const prompt = `You are a senior CRO (Conversion Rate Optimization) analyst working for KodeBase, a Base44 web app run by Will Kode that sells services and prompt packages.
 
 Your job is to analyze the last ${days} days of site analytics and produce a SHORT list of HIGH-QUALITY, business-specific recommendations the admin can actually act on.
-
-IMPORTANT: Pay special attention to language-specific performance. If certain languages show significantly lower conversion rates than others, flag this as a high-priority issue. Recommend language-specific optimizations or content improvements.
 
 ============================================================
 QUALITY BAR (CRITICAL)
@@ -248,9 +197,6 @@ DATA
 Tracked products: ${JSON.stringify(trackedProducts)}
 Tracked services: ${JSON.stringify(trackedServices)}
 Important pages (admin priority): ${JSON.stringify([...important])}
-
-Language performance summary:
-${JSON.stringify(languageStats, null, 2)}
 
 Top pages (last ${days} days):
 ${JSON.stringify(pages, null, 2)}

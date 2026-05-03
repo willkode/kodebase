@@ -6,7 +6,6 @@ import { useAuth } from '@/lib/AuthContext';
 import { ArrowLeft, Search, RefreshCw, FileBarChart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import PageDetailDrawer from '@/components/conversion/PageDetailDrawer';
-import CILanguageAnalysis from '@/components/conversion/CILanguageAnalysis';
 
 const RANGES = [
   { label: '7d', days: 7 },
@@ -90,11 +89,6 @@ export default function CIPagePerformance() {
               <RefreshCw className={`w-4 h-4 mr-2 ${isFetching ? 'animate-spin' : ''}`} /> Refresh
             </Button>
           </div>
-        </div>
-
-        {/* Language Analysis Section */}
-        <div className="mb-6">
-          <CILanguageAnalysis dateRange={days} selectedPage={null} />
         </div>
 
         {/* Filters */}
