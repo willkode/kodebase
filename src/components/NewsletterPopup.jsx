@@ -96,7 +96,7 @@ export default function NewsletterPopup({ forceOpen = false, previewMode = false
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-      <div className="relative w-full max-w-md bg-[#0d1117] border border-gray-800 rounded-2xl shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-3xl bg-[#0d1117] border border-gray-800 rounded-2xl shadow-2xl overflow-hidden">
         {/* Close */}
         <button
           onClick={handleClose}
@@ -109,7 +109,17 @@ export default function NewsletterPopup({ forceOpen = false, previewMode = false
         {/* Top accent */}
         <div className="h-1 bg-gradient-to-r from-red-500 to-orange-500" />
 
-        <div className="p-8">
+        <div className="grid md:grid-cols-2">
+          <div className="hidden md:block relative min-h-[420px] bg-[#161b22] border-r border-gray-800">
+            <img
+              src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=900&q=80"
+              alt="Newsletter preview"
+              className="absolute inset-0 w-full h-full object-cover opacity-80"
+            />
+            <div className="absolute inset-0 bg-gradient-to-br from-black/20 via-transparent to-[#0d1117]/80" />
+          </div>
+
+          <div className="p-8">
           {success ? (
             <div className="text-center py-6">
               <div className="w-14 h-14 rounded-full bg-green-500/15 border border-green-500/30 flex items-center justify-center mx-auto mb-4">
@@ -166,6 +176,7 @@ export default function NewsletterPopup({ forceOpen = false, previewMode = false
               </form>
             </>
           )}
+          </div>
         </div>
       </div>
     </div>
