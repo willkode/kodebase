@@ -11,6 +11,7 @@ import ServiceProcess from "@/components/services/ServiceProcess";
 import ServiceBestFit from "@/components/services/ServiceBestFit";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
+import { trackEvent } from "@/components/GoogleAnalytics";
 
 const sessionIncludes = [
   { icon: Bug, title: "Live Debugging", desc: "Fix bugs together in real time" },
@@ -25,6 +26,19 @@ const sessionIncludes = [
 
 export default function KodeSessionsPage() {
   const navigate = useNavigate();
+
+  React.useEffect(() => {
+    try {
+      trackEvent('view_item', {
+        currency: 'USD',
+        items: [{
+          item_name: 'Kode Sessions',
+          item_category: 'service',
+          item_id: 'kode-sessions',
+        }],
+      });
+    } catch (_e) { /* non-blocking */ }
+  }, []);
 
   const handleAddToCart = (pkg) => {
     const prices = { "1hr": 75, "2hr": 150 };

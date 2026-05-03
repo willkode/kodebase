@@ -13,6 +13,7 @@ import ServiceBestFit from "@/components/services/ServiceBestFit";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
 import KodeCareAvailability from "@/components/kodecare/KodeCareAvailability";
+import { trackEvent } from "@/components/GoogleAnalytics";
 
 const includesItems = [
   {
@@ -47,6 +48,19 @@ const faqItems = [
 export default function KodeCarePage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+
+  React.useEffect(() => {
+    try {
+      trackEvent('view_item', {
+        currency: 'USD',
+        items: [{
+          item_name: 'KodeCare',
+          item_category: 'service',
+          item_id: 'kodecare',
+        }],
+      });
+    } catch (_e) { /* non-blocking */ }
+  }, []);
 
   const scrollToPricing = () => document.querySelector('.pricing-section')?.scrollIntoView({ behavior: "smooth" });
   const scrollToCall = () => document.getElementById("call-section")?.scrollIntoView({ behavior: "smooth" });

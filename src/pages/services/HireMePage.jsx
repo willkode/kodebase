@@ -9,6 +9,7 @@ import ServiceBestFit from "@/components/services/ServiceBestFit";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
 import ServiceForm from "@/components/services/ServiceForm";
+import { trackEvent } from "@/components/GoogleAnalytics";
 
 const scrollToForm = () => document.getElementById("form")?.scrollIntoView({ behavior: "smooth" });
 
@@ -61,6 +62,19 @@ const formFields = [
 ];
 
 export default function HireMePage() {
+  React.useEffect(() => {
+    try {
+      trackEvent('view_item', {
+        currency: 'USD',
+        items: [{
+          item_name: 'Hire Me',
+          item_category: 'service',
+          item_id: 'hire-me',
+        }],
+      });
+    } catch (_e) { /* non-blocking */ }
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
       <SEO pageName="HireMe" title="Hire Will Kode for Custom Projects" />

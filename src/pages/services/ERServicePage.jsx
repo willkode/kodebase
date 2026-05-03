@@ -10,6 +10,7 @@ import ServiceProcess from "@/components/services/ServiceProcess";
 import ServiceBestFit from "@/components/services/ServiceBestFit";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
+import { trackEvent } from "@/components/GoogleAnalytics";
 
 const includes = [
   { icon: Search, title: "App Review", desc: "Complete walkthrough of your entire app" },
@@ -39,6 +40,19 @@ const checkItems = [
 
 export default function ERServicePage() {
   const navigate = useNavigate();
+
+  React.useEffect(() => {
+    try {
+      trackEvent('view_item', {
+        currency: 'USD',
+        items: [{
+          item_name: 'ER Service',
+          item_category: 'service',
+          item_id: 'er-service',
+        }],
+      });
+    } catch (_e) { /* non-blocking */ }
+  }, []);
 
   const scrollToPricing = () => document.querySelector('.pricing-section')?.scrollIntoView({ behavior: "smooth" });
 

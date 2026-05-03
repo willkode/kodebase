@@ -8,6 +8,7 @@ import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
 import SchemaMarkup from "@/components/SchemaMarkup";
 import { promptPackages } from "@/lib/promptPackages";
+import { trackEvent } from "@/components/GoogleAnalytics";
 
 const services = [
   { icon: Video, title: "Kode Sessions", desc: "Live calls where you book time with Will to build, debug, and improve your apps.", price: "From $75/hr", cta: "Book Now", path: "/services/kode-sessions", color: "purple", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/6db95f704_generated_image.png" },
@@ -58,6 +59,44 @@ const faqItems = [
 ];
 
 export default function ServicesHub() {
+  // GA4: view_item_list — fire once on mount
+  React.useEffect(() => {
+    try {
+      trackEvent('view_item_list', {
+        item_list_name: 'Services Hub',
+        items: services.map((s, i) => ({
+          item_name: s.title,
+          item_category: 'service',
+          index: i,
+        })),
+      });
+    } catch (_e) { /* non-blocking */ }
+  }, []);
+
+  const handleSelectService = (s) => {
+    try {
+      trackEvent('select_item', {
+        item_list_name: 'Services Hub',
+        items: [{
+          item_name: s.title,
+          item_category: 'service',
+        }],
+      });
+    } catch (_e) { /* non-blocking */ }
+  };
+
+  const handleSelectPromptPackage = (p) => {
+    try {
+      trackEvent('select_item', {
+        item_list_name: 'Prompt Packages (Hub)',
+        items: [{
+          item_name: p.name,
+          item_category: 'prompt_package',
+        }],
+      });
+    } catch (_e) { /* non-blocking */ }
+  };
+
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
       <SEO pageName="Services" title="Services — Work With Will Kode" />
@@ -139,7 +178,7 @@ export default function ServicesHub() {
                 <h3 className="text-white font-bold text-lg mb-2">{s.title}</h3>
                 <p className="text-gray-400 text-sm mb-4 flex-1">{s.desc}</p>
                 <p className="text-gray-200 font-semibold text-sm mb-4">{s.price}</p>
-                <Link to={s.path}>
+                <Link to={s.path} onClick={() => handleSelectService(s)}>
                   <Button className="w-full bg-white/10 border border-white/20 text-white hover:bg-white/20">
                     {s.cta} <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
@@ -206,7 +245,7 @@ export default function ServicesHub() {
                       <span className="text-gray-600"> · </span>
                       {p.setup_total_label} <span className="text-gray-500 font-normal">setup</span>
                     </p>
-                    <Link to={`/services/prompt-packages/${p.slug}`}>
+                    <Link to={`/services/prompt-packages/${p.slug}`} onClick={() => handleSelectPromptPackage(p)}>
                       <Button className="w-full bg-white/10 border border-white/20 text-white hover:bg-white/20">
                         View Package <ArrowRight className="w-4 h-4 ml-2" />
                       </Button>

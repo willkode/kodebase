@@ -11,6 +11,7 @@ import ServiceBestFit from "@/components/services/ServiceBestFit";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
 import AddToCartButton from "@/components/services/AddToCartButton";
+import { trackEvent } from "@/components/GoogleAnalytics";
 
 const focusAreas = [
   { icon: Lock, title: "Role Enforcement", desc: "Admin, user, and custom role checks" },
@@ -25,6 +26,19 @@ const focusAreas = [
 
 export default function SecurityAuditPage() {
   const navigate = useNavigate();
+
+  React.useEffect(() => {
+    try {
+      trackEvent('view_item', {
+        currency: 'USD',
+        items: [{
+          item_name: 'Security Audit + Fix',
+          item_category: 'service',
+          item_id: 'security-audit',
+        }],
+      });
+    } catch (_e) { /* non-blocking */ }
+  }, []);
 
   const scrollToPricing = () => document.querySelector('.pricing-section')?.scrollIntoView({ behavior: "smooth" });
 

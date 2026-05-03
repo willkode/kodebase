@@ -23,6 +23,7 @@ import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "@/components/useCart";
+import { trackEvent } from "@/components/GoogleAnalytics";
 
 const scrollToFeatures = () => document.getElementById("features")?.scrollIntoView({ behavior: "smooth" });
 const scrollToPricing = () => document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" });
@@ -154,6 +155,21 @@ export default function SocialMediaCommandCenterPage() {
   React.useEffect(() => { window.scrollTo(0, 0); }, []);
   const navigate = useNavigate();
   const { addToCart } = useCart();
+
+  React.useEffect(() => {
+    try {
+      trackEvent('view_item', {
+        currency: 'USD',
+        value: 250,
+        items: [{
+          item_name: 'AI Social Media Command Center',
+          item_category: 'service',
+          item_id: 'social-media-command-center',
+          price: 250,
+        }],
+      });
+    } catch (_e) { /* non-blocking */ }
+  }, []);
 
   const addPackageToCart = (packageName) => {
     addToCart({

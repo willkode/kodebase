@@ -11,6 +11,7 @@ import { kodeEmailEngineDetails } from "@/lib/promptPackageDetails/kodeEmailEngi
 import { kodeSmsEngineDetails } from "@/lib/promptPackageDetails/kodeSmsEngine";
 import { kodeBlogEngineDetails } from "@/lib/promptPackageDetails/kodeBlogEngine";
 import { kodeMarketingEngineProDetails } from "@/lib/promptPackageDetails/kodeMarketingEnginePro";
+import { trackEvent } from "@/components/GoogleAnalytics";
 
 const defaultFaqItems = [
   { q: "How do I get the prompts after purchase?", a: "You'll receive instant access via email and through your dashboard once checkout completes." },
@@ -39,6 +40,26 @@ export default function PromptPackageDetail() {
   React.useEffect(() => {
     window.scrollTo(0, 0);
   }, [slug]);
+
+  // GA4: view_item — fires when a real package is loaded
+  React.useEffect(() => {
+    if (!pkg) return;
+    try {
+      const onSale = !!pkg.salePercent;
+      const price = onSale ? pkg.salePrice : pkg.price;
+      trackEvent('view_item', {
+        currency: 'USD',
+        value: typeof price === 'number' ? price : undefined,
+        items: [{
+          item_name: pkg.name,
+          item_category: 'prompt_package',
+          item_id: pkg.slug,
+          price: typeof price === 'number' ? price : undefined,
+        }],
+      });
+    } catch (_e) { /* non-blocking */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pkg?.slug]);
 
   if (!pkg) {
     return (

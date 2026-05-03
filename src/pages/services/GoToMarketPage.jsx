@@ -9,6 +9,7 @@ import ServiceProcess from "@/components/services/ServiceProcess";
 import ServiceBestFit from "@/components/services/ServiceBestFit";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
+import { trackEvent } from "@/components/GoogleAnalytics";
 
 const pillars = [
   {
@@ -35,6 +36,19 @@ const pillars = [
 
 export default function GoToMarketPage() {
   const navigate = useNavigate();
+
+  React.useEffect(() => {
+    try {
+      trackEvent('view_item', {
+        currency: 'USD',
+        items: [{
+          item_name: 'Go To Market',
+          item_category: 'service',
+          item_id: 'gtm-strategy',
+        }],
+      });
+    } catch (_e) { /* non-blocking */ }
+  }, []);
 
   const handleAddToCart = (pkg) => {
     const prices = { "1hr": 100, "2hr": 200 };

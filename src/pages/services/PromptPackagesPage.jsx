@@ -8,6 +8,7 @@ import ServiceProcess from "@/components/services/ServiceProcess";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
 import { promptPackages } from "@/lib/promptPackages";
+import { trackEvent } from "@/components/GoogleAnalytics";
 
 const scrollToPackages = () =>
   document.getElementById("packages")?.scrollIntoView({ behavior: "smooth" });
@@ -32,6 +33,34 @@ export default function PromptPackagesPage() {
   React.useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  // GA4: view_item_list for prompt packages
+  React.useEffect(() => {
+    try {
+      trackEvent('view_item_list', {
+        item_list_name: 'Prompt Packages',
+        items: promptPackages.map((p, i) => ({
+          item_name: p.name,
+          item_category: 'prompt_package',
+          index: i,
+          price: typeof p.salePrice === 'number' ? p.salePrice : (typeof p.price === 'number' ? p.price : undefined),
+        })),
+      });
+    } catch (_e) { /* non-blocking */ }
+  }, []);
+
+  const handleSelectPackage = (p) => {
+    try {
+      trackEvent('select_item', {
+        item_list_name: 'Prompt Packages',
+        items: [{
+          item_name: p.name,
+          item_category: 'prompt_package',
+          price: typeof p.salePrice === 'number' ? p.salePrice : (typeof p.price === 'number' ? p.price : undefined),
+        }],
+      });
+    } catch (_e) { /* non-blocking */ }
+  };
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
@@ -144,6 +173,7 @@ export default function PromptPackagesPage() {
 
                 <Link
                   to={`/services/prompt-packages/${pkg.slug}`}
+                  onClick={() => handleSelectPackage(pkg)}
                   className={`flex items-center justify-center gap-2 w-full py-3 rounded-lg font-semibold text-sm transition-colors ${
                     pkg.badge
                       ? "bg-red-600 hover:bg-red-500 text-white"
