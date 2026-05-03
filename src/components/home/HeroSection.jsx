@@ -38,7 +38,7 @@ export default function HeroSection() {
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <Link
-              to="/services" className="inline-flex items-center gap-2 bg-[#01091d] hover:bg-[#0a1a3a] dark:bg-red-600 dark:hover:bg-red-700 text-white font-bold uppercase tracking-wider text-sm px-7 py-4 rounded-md shadow-lg shadow-red-600/30 transition-colors">VIEW SERVICES
+              to="/services" className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold uppercase tracking-wider text-sm px-7 py-4 rounded-md shadow-lg shadow-red-600/30 transition-colors">VIEW SERVICES
             </Link>
             <Link
               to="/About" className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold uppercase tracking-wider text-sm px-7 py-4 rounded-md transition-colors">ABOUT ME
