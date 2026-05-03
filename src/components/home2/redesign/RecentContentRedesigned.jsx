@@ -50,16 +50,16 @@ export default function RecentContentRedesigned() {
             >
               <Link
                 to={`/resources/${(post.categories?.[0] || 'guides').toLowerCase().replace(/\s+/g, '-')}/${post.slug}`}
-                className="group relative block bg-white dark:bg-gradient-to-br dark:from-[#1a2332] dark:to-[#0f141c] rounded-2xl overflow-hidden border border-slate-200 dark:border-gray-800 hover:border-red-500/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-red-500/5 h-full flex flex-col"
+                className="group relative block bg-[#01091d] dark:bg-gradient-to-br dark:from-[#1a2332] dark:to-[#0f141c] rounded-2xl overflow-hidden border border-[#01091d] dark:border-gray-800 hover:border-red-500/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-red-500/5 h-full flex flex-col"
               >
-                <div className="relative aspect-video overflow-hidden bg-slate-100 dark:bg-[#0a0e17]">
+                <div className="relative aspect-video overflow-hidden bg-[#01091d] dark:bg-[#0a0e17]">
                   <img
                     src={post.featured_image}
                     alt={post.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-white dark:from-[#1a2332] via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#01091d] dark:from-[#1a2332] via-transparent to-transparent" />
                   {post.categories?.[0] && (
                     <div className="absolute top-3 left-3">
                       <span className="bg-black/70 backdrop-blur-sm text-red-300 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/10">
@@ -69,10 +69,10 @@ export default function RecentContentRedesigned() {
                   )}
                 </div>
                 <div className="p-5 flex flex-col flex-1">
-                  <h3 className="font-bold text-slate-900 dark:text-white group-hover:text-red-700 dark:group-hover:text-red-200 transition-colors line-clamp-2 mb-3 leading-snug flex-1">
+                  <h3 className="font-bold text-white group-hover:text-red-200 transition-colors line-clamp-2 mb-3 leading-snug flex-1">
                     {post.title}
                   </h3>
-                  <div className="flex items-center justify-between text-slate-500 dark:text-gray-500 text-xs pt-3 border-t border-slate-200 dark:border-white/5">
+                  <div className="flex items-center justify-between text-gray-400 dark:text-gray-500 text-xs pt-3 border-t border-white/10 dark:border-white/5">
                     <span className="font-medium">{post.author}</span>
                     {post.read_time && (
                       <span className="flex items-center gap-1.5">
