@@ -103,4 +103,19 @@ export async function captureAffiliateRefFromUrl() {
   } catch {
     // Non-blocking — never break navigation if tracking fails.
   }
+
+  // GA4: custom affiliate_click event — non-blocking
+  try {
+    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+      window.gtag('event', 'affiliate_click', {
+        affiliate_code: code,
+        is_new_attribution: isNewAttribution,
+        utm_source: refData.utm_source || '',
+        utm_medium: refData.utm_medium || '',
+        utm_campaign: refData.utm_campaign || '',
+      });
+    }
+  } catch {
+    // ignore
+  }
 }

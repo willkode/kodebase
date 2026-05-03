@@ -3,6 +3,7 @@ import { X, Mail, Loader2, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { base44 } from '@/api/base44Client';
+import { trackEvent } from '@/components/GoogleAnalytics';
 
 const STORAGE_KEY = 'kb_newsletter_popup_seen';
 const DELAY_MS = 15000;
@@ -63,6 +64,15 @@ export default function NewsletterPopup() {
         setSubmitting(false);
         return;
       }
+      try {
+        trackEvent('sign_up', {
+          method: 'newsletter',
+          event_category: 'newsletter',
+        });
+        trackEvent('newsletter_subscribe', {
+          source: 'popup',
+        });
+      } catch (_e) { /* non-blocking */ }
       setSuccess(true);
       markSeen();
       setTimeout(() => setOpen(false), 2500);

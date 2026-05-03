@@ -10,6 +10,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { CheckCircle2, DollarSign, Cookie, Calendar, Globe2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import SEO from '@/components/SEO';
+import { trackEvent } from '@/components/GoogleAnalytics';
 
 const PERKS = [
   { icon: DollarSign, title: '10% Commission', desc: 'Earn 10% on every referred sale.' },
@@ -56,6 +57,16 @@ export default function AffiliateSignup() {
     try {
       const res = await base44.functions.invoke('applyForAffiliate', form);
       if (res?.data?.ok) {
+        try {
+          trackEvent('sign_up', {
+            method: 'affiliate_application',
+            event_category: 'affiliate',
+          });
+          trackEvent('generate_lead', {
+            event_category: 'affiliate_form',
+            form_name: 'Affiliate Signup',
+          });
+        } catch (_e) { /* non-blocking */ }
         setSuccess(true);
       } else {
         setError(res?.data?.error || 'Something went wrong. Please try again.');
