@@ -310,7 +310,7 @@ export default function AppLayout({ children, currentPageName }) {
                     key={link.name}
                     to={link.href || createPageUrl(link.page)}
                     onClick={() => trackCta({ cta_label: link.name, cta_location: 'nav_top', destination: link.href || createPageUrl(link.page) })}
-                    className={`${link.highlight ? 'text-red-500 hover:text-red-400 font-bold' : 'text-gray-300 hover:text-white font-medium'} transition-colors text-sm relative group flex items-center gap-2`}
+                    className={link.highlight ? "text-red-500 hover:text-red-400 font-bold transition-colors text-sm relative group flex items-center gap-2" : "text-gray-300 hover:text-white font-medium transition-colors text-sm relative group flex items-center gap-2"}
                   >
                     {link.name}
                     {link.name === 'Events' && (
