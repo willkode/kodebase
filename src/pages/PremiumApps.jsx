@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Sparkles, ArrowRight, ExternalLink, Eye, Tag } from "lucide-react";
 import SEO from "@/components/SEO";
+import AddToCartButton from "@/components/services/AddToCartButton";
 
 function formatPrice(app) {
   if (app.price_label) return app.price_label;
@@ -29,7 +30,10 @@ function StatusBadge({ status }) {
 
 function AppCard({ app }) {
   const isComingSoon = app.status === "coming_soon";
+  const isFree = app.billing_type === "free" || app.price === 0;
   const buyHref = app.purchase_url || app.preview_url || "#";
+  const amountCents = Math.round((Number(app.price) || 0) * 100);
+  const canAddToCart = !isComingSoon && !isFree && amountCents > 0;
 
   return (
     <div className="bg-[#111827] border border-gray-800 rounded-xl overflow-hidden flex flex-col hover:border-red-500/40 transition-colors">
@@ -85,7 +89,27 @@ function AppCard({ app }) {
         )}
 
         <div className="mt-auto flex items-center gap-2">
-          {!isComingSoon && buyHref !== "#" ? (
+          {canAddToCart ? (
+            <div className="flex-1">
+              <AddToCartButton
+                serviceType="premium_app"
+                serviceName={app.name}
+                amountCents={amountCents}
+                description={app.tagline || ""}
+                details={{
+                  app_id: app.id,
+                  slug: app.slug,
+                  purchase_url: app.purchase_url,
+                  preview_url: app.preview_url,
+                  billing_type: app.billing_type,
+                }}
+                className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold"
+              >
+                Buy Now
+                <ArrowRight className="ml-2 w-4 h-4" />
+              </AddToCartButton>
+            </div>
+          ) : !isComingSoon && isFree && buyHref !== "#" ? (
             <a
               href={buyHref}
               target={buyHref.startsWith("http") ? "_blank" : undefined}
@@ -93,7 +117,7 @@ function AppCard({ app }) {
               className="flex-1"
             >
               <Button className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold">
-                {app.billing_type === "free" || app.price === 0 ? "Get It" : "Buy Now"}
+                Get It
                 <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
             </a>
