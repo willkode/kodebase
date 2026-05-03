@@ -7,6 +7,7 @@ import NavigationTracker from '@/lib/NavigationTracker'
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
+import { ThemeProvider } from '@/lib/ThemeContext';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import Layout from '@/components/AppLayout';
@@ -473,6 +474,7 @@ function App() {
 
   return (
     <HelmetProvider>
+      <ThemeProvider>
       <AuthProvider>
         <QueryClientProvider client={queryClientInstance}>
           <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
@@ -486,6 +488,7 @@ function App() {
           <VisualEditAgent />
         </QueryClientProvider>
       </AuthProvider>
+      </ThemeProvider>
     </HelmetProvider>
   )
 }

@@ -6,6 +6,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { Search, Menu, X, ChevronDown, ArrowRight, Map, SearchCode, Sparkles, Terminal, BookOpen, Shield, Video, FileText, MonitorCheck, Headphones, Wrench, ShieldCheck, Users, Briefcase, Heart, Library, Bot, Target, Megaphone, Package, ShoppingCart, Cpu } from 'lucide-react';
 import { Button } from "@/components/ui/button";
+import ThemeToggle from "@/components/ThemeToggle";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { captureAffiliateRefFromUrl } from '@/lib/affiliateTracking';
@@ -347,6 +348,9 @@ export default function AppLayout({ children, currentPageName }) {
                   </span>
                 )}
               </Link>
+
+              {/* Theme Toggle (light/dark) */}
+              <ThemeToggle />
 
               {/* Sign In / Dashboard Button */}
               <div className="hidden md:flex items-center">
