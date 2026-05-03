@@ -162,7 +162,7 @@ export default function UpcomingStreamsRedesigned() {
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-white via-white/40 to-transparent dark:from-[#161b22] dark:via-[#161b22]/40 dark:to-transparent" />
+
 
                 {event.isLive ? (
                   <span className="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md flex items-center gap-1.5 bg-red-600 text-white shadow-lg shadow-red-600/40">
