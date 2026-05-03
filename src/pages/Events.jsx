@@ -9,16 +9,16 @@ import YouTubeSection from '@/components/events/YouTubeSection';
 import EventReminderModal from '@/components/events/EventReminderModal';
 
 const TYPE_STYLES = {
-  'Live Build': 'bg-red-500/15 text-red-300 border-red-500/30',
-  'Q&A': 'bg-purple-500/15 text-purple-300 border-purple-500/30',
-  'Workshop': 'bg-blue-500/15 text-blue-300 border-blue-500/30',
-  'Tutorial': 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+  'Live Build': 'bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/30',
+  'Q&A': 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/30',
+  'Workshop': 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-500/30',
+  'Tutorial': 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
 };
 
 const STATUS_STYLES = {
-  upcoming: 'bg-blue-500/15 text-blue-300 border-blue-500/30',
-  live: 'bg-red-500/20 text-red-300 border-red-500/40',
-  completed: 'bg-gray-500/15 text-gray-400 border-gray-500/30',
+  upcoming: 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-500/30',
+  live: 'bg-red-500/20 text-red-700 dark:text-red-300 border-red-500/40',
+  completed: 'bg-gray-500/15 text-slate-600 dark:text-gray-400 border-gray-500/30',
 };
 
 const FILTERS = [
@@ -73,10 +73,10 @@ function FeaturedEventCard({ event }) {
   const cover = event.featured_image || event.image;
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-gray-800/80 bg-gradient-to-br from-[#161b22] to-[#0d1117] group">
+    <div className="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-gray-800/80 bg-white dark:bg-gradient-to-br dark:from-[#161b22] dark:to-[#0d1117] group shadow-sm dark:shadow-none">
       <div className="grid lg:grid-cols-2 gap-0">
         {/* Image */}
-        <div className="relative aspect-[16/10] lg:aspect-auto lg:min-h-[420px] overflow-hidden bg-[#0d1117]">
+        <div className="relative aspect-[16/10] lg:aspect-auto lg:min-h-[420px] overflow-hidden bg-slate-100 dark:bg-[#0d1117]">
           {cover ? (
             <img
               src={cover}
@@ -89,11 +89,11 @@ function FeaturedEventCard({ event }) {
               <Calendar className="w-20 h-20 text-red-400/40" />
             </div>
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0d1117] via-[#0d1117]/30 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-[#0d1117]/40"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-white via-white/30 to-transparent dark:from-[#0d1117] dark:via-[#0d1117]/30 dark:to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-white/40 dark:lg:to-[#0d1117]/40"></div>
 
           {/* Date badge */}
           <div className="absolute top-5 left-5 bg-[#0a0e17]/90 backdrop-blur border border-gray-700/60 rounded-2xl px-4 py-3 text-center shadow-xl">
-            <div className="text-[10px] font-bold tracking-widest text-red-400">{d.month}</div>
+            <div className="text-[10px] font-bold tracking-widest text-red-300">{d.month}</div>
             <div className="text-3xl font-black text-white leading-none mt-0.5">{d.day}</div>
           </div>
 
@@ -105,7 +105,7 @@ function FeaturedEventCard({ event }) {
         {/* Content */}
         <div className="p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
           <div className="flex items-center gap-2 mb-4 flex-wrap">
-            <span className="inline-flex items-center gap-1.5 bg-red-500/10 border border-red-500/30 text-red-300 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
+            <span className="inline-flex items-center gap-1.5 bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
               <Sparkles className="w-3 h-3" /> Featured
             </span>
             {event.type && (
@@ -115,38 +115,38 @@ function FeaturedEventCard({ event }) {
             )}
           </div>
 
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight mb-3">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white leading-tight mb-3">
             {event.title}
           </h2>
 
           {event.subtitle && (
-            <p className="text-gray-400 text-base leading-relaxed mb-6">
+            <p className="text-slate-700 dark:text-gray-400 text-base leading-relaxed mb-6">
               {event.subtitle}
             </p>
           )}
 
           <div className="space-y-3 text-sm">
-            <div className="flex items-center gap-3 text-gray-300">
-              <div className="w-9 h-9 rounded-lg bg-white/5 border border-gray-800 flex items-center justify-center flex-shrink-0">
-                <Calendar className="w-4 h-4 text-red-400" />
+            <div className="flex items-center gap-3 text-slate-700 dark:text-gray-300">
+              <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-gray-800 flex items-center justify-center flex-shrink-0">
+                <Calendar className="w-4 h-4 text-red-700 dark:text-red-400" />
               </div>
               <div>
-                <div className="text-white font-medium">{d.full}</div>
-                <div className="text-gray-500 text-xs">{d.rel}</div>
+                <div className="text-slate-900 dark:text-white font-medium">{d.full}</div>
+                <div className="text-slate-600 dark:text-gray-500 text-xs">{d.rel}</div>
               </div>
             </div>
-            <div className="flex items-center gap-3 text-gray-300">
-              <div className="w-9 h-9 rounded-lg bg-white/5 border border-gray-800 flex items-center justify-center flex-shrink-0">
-                <Clock className="w-4 h-4 text-red-400" />
+            <div className="flex items-center gap-3 text-slate-700 dark:text-gray-300">
+              <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-gray-800 flex items-center justify-center flex-shrink-0">
+                <Clock className="w-4 h-4 text-red-700 dark:text-red-400" />
               </div>
-              <span className="text-white font-medium">{event.time}</span>
+              <span className="text-slate-900 dark:text-white font-medium">{event.time}</span>
             </div>
             {event.location && (
-              <div className="flex items-center gap-3 text-gray-300">
-                <div className="w-9 h-9 rounded-lg bg-white/5 border border-gray-800 flex items-center justify-center flex-shrink-0">
-                  <MapPin className="w-4 h-4 text-red-400" />
+              <div className="flex items-center gap-3 text-slate-700 dark:text-gray-300">
+                <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-gray-800 flex items-center justify-center flex-shrink-0">
+                  <MapPin className="w-4 h-4 text-red-700 dark:text-red-400" />
                 </div>
-                <span className="text-white font-medium">{event.location}</span>
+                <span className="text-slate-900 dark:text-white font-medium">{event.location}</span>
               </div>
             )}
           </div>
@@ -164,9 +164,9 @@ function EventCard({ event, showLiveJoinTag = false, onSetReminder }) {
   const hasStream = !!event.stream_url;
 
   return (
-    <article className="group relative bg-[#161b22] border border-gray-800/80 rounded-2xl overflow-hidden hover:border-red-500/40 hover:-translate-y-0.5 transition-all duration-300">
+    <article className="group relative bg-white dark:bg-[#161b22] border border-slate-200 dark:border-gray-800/80 rounded-2xl overflow-hidden hover:border-red-500/40 hover:-translate-y-0.5 transition-all duration-300 shadow-sm dark:shadow-none">
       {/* Cover */}
-      <div className="relative aspect-[16/9] overflow-hidden bg-[#0d1117]">
+      <div className="relative aspect-[16/9] overflow-hidden bg-slate-100 dark:bg-[#0d1117]">
         {cover ? (
           <img
             src={cover}
@@ -179,11 +179,11 @@ function EventCard({ event, showLiveJoinTag = false, onSetReminder }) {
             <Calendar className="w-12 h-12 text-red-400/30" />
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#161b22] via-transparent to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-white/30 via-transparent to-transparent dark:from-[#161b22] dark:via-transparent dark:to-transparent"></div>
 
         {/* Date pill */}
         <div className="absolute top-3 left-3 bg-[#0a0e17]/90 backdrop-blur border border-gray-700/60 rounded-xl px-3 py-2 text-center shadow-lg">
-          <div className="text-[9px] font-bold tracking-widest text-red-400">{d.month}</div>
+          <div className="text-[9px] font-bold tracking-widest text-red-300">{d.month}</div>
           <div className="text-xl font-black text-white leading-none mt-0.5">{d.day}</div>
         </div>
 
@@ -211,17 +211,17 @@ function EventCard({ event, showLiveJoinTag = false, onSetReminder }) {
           </div>
         )}
 
-        <h3 className="text-lg font-bold text-white leading-snug mb-2 group-hover:text-red-300 transition-colors line-clamp-2">
+        <h3 className="text-lg font-bold text-slate-900 dark:text-white leading-snug mb-2 group-hover:text-red-700 dark:group-hover:text-red-300 transition-colors line-clamp-2">
           {event.title}
         </h3>
 
         {event.subtitle && (
-          <p className="text-gray-400 text-sm leading-relaxed mb-4 line-clamp-2">
+          <p className="text-slate-700 dark:text-gray-400 text-sm leading-relaxed mb-4 line-clamp-2">
             {event.subtitle}
           </p>
         )}
 
-        <div className="flex items-center gap-4 text-xs text-gray-500 pt-3 border-t border-gray-800/60">
+        <div className="flex items-center gap-4 text-xs text-slate-600 dark:text-gray-500 pt-3 border-t border-slate-200 dark:border-gray-800/60">
           <span className="flex items-center gap-1.5">
             <Clock className="w-3.5 h-3.5" /> {event.time}
           </span>
@@ -239,7 +239,7 @@ function EventCard({ event, showLiveJoinTag = false, onSetReminder }) {
               <button
                 type="button"
                 onClick={() => onSetReminder?.(event)}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-white/5 text-red-300 border border-red-500/30 hover:bg-red-500/15 hover:border-red-500/50 hover:text-white text-xs font-bold uppercase tracking-wider transition-all"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-red-50 text-red-700 border border-red-500/40 hover:bg-red-100 hover:border-red-500/60 hover:text-red-800 dark:bg-white/5 dark:text-red-300 dark:hover:bg-red-500/15 dark:hover:border-red-500/50 dark:hover:text-white text-xs font-bold uppercase tracking-wider transition-all"
               >
                 <Bell className="w-3.5 h-3.5" /> Set Reminder
               </button>
@@ -263,13 +263,13 @@ function EventCard({ event, showLiveJoinTag = false, onSetReminder }) {
 
 function CardSkeleton() {
   return (
-    <div className="bg-[#161b22] border border-gray-800/80 rounded-2xl overflow-hidden animate-pulse">
-      <div className="aspect-[16/9] bg-gray-800/40"></div>
+    <div className="bg-white dark:bg-[#161b22] border border-slate-200 dark:border-gray-800/80 rounded-2xl overflow-hidden animate-pulse">
+      <div className="aspect-[16/9] bg-slate-200 dark:bg-gray-800/40"></div>
       <div className="p-5 space-y-3">
-        <div className="h-3 w-20 bg-gray-800/60 rounded-full"></div>
-        <div className="h-5 w-3/4 bg-gray-800/60 rounded"></div>
-        <div className="h-3 w-full bg-gray-800/40 rounded"></div>
-        <div className="h-3 w-5/6 bg-gray-800/40 rounded"></div>
+        <div className="h-3 w-20 bg-slate-200 dark:bg-gray-800/60 rounded-full"></div>
+        <div className="h-5 w-3/4 bg-slate-200 dark:bg-gray-800/60 rounded"></div>
+        <div className="h-3 w-full bg-slate-100 dark:bg-gray-800/40 rounded"></div>
+        <div className="h-3 w-5/6 bg-slate-100 dark:bg-gray-800/40 rounded"></div>
       </div>
     </div>
   );
@@ -287,10 +287,10 @@ function EmptyState({ filter }) {
   return (
     <div className="text-center py-20 px-6">
       <div className="w-16 h-16 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-red-500/10 to-rose-500/5 border border-red-500/20 flex items-center justify-center">
-        <Calendar className="w-7 h-7 text-red-400" />
+        <Calendar className="w-7 h-7 text-red-700 dark:text-red-400" />
       </div>
-      <h3 className="text-xl font-bold text-white mb-2">{msg.title}</h3>
-      <p className="text-gray-400 text-sm max-w-md mx-auto">{msg.desc}</p>
+      <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">{msg.title}</h3>
+      <p className="text-slate-700 dark:text-gray-400 text-sm max-w-md mx-auto">{msg.desc}</p>
     </div>
   );
 }
@@ -320,7 +320,7 @@ export default function Events() {
   }, [events]);
 
   return (
-    <div className="bg-[#0a0e17] min-h-screen">
+    <div className="bg-white dark:bg-[#0a0e17] min-h-screen">
       <SEO
         title="Events — KodeBase"
         description="Upcoming events, workshops, and live sessions from KodeBase."
@@ -368,13 +368,13 @@ export default function Events() {
         <div className="container mx-auto px-6 relative z-10">
           <div className="text-center max-w-3xl mx-auto">
             <div className="inline-flex items-center gap-2 bg-red-600/15 border border-red-500/30 rounded-full px-4 py-1.5 mb-6">
-              <Calendar className="w-4 h-4 text-red-400" />
-              <span className="text-xs font-semibold uppercase tracking-wider text-red-300">Events</span>
+              <Calendar className="w-4 h-4 text-red-700 dark:text-red-400" />
+              <span className="text-xs font-semibold uppercase tracking-wider text-red-700 dark:text-red-300">Events</span>
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-5 leading-[1.05] tracking-tight">
+            <h1 className="text-4xl md:text-6xl font-bold text-slate-900 dark:text-white mb-5 leading-[1.05] tracking-tight">
               Events
             </h1>
-            <p className="text-gray-400 text-lg leading-relaxed max-w-2xl mx-auto">
+            <p className="text-slate-700 dark:text-gray-400 text-lg leading-relaxed max-w-2xl mx-auto">
               Live streams and past broadcasts from KodeBase.
             </p>
           </div>
@@ -388,7 +388,7 @@ export default function Events() {
         <div className="container mx-auto px-6">
           {!isLoading && upcomingScheduledLives.length > 0 && (
             <div className="mb-12">
-              <h2 className="text-xl sm:text-2xl font-bold text-white mb-6">Upcoming & Live</h2>
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-6">Upcoming & Live</h2>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {upcomingScheduledLives.map((event) => (
                   <EventCard
@@ -405,7 +405,7 @@ export default function Events() {
           {/* Past Videos & Lives */}
           {!isLoading && pastAndCompleted.length > 0 && (
             <div>
-              <h2 className="text-xl sm:text-2xl font-bold text-white mb-6">Past Broadcasts & Videos</h2>
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-6">Past Broadcasts & Videos</h2>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {pastAndCompleted.map((event) => (
                   <EventCard key={event.id} event={event} onSetReminder={setReminderEvent} />
