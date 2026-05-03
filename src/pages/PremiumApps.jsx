@@ -131,10 +131,11 @@ function AppCard({ app }) {
               href={app.preview_url}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Preview ${app.name}`}
-              className="p-2.5 rounded-md border border-gray-700 text-gray-300 hover:text-white hover:border-gray-500 transition-colors"
+              aria-label={`View demo of ${app.name}`}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-gray-700 text-gray-200 hover:text-white hover:border-gray-500 transition-colors text-sm font-medium"
             >
               <Eye className="w-4 h-4" />
+              View Demo
             </a>
           )}
         </div>
