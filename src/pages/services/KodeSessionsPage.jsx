@@ -11,6 +11,7 @@ import ServiceProcess from "@/components/services/ServiceProcess";
 import ServiceBestFit from "@/components/services/ServiceBestFit";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
+import BuyNowModal from "@/components/services/BuyNowModal";
 import { trackEvent } from "@/components/GoogleAnalytics";
 
 const sessionIncludes = [
@@ -26,6 +27,7 @@ const sessionIncludes = [
 
 export default function KodeSessionsPage() {
   const navigate = useNavigate();
+  const [buyNow, setBuyNow] = React.useState(null);
 
   React.useEffect(() => {
     try {
@@ -40,16 +42,15 @@ export default function KodeSessionsPage() {
     } catch (_e) { /* non-blocking */ }
   }, []);
 
-  const handleAddToCart = (pkg) => {
+  const handleBuyNow = (pkg) => {
     const prices = { "1hr": 75, "2hr": 150 };
     const titles = { "1hr": "1 Hour Kode Session", "2hr": "2 Hour Kode Session" };
-    sessionStorage.setItem("serviceToOrder", JSON.stringify({
+    setBuyNow({
       service: "kode-session",
-      package: pkg,
+      packageType: pkg,
       title: titles[pkg],
       price: prices[pkg],
-    }));
-    navigate("/cart");
+    });
   };
 
   const scrollToPricing = () => document.querySelector('.pricing-section')?.scrollIntoView({ behavior: "smooth" });
@@ -58,12 +59,12 @@ export default function KodeSessionsPage() {
     {
       icon: Clock, title: "1 Hour Session", subtitle: "Quick fixes and focused guidance", price: "$75", priceNote: "one-time",
       features: ["60 minutes live", "Screen share + live coding", "Bug triage or focused build", "Follow-up notes"],
-      ctaLabel: "Add to Cart", onCTA: () => handleAddToCart("1hr"),
+      ctaLabel: "Buy Now", onCTA: () => handleBuyNow("1hr"),
     },
     {
       icon: Video, title: "2 Hour Session", subtitle: "Deeper building and debugging", price: "$150", priceNote: "one-time",
       features: ["120 minutes live", "Feature builds + debugging", "Workflow setup", "Priority follow-up"],
-      ctaLabel: "Add to Cart", onCTA: () => handleAddToCart("2hr"), featured: true, badge: "Most Popular",
+      ctaLabel: "Buy Now", onCTA: () => handleBuyNow("2hr"), featured: true, badge: "Most Popular",
     },
   ];
   return (
@@ -212,9 +213,19 @@ export default function KodeSessionsPage() {
       <ServiceCTA
         headline="Book your session and get unstuck faster."
         buttons={[
-          { label: "Book 1 Hour", onClick: () => handleAddToCart("1hr") },
-          { label: "Book 2 Hours", onClick: () => handleAddToCart("2hr") },
+          { label: "Book 1 Hour", onClick: () => handleBuyNow("1hr") },
+          { label: "Book 2 Hours", onClick: () => handleBuyNow("2hr") },
         ]}
+      />
+
+      <BuyNowModal
+        open={!!buyNow}
+        onClose={() => setBuyNow(null)}
+        service={buyNow?.service}
+        packageType={buyNow?.packageType}
+        title={buyNow?.title}
+        price={buyNow?.price}
+        notesLabel="What do you want to work on in the session? (optional)"
       />
     </div>
   );

@@ -10,6 +10,7 @@ import ServiceProcess from "@/components/services/ServiceProcess";
 import ServiceBestFit from "@/components/services/ServiceBestFit";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
+import BuyNowModal from "@/components/services/BuyNowModal";
 import { trackEvent } from "@/components/GoogleAnalytics";
 
 const focusAreas = [
@@ -25,6 +26,7 @@ const focusAreas = [
 
 export default function SEOAuditPage() {
   const navigate = useNavigate();
+  const [buyNow, setBuyNow] = React.useState(null);
 
   React.useEffect(() => {
     try {
@@ -41,7 +43,7 @@ export default function SEOAuditPage() {
 
   const scrollToPricing = () => document.querySelector('.pricing-section')?.scrollIntoView({ behavior: "smooth" });
 
-  const handleAddToCart = (packageType) => {
+  const handleBuyNow = (packageType) => {
     const titleMap = {
       "audit": "SEO Audit",
       "audit-fix": "SEO Audit + Fix",
@@ -52,14 +54,12 @@ export default function SEOAuditPage() {
       "audit-fix": 125,
       "ssr-setup": 150,
     };
-    const serviceData = {
+    setBuyNow({
       service: "seo-audit",
-      package: packageType,
+      packageType,
       title: titleMap[packageType] || "SEO Audit",
       price: priceMap[packageType] || 50,
-    };
-    sessionStorage.setItem("serviceToOrder", JSON.stringify(serviceData));
-    navigate("/cart");
+    });
   };
 
   return (
@@ -98,8 +98,8 @@ export default function SEOAuditPage() {
         subheadline="A full SEO audit of your website with a detailed report and ready-to-use fix prompts you can apply yourself — or have me fix everything for you. Backed by 10 years of SEO experience working with local businesses up to international brands."
         priceCallout="SEO Audit — $50  |  SEO Audit + Fix — $125"
         buttons={[
-          { label: "Start SEO Audit", onClick: () => handleAddToCart("audit") },
-          { label: "Get Audit + Fix", onClick: () => handleAddToCart("audit-fix") },
+          { label: "Start SEO Audit", onClick: () => handleBuyNow("audit") },
+          { label: "Get Audit + Fix", onClick: () => handleBuyNow("audit-fix") },
         ]}
       />
 
@@ -125,7 +125,7 @@ export default function SEOAuditPage() {
               "Prioritized issue list",
               "Ready-to-paste fix prompts",
             ],
-            ctaLabel: "Buy SEO Audit", onCTA: () => handleAddToCart("audit"),
+            ctaLabel: "Buy Now", onCTA: () => handleBuyNow("audit"),
           },
           {
             icon: TrendingUp, title: "SEO Audit + Fix", subtitle: "Audit + I fix it for you", price: "$125", priceNote: "one-time",
@@ -136,7 +136,7 @@ export default function SEOAuditPage() {
               "Sitemap & indexing handled",
               "Verified after the fix pass",
             ],
-            ctaLabel: "Buy SEO Audit + Fix", onCTA: () => handleAddToCart("audit-fix"), featured: true, badge: "Recommended",
+            ctaLabel: "Buy Now", onCTA: () => handleBuyNow("audit-fix"), featured: true, badge: "Recommended",
           },
           {
             icon: Server, title: "Server Side Rendering Setup", subtitle: "Make your app crawlable by Google", price: "$150", priceNote: "one-time",
@@ -147,7 +147,7 @@ export default function SEOAuditPage() {
               "Faster first paint for SEO",
               "Verified with crawler tests",
             ],
-            ctaLabel: "Buy SSR Setup", onCTA: () => handleAddToCart("ssr-setup"),
+            ctaLabel: "Buy Now", onCTA: () => handleBuyNow("ssr-setup"),
           },
         ]} />
       </div>
@@ -177,6 +177,16 @@ export default function SEOAuditPage() {
           { label: "Start SEO Audit", onClick: scrollToPricing },
           { label: "Get Audit + Fix", onClick: scrollToPricing },
         ]}
+      />
+
+      <BuyNowModal
+        open={!!buyNow}
+        onClose={() => setBuyNow(null)}
+        service={buyNow?.service}
+        packageType={buyNow?.packageType}
+        title={buyNow?.title}
+        price={buyNow?.price}
+        notesLabel="Your website URL and target keywords (optional)"
       />
 
       {/* Free SEO prompt cross-link */}

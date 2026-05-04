@@ -10,6 +10,7 @@ import ServiceProcess from "@/components/services/ServiceProcess";
 import ServiceBestFit from "@/components/services/ServiceBestFit";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
+import BuyNowModal from "@/components/services/BuyNowModal";
 import { trackEvent } from "@/components/GoogleAnalytics";
 
 const includes = [
@@ -26,6 +27,7 @@ const includes = [
 
 export default function SentinelProPage() {
   const navigate = useNavigate();
+  const [buyNowOpen, setBuyNowOpen] = React.useState(false);
 
   React.useEffect(() => {
     try {
@@ -44,16 +46,7 @@ export default function SentinelProPage() {
 
   const scrollToPricing = () => document.querySelector('.pricing-section')?.scrollIntoView({ behavior: "smooth" });
 
-  const handleAddToCart = () => {
-    const serviceData = {
-      service: "sentinel-pro",
-      package: "setup",
-      title: "Sentinel Pro Setup",
-      price: 250,
-    };
-    sessionStorage.setItem("serviceToOrder", JSON.stringify(serviceData));
-    navigate("/cart");
-  };
+  const handleBuyNow = () => setBuyNowOpen(true);
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
@@ -121,7 +114,7 @@ export default function SentinelProPage() {
               "Email alerts configured",
               "All security issues fixed",
             ],
-             ctaLabel: "Order Sentinel Pro", onCTA: handleAddToCart,
+             ctaLabel: "Buy Now", onCTA: handleBuyNow,
           },
         ]} />
       </div>
@@ -148,6 +141,16 @@ export default function SentinelProPage() {
           { label: "Order Sentinel Pro", onClick: scrollToPricing },
           { label: "Have Questions? Book a Call", onClick: () => window.location.href = "/services/kode-sessions" },
         ]}
+      />
+
+      <BuyNowModal
+        open={buyNowOpen}
+        onClose={() => setBuyNowOpen(false)}
+        service="sentinel-pro"
+        packageType="setup"
+        title="Sentinel Pro Setup"
+        price={250}
+        notesLabel="App URL and any current security concerns (optional)"
       />
     </div>
   );

@@ -13,6 +13,7 @@ import ServiceBestFit from "@/components/services/ServiceBestFit";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
 import KodeCareAvailability from "@/components/kodecare/KodeCareAvailability";
+import BuyNowModal from "@/components/services/BuyNowModal";
 import { trackEvent } from "@/components/GoogleAnalytics";
 
 const includesItems = [
@@ -48,6 +49,7 @@ const faqItems = [
 export default function KodeCarePage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const [buyNow, setBuyNow] = React.useState(null);
 
   React.useEffect(() => {
     try {
@@ -65,16 +67,15 @@ export default function KodeCarePage() {
   const scrollToPricing = () => document.querySelector('.pricing-section')?.scrollIntoView({ behavior: "smooth" });
   const scrollToCall = () => document.getElementById("call-section")?.scrollIntoView({ behavior: "smooth" });
 
-  const handleAddToCart = (plan) => {
+  const handleBuyNow = (plan) => {
     const prices = { "kodecare-10": 500, "kodecare-20": 1000, "kodecare-40": 2000 };
     const labels = { "kodecare-10": "KodeCare 10", "kodecare-20": "KodeCare 20", "kodecare-40": "KodeCare 40" };
-    sessionStorage.setItem("serviceToOrder", JSON.stringify({
+    setBuyNow({
       service: "kodecare",
-      package: plan,
+      packageType: plan,
       title: labels[plan],
       price: prices[plan],
-    }));
-    navigate("/cart");
+    });
   };
 
   const { data: capacityList, isLoading: loadingCapacity } = useQuery({
@@ -100,17 +101,17 @@ export default function KodeCarePage() {
     {
       title: "KodeCare 10", subtitle: "10 hours per month", price: "$500", priceNote: "/month",
       features: ["10 dedicated hours", "Priority scheduling", "Ongoing support access", "Best for maintenance and small improvements"],
-      ctaLabel: "Order Now", onCTA: () => handleAddToCart("kodecare-10"),
+      ctaLabel: "Buy Now", onCTA: () => handleBuyNow("kodecare-10"),
     },
     {
       title: "KodeCare 20", subtitle: "20 hours per month", price: "$1,000", priceNote: "/month",
       features: ["20 dedicated hours", "Priority scheduling", "Better continuity", "Best for recurring support and active projects"],
-      ctaLabel: "Order Now", onCTA: () => handleAddToCart("kodecare-20"), featured: true, badge: "Most Popular",
+      ctaLabel: "Buy Now", onCTA: () => handleBuyNow("kodecare-20"), featured: true, badge: "Most Popular",
     },
     {
       title: "KodeCare 40", subtitle: "40 hours per month", price: "$2,000", priceNote: "/month",
       features: ["40 dedicated hours", "Top priority access", "Deepest continuity", "Best for consistent execution and deeper support"],
-      ctaLabel: "Order Now", onCTA: () => handleAddToCart("kodecare-40"),
+      ctaLabel: "Buy Now", onCTA: () => handleBuyNow("kodecare-40"),
     },
   ];
 
@@ -231,6 +232,16 @@ export default function KodeCarePage() {
           { label: "View Pricing", onClick: scrollToPricing },
           { label: "Book a Call", onClick: scrollToCall },
         ]}
+      />
+
+      <BuyNowModal
+        open={!!buyNow}
+        onClose={() => setBuyNow(null)}
+        service={buyNow?.service}
+        packageType={buyNow?.packageType}
+        title={buyNow?.title}
+        price={buyNow?.price}
+        notesLabel="Tell me about your app and what you'll need help with this month"
       />
     </div>
   );

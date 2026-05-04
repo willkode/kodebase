@@ -11,6 +11,7 @@ import ServiceBestFit from "@/components/services/ServiceBestFit";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
 import AddToCartButton from "@/components/services/AddToCartButton";
+import BuyNowModal from "@/components/services/BuyNowModal";
 import { trackEvent } from "@/components/GoogleAnalytics";
 
 const focusAreas = [
@@ -26,6 +27,7 @@ const focusAreas = [
 
 export default function SecurityAuditPage() {
   const navigate = useNavigate();
+  const [buyNow, setBuyNow] = React.useState(null);
 
   React.useEffect(() => {
     try {
@@ -42,15 +44,13 @@ export default function SecurityAuditPage() {
 
   const scrollToPricing = () => document.querySelector('.pricing-section')?.scrollIntoView({ behavior: "smooth" });
 
-  const handleAddToCart = (packageType) => {
-    const serviceData = {
+  const handleBuyNow = (packageType) => {
+    setBuyNow({
       service: "security-audit",
-      package: packageType,
+      packageType,
       title: packageType === "audit" ? "Security Audit" : "Security Audit + Fix",
       price: packageType === "audit" ? 50 : 125,
-    };
-    sessionStorage.setItem("serviceToOrder", JSON.stringify(serviceData));
-    navigate("/cart");
+    });
   };
 
   return (
@@ -88,8 +88,8 @@ export default function SecurityAuditPage() {
         subheadline="Find auth, access, role, and data exposure issues before they become real problems."
         priceCallout="Security Audit — $50  |  Security Audit + Fix — $125"
         buttons={[
-          { label: "Start Security Audit", onClick: () => handleAddToCart("audit") },
-          { label: "Get Audit + Fix", onClick: () => handleAddToCart("audit-fix") },
+          { label: "Start Security Audit", onClick: () => handleBuyNow("audit") },
+          { label: "Get Audit + Fix", onClick: () => handleBuyNow("audit-fix") },
         ]}
       />
 
@@ -108,12 +108,12 @@ export default function SecurityAuditPage() {
           {
             icon: Eye, title: "Security Audit", subtitle: "Report + prompts", price: "$50", priceNote: "one-time",
             features: ["RLS & permission review", "Auth flow analysis", "Data exposure check", "Vulnerability report", "Fix prompts included"],
-            ctaLabel: "Buy Security Audit", onCTA: () => handleAddToCart("audit"),
+            ctaLabel: "Buy Now", onCTA: () => handleBuyNow("audit"),
           },
           {
             icon: Lock, title: "Security Audit + Fix", subtitle: "Report + remediation", price: "$125", priceNote: "one-time",
             features: ["Everything in Security Audit", "All vulnerabilities patched", "RLS rules fixed", "Verified secure after fix"],
-            ctaLabel: "Buy Security Audit + Fix", onCTA: () => handleAddToCart("audit-fix"), featured: true, badge: "Recommended",
+            ctaLabel: "Buy Now", onCTA: () => handleBuyNow("audit-fix"), featured: true, badge: "Recommended",
           },
         ]} />
       </div>
@@ -141,6 +141,16 @@ export default function SecurityAuditPage() {
           { label: "Start Security Audit", onClick: scrollToPricing },
           { label: "Get Audit + Fix", onClick: scrollToPricing },
         ]}
+      />
+
+      <BuyNowModal
+        open={!!buyNow}
+        onClose={() => setBuyNow(null)}
+        service={buyNow?.service}
+        packageType={buyNow?.packageType}
+        title={buyNow?.title}
+        price={buyNow?.price}
+        notesLabel="App URL and any specific security concerns (optional)"
       />
 
       {/* Free tools cross-link */}

@@ -10,6 +10,7 @@ import ServiceProcess from "@/components/services/ServiceProcess";
 import ServiceBestFit from "@/components/services/ServiceBestFit";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
+import BuyNowModal from "@/components/services/BuyNowModal";
 import { trackEvent } from "@/components/GoogleAnalytics";
 
 const includes = [
@@ -40,6 +41,7 @@ const checkItems = [
 
 export default function ERServicePage() {
   const navigate = useNavigate();
+  const [buyNow, setBuyNow] = React.useState(null);
 
   React.useEffect(() => {
     try {
@@ -56,17 +58,15 @@ export default function ERServicePage() {
 
   const scrollToPricing = () => document.querySelector('.pricing-section')?.scrollIntoView({ behavior: "smooth" });
 
-  const handleAddToCart = (packageType) => {
+  const handleBuyNow = (packageType) => {
     const prices = { "audit": 50, "audit-fix": 125 };
     const titles = { "audit": "ER Service Audit", "audit-fix": "ER Service Audit + Fix" };
-    const serviceData = {
+    setBuyNow({
       service: "er-service",
-      package: packageType,
+      packageType,
       title: titles[packageType],
       price: prices[packageType],
-    };
-    sessionStorage.setItem("serviceToOrder", JSON.stringify(serviceData));
-    navigate("/cart");
+    });
   };
 
   return (
@@ -131,12 +131,12 @@ export default function ERServicePage() {
         {
           icon: FileText, title: "Audit Only", subtitle: "Report + prompts", price: "$50", priceNote: "one-time",
           features: ["Complete app review", "All issues identified", "Detailed report", "Copy-paste fix prompts", "Recommended next steps"],
-          ctaLabel: "Buy Audit", onCTA: () => handleAddToCart("audit"),
+          ctaLabel: "Buy Now", onCTA: () => handleBuyNow("audit"),
         },
         {
           icon: Wrench, title: "Audit + Fix", subtitle: "Report + direct fix implementation", price: "$125", priceNote: "one-time",
           features: ["Everything in Audit Only", "Will fixes all issues found", "Same-day turnaround", "Verified working after fix"],
-          ctaLabel: "Buy Audit + Fix", onCTA: () => handleAddToCart("audit-fix"), featured: true, badge: "Most Popular",
+          ctaLabel: "Buy Now", onCTA: () => handleBuyNow("audit-fix"), featured: true, badge: "Most Popular",
         },
       ]} />
       </div>
@@ -164,6 +164,16 @@ export default function ERServicePage() {
           { label: "Start Audit", onClick: scrollToPricing },
           { label: "Buy Audit + Fix", onClick: scrollToPricing },
         ]}
+      />
+
+      <BuyNowModal
+        open={!!buyNow}
+        onClose={() => setBuyNow(null)}
+        service={buyNow?.service}
+        packageType={buyNow?.packageType}
+        title={buyNow?.title}
+        price={buyNow?.price}
+        notesLabel="App URL and known issues (optional)"
       />
     </div>
   );
