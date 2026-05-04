@@ -51,7 +51,7 @@ const SLIDES = [
     secondary: { label: 'VIEW SERVICES', to: '/services' },
     blurA: 'bg-emerald-500/25',
     blurB: 'bg-cyan-500/25',
-    foregroundImage: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/37185f891_generated_image.png',
+    foregroundImage: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/c0a9d4b0a_shield.png',
     foregroundAlt: 'Security shield',
   },
   {
