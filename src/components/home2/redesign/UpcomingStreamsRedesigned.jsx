@@ -26,17 +26,44 @@ export default function UpcomingStreamsRedesigned() {
     refetchOnWindowFocus: false,
   });
 
-  const events = entityEvents.map((e) => ({
-    id: e.id,
-    title: e.title,
-    date: e.date || '',
-    time: e.time || '',
-    type: e.type || 'Live Build',
-    location: e.location || 'YouTube Live',
-    image: e.image || e.featured_image,
-    url: e.stream_url,
-    isLive: e.status === 'live',
-  }));
+  // Parse "1:00 PM CST" style time strings into 24h hours/minutes (ignores TZ; uses local time).
+  const parseEventTime = (timeStr) => {
+    if (!timeStr) return { hours: 0, minutes: 0 };
+    const m = String(timeStr).trim().match(/(\d{1,2}):(\d{2})\s*(AM|PM)?/i);
+    if (!m) return { hours: 0, minutes: 0 };
+    let hours = parseInt(m[1], 10);
+    const minutes = parseInt(m[2], 10);
+    const meridiem = m[3] ? m[3].toUpperCase() : null;
+    if (meridiem === 'PM' && hours < 12) hours += 12;
+    if (meridiem === 'AM' && hours === 12) hours = 0;
+    return { hours, minutes };
+  };
+
+  const ONE_HOUR_MS = 60 * 60 * 1000;
+  const now = Date.now();
+
+  const events = entityEvents
+    .filter((e) => {
+      // Always keep live events
+      if (e.status === 'live') return true;
+      if (!e.date) return true;
+      const { hours, minutes } = parseEventTime(e.time);
+      const start = new Date(`${e.date}T00:00:00`);
+      start.setHours(hours, minutes, 0, 0);
+      // Hide if more than 1 hour past scheduled start
+      return now - start.getTime() <= ONE_HOUR_MS;
+    })
+    .map((e) => ({
+      id: e.id,
+      title: e.title,
+      date: e.date || '',
+      time: e.time || '',
+      type: e.type || 'Live Build',
+      location: e.location || 'YouTube Live',
+      image: e.image || e.featured_image,
+      url: e.stream_url,
+      isLive: e.status === 'live',
+    }));
 
   const scrollerRef = useRef(null);
   const scrollBy = (dir) => {
