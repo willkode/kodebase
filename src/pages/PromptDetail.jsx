@@ -6,16 +6,36 @@ import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
 import { PROMPTS } from '@/lib/promptData';
 import PromptDetailSidebar from '@/components/prompt/PromptDetailSidebar';
+import PromptEmailGateModal from '@/components/prompt/PromptEmailGateModal';
 
 export default function PromptDetail() {
   const { slug } = useParams();
   const prompt = PROMPTS.find(p => p.slug === slug);
   const [copied, setCopied] = useState(false);
+  const [gateOpen, setGateOpen] = useState(false);
 
-  const handleCopy = () => {
+  const performCopy = () => {
+    if (!prompt) return;
     navigator.clipboard.writeText(prompt.prompt);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleCopy = () => {
+    let alreadySubscribed = false;
+    try {
+      alreadySubscribed = localStorage.getItem('kb_prompt_gate_subscribed') === '1';
+    } catch (_e) { /* non-blocking */ }
+    if (alreadySubscribed) {
+      performCopy();
+      return;
+    }
+    setGateOpen(true);
+  };
+
+  const handleSubscribed = () => {
+    setGateOpen(false);
+    performCopy();
   };
 
   if (!prompt) {
@@ -283,6 +303,14 @@ export default function PromptDetail() {
         </aside>
         </div>
       </div>
+
+      <PromptEmailGateModal
+        open={gateOpen}
+        onClose={() => setGateOpen(false)}
+        onSubscribed={handleSubscribed}
+        promptSlug={prompt.slug}
+        promptTitle={prompt.title}
+      />
     </div>
   );
 }
