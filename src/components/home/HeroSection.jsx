@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const HERO_IMAGE =
-"https://media.base44.com/images/public/6929fb00a7a87c74088419c3/d3554379d_kodebase-hero-bg.jpg";
+"https://media.base44.com/images/public/6929fb00a7a87c74088419c3/d55ebc6e3_kodebae-hero-bg.jpg";
 
 const SLIDES = [
   {
