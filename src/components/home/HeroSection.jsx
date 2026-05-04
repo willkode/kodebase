@@ -35,6 +35,8 @@ const SLIDES = [
     secondary: { label: 'LEARN MORE', to: '/services' },
     blurA: 'bg-orange-500/30',
     blurB: 'bg-red-500/25',
+    foregroundImage: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/d82864fad_generated_image.png',
+    foregroundAlt: 'Emergency wrench',
   },
   {
     id: 'security-audit',
@@ -49,6 +51,8 @@ const SLIDES = [
     secondary: { label: 'VIEW SERVICES', to: '/services' },
     blurA: 'bg-emerald-500/25',
     blurB: 'bg-cyan-500/25',
+    foregroundImage: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/19537c31a_generated_image.png',
+    foregroundAlt: 'Security shield',
   },
   {
     id: 'kodecare',
@@ -63,6 +67,8 @@ const SLIDES = [
     secondary: { label: 'VIEW SERVICES', to: '/services' },
     blurA: 'bg-purple-500/30',
     blurB: 'bg-pink-500/25',
+    foregroundImage: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/c4603dc75_generated_image.png',
+    foregroundAlt: 'KodeCare heart',
   },
 ];
 
