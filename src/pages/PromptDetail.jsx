@@ -115,7 +115,7 @@ export default function PromptDetail() {
             <div className="grid md:grid-cols-5 gap-0">
               <div className="md:col-span-2 relative aspect-[4/3] md:aspect-auto bg-[#0d1117] overflow-hidden">
                 <img
-                  src="https://media.base44.com/images/public/6929fb00a7a87c74088419c3/86034792a_generated_image.png"
+                  src="https://media.base44.com/images/public/6929fb00a7a87c74088419c3/f4916fe8c_generated_image.png"
                   alt="SEO Audit + Fix Service"
                   className="absolute inset-0 w-full h-full object-cover"
                 />
