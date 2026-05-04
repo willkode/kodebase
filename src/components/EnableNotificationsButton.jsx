@@ -13,7 +13,11 @@ export default function EnableNotificationsButton() {
       const url = res?.data?.subscribe_url;
       if (url) {
         window.open(url, "_blank", "noopener,noreferrer");
+      } else {
+        console.error("No subscribe_url in response:", res);
       }
+    } catch (error) {
+      console.error("Error:", error);
     } finally {
       setLoading(false);
     }
