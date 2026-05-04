@@ -58,6 +58,18 @@ const apps = [
     image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/0960bb8ce_Sparkdx.png",
     tags: ["DX", "DevTools", "SaaS"],
     url: "#"
+  },
+  {
+    title: "KodePush",
+    description: "Web push notifications for Base44 apps. Drop-in component, OneSignal-powered, built for vibecoders who want to re-engage users without the integration headache.",
+    tags: ["Push Notifications", "Engagement", "Base44"],
+    url: "https://push.kodebase.us"
+  },
+  {
+    title: "KodeRender",
+    description: "On-demand rendering and screenshot service for Base44 apps. Generate previews, social cards, and dynamic images from your app with a single API call.",
+    tags: ["Rendering", "API", "Base44"],
+    url: "https://render.kodebase.us"
   }
 ];
 
