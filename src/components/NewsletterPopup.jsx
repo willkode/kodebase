@@ -36,6 +36,17 @@ export default function NewsletterPopup({ forceOpen = false, previewMode = false
     return () => clearTimeout(timer);
   }, [forceOpen]);
 
+  // Track when the popup actually becomes visible (fires once per open).
+  useEffect(() => {
+    if (!open || previewMode) return;
+    try {
+      trackEvent('newsletter_popup_view', {
+        source: 'popup',
+        trigger: forceOpen ? 'manual' : 'timed',
+      });
+    } catch (_e) { /* non-blocking */ }
+  }, [open, previewMode, forceOpen]);
+
   const markSeen = () => {
     if (previewMode) return;
     try {
@@ -46,6 +57,14 @@ export default function NewsletterPopup({ forceOpen = false, previewMode = false
   };
 
   const handleClose = () => {
+    if (!previewMode) {
+      try {
+        trackEvent('newsletter_popup_close', {
+          source: 'popup',
+          subscribed: success,
+        });
+      } catch (_e) { /* non-blocking */ }
+    }
     markSeen();
     setOpen(false);
   };
