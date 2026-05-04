@@ -86,6 +86,30 @@ Deno.serve(async (req) => {
                             status: 'completed',
                             stripe_session_id: session_id,
                         });
+
+                        // Send order confirmation email (only on first verification — same idempotency as CRMOrder).
+                        try {
+                            const stype = (serviceType || '').toLowerCase();
+                            const isKodeSession = stype.includes('kode-session') || stype.includes('kode_session');
+                            const bookingUrl = 'https://calendar.app.google/oa5ENxHPEzRkwpuQ6';
+                            const amount = amountDollars.toFixed(2);
+
+                            let subject = `Payment Confirmed — ${serviceName}`;
+                            let body = `Hi ${customerName || 'there'},\n\nThank you for your purchase of ${serviceName}!\n\nOrder details:\n- Service: ${serviceName}\n- Amount: $${amount}\n- Order ID: ${session_id}\n\nWe'll be in touch shortly with next steps.\n\nBest,\nWill Kode\nKodeBase`;
+
+                            if (isKodeSession) {
+                                subject = `Kode Session Confirmed — Book Your Time Slot`;
+                                body = `Hi ${customerName || 'there'},\n\nThank you for booking a ${serviceName}! Your payment has been confirmed.\n\nOrder details:\n- Service: ${serviceName}\n- Amount: $${amount}\n- Order ID: ${session_id}\n\n📅 BOOK YOUR SESSION TIME:\n${bookingUrl}\n\nClick the link above to pick a time that works for you. You'll get a calendar invite with the meeting link as soon as you book.\n\nBefore the call:\n- Have your app URL ready\n- Know your top goals for the session\n- Be ready to share your screen\n\nQuestions? Reply to this email.\n\nBest,\nWill Kode\nKodeBase`;
+                            }
+
+                            await base44.asServiceRole.integrations.Core.SendEmail({
+                                to: customerEmail,
+                                subject,
+                                body,
+                            });
+                        } catch (emailErr) {
+                            console.error('verifyPayment confirmation email failed:', emailErr.message);
+                        }
                     }
                 }
             } catch (crmErr) {

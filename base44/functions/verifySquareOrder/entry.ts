@@ -118,10 +118,17 @@ Deno.serve(async (req) => {
                     cartMode = 'setup';
                 }
 
-                let subject = `Payment Confirmed — ${order.package_name || order.service_type}`;
-                let body = `Hi ${order.full_name || 'there'},\n\nThank you for your purchase of ${order.package_name || order.service_type}! Your payment has been confirmed.\n\nWe'll be in touch shortly with next steps.\n\nBest,\nKodeBase Team`;
+                const isKodeSession = serviceType.includes('kode-session') || serviceType.includes('kode_session');
+                const bookingUrl = 'https://calendar.app.google/oa5ENxHPEzRkwpuQ6';
+                const amount = Number(order.price || 0).toFixed(2);
 
-                if (isPromptPackage) {
+                let subject = `Payment Confirmed — ${order.package_name || order.service_type}`;
+                let body = `Hi ${order.full_name || 'there'},\n\nThank you for your purchase of ${order.package_name || order.service_type}!\n\nOrder details:\n- Service: ${order.package_name || order.service_type}\n- Amount: $${amount}\n- Order ID: ${order.id}\n\nWe'll be in touch shortly with next steps.\n\nBest,\nWill Kode\nKodeBase`;
+
+                if (isKodeSession) {
+                    subject = `Kode Session Confirmed — Book Your Time Slot`;
+                    body = `Hi ${order.full_name || 'there'},\n\nThank you for booking a ${order.package_name || 'Kode Session'}! Your payment has been confirmed.\n\nOrder details:\n- Service: ${order.package_name || order.service_type}\n- Amount: $${amount}\n- Order ID: ${order.id}\n\n📅 BOOK YOUR SESSION TIME:\n${bookingUrl}\n\nClick the link above to pick a time that works for you. You'll get a calendar invite with the meeting link as soon as you book.\n\nBefore the call:\n- Have your app URL ready\n- Know your top goals for the session\n- Be ready to share your screen\n\nQuestions? Reply to this email.\n\nBest,\nWill Kode\nKodeBase`;
+                } else if (isPromptPackage) {
                     if (cartMode === 'setup') {
                         subject = `Done-For-You Setup Confirmed — ${order.package_name || 'Prompt Package'}`;
                         body = `Hi ${order.full_name || 'there'},\n\nThank you for your purchase of ${order.package_name || 'your Prompt Package'} with done-for-you setup!\n\nI'll install your prompt package directly into your Base44 app and email you within 1–2 business days to coordinate access and any details I need.\n\nBest,\nWill Kode\nKodeBase`;
