@@ -21,11 +21,11 @@ export default function Home2() {
       <SocialBar />
       <NextEvents />
       <UpcomingStreamsRedesigned />
+      <ServicesShowcaseRedesigned />
       <AboutWillKodeRedesigned />
       <WhyKodeBaseRedesigned />
       <LatestVideosRedesigned />
       <LatestPromptsRedesigned />
-      <ServicesShowcaseRedesigned />
       <ToolsShowcaseRedesigned />
       <RecentContentRedesigned />
       <Home2CTARedesigned />
