@@ -4,7 +4,7 @@ import SchemaMarkup from '@/components/SchemaMarkup';
 import { HelmetProvider } from 'react-helmet-async';
 import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { Search, Menu, X, ChevronDown, ArrowRight, Map, SearchCode, Sparkles, Terminal, BookOpen, Shield, Video, FileText, MonitorCheck, Headphones, Wrench, ShieldCheck, Users, Briefcase, Heart, Library, Bot, Target, Megaphone, Package, ShoppingCart, Cpu, Calendar } from 'lucide-react';
+import { Search, Menu, X, ChevronDown, ArrowRight, Map, SearchCode, Sparkles, Terminal, BookOpen, Shield, Video, FileText, MonitorCheck, Headphones, Wrench, ShieldCheck, Users, Briefcase, Heart, Library, Bot, Target, Megaphone, Package, ShoppingCart, Cpu, Calendar, TrendingUp } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
@@ -55,6 +55,7 @@ const navLinks = [
       { name: 'Kode Sessions', href: '/services/kode-sessions', icon: Headphones, desc: '1-on-1 expert sessions' },
       { name: 'ER Service', href: '/services/er-service', icon: Wrench, desc: 'Emergency app repair' },
       { name: 'Security Audit + Fix', href: '/services/security-audit', icon: ShieldCheck, desc: 'Full security review' },
+      { name: 'SEO Audit + Fix', href: '/services/seo-audit', icon: TrendingUp, desc: 'Find and fix what hurts your rankings', isNew: true },
       { name: 'Sentinel Pro', href: '/services/sentinel-pro', icon: MonitorCheck, desc: 'Premium monitoring', isNew: true },
       { name: 'KodeCare', href: '/services/kodecare', icon: Heart, desc: 'Ongoing monthly support retainers' },
       { name: 'Go To Market', href: '/services/go-to-market', icon: Target, desc: 'Build your audience the right way' },
@@ -532,6 +533,7 @@ export default function AppLayout({ children, currentPageName }) {
                 <li><Link to="/services/kode-sessions" onClick={() => trackCta({ cta_label: 'Kode Sessions', cta_location: 'footer_services', destination: '/services/kode-sessions' })} className="text-gray-400 hover:text-white transition-colors text-sm">Kode Sessions</Link></li>
                 <li><Link to="/services/er-service" onClick={() => trackCta({ cta_label: 'ER Service', cta_location: 'footer_services', destination: '/services/er-service' })} className="text-gray-400 hover:text-white transition-colors text-sm">ER Service</Link></li>
                 <li><Link to="/services/security-audit" onClick={() => trackCta({ cta_label: 'Security Audit', cta_location: 'footer_services', destination: '/services/security-audit' })} className="text-gray-400 hover:text-white transition-colors text-sm">Security Audit</Link></li>
+                <li><Link to="/services/seo-audit" onClick={() => trackCta({ cta_label: 'SEO Audit', cta_location: 'footer_services', destination: '/services/seo-audit' })} className="text-gray-400 hover:text-white transition-colors text-sm">SEO Audit</Link></li>
                 <li><Link to="/services/sentinel-pro" onClick={() => trackCta({ cta_label: 'Sentinel Pro', cta_location: 'footer_services', destination: '/services/sentinel-pro' })} className="text-gray-400 hover:text-white transition-colors text-sm">Sentinel Pro</Link></li>
                 <li><Link to="/services/kodecare" onClick={() => trackCta({ cta_label: 'KodeCare', cta_location: 'footer_services', destination: '/services/kodecare' })} className="text-gray-400 hover:text-white transition-colors text-sm">KodeCare</Link></li>
                 <li><Link to="/services/hire-me" onClick={() => trackCta({ cta_label: 'Hire Me', cta_location: 'footer_services', destination: '/services/hire-me' })} className="text-gray-400 hover:text-white transition-colors text-sm">Hire Me</Link></li>

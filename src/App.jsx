@@ -18,6 +18,7 @@ import ServicesHub from '@/pages/services/ServicesHub';
 import KodeSessionsPage from '@/pages/services/KodeSessionsPage';
 import ERServicePage from '@/pages/services/ERServicePage';
 import SecurityAuditPage from '@/pages/services/SecurityAuditPage';
+import SEOAuditPage from '@/pages/services/SEOAuditPage';
 import SentinelProPage from '@/pages/services/SentinelProPage';
 import HireMePage from '@/pages/services/HireMePage';
 import KodeCarePage from '@/pages/services/KodeCarePage';
@@ -222,6 +223,11 @@ const AuthenticatedApp = () => {
       <Route path="/services/security-audit" element={
         <LayoutWrapper currentPageName="SecurityAudit">
           <SecurityAuditPage />
+        </LayoutWrapper>
+      } />
+      <Route path="/services/seo-audit" element={
+        <LayoutWrapper currentPageName="SEOAudit">
+          <SEOAuditPage />
         </LayoutWrapper>
       } />
       <Route path="/services/sentinel-pro" element={
