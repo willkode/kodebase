@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { motion } from "framer-motion";
 import toast from "react-hot-toast";
+import EnableNotificationsButton from "@/components/EnableNotificationsButton";
 
 export default function Settings() {
   const [fullName, setFullName] = useState('');
@@ -363,6 +364,19 @@ export default function Settings() {
                                   })}
                                 />
                               )}
+                            </div>
+
+                            <div className="flex items-center justify-between pt-3 border-t border-gray-700">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-red-500/20 rounded-lg flex items-center justify-center">
+                                  <Bell className="w-4 h-4 text-red-400" />
+                                </div>
+                                <div>
+                                  <p className="text-sm font-medium text-white">KodePush Notifications</p>
+                                  <p className="text-xs text-gray-500">Subscribe to hosted push notifications</p>
+                                </div>
+                              </div>
+                              <EnableNotificationsButton />
                             </div>
                           </div>
                         </div>
