@@ -305,12 +305,31 @@ export default function Events() {
 
   const { upcomingScheduledLives, pastAndCompleted } = useMemo(() => {
     const now = moment();
+
+    // Compute the actual scheduled start datetime by combining date + time (e.g. "1:00 PM CST").
+    const eventStart = (e) => {
+      const base = moment(e.date);
+      if (!e.time) return base;
+      const m = String(e.time).trim().match(/(\d{1,2}):(\d{2})\s*(AM|PM)?/i);
+      if (!m) return base;
+      let hours = parseInt(m[1], 10);
+      const minutes = parseInt(m[2], 10);
+      const meridiem = m[3] ? m[3].toUpperCase() : null;
+      if (meridiem === 'PM' && hours < 12) hours += 12;
+      if (meridiem === 'AM' && hours === 12) hours = 0;
+      return base.clone().hours(hours).minutes(minutes).seconds(0);
+    };
+
+    // An upcoming event is "expired" once it's more than 1 hour past its scheduled start.
+    const isExpiredUpcoming = (e) =>
+      e.status === 'upcoming' && now.diff(eventStart(e), 'minutes') > 60;
+
     const liveEvents = events.filter((e) => e.status === 'live');
     const upcomingScheduledLives = events
-      .filter((e) => e.status === 'upcoming' && moment(e.date).isSameOrAfter(now, 'day'))
+      .filter((e) => e.status === 'upcoming' && !isExpiredUpcoming(e))
       .sort((a, b) => moment(a.date).valueOf() - moment(b.date).valueOf());
     const pastAndCompleted = events
-      .filter((e) => e.status === 'completed' || (e.status === 'upcoming' && moment(e.date).isBefore(now, 'day')))
+      .filter((e) => e.status === 'completed' || isExpiredUpcoming(e))
       .sort((a, b) => moment(b.date).valueOf() - moment(a.date).valueOf());
 
     return {
