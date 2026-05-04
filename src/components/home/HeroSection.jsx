@@ -108,14 +108,6 @@ export default function HeroSection() {
           aria-roledescription="slide"
           aria-label={`Slide ${i + 1} of ${SLIDES.length}`}
         >
-          {/* Per-slide blur effects — hidden on mobile */}
-          <div
-            className={`hidden md:block absolute top-1/4 right-[20%] w-[400px] h-[400px] ${slide.blurA} rounded-full blur-[120px] pointer-events-none`}
-            aria-hidden="true" />
-          <div
-            className={`hidden md:block absolute bottom-1/4 right-[10%] w-[450px] h-[450px] ${slide.blurB} rounded-full blur-[130px] pointer-events-none`}
-            aria-hidden="true" />
-
           {/* Content */}
           <div className="relative z-10 container mx-auto px-6 h-full">
             <div className="max-w-2xl pt-16 pb-20 lg:pt-24 lg:pb-28">
