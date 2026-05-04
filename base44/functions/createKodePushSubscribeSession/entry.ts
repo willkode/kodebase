@@ -13,7 +13,9 @@ Deno.serve(async (req) => {
       return Response.json({ error: "KODEPUSH_API_KEY is not configured" }, { status: 500 });
     }
 
-    const response = await fetch("https://api.kodebase.us/v1/subscribe/sessions", {
+    const baseUrl = Deno.env.get("KODEPUSH_API_BASE_URL") || "https://api.kodebase.us";
+
+    const response = await fetch(`${baseUrl}/v1/subscribe/sessions`, {
       method: "POST",
       headers: {
         "Authorization": `Bearer ${apiKey}`,
@@ -26,9 +28,13 @@ Deno.serve(async (req) => {
       })
     });
 
-    const result = await response.json();
+    const result = await response.json().catch(() => ({}));
     if (!response.ok) {
-      return Response.json({ error: result.error || "Failed to create subscribe session" }, { status: response.status });
+      console.error("KodePush API error:", response.status, result);
+      return Response.json({
+        error: result.error || result.message || `KodePush API returned ${response.status}`,
+        upstream_status: response.status
+      }, { status: response.status });
     }
 
     return Response.json({ subscribe_url: result.subscribe_url });
