@@ -136,11 +136,6 @@ export default function PromptDetail() {
                 <p className="text-gray-300 mb-5 leading-relaxed text-sm">
                   This prompt gets your Base44 SEO foundation in place. If you want a <strong className="text-white">full expert SEO audit</strong> of your live site — or want me to implement everything for you — grab the SEO Audit + Fix service. Backed by <strong className="text-white">10 years of SEO experience</strong>.
                 </p>
-                <ul className="text-sm text-gray-400 space-y-1.5 mb-6">
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-400 shrink-0" /> Full site audit + prioritized fix list</li>
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-400 shrink-0" /> Title, meta, headings, OG, canonical, mobile</li>
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-400 shrink-0" /> Optional: I implement every fix for you</li>
-                </ul>
                 <div className="flex flex-wrap items-center gap-3">
                   <Link to="/services/seo-audit">
                     <button className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-3 rounded-lg transition-colors">
