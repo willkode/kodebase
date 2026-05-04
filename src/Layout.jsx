@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import FeedbackModal from '@/components/FeedbackModal';
+import FooterSubscribe from '@/components/FooterSubscribe';
 import SchemaMarkup from '@/components/SchemaMarkup';
 import GlitchPreloader from '@/components/GlitchPreloader';
 import { HelmetProvider, Helmet } from 'react-helmet-async';
@@ -503,22 +504,7 @@ export default function Layout({ children, currentPageName }) {
         </div>
 
         {/* Subscribe Section */}
-        <div className="pt-8 border-t border-gray-800/50">
-          <div className="w-full lg:w-1/5">
-            <h4 className="font-bold text-white mb-4">Subscribe</h4>
-            <p className="text-gray-500 text-sm mb-4">Get the latest updates and news</p>
-            <div className="flex gap-2">
-              <input 
-                type="email" 
-                placeholder="Your email"
-                className="flex-1 bg-[#1a2332] border border-gray-700 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-red-500"
-              />
-              <Button className="bg-red-600 hover:bg-red-700 px-4 rounded-lg">
-                <ChevronDown className="w-4 h-4 rotate-[-90deg]" />
-              </Button>
-            </div>
-          </div>
-        </div>
+        <FooterSubscribe />
 
         {/* Bottom */}
         <div className="pt-8 border-t border-gray-800/50 flex flex-col md:flex-row items-center justify-between gap-4">
