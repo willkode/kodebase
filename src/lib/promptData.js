@@ -21,6 +21,161 @@ export const PROMPTS = [
   INTERNAL_CRM_SYSTEM,
   AFFILIATE_SYSTEM,
   {
+    id: 14,
+    slug: 'base44-seo-setup-react-helmet-async',
+    title: 'Base44 SEO Setup Prompt Using react-helmet-async',
+    category: 'SEO',
+    featured: true,
+    published: '2026-05-04',
+    featured_image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/7feb47fe7_kode-base-logo-white.png',
+    description: 'A complete guide + drop-in prompt to add proper SEO across your entire Base44 app using react-helmet-async — unique titles, meta descriptions, Open Graph, Twitter cards, canonical URLs, and noindex rules — without breaking your app.',
+    instructions: `**Why this matters**
+
+Most Base44 apps ship with a single global title and no real SEO setup. That means every page Google indexes looks the same, social shares look broken, and you lose traffic you should be capturing. This prompt fixes all of that in one pass.
+
+**What this prompt does**
+
+It tells the AI to scan your entire app, install react-helmet-async (if needed), wrap your app with HelmetProvider, build a reusable SEO component, and apply unique SEO metadata to every public page — while marking private/admin/account pages as noindex.
+
+**Before you run it**
+
+- Use Sonnet 4.6 for this task (it's careful with structural changes)
+- Make sure your app is in a stable state — commit/checkpoint first
+- Have a 1-line description of your app ready (it'll improve the copy quality)
+- If you already use react-helmet-async, the prompt will detect it and skip install
+
+**Recommended workflow**
+
+1. Run the full prompt below
+2. Review the SEO report it returns at the end
+3. Spot-check 3–4 public pages and confirm titles/descriptions look right
+4. Test a social share (paste a page URL into LinkedIn, X, or Facebook debugger)
+5. Submit the updated sitemap to Google Search Console
+
+**What it WILL do**
+- Add HelmetProvider at the app root
+- Create a reusable <SEO /> component
+- Add unique titles, descriptions, OG/Twitter tags, canonicals to public pages
+- Mark private/admin/account/login/checkout pages as noindex
+- Flag heading structure issues (multiple H1s, missing H1s, etc.)
+
+**What it will NOT do**
+- Change routes, auth, permissions, or business logic
+- Redesign pages or modify your styling system
+- Rewrite content (unless required to fix heading hierarchy)
+- Remove features
+
+**After it finishes**
+
+You'll get a full SEO report listing every page updated, what was added, what was marked noindex, and what still needs manual review. Use that report as your SEO checklist going forward.
+
+**Need help?**
+
+If you want a human SEO + code review on top of this, book a [Kode Sessions](https://kodebase.us/services/kode-sessions) call or grab a [Security & SEO Audit](https://kodebase.us/services/security-audit).`,
+    prompt: `Scan my entire Base44 app and improve the SEO setup using react-helmet-async.
+
+Do not change my app's core functionality, routes, data logic, forms, auth logic, permissions, styling system, or business workflows.
+
+Your job is to add or improve SEO metadata across the app.
+
+First, scan the full app and identify:
+
+- All public pages
+- All private/authenticated pages
+- Current routing structure
+- Existing title tags
+- Existing meta descriptions
+- Existing social sharing metadata
+- Existing Open Graph tags
+- Existing Twitter/X card tags
+- Existing canonical tags
+- Any pages missing SEO metadata
+- Any duplicated titles or descriptions
+- Any pages that should be marked noindex
+- Any dynamic pages that need dynamic SEO values
+
+Then install and configure react-helmet-async if it is not already installed.
+
+Set up the app correctly by:
+
+- Importing HelmetProvider
+- Wrapping the app with HelmetProvider at the correct root level
+- Creating a reusable SEO component
+- Making the SEO component easy to use on every page
+- Keeping the implementation clean and maintainable
+
+Create a reusable SEO component that supports:
+
+- Page title
+- Meta description
+- Canonical URL
+- Open Graph title
+- Open Graph description
+- Open Graph image
+- Open Graph type
+- Twitter/X card title
+- Twitter/X card description
+- Twitter/X image
+- Noindex option
+- Structured data support when needed
+
+Then update every public-facing page with unique SEO metadata.
+
+For each public page, add:
+
+- A unique page title
+- A clear meta description
+- Open Graph tags
+- Twitter/X card tags
+- Canonical URL
+- Relevant noindex settings if needed
+
+Important rules:
+
+- Do not add SEO metadata to private dashboard pages unless needed.
+- Mark private app pages, admin pages, account pages, login pages, checkout pages, and user-specific pages as noindex when appropriate.
+- Do not create duplicate titles across important public pages.
+- Do not use generic descriptions.
+- Do not stuff keywords.
+- Keep titles under 60 characters when possible.
+- Keep descriptions around 140–160 characters when possible.
+- Use natural, conversion-focused SEO copy.
+- Make sure social previews look clean when shared.
+
+Also check for:
+
+- Missing alt text on important images
+- Weak heading structure
+- Pages with more than one H1
+- Pages with no H1
+- Public pages with poor content hierarchy
+- Broken or empty meta values
+- Hardcoded placeholder SEO text
+- Pages that should have stronger keyword targeting
+
+After implementation, give me a final SEO report that includes:
+
+- Pages updated
+- SEO metadata added per page
+- Pages marked noindex
+- Any SEO issues found
+- Any SEO issues fixed
+- Any SEO issues that still need manual review
+- Recommendations for future SEO improvements
+
+Remember:
+
+This is an SEO implementation task only.
+
+Do not redesign the app.
+Do not change app functionality.
+Do not change user flows.
+Do not modify permissions.
+Do not remove content.
+Do not rewrite entire pages unless it is required only for proper headings or SEO structure.`,
+    tags: ['seo', 'react-helmet-async', 'meta-tags', 'open-graph', 'canonical', 'app-building'],
+  },
+  {
     id: 13,
     slug: 'user-feedback-loop-system',
     title: 'Build a Complete User Feedback Loop System',
