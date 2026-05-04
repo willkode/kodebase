@@ -69,9 +69,9 @@ It tells the AI to scan your entire app, install react-helmet-async (if needed),
 
 You'll get a full SEO report listing every page updated, what was added, what was marked noindex, and what still needs manual review. Use that report as your SEO checklist going forward.
 
-**Need help?**
+**Want a human SEO expert to handle it?**
 
-If you want a human SEO + code review on top of this, book a [Kode Sessions](https://kodebase.us/services/kode-sessions) call or grab a [Security & SEO Audit](https://kodebase.us/services/security-audit).`,
+[👉 Get the SEO Audit + Fix Service](https://kodebase.us/services/seo-audit) — a full SEO audit of your site with a detailed report and ready-to-use fix prompts, or have me implement everything for you. Backed by 10 years of SEO experience.`,
     prompt: `Scan my entire Base44 app and improve the SEO setup using react-helmet-async.
 
 Do not change my app's core functionality, routes, data logic, forms, auth logic, permissions, styling system, or business workflows.
