@@ -67,7 +67,7 @@ const SLIDES = [
     secondary: { label: 'VIEW SERVICES', to: '/services' },
     blurA: 'bg-purple-500/30',
     blurB: 'bg-pink-500/25',
-    foregroundImage: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/91e99e6a6_generated_image.png',
+    foregroundImage: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/1c892f80b_kodecare.png',
     foregroundAlt: 'KodeCare heart',
   },
 ];
