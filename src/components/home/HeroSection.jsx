@@ -19,6 +19,8 @@ const SLIDES = [
     secondary: { label: 'ABOUT ME', to: '/About' },
     blurA: 'bg-pink-500/30',
     blurB: 'bg-blue-500/25',
+    foregroundImage: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/4598a0db3_1will-kode1.png',
+    foregroundAlt: 'Will Kode',
   },
   {
     id: 'er-service',
@@ -108,6 +110,16 @@ export default function HeroSection() {
           aria-roledescription="slide"
           aria-label={`Slide ${i + 1} of ${SLIDES.length}`}
         >
+          {/* Per-slide foreground image (right side) */}
+          {slide.foregroundImage && (
+            <img
+              src={slide.foregroundImage}
+              alt={slide.foregroundAlt || ''}
+              className="hidden md:block absolute right-0 bottom-0 h-full w-auto object-contain object-right-bottom pointer-events-none select-none z-[5]"
+              aria-hidden="true"
+            />
+          )}
+
           {/* Content */}
           <div className="relative z-10 container mx-auto px-6 h-full">
             <div className="max-w-2xl pt-16 pb-20 lg:pt-24 lg:pb-28">
