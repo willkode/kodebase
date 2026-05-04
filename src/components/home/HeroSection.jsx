@@ -35,7 +35,7 @@ const SLIDES = [
     secondary: { label: 'LEARN MORE', to: '/services' },
     blurA: 'bg-orange-500/30',
     blurB: 'bg-red-500/25',
-    foregroundImage: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/0bedce921_generated_image.png',
+    foregroundImage: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/bf0237ff0_er-audit.png',
     foregroundAlt: 'Emergency wrench',
   },
   {
