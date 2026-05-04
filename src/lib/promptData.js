@@ -27,7 +27,7 @@ export const PROMPTS = [
     category: 'SEO',
     featured: true,
     published: '2026-05-04',
-    featured_image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/7feb47fe7_kode-base-logo-white.png',
+    featured_image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/45caf371e_generated_image.png',
     description: 'A complete guide + drop-in prompt to add proper SEO across your entire Base44 app using react-helmet-async — unique titles, meta descriptions, Open Graph, Twitter cards, canonical URLs, and noindex rules — without breaking your app.',
     instructions: `**Why this matters**
 
