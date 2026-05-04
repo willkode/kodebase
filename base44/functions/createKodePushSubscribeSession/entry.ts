@@ -33,7 +33,6 @@ Deno.serve(async (req) => {
 
     return Response.json({ subscribe_url: result.subscribe_url });
   } catch (error) {
-    console.error("createKodePushSubscribeSession error:", error);
     return Response.json({ error: error.message }, { status: 500 });
   }
 });
