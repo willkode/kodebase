@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { Search, TrendingUp, FileSearch, Link as LinkIcon, Tag, Image, Globe, Smartphone, ArrowRight, Award } from "lucide-react";
+import { Search, TrendingUp, FileSearch, Link as LinkIcon, Tag, Image, Globe, Smartphone, ArrowRight, Award, Server } from "lucide-react";
 import SEO from "@/components/SEO";
 import SchemaMarkup from "@/components/SchemaMarkup";
 import ServiceHero from "@/components/services/ServiceHero";
@@ -42,11 +42,21 @@ export default function SEOAuditPage() {
   const scrollToPricing = () => document.querySelector('.pricing-section')?.scrollIntoView({ behavior: "smooth" });
 
   const handleAddToCart = (packageType) => {
+    const titleMap = {
+      "audit": "SEO Audit",
+      "audit-fix": "SEO Audit + Fix",
+      "ssr-setup": "Server Side Rendering Setup",
+    };
+    const priceMap = {
+      "audit": 50,
+      "audit-fix": 125,
+      "ssr-setup": 150,
+    };
     const serviceData = {
       service: "seo-audit",
       package: packageType,
-      title: packageType === "audit" ? "SEO Audit" : "SEO Audit + Fix",
-      price: packageType === "audit" ? 50 : 125,
+      title: titleMap[packageType] || "SEO Audit",
+      price: priceMap[packageType] || 50,
     };
     sessionStorage.setItem("serviceToOrder", JSON.stringify(serviceData));
     navigate("/cart");
@@ -66,7 +76,8 @@ export default function SEOAuditPage() {
         "url": "https://kodebase.us/services/seo-audit",
         "offers": [
           { "@type": "Offer", "name": "SEO Audit", "price": "50", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://kodebase.us/services/seo-audit" },
-          { "@type": "Offer", "name": "SEO Audit + Fix", "price": "125", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://kodebase.us/services/seo-audit" }
+          { "@type": "Offer", "name": "SEO Audit + Fix", "price": "125", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://kodebase.us/services/seo-audit" },
+          { "@type": "Offer", "name": "Server Side Rendering Setup", "price": "150", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://kodebase.us/services/seo-audit" }
         ]
       }} />
       <SchemaMarkup schema={{
@@ -126,6 +137,17 @@ export default function SEOAuditPage() {
               "Verified after the fix pass",
             ],
             ctaLabel: "Buy SEO Audit + Fix", onCTA: () => handleAddToCart("audit-fix"), featured: true, badge: "Recommended",
+          },
+          {
+            icon: Server, title: "Server Side Rendering Setup", subtitle: "Make your app crawlable by Google", price: "$150", priceNote: "one-time",
+            features: [
+              "SSR configured for your app",
+              "Pages rendered server-side for crawlers",
+              "Meta + OG tags rendered in HTML",
+              "Faster first paint for SEO",
+              "Verified with crawler tests",
+            ],
+            ctaLabel: "Buy SSR Setup", onCTA: () => handleAddToCart("ssr-setup"),
           },
         ]} />
       </div>
