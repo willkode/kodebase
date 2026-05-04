@@ -109,6 +109,51 @@ export default function PromptDetail() {
           </div>
         )}
 
+        {/* SEO Audit Promo — shown on base44-seo-setup-react-helmet-async (above prompt) */}
+        {prompt.slug === 'base44-seo-setup-react-helmet-async' && (
+          <div className="bg-gradient-to-br from-green-600/10 to-emerald-500/10 border border-green-500/30 rounded-2xl overflow-hidden mb-8">
+            <div className="grid md:grid-cols-5 gap-0">
+              <div className="md:col-span-2 relative aspect-[4/3] md:aspect-auto bg-[#0d1117] overflow-hidden">
+                <img
+                  src="https://media.base44.com/images/public/6929fb00a7a87c74088419c3/86034792a_generated_image.png"
+                  alt="SEO Audit + Fix Service"
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0d1117]/30 md:to-[#0d1117]/0" />
+                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-green-600 text-white text-[10px] font-bold uppercase tracking-wider">
+                  New Service
+                </div>
+              </div>
+
+              <div className="md:col-span-3 p-8 flex flex-col justify-center">
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center">
+                    <TrendingUp className="w-5 h-5 text-green-400" />
+                  </div>
+                  <span className="text-xs font-bold text-green-300 uppercase tracking-wider">SEO Audit + Fix</span>
+                </div>
+                <h3 className="text-xl md:text-2xl font-bold text-white mb-2">Want a human SEO expert to handle it?</h3>
+                <p className="text-gray-300 mb-5 leading-relaxed text-sm">
+                  This prompt gets your Base44 SEO foundation in place. If you want a <strong className="text-white">full expert SEO audit</strong> of your live site — or want me to implement everything for you — grab the SEO Audit + Fix service. Backed by <strong className="text-white">10 years of SEO experience</strong>.
+                </p>
+                <ul className="text-sm text-gray-400 space-y-1.5 mb-6">
+                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-400 shrink-0" /> Full site audit + prioritized fix list</li>
+                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-400 shrink-0" /> Title, meta, headings, OG, canonical, mobile</li>
+                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-400 shrink-0" /> Optional: I implement every fix for you</li>
+                </ul>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Link to="/services/seo-audit">
+                    <button className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-3 rounded-lg transition-colors">
+                      Get SEO Audit + Fix <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </Link>
+                  <span className="text-gray-400 text-sm">Starting at <strong className="text-white">$50</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Prompt Content */}
         <div className="bg-[#1a2332] border border-gray-800 rounded-xl overflow-hidden mb-8">
           <div className="flex items-center justify-between px-5 py-3 border-b border-gray-800">
@@ -177,51 +222,6 @@ export default function PromptDetail() {
           </div>
         )}
 
-
-        {/* SEO Audit Promo — shown on base44-seo-setup-react-helmet-async */}
-        {prompt.slug === 'base44-seo-setup-react-helmet-async' && (
-          <div className="bg-gradient-to-br from-green-600/10 to-emerald-500/10 border border-green-500/30 rounded-2xl overflow-hidden mb-8">
-            <div className="grid md:grid-cols-5 gap-0">
-              <div className="md:col-span-2 relative aspect-[4/3] md:aspect-auto bg-[#0d1117] overflow-hidden">
-                <img
-                  src="https://media.base44.com/images/public/6929fb00a7a87c74088419c3/86034792a_generated_image.png"
-                  alt="SEO Audit + Fix Service"
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0d1117]/30 md:to-[#0d1117]/0" />
-                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-green-600 text-white text-[10px] font-bold uppercase tracking-wider">
-                  New Service
-                </div>
-              </div>
-
-              <div className="md:col-span-3 p-8 flex flex-col justify-center">
-                <div className="flex items-center gap-2 mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center">
-                    <TrendingUp className="w-5 h-5 text-green-400" />
-                  </div>
-                  <span className="text-xs font-bold text-green-300 uppercase tracking-wider">SEO Audit + Fix</span>
-                </div>
-                <h3 className="text-xl md:text-2xl font-bold text-white mb-2">Want a human SEO expert to handle it?</h3>
-                <p className="text-gray-300 mb-5 leading-relaxed text-sm">
-                  This prompt gets your Base44 SEO foundation in place. If you want a <strong className="text-white">full expert SEO audit</strong> of your live site — or want me to implement everything for you — grab the SEO Audit + Fix service. Backed by <strong className="text-white">10 years of SEO experience</strong>.
-                </p>
-                <ul className="text-sm text-gray-400 space-y-1.5 mb-6">
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-400 shrink-0" /> Full site audit + prioritized fix list</li>
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-400 shrink-0" /> Title, meta, headings, OG, canonical, mobile</li>
-                  <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-400 shrink-0" /> Optional: I implement every fix for you</li>
-                </ul>
-                <div className="flex flex-wrap items-center gap-3">
-                  <Link to="/services/seo-audit">
-                    <button className="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-3 rounded-lg transition-colors">
-                      Get SEO Audit + Fix <ArrowRight className="w-4 h-4" />
-                    </button>
-                  </Link>
-                  <span className="text-gray-400 text-sm">Starting at <strong className="text-white">$50</strong></span>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
 
         {/* Services CTA — all prompt pages */}
         <div className="bg-gradient-to-br from-purple-600/10 to-blue-500/10 border border-purple-500/30 rounded-2xl p-8 mb-8">
