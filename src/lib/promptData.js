@@ -299,6 +299,77 @@ Do not stop at partial setup. Fully implement the admin foundation into the exis
     tags: ['admin', 'rbac', 'roles', 'permissions', 'access-control', 'app-building', 'audit-logs'],
   },
   {
+    id: 16,
+    slug: 'communications-alerts-system',
+    title: 'Build a Complete Communications & Alerts System',
+    category: 'App Building',
+    featured: false,
+    published: '2026-05-05',
+    featured_image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/aea4b1af4_generated_image.png',
+    description: 'Add a full communications and alerts system to your Base44 app — admin email notifications, user confirmation emails, an internal notification center, failed payment alerts, app error tracking, and admin reminders for unresolved items — built to fit your existing app architecture.',
+    instructions: 'Use Claude Sonnet 4.6 for this task. The prompt explicitly tells the AI to scan your app first and reuse existing patterns (Resend, roles, admin areas) before building. Run on a stable, checkpointed app. Review the final summary the AI returns — it should list every entity, function, and trigger added so you know exactly what changed.',
+    prompt: `Scan my entire Base44 app first so you fully understand how it currently works before making changes.
+
+Act like a senior Base44 product engineer and architect. Inspect the existing app, understand current flows, then add a complete communication and alerts system that fits the app.
+
+RULES: Don't guess. First scan pages, entities, backend functions, roles, forms, automations, admin areas, payments, support, feedback, existing email/notifications. Reuse/extend existing architecture. No duplicates. Consistent naming. Protect admin-only with role checks. Simple UX. Production-ready.
+
+WHAT I WANT
+- Email notifications for admins
+- Email confirmations for users
+- Alerts for new signups, support tickets, feedback submissions, failed payments, app errors
+- Internal notification center for admins
+- Optional SMS or Slack-style alert support if needed
+- Admin reminders for unresolved items
+
+STEP 1: UNDERSTAND THE APP
+Scan data models, user flows, signup/support/feedback/payment flows, admin area, backend functions, roles/permissions, existing email (Resend etc.), logging/error handling, existing notifications.
+
+STEP 2: BUILD
+
+1. ADMIN EMAIL NOTIFICATIONS
+Events: new user signup, new support ticket, new feedback, failed payment, critical app error.
+Use existing email setup if present, else Base44's supported approach. Make admin recipients configurable. Different events can notify different admin roles. Clean templates with event details and quick links back to related record.
+
+2. USER EMAIL CONFIRMATIONS
+Signup thank-you, support request received, feedback received, payment confirmations if relevant. Short, clear, professional, with next steps, personalized, prevent duplicate sends.
+
+3. INTERNAL ADMIN NOTIFICATION CENTER
+Admin-only. Recent notifications list. Types: signup, support, feedback, payments, system/app errors.
+Each: type, title, summary, severity/priority, date/time, related user, related record, status (unread/read/resolved/archived). Filtering, search, click into related record, mark read/resolved, badge counts.
+
+4. ALERT EVENT TRACKING
+Create entities as needed: notifications, notification_templates, notification_preferences, admin_reminders, alert_events.
+
+Each record: event type, category, severity, message, long description, source area, related user, related record id, assigned admin, status, created/updated/resolved at, delivery methods (in-app/email/SMS/webhook).
+
+5. FAILED PAYMENT ALERTS
+Hook into real payment flow if present. Notify admins, store in notification center, link to user and payment record, avoid false duplicates, room for escalation.
+
+6. APP ERROR ALERTS
+Connect to existing error logging if present, else build lightweight structure. Log frontend/backend errors, create admin alerts for critical, avoid noise from minor issues, severity labels (low/medium/high/critical), capture user/page/action/timestamp, clean non-technical user-facing messages.
+
+7. OPTIONAL SMS OR SLACK-STYLE ALERTS
+Add only if justified. Email + internal notifications as default. Structure for later enablement. Configurable in admin settings.
+
+8. ADMIN REMINDERS FOR UNRESOLVED ITEMS
+Tickets not updated after a time, feedback still unreviewed, failed payments not reviewed, critical alerts not resolved.
+Auto-generated based on status/age. Surface in admin. Send reminder emails. Dismiss/snooze/resolve. Configurable timing.
+
+STEP 3: ADMIN SETTINGS
+Notification email addresses, which events send email, reminder timing rules, severity thresholds, secondary alert channels, toggles for user confirmation emails by event type.
+
+STEP 4: UX
+Clean admin UI, no noise, clear status labels and categories, empty states, responsive, feels native.
+
+STEP 5: TECHNICAL
+Use existing patterns/components/permissions/backend style. Don't break flows. Backend functions/automations/triggers as needed. Prevent duplicate notifications/emails. Validate inputs. Access control. Correct timestamp/status updates. Maintainable code.
+
+STEP 6: FINAL OUTPUT
+Summary of current app in relevant areas, what you added, entities/fields changed, pages/components/backend functions created/updated, triggers/automations added, provider setup required, recommended next improvements.`,
+    tags: ['notifications', 'alerts', 'email', 'admin', 'app-building', 'communications', 'reminders'],
+  },
+  {
     id: 2,
     slug: 'code-quality-scanner-report',
     title: 'Code Quality Scanner + Report',
