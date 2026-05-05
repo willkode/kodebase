@@ -1,5 +1,60 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
+// Sync a paid ServiceOrder into the CRM (mirrors squareWebhook).
+async function syncOrderToCRM(base44, order) {
+    const email = (order.email || '').toLowerCase();
+    if (!email) return;
+
+    let contact;
+    const existingContacts = await base44.asServiceRole.entities.CRMContact.filter({ email });
+    if (existingContacts && existingContacts.length > 0) {
+        contact = existingContacts[0];
+        try {
+            await base44.asServiceRole.entities.CRMContact.update(contact.id, {
+                last_contact_date: new Date().toISOString(),
+                ...(contact.status === 'prospect' ? { status: 'client' } : {}),
+            });
+        } catch (_e) { /* non-blocking */ }
+    } else {
+        const fullName = order.full_name || '';
+        const parts = fullName.trim().split(/\s+/);
+        contact = await base44.asServiceRole.entities.CRMContact.create({
+            first_name: parts[0] || '',
+            last_name: parts.slice(1).join(' ') || '',
+            full_name: fullName,
+            email,
+            status: 'client',
+            relationship_temperature: 'warm',
+            source: 'square checkout',
+            last_contact_date: new Date().toISOString(),
+        });
+    }
+
+    const ref = `square:${order.id}`;
+    const existingCrmOrders = await base44.asServiceRole.entities.CRMOrder.filter({
+        stripe_session_id: ref,
+    });
+
+    if (existingCrmOrders && existingCrmOrders.length > 0) {
+        await base44.asServiceRole.entities.CRMOrder.update(existingCrmOrders[0].id, {
+            status: 'completed',
+        });
+        return;
+    }
+
+    await base44.asServiceRole.entities.CRMOrder.create({
+        contact_id: contact.id,
+        contact_name: contact.full_name || order.full_name || '',
+        company_name: contact.company_name || '',
+        order_type: order.service_type || '',
+        service: order.package_name || order.service_type || '',
+        value: Number(order.price || 0),
+        status: 'completed',
+        notes: order.notes || '',
+        stripe_session_id: ref,
+    });
+}
+
 // Verifies a Square order/payment server-side and, if completed, marks the
 // matching ServiceOrder as paid. Used as a fallback for the Square webhook
 // (e.g. $0 coupon-zeroed orders that don't fire payment.updated).
@@ -112,6 +167,15 @@ Deno.serve(async (req) => {
         }
 
         await base44.asServiceRole.entities.ServiceOrder.update(order.id, updateData);
+
+        // Sync to CRM on success (mirrors squareWebhook behavior for guest/edge cases).
+        if (updateData.payment_status === 'paid' && order.email) {
+            try {
+                await syncOrderToCRM(base44, { ...order, ...updateData });
+            } catch (crmErr) {
+                console.error('CRM sync failed (non-blocking):', crmErr.message);
+            }
+        }
 
         // Send the same confirmation email the webhook would send (only on success).
         if (updateData.payment_status === 'paid' && order.email) {

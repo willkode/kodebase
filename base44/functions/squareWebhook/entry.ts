@@ -1,5 +1,66 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
+// Sync a paid ServiceOrder into the CRM:
+// - Find or create a CRMContact by email
+// - If a pending CRMOrder for this ServiceOrder.id already exists, mark it completed
+// - Otherwise, create a new completed CRMOrder
+async function syncOrderToCRM(base44, order) {
+    const email = (order.email || '').toLowerCase();
+    if (!email) return;
+
+    // 1. Find or create CRMContact
+    let contact;
+    const existingContacts = await base44.asServiceRole.entities.CRMContact.filter({ email });
+    if (existingContacts && existingContacts.length > 0) {
+        contact = existingContacts[0];
+        try {
+            await base44.asServiceRole.entities.CRMContact.update(contact.id, {
+                last_contact_date: new Date().toISOString(),
+                ...(contact.status === 'prospect' ? { status: 'client' } : {}),
+            });
+        } catch (_e) { /* non-blocking */ }
+    } else {
+        const fullName = order.full_name || '';
+        const parts = fullName.trim().split(/\s+/);
+        contact = await base44.asServiceRole.entities.CRMContact.create({
+            first_name: parts[0] || '',
+            last_name: parts.slice(1).join(' ') || '',
+            full_name: fullName,
+            email,
+            status: 'client',
+            relationship_temperature: 'warm',
+            source: 'square checkout',
+            last_contact_date: new Date().toISOString(),
+        });
+    }
+
+    // 2. Find existing CRMOrder for this ServiceOrder (we tag via stripe_session_id field as the ref)
+    const ref = `square:${order.id}`;
+    const existingCrmOrders = await base44.asServiceRole.entities.CRMOrder.filter({
+        stripe_session_id: ref,
+    });
+
+    if (existingCrmOrders && existingCrmOrders.length > 0) {
+        await base44.asServiceRole.entities.CRMOrder.update(existingCrmOrders[0].id, {
+            status: 'completed',
+        });
+        return;
+    }
+
+    // 3. Create a new completed CRMOrder
+    await base44.asServiceRole.entities.CRMOrder.create({
+        contact_id: contact.id,
+        contact_name: contact.full_name || order.full_name || '',
+        company_name: contact.company_name || '',
+        order_type: order.service_type || '',
+        service: order.package_name || order.service_type || '',
+        value: Number(order.price || 0),
+        status: 'completed',
+        notes: order.notes || '',
+        stripe_session_id: ref,
+    });
+}
+
 // Verify Square webhook signature (HMAC-SHA256 over notificationUrl + rawBody, base64).
 async function verifySignature(signatureKey, notificationUrl, rawBody, signatureHeader) {
     if (!signatureHeader) return false;
@@ -115,6 +176,15 @@ Deno.serve(async (req) => {
             if (Object.keys(updateData).length > 0) {
                 await base44.asServiceRole.entities.ServiceOrder.update(order.id, updateData);
                 console.log(`Updated ServiceOrder ${order.id} -> ${updateData.payment_status}`);
+
+                // Sync to CRM on success: find/create contact + find/create CRMOrder, mark completed.
+                if (updateData.payment_status === 'paid' && order.email) {
+                    try {
+                        await syncOrderToCRM(base44, order);
+                    } catch (crmErr) {
+                        console.error('CRM sync failed (non-blocking):', crmErr.message);
+                    }
+                }
 
                 // Send confirmation email on success
                 if (updateData.payment_status === 'paid' && order.email) {
