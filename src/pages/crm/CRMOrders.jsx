@@ -5,7 +5,7 @@ import CRMLayout from '@/components/crm/CRMLayout';
 import StatusBadge from '@/components/crm/StatusBadge';
 import EmptyState from '@/components/crm/EmptyState';
 import OrderFormModal from '@/components/crm/OrderFormModal';
-import { ShoppingCart, Plus, Trash2, Pencil } from 'lucide-react';
+import { ShoppingCart, Plus, Trash2, Pencil, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import OrderDetailModal from '@/components/crm/OrderDetailModal';
 import AllPurchasesTable from '@/components/crm/AllPurchasesTable';
@@ -14,7 +14,34 @@ export default function CRMOrders() {
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState(null);
   const [selectedOrder, setSelectedOrder] = useState(null);
+  const [syncing, setSyncing] = useState(false);
+  const [syncResult, setSyncResult] = useState(null);
   const qc = useQueryClient();
+
+  const handleSyncPaymentStatus = async () => {
+    if (syncing) return;
+    setSyncing(true);
+    setSyncResult(null);
+    try {
+      const res = await base44.functions.invoke('syncCrmOrderPaymentStatus', {});
+      const data = res?.data || {};
+      if (data.error) {
+        setSyncResult({ error: data.error });
+      } else {
+        setSyncResult({
+          scanned: data.scanned || 0,
+          created: data.created || 0,
+          updated: data.updated || 0,
+          unchanged: data.unchanged || 0,
+        });
+        qc.invalidateQueries({ queryKey: ['crm-orders'] });
+      }
+    } catch (err) {
+      setSyncResult({ error: err.message || 'Sync failed' });
+    } finally {
+      setSyncing(false);
+    }
+  };
 
   const { data: orders = [], isLoading } = useQuery({
     queryKey: ['crm-orders'],
@@ -49,10 +76,28 @@ export default function CRMOrders() {
         <AllPurchasesTable />
 
         <div className="space-y-4">
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex items-center justify-between gap-4 flex-wrap">
           <h2 className="text-white text-xl font-bold">CRM Orders & Projects</h2>
-          <Button onClick={() => { setEditing(null); setShowForm(true); }} className="bg-red-600 hover:bg-red-700 text-white gap-1"><Plus className="w-4 h-4" /> Add Order</Button>
+          <div className="flex items-center gap-2">
+            <Button
+              onClick={handleSyncPaymentStatus}
+              disabled={syncing}
+              variant="outline"
+              className="border-gray-700 text-gray-200 hover:bg-white/5 hover:text-white gap-1 disabled:opacity-60"
+            >
+              <RefreshCw className={`w-4 h-4 ${syncing ? 'animate-spin' : ''}`} />
+              {syncing ? 'Syncing…' : 'Sync Payment Status'}
+            </Button>
+            <Button onClick={() => { setEditing(null); setShowForm(true); }} className="bg-red-600 hover:bg-red-700 text-white gap-1"><Plus className="w-4 h-4" /> Add Order</Button>
+          </div>
         </div>
+        {syncResult && (
+          <div className={`text-sm rounded-lg px-4 py-3 border ${syncResult.error ? 'bg-red-500/10 border-red-500/30 text-red-300' : 'bg-green-500/10 border-green-500/30 text-green-300'}`}>
+            {syncResult.error
+              ? `Sync failed: ${syncResult.error}`
+              : `Synced ${syncResult.scanned} paid order(s) — created ${syncResult.created}, updated ${syncResult.updated}, unchanged ${syncResult.unchanged}.`}
+          </div>
+        )}
 
         {orders.length === 0 && !isLoading ? (
           <EmptyState icon={ShoppingCart} title="No orders yet" description="Create your first order." actionLabel="Add Order" onAction={() => { setEditing(null); setShowForm(true); }} />
