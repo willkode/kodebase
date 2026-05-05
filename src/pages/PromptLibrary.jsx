@@ -42,9 +42,15 @@ export default function PromptLibrary() {
     });
   }, [search, activeCategory]);
 
-  const featured = filtered.filter(p => p.featured);
-  const regular = filtered.filter(p => !p.featured).sort((a, b) => b.id - a.id);
-  const newestRegularId = regular.length > 0 ? regular[0].id : null;
+  const allFeatured = filtered.filter(p => p.featured);
+  const heroFeatured = allFeatured[0] || null;
+  const sideFeatured = allFeatured.slice(1, 4);
+  const overflowFeatured = allFeatured.slice(4);
+  const regular = [
+    ...overflowFeatured,
+    ...filtered.filter(p => !p.featured),
+  ].sort((a, b) => b.id - a.id);
+  const newestRegularId = regular.length > 0 ? regular.filter(p => !p.featured)[0]?.id : null;
 
   const formatDate = (dateStr) => {
     if (!dateStr) return null;
@@ -135,62 +141,97 @@ export default function PromptLibrary() {
         <p className="text-xs text-gray-500 mt-3">{filtered.length} prompt{filtered.length !== 1 ? 's' : ''} found</p>
       </div>
 
-      {/* Featured Prompts */}
-      {featured.length > 0 && (
-        <div className="container mx-auto px-6 mb-10 space-y-6">
-          {featured.map(p => (
+      {/* Featured Prompts — hero + 3 side */}
+      {heroFeatured && (
+        <div className="container mx-auto px-6 mb-10">
+          <div className="grid lg:grid-cols-2 gap-6">
+            {/* Hero featured */}
             <Link
-              key={p.id}
-              to={`/prompts/${p.slug}`}
-              className="block bg-gradient-to-br from-yellow-500/5 to-red-500/5 border border-yellow-500/30 rounded-2xl overflow-hidden hover:border-yellow-500/50 transition-colors group"
+              to={`/prompts/${heroFeatured.slug}`}
+              className="block bg-gradient-to-br from-yellow-500/5 to-red-500/5 border border-yellow-500/30 rounded-2xl overflow-hidden hover:border-yellow-500/50 transition-colors group flex flex-col"
             >
-              <div className={`${p.featured_image ? 'grid md:grid-cols-2' : ''}`}>
-                {p.featured_image && (
-                  <div className="relative">
-                    <img src={p.featured_image} alt={p.title} className="w-full h-full object-cover min-h-[200px]" />
+              {heroFeatured.featured_image && (
+                <div className="relative h-56 sm:h-72 overflow-hidden">
+                  <img src={heroFeatured.featured_image} alt={heroFeatured.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  <span className="absolute top-3 left-3 text-xs font-bold text-yellow-400 bg-yellow-500/10 border border-yellow-500/30 px-2.5 py-1 rounded-full flex items-center gap-1 backdrop-blur-sm">
+                    <Star className="w-3 h-3" /> Featured
+                  </span>
+                </div>
+              )}
+              <div className="p-6 flex-1 flex flex-col">
+                <div className="flex items-start justify-between gap-4 mb-3">
+                  <div className="flex items-center gap-2">
+                    {!heroFeatured.featured_image && (
+                      <span className="text-xs font-bold text-yellow-400 bg-yellow-500/10 border border-yellow-500/30 px-2.5 py-1 rounded-full flex items-center gap-1">
+                        <Star className="w-3 h-3" /> Featured
+                      </span>
+                    )}
+                    <span className="text-xs font-medium text-red-400 bg-red-500/10 px-2 py-1 rounded">{heroFeatured.category}</span>
+                  </div>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={(e) => handleCopy(e, heroFeatured)}
+                    className="text-gray-400 hover:text-white shrink-0"
+                  >
+                    {copiedId === heroFeatured.id ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
+                  </Button>
+                </div>
+                <h3 className="text-xl md:text-2xl font-bold text-white group-hover:text-yellow-300 transition-colors mb-2">{heroFeatured.title}</h3>
+                <p className="text-gray-300 mb-4 line-clamp-3">{heroFeatured.description}</p>
+                {heroFeatured.published && (
+                  <div className="flex items-center gap-1.5 text-xs text-gray-500 mb-3">
+                    <Calendar className="w-3 h-3" />
+                    {formatDate(heroFeatured.published)}
                   </div>
                 )}
-                <div className="p-6 md:p-8 flex flex-col justify-center">
-                  <div className="flex items-start justify-between gap-4 mb-4">
-                    <div>
-                      <div className="flex items-center gap-2 mb-3">
-                        <span className="text-xs font-bold text-yellow-400 bg-yellow-500/10 border border-yellow-500/30 px-2.5 py-1 rounded-full flex items-center gap-1">
-                          <Star className="w-3 h-3" /> Featured
-                        </span>
-                        <span className="text-xs font-medium text-red-400 bg-red-500/10 px-2 py-1 rounded">{p.category}</span>
-                      </div>
-                      <h3 className="text-xl md:text-2xl font-bold text-white group-hover:text-yellow-300 transition-colors">{p.title}</h3>
-                    </div>
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      onClick={(e) => handleCopy(e, p)}
-                      className="text-gray-400 hover:text-white shrink-0"
-                    >
-                      {copiedId === p.id ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
-                    </Button>
+                <div className="mt-auto flex items-center justify-between">
+                  <div className="flex flex-wrap gap-2">
+                    {heroFeatured.tags.slice(0, 4).map(tag => (
+                      <span key={tag} className="text-[10px] text-gray-500 bg-gray-800 px-2 py-0.5 rounded">#{tag}</span>
+                    ))}
                   </div>
-                  <p className="text-gray-300 mb-4">{p.description}</p>
-                  {p.published && (
-                    <div className="flex items-center gap-1.5 text-xs text-gray-500 mb-3">
-                      <Calendar className="w-3 h-3" />
-                      {formatDate(p.published)}
-                    </div>
-                  )}
-                  <div className="flex items-center justify-between">
-                    <div className="flex flex-wrap gap-2">
-                      {p.tags.slice(0, 4).map(tag => (
-                        <span key={tag} className="text-[10px] text-gray-500 bg-gray-800 px-2 py-0.5 rounded">#{tag}</span>
-                      ))}
-                    </div>
-                    <span className="text-sm text-gray-400 group-hover:text-white flex items-center gap-1 transition-colors">
-                      View Full Prompt <ChevronRight className="w-4 h-4" />
-                    </span>
-                  </div>
+                  <span className="text-sm text-gray-400 group-hover:text-white flex items-center gap-1 transition-colors">
+                    View <ChevronRight className="w-4 h-4" />
+                  </span>
                 </div>
               </div>
             </Link>
-          ))}
+
+            {/* Side featured (up to 3) */}
+            {sideFeatured.length > 0 && (
+              <div className="grid grid-cols-1 gap-4">
+                {sideFeatured.map(p => (
+                  <Link
+                    key={p.id}
+                    to={`/prompts/${p.slug}`}
+                    className="bg-[#1a2332] border border-yellow-500/20 rounded-xl overflow-hidden hover:border-yellow-500/40 transition-colors group flex items-stretch"
+                  >
+                    {p.featured_image && (
+                      <div className="w-32 sm:w-40 shrink-0 overflow-hidden">
+                        <img src={p.featured_image} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                      </div>
+                    )}
+                    <div className="flex-1 p-4 flex flex-col justify-center min-w-0">
+                      <div className="flex items-center gap-2 mb-2 flex-wrap">
+                        <span className="text-[10px] font-bold text-yellow-400 bg-yellow-500/10 border border-yellow-500/30 px-2 py-0.5 rounded-full flex items-center gap-1">
+                          <Star className="w-2.5 h-2.5" /> Featured
+                        </span>
+                        <span className="text-[10px] font-medium text-red-400 bg-red-500/10 px-2 py-0.5 rounded">{p.category}</span>
+                      </div>
+                      <h4 className="text-sm sm:text-base font-bold text-white group-hover:text-yellow-300 transition-colors leading-snug line-clamp-2">{p.title}</h4>
+                      {p.published && (
+                        <div className="flex items-center gap-1 text-[11px] text-gray-500 mt-2">
+                          <Calendar className="w-3 h-3" />
+                          {formatDate(p.published)}
+                        </div>
+                      )}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       )}
 
@@ -206,7 +247,9 @@ export default function PromptLibrary() {
                 className={`bg-[#1a2332] rounded-xl overflow-hidden transition-colors group block border ${
                   isNewest
                     ? 'border-green-500/60 hover:border-green-400'
-                    : 'border-gray-800 hover:border-red-500/40'
+                    : p.featured
+                      ? 'border-yellow-500/30 hover:border-yellow-500/60'
+                      : 'border-gray-800 hover:border-red-500/40'
                 }`}
               >
                 {p.featured_image && (
@@ -215,11 +258,23 @@ export default function PromptLibrary() {
                     {isNewest && (
                       <span className="absolute top-3 left-3 text-[10px] font-bold uppercase bg-green-500 text-white px-2.5 py-1 rounded-full tracking-wider">New</span>
                     )}
+                    {p.featured && !isNewest && (
+                      <span className="absolute top-3 left-3 text-[10px] font-bold uppercase bg-yellow-500 text-gray-900 px-2.5 py-1 rounded-full tracking-wider flex items-center gap-1">
+                        <Star className="w-2.5 h-2.5" /> Featured
+                      </span>
+                    )}
                   </div>
                 )}
-                {isNewest && !p.featured_image && (
-                  <div className="px-6 pt-4">
-                    <span className="text-[10px] font-bold uppercase bg-green-500 text-white px-2.5 py-1 rounded-full tracking-wider">New</span>
+                {(isNewest || p.featured) && !p.featured_image && (
+                  <div className="px-6 pt-4 flex gap-2">
+                    {isNewest && (
+                      <span className="text-[10px] font-bold uppercase bg-green-500 text-white px-2.5 py-1 rounded-full tracking-wider">New</span>
+                    )}
+                    {p.featured && !isNewest && (
+                      <span className="text-[10px] font-bold uppercase bg-yellow-500 text-gray-900 px-2.5 py-1 rounded-full tracking-wider flex items-center gap-1">
+                        <Star className="w-2.5 h-2.5" /> Featured
+                      </span>
+                    )}
                   </div>
                 )}
                 <div className="p-6">
