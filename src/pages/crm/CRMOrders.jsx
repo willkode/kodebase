@@ -33,7 +33,7 @@ export default function CRMOrders() {
           markedPaid: data.markedPaid || 0,
           markedFailed: data.markedFailed || 0,
           stillPending: data.stillPending || 0,
-          skippedNoSquareId: data.skippedNoSquareId || 0,
+          matchedBySearch: data.matchedBySearch || 0,
         });
         qc.invalidateQueries({ queryKey: ['crm-orders'] });
         qc.invalidateQueries({ queryKey: ['all-purchases-serviceorders'] });
@@ -91,7 +91,7 @@ export default function CRMOrders() {
           <div className={`text-sm rounded-lg px-4 py-3 border ${syncResult.error ? 'bg-red-500/10 border-red-500/30 text-red-300' : 'bg-green-500/10 border-green-500/30 text-green-300'}`}>
             {syncResult.error
               ? `Sync failed: ${syncResult.error}`
-              : `Scanned ${syncResult.scanned} pending order(s) — marked paid: ${syncResult.markedPaid}, marked failed: ${syncResult.markedFailed}, still pending: ${syncResult.stillPending}${syncResult.skippedNoSquareId ? `, skipped (no Square id): ${syncResult.skippedNoSquareId}` : ''}.`}
+              : `Scanned ${syncResult.scanned} pending — paid: ${syncResult.markedPaid}, failed: ${syncResult.markedFailed}, still pending: ${syncResult.stillPending}${syncResult.matchedBySearch ? `, recovered via Square search: ${syncResult.matchedBySearch}` : ''}.`}
           </div>
         )}
 
