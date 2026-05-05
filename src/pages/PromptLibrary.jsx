@@ -205,8 +205,8 @@ export default function PromptLibrary() {
 
       {/* Search & Filters */}
       <div className="container mx-auto px-6 mb-8">
-        <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
-          <div className="relative flex-1 max-w-md">
+        <div className="flex flex-col gap-4">
+          <div className="relative w-full max-w-md">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
             <input
               type="text"
