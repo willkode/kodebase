@@ -16,9 +16,9 @@ Deno.serve(async (req) => {
             return Response.json({ error: 'Unauthorized' }, { status: 401 });
         }
 
-        const { service_order_id, square_order_id } = await req.json();
-        if (!service_order_id || !square_order_id) {
-            return Response.json({ error: 'service_order_id and square_order_id are required' }, { status: 400 });
+        const { service_order_id, square_order_id: square_order_id_input } = await req.json();
+        if (!service_order_id) {
+            return Response.json({ error: 'service_order_id is required' }, { status: 400 });
         }
 
         const accessToken = Deno.env.get('SQUARE_ACCESS_TOKEN');
@@ -47,6 +47,13 @@ Deno.serve(async (req) => {
         // Already paid — nothing to do.
         if (order.payment_status === 'paid') {
             return Response.json({ ok: true, payment_status: 'paid' });
+        }
+
+        // Resolve the Square order id: prefer the one passed in, else fall back to
+        // the one we stored on the ServiceOrder at checkout creation time.
+        const square_order_id = square_order_id_input || order.square_order_id;
+        if (!square_order_id) {
+            return Response.json({ ok: true, payment_status: order.payment_status || 'pending' });
         }
 
         // Ask Square about the order. If state === COMPLETED, we trust it.

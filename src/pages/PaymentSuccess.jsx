@@ -64,19 +64,24 @@ export default function PaymentSuccess() {
         })
         .catch(() => { /* silent — UI will simply not show download panel */ });
 
-      // If Square redirected us here with an order/transaction id, ask the
-      // server to verify with Square and flip our ServiceOrder to paid.
-      // This covers $0 coupon-zeroed orders where the webhook doesn't fire.
-      if (squareOrderId) {
-        base44.functions.invoke('verifySquareOrder', {
-          service_order_id: orderId,
-          square_order_id: squareOrderId,
-        })
-          .catch(() => { /* fall through — we'll still try to load the order */ })
-          .finally(() => { loadOrder(); });
-      } else {
-        loadOrder();
-      }
+      // Always ask the server to verify with Square so payment_status flips to
+      // 'paid' before we run GA4 purchase tracking. Square's redirect doesn't
+      // always include orderId/transactionId, so we fall back to the
+      // square_order_id we stored on the ServiceOrder at checkout creation.
+      // verifySquareOrder requires auth — guests fall through and we retry the
+      // load once to give the webhook time to flip payment_status.
+      base44.functions.invoke('verifySquareOrder', {
+        service_order_id: orderId,
+        ...(squareOrderId ? { square_order_id: squareOrderId } : {}),
+      })
+        .catch(() => { /* non-blocking — webhook may still flip it */ })
+        .finally(() => {
+          loadOrder();
+          // Retry once after a short delay to catch the webhook flipping
+          // payment_status to 'paid' (covers guest checkouts where verify
+          // can't run because there's no authenticated user).
+          setTimeout(() => { loadOrder(); }, 3500);
+        });
     }
 
     if (sid) {
