@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Mail, Loader2 } from 'lucide-react';
+import { X, Mail, Loader2, UserPlus } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { trackEvent } from '@/components/GoogleAnalytics';
 
@@ -9,18 +9,49 @@ export default function PromptEmailGateModal({ open, onClose, onSubscribed, prom
   const [error, setError] = useState('');
 
   useEffect(() => {
-    if (open) {
-      setEmail('');
-      setError('');
-      setLoading(false);
+    if (!open) return;
+    setEmail('');
+    setError('');
+    setLoading(false);
+    try {
+      trackEvent('prompt_email_gate_open', {
+        prompt_slug: promptSlug,
+        prompt_title: promptTitle,
+      });
+    } catch (_e) { /* non-blocking */ }
+
+    // Auto-bypass for logged-in users
+    (async () => {
       try {
-        trackEvent('prompt_email_gate_open', {
-          prompt_slug: promptSlug,
-          prompt_title: promptTitle,
-        });
-      } catch (_e) { /* non-blocking */ }
-    }
-  }, [open, promptSlug, promptTitle]);
+        const authed = await base44.auth.isAuthenticated();
+        if (!authed) return;
+        const me = await base44.auth.me();
+        if (me?.email) {
+          try {
+            localStorage.setItem('kb_prompt_gate_email', me.email);
+            localStorage.setItem('kb_prompt_gate_subscribed', '1');
+          } catch (_e) { /* non-blocking */ }
+          try {
+            trackEvent('prompt_email_gate_auto_unlock', {
+              prompt_slug: promptSlug,
+              prompt_title: promptTitle,
+            });
+          } catch (_e) { /* non-blocking */ }
+          onSubscribed?.(me.email);
+        }
+      } catch (_e) { /* not logged in — show gate */ }
+    })();
+  }, [open, promptSlug, promptTitle, onSubscribed]);
+
+  const handleSignIn = () => {
+    try {
+      trackEvent('prompt_email_gate_signin_click', {
+        prompt_slug: promptSlug,
+        prompt_title: promptTitle,
+      });
+    } catch (_e) { /* non-blocking */ }
+    base44.auth.redirectToLogin();
+  };
 
   const handleClose = (reason = 'close') => {
     try {
@@ -134,6 +165,25 @@ export default function PromptEmailGateModal({ open, onClose, onSubscribed, prom
               No spam. Unsubscribe anytime.
             </p>
           </form>
+
+          <div className="flex items-center gap-3 my-5">
+            <div className="flex-1 h-px bg-gray-800" />
+            <span className="text-[11px] uppercase tracking-wider text-gray-500">or</span>
+            <div className="flex-1 h-px bg-gray-800" />
+          </div>
+
+          <button
+            type="button"
+            onClick={handleSignIn}
+            disabled={loading}
+            className="w-full inline-flex items-center justify-center gap-2 bg-[#0d1117] hover:bg-[#11161f] border border-gray-700 hover:border-gray-600 text-white font-semibold text-sm px-4 py-3 rounded-lg transition-colors disabled:opacity-60"
+          >
+            <UserPlus className="w-4 h-4" />
+            Sign in / create a free account
+          </button>
+          <p className="text-[11px] text-gray-500 text-center mt-2">
+            Free accounts unlock all prompts and get future updates.
+          </p>
         </div>
       </div>
     </div>

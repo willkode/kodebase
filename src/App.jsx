@@ -126,6 +126,7 @@ import CIConversionGoals from '@/pages/admin/CIConversionGoals';
 import CISettingsPage from '@/pages/admin/CISettingsPage';
 import CIRecommendations from '@/pages/admin/CIRecommendations';
 import ConversionTrackerMount from '@/lib/ConversionTrackerMount';
+import UserNewsletterSync from '@/lib/UserNewsletterSync';
 import PremiumApps from '@/pages/PremiumApps';
 
 // Manual pages config
@@ -502,6 +503,7 @@ function App() {
             <GoogleAnalytics />
             <NavigationTracker />
             <ConversionTrackerMount />
+            <UserNewsletterSync />
             <AuthenticatedApp />
           </Router>
           <Toaster />
