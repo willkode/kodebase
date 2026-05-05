@@ -12,6 +12,7 @@ const CATEGORIES = ['All', 'App Building', 'UI', 'Debugging', 'Security', 'Promp
 export default function PromptLibrary() {
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
+  const [sortMode, setSortMode] = useState('recent'); // 'recent' | 'featured'
   const [copiedId, setCopiedId] = useState(null);
   const [gatePrompt, setGatePrompt] = useState(null);
 
@@ -34,22 +35,30 @@ export default function PromptLibrary() {
     return () => clearTimeout(t);
   }, [search]);
 
-  const filtered = useMemo(() => {
-    return PROMPTS.filter(p => {
-      const matchCategory = activeCategory === 'All' || p.category === activeCategory;
-      const matchSearch = !search || p.title.toLowerCase().includes(search.toLowerCase()) || p.description.toLowerCase().includes(search.toLowerCase()) || p.tags.some(t => t.includes(search.toLowerCase()));
-      return matchCategory && matchSearch;
-    });
-  }, [search, activeCategory]);
-
-  const allFeatured = filtered.filter(p => p.featured);
+  // Featured hero/side cards — always show all featured, never filtered
+  const allFeatured = PROMPTS.filter(p => p.featured);
   const heroFeatured = allFeatured[0] || null;
   const sideFeatured = allFeatured.slice(1, 4);
   const overflowFeatured = allFeatured.slice(4);
-  const regular = [
-    ...overflowFeatured,
-    ...filtered.filter(p => !p.featured),
-  ].sort((a, b) => b.id - a.id);
+
+  // Regular grid — search + category + sort applied here only
+  const regular = useMemo(() => {
+    const base = [
+      ...overflowFeatured,
+      ...PROMPTS.filter(p => !p.featured),
+    ];
+    const q = search.trim().toLowerCase();
+    const filtered = base.filter(p => {
+      const matchCategory = activeCategory === 'All' || p.category === activeCategory;
+      const matchSearch = !q || p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q) || p.tags.some(t => t.includes(q));
+      return matchCategory && matchSearch;
+    });
+    if (sortMode === 'featured') {
+      return filtered.sort((a, b) => (b.featured === true) - (a.featured === true) || b.id - a.id);
+    }
+    return filtered.sort((a, b) => b.id - a.id);
+  }, [search, activeCategory, sortMode, overflowFeatured]);
+
   const newestRegularId = regular.length > 0 ? regular.filter(p => !p.featured)[0]?.id : null;
 
   const formatDate = (dateStr) => {
@@ -205,8 +214,8 @@ export default function PromptLibrary() {
 
       {/* Search & Filters */}
       <div className="container mx-auto px-6 mb-8">
-        <div className="flex flex-col gap-4">
-          <div className="relative w-full max-w-md">
+        <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
+          <div className="relative flex-1 max-w-md">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
             <input
               type="text"
@@ -216,23 +225,39 @@ export default function PromptLibrary() {
               className="w-full bg-[#1a2332] border border-gray-700 rounded-lg pl-10 pr-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-red-500"
             />
           </div>
-          <div className="flex flex-wrap gap-2">
+          <select
+            value={activeCategory}
+            onChange={(e) => setActiveCategory(e.target.value)}
+            className="bg-[#1a2332] border border-gray-700 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:border-red-500 sm:w-44"
+          >
             {CATEGORIES.map(cat => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border ${
-                  activeCategory === cat
-                    ? 'bg-red-600 text-white border-red-600'
-                    : 'bg-[#1a2332] text-gray-400 border-gray-700 hover:text-white hover:border-gray-600'
-                }`}
-              >
-                {cat}
-              </button>
+              <option key={cat} value={cat}>{cat === 'All' ? 'All Categories' : cat}</option>
             ))}
+          </select>
+          <div className="inline-flex bg-[#1a2332] border border-gray-700 rounded-lg p-1">
+            <button
+              onClick={() => setSortMode('featured')}
+              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+                sortMode === 'featured'
+                  ? 'bg-red-600 text-white'
+                  : 'text-gray-400 hover:text-white'
+              }`}
+            >
+              Featured
+            </button>
+            <button
+              onClick={() => setSortMode('recent')}
+              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+                sortMode === 'recent'
+                  ? 'bg-red-600 text-white'
+                  : 'text-gray-400 hover:text-white'
+              }`}
+            >
+              Recent
+            </button>
           </div>
         </div>
-        <p className="text-xs text-gray-500 mt-3">{filtered.length} prompt{filtered.length !== 1 ? 's' : ''} found</p>
+        <p className="text-xs text-gray-500 mt-3">{regular.length} prompt{regular.length !== 1 ? 's' : ''} found</p>
       </div>
 
       {/* Regular Prompt Cards */}
@@ -313,7 +338,7 @@ export default function PromptLibrary() {
           })}
         </div>
 
-        {filtered.length === 0 && (
+        {regular.length === 0 && (
           <div className="text-center py-16 text-gray-500">
             <BookOpen className="w-10 h-10 mx-auto mb-3 opacity-50" />
             <p>No prompts match your search</p>
