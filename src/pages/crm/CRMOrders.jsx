@@ -30,11 +30,14 @@ export default function CRMOrders() {
       } else {
         setSyncResult({
           scanned: data.scanned || 0,
-          created: data.created || 0,
-          updated: data.updated || 0,
-          unchanged: data.unchanged || 0,
+          markedPaid: data.markedPaid || 0,
+          markedFailed: data.markedFailed || 0,
+          stillPending: data.stillPending || 0,
+          skippedNoSquareId: data.skippedNoSquareId || 0,
         });
         qc.invalidateQueries({ queryKey: ['crm-orders'] });
+        qc.invalidateQueries({ queryKey: ['all-purchases-serviceorders'] });
+        qc.invalidateQueries({ queryKey: ['all-purchases-kodecare'] });
       }
     } catch (err) {
       setSyncResult({ error: err.message || 'Sync failed' });
@@ -73,31 +76,32 @@ export default function CRMOrders() {
   return (
     <CRMLayout>
       <div className="space-y-8">
-        <AllPurchasesTable />
-
-        <div className="space-y-4">
-        <div className="flex items-center justify-between gap-4 flex-wrap">
-          <h2 className="text-white text-xl font-bold">CRM Orders & Projects</h2>
-          <div className="flex items-center gap-2">
-            <Button
-              onClick={handleSyncPaymentStatus}
-              disabled={syncing}
-              variant="outline"
-              className="border-gray-700 text-gray-200 hover:bg-white/5 hover:text-white gap-1 disabled:opacity-60"
-            >
-              <RefreshCw className={`w-4 h-4 ${syncing ? 'animate-spin' : ''}`} />
-              {syncing ? 'Syncing…' : 'Sync Payment Status'}
-            </Button>
-            <Button onClick={() => { setEditing(null); setShowForm(true); }} className="bg-red-600 hover:bg-red-700 text-white gap-1"><Plus className="w-4 h-4" /> Add Order</Button>
-          </div>
+        <div className="flex items-center justify-end gap-2 flex-wrap">
+          <Button
+            onClick={handleSyncPaymentStatus}
+            disabled={syncing}
+            variant="outline"
+            className="border-gray-700 text-gray-200 hover:bg-white/5 hover:text-white gap-1 disabled:opacity-60"
+          >
+            <RefreshCw className={`w-4 h-4 ${syncing ? 'animate-spin' : ''}`} />
+            {syncing ? 'Syncing…' : 'Sync Payment Status'}
+          </Button>
         </div>
         {syncResult && (
           <div className={`text-sm rounded-lg px-4 py-3 border ${syncResult.error ? 'bg-red-500/10 border-red-500/30 text-red-300' : 'bg-green-500/10 border-green-500/30 text-green-300'}`}>
             {syncResult.error
               ? `Sync failed: ${syncResult.error}`
-              : `Synced ${syncResult.scanned} paid order(s) — created ${syncResult.created}, updated ${syncResult.updated}, unchanged ${syncResult.unchanged}.`}
+              : `Scanned ${syncResult.scanned} pending order(s) — marked paid: ${syncResult.markedPaid}, marked failed: ${syncResult.markedFailed}, still pending: ${syncResult.stillPending}${syncResult.skippedNoSquareId ? `, skipped (no Square id): ${syncResult.skippedNoSquareId}` : ''}.`}
           </div>
         )}
+
+        <AllPurchasesTable />
+
+        <div className="space-y-4">
+        <div className="flex items-center justify-between gap-4 flex-wrap">
+          <h2 className="text-white text-xl font-bold">CRM Orders & Projects</h2>
+          <Button onClick={() => { setEditing(null); setShowForm(true); }} className="bg-red-600 hover:bg-red-700 text-white gap-1"><Plus className="w-4 h-4" /> Add Order</Button>
+        </div>
 
         {orders.length === 0 && !isLoading ? (
           <EmptyState icon={ShoppingCart} title="No orders yet" description="Create your first order." actionLabel="Add Order" onAction={() => { setEditing(null); setShowForm(true); }} />
