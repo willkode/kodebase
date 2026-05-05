@@ -9,8 +9,10 @@ import { INTERNAL_TEAM_OPERATIONS } from './prompts/internalTeamOperations';
 import { ONBOARDING_RETENTION } from './prompts/onboardingRetention';
 import { CONVERSION_INTELLIGENCE_SYSTEM } from './prompts/conversionIntelligenceSystem';
 import { BILLING_ACCOUNT_OPERATIONS } from './prompts/billingAccountOperations';
+import { SALES_COPY_REWRITER } from './prompts/salesCopyRewriter';
 
 export const PROMPTS = [
+  SALES_COPY_REWRITER,
   BILLING_ACCOUNT_OPERATIONS,
   CONVERSION_INTELLIGENCE_SYSTEM,
   LIGHTWEIGHT_BLOG_SYSTEM,
