@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
 import { PROMPTS } from '@/lib/promptData';
 import { trackEvent } from '@/components/GoogleAnalytics';
+import PromptEmailGateModal from '@/components/prompt/PromptEmailGateModal';
 
 const CATEGORIES = ['All', 'App Building', 'UI', 'Debugging', 'Security', 'Prompting', 'Workflow', 'Agents'];
 
@@ -12,6 +13,7 @@ export default function PromptLibrary() {
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
   const [copiedId, setCopiedId] = useState(null);
+  const [gatePrompt, setGatePrompt] = useState(null);
 
   // GA4: prompt_library_view on mount
   React.useEffect(() => {
@@ -50,12 +52,35 @@ export default function PromptLibrary() {
     return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   };
 
-  const handleCopy = (e, id, text) => {
-    e.preventDefault();
-    e.stopPropagation();
+  const performCopy = (id, text) => {
     navigator.clipboard.writeText(text);
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 2000);
+  };
+
+  const isSubscribed = () => {
+    try {
+      return localStorage.getItem('kb_prompt_gate_subscribed') === '1';
+    } catch (_e) {
+      return false;
+    }
+  };
+
+  const handleCopy = (e, prompt) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (isSubscribed()) {
+      performCopy(prompt.id, prompt.prompt);
+    } else {
+      setGatePrompt(prompt);
+    }
+  };
+
+  const handleSubscribed = () => {
+    if (gatePrompt) {
+      performCopy(gatePrompt.id, gatePrompt.prompt);
+    }
+    setGatePrompt(null);
   };
 
   return (
@@ -139,7 +164,7 @@ export default function PromptLibrary() {
                     <Button
                       size="sm"
                       variant="ghost"
-                      onClick={(e) => handleCopy(e, p.id, p.prompt)}
+                      onClick={(e) => handleCopy(e, p)}
                       className="text-gray-400 hover:text-white shrink-0"
                     >
                       {copiedId === p.id ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
@@ -206,7 +231,7 @@ export default function PromptLibrary() {
                     <Button
                       size="sm"
                       variant="ghost"
-                      onClick={(e) => handleCopy(e, p.id, p.prompt)}
+                      onClick={(e) => handleCopy(e, p)}
                       className="text-gray-400 hover:text-white shrink-0"
                     >
                       {copiedId === p.id ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
@@ -253,6 +278,14 @@ export default function PromptLibrary() {
           </Link>
         </div>
       </div>
+
+      <PromptEmailGateModal
+        open={!!gatePrompt}
+        onClose={() => setGatePrompt(null)}
+        onSubscribed={handleSubscribed}
+        promptSlug={gatePrompt?.slug}
+        promptTitle={gatePrompt?.title}
+      />
     </div>
   );
 }
