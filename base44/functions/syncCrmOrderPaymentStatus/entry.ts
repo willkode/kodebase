@@ -2,12 +2,12 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
 // Admin-only. Re-verifies every pending ServiceOrder against Square and flips
 // payment_status to 'paid' / 'failed' based on Square's source of truth.
-// On flip-to-paid it also creates/updates a matching CRMOrder (mirrors webhook).
 //
 // Strategy:
 // 1. If the ServiceOrder has square_order_id stored → look it up directly.
-// 2. Else, search Square's Orders API for COMPLETED orders in a date window
-//    around the ServiceOrder's created_date and match by buyer email.
+// 2. Else, search Square's Payments API by buyer_email_address to find a
+//    COMPLETED payment matching the amount + date window, then use the
+//    payment's order_id to verify the order state.
 
 async function syncOrderToCRM(base44, order) {
     const email = (order.email || '').toLowerCase();
@@ -78,60 +78,47 @@ async function lookupSquareOrder(apiBase, accessToken, squareOrderId) {
     return json.order || null;
 }
 
-// Search Square for completed orders matching this ServiceOrder by email + date window.
-// Returns the matching Square order id if found, else null.
-async function findSquareOrderByEmail(apiBase, accessToken, locationId, email, createdDate, expectedAmountCents) {
-    const targetEmail = (email || '').toLowerCase();
-    if (!targetEmail || !locationId) return null;
+// Fetch all COMPLETED payments from Square in a date window and index by buyer email.
+// Returns Map<email_lowercase, Array<{ order_id, amount_cents, created_at, payment_status }>>
+async function fetchPaymentsByEmail(apiBase, accessToken, startAt) {
+    const allPayments = [];
+    let cursor = null;
 
-    // ±3 day window around the ServiceOrder creation
-    const created = new Date(createdDate);
-    const startAt = new Date(created.getTime() - 3 * 24 * 60 * 60 * 1000).toISOString();
-    const endAt = new Date(created.getTime() + 3 * 24 * 60 * 60 * 1000).toISOString();
+    // Paginate through all payments
+    for (let page = 0; page < 10; page++) {
+        let url = `${apiBase}/v2/payments?begin_time=${startAt}&limit=100&sort_order=DESC`;
+        if (cursor) url += `&cursor=${cursor}`;
 
-    const body = {
-        location_ids: [locationId],
-        query: {
-            filter: {
-                date_time_filter: { created_at: { start_at: startAt, end_at: endAt } },
-                state_filter: { states: ['COMPLETED'] },
+        const res = await fetch(url, {
+            headers: {
+                'Authorization': `Bearer ${accessToken}`,
+                'Square-Version': '2024-09-19',
             },
-            sort: { sort_field: 'CREATED_AT', sort_order: 'DESC' },
-        },
-        limit: 100,
-    };
+        });
+        const json = await res.json();
+        if (!res.ok) break;
 
-    const res = await fetch(`${apiBase}/v2/orders/search`, {
-        method: 'POST',
-        headers: {
-            'Authorization': `Bearer ${accessToken}`,
-            'Square-Version': '2024-09-19',
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(body),
-    });
-    const json = await res.json();
-    if (!res.ok) throw new Error(json?.errors?.[0]?.detail || 'Square search failed');
-
-    const orders = json.orders || [];
-    for (const o of orders) {
-        const totalDue = Number(o.net_amount_due_money?.amount ?? 0);
-        if (totalDue !== 0) continue; // not fully paid
-
-        // Match by email captured during checkout (we put it in the fulfillment)
-        const fulfillmentEmail = (o.fulfillments || [])
-            .map(f => f.shipment_details?.recipient?.email_address || f.pickup_details?.recipient?.email_address || '')
-            .find(e => e && e.toLowerCase() === targetEmail);
-
-        // Also match by amount as a sanity check (within $0.01)
-        const orderAmount = Number(o.total_money?.amount ?? 0);
-        const amountMatches = !expectedAmountCents || Math.abs(orderAmount - expectedAmountCents) <= 1;
-
-        if (fulfillmentEmail && amountMatches) {
-            return o.id;
-        }
+        const payments = json.payments || [];
+        allPayments.push(...payments);
+        cursor = json.cursor;
+        if (!cursor) break;
     }
-    return null;
+
+    // Index by buyer email
+    const byEmail = new Map();
+    for (const p of allPayments) {
+        if (!p.buyer_email_address) continue;
+        const email = p.buyer_email_address.toLowerCase();
+        if (!byEmail.has(email)) byEmail.set(email, []);
+        byEmail.get(email).push({
+            order_id: p.order_id,
+            amount_cents: Number(p.amount_money?.amount ?? 0),
+            created_at: p.created_at,
+            payment_status: p.status, // COMPLETED, CANCELED, FAILED, etc.
+        });
+    }
+
+    return byEmail;
 }
 
 Deno.serve(async (req) => {
@@ -158,6 +145,21 @@ Deno.serve(async (req) => {
             payment_status: 'pending',
         }, '-created_date', 1000);
 
+        if (pendingOrders.length === 0) {
+            return Response.json({ ok: true, scanned: 0, markedPaid: 0, markedFailed: 0, stillPending: 0, matchedBySearch: 0, errors: [] });
+        }
+
+        // Find the earliest pending order date and fetch all payments from 3 days before that
+        const earliestDate = pendingOrders.reduce((min, o) => {
+            const d = new Date(o.created_date);
+            return d < min ? d : min;
+        }, new Date());
+        const searchStart = new Date(earliestDate.getTime() - 3 * 24 * 60 * 60 * 1000).toISOString();
+
+        // Pre-fetch all Square payments indexed by email for efficient matching
+        const paymentsByEmail = await fetchPaymentsByEmail(apiBase, accessToken, searchStart);
+        console.log(`Fetched Square payments. Unique buyer emails: ${paymentsByEmail.size}`);
+
         let scanned = 0;
         let markedPaid = 0;
         let markedFailed = 0;
@@ -172,20 +174,54 @@ Deno.serve(async (req) => {
                 let sqOrder = null;
 
                 if (squareOrderId) {
+                    // Direct lookup by stored order id
                     sqOrder = await lookupSquareOrder(apiBase, accessToken, squareOrderId);
                 } else {
-                    // Fallback: search Square by email + date window
-                    const expectedCents = Math.round(Number(order.price || 0) * 100);
-                    const foundId = await findSquareOrderByEmail(
-                        apiBase, accessToken, locationId,
-                        order.email, order.created_date, expectedCents
-                    );
-                    if (foundId) {
-                        squareOrderId = foundId;
-                        sqOrder = await lookupSquareOrder(apiBase, accessToken, squareOrderId);
-                        matchedBySearch++;
+                    // Fallback: match via Payments API by buyer email + amount
+                    const orderEmail = (order.email || '').toLowerCase();
+                    const orderAmountCents = Math.round(Number(order.price || 0) * 100);
+                    const orderCreated = new Date(order.created_date);
+
+                    if (orderEmail && paymentsByEmail.has(orderEmail)) {
+                        const candidatePayments = paymentsByEmail.get(orderEmail);
+
+                        // Find a COMPLETED payment that matches amount (within $0.01) and is within ±3 days
+                        for (const cp of candidatePayments) {
+                            const amountMatch = Math.abs(cp.amount_cents - orderAmountCents) <= 1;
+                            const paymentDate = new Date(cp.created_at);
+                            const daysDiff = Math.abs(paymentDate - orderCreated) / (1000 * 60 * 60 * 24);
+                            const dateMatch = daysDiff <= 3;
+
+                            if (amountMatch && dateMatch) {
+                                matchedBySearch++;
+                                console.log(`Matched ${orderEmail} → payment order ${cp.order_id} ($${orderAmountCents / 100}, payment_status=${cp.payment_status})`);
+
+                                if (cp.payment_status === 'COMPLETED') {
+                                    // Trust the payment status — mark as paid directly
+                                    const updateData = { payment_status: 'paid' };
+                                    if (cp.order_id) updateData.square_order_id = cp.order_id;
+                                    await base44.asServiceRole.entities.ServiceOrder.update(order.id, updateData);
+                                    markedPaid++;
+                                    try {
+                                        await syncOrderToCRM(base44, { ...order, ...updateData });
+                                    } catch (e) {
+                                        errors.push({ order_id: order.id, message: `CRM sync failed: ${e.message}` });
+                                    }
+                                } else if (cp.payment_status === 'CANCELED' || cp.payment_status === 'FAILED') {
+                                    await base44.asServiceRole.entities.ServiceOrder.update(order.id, { payment_status: 'failed' });
+                                    markedFailed++;
+                                } else {
+                                    stillPending++;
+                                }
+                                squareOrderId = '__handled__'; // flag so we skip below
+                                break;
+                            }
+                        }
                     }
                 }
+
+                // Skip if already handled by payment-based match above
+                if (squareOrderId === '__handled__') continue;
 
                 if (!sqOrder) {
                     stillPending++;
