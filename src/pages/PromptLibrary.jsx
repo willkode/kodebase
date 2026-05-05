@@ -109,38 +109,6 @@ export default function PromptLibrary() {
         </div>
       </section>
 
-      {/* Search & Filters */}
-      <div className="container mx-auto px-6 mb-8">
-        <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
-          <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
-            <input
-              type="text"
-              placeholder="Search prompts..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-[#1a2332] border border-gray-700 rounded-lg pl-10 pr-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-red-500"
-            />
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {CATEGORIES.map(cat => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border ${
-                  activeCategory === cat
-                    ? 'bg-red-600 text-white border-red-600'
-                    : 'bg-[#1a2332] text-gray-400 border-gray-700 hover:text-white hover:border-gray-600'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        </div>
-        <p className="text-xs text-gray-500 mt-3">{filtered.length} prompt{filtered.length !== 1 ? 's' : ''} found</p>
-      </div>
-
       {/* Featured Prompts — hero + 3 side */}
       {heroFeatured && (
         <div className="container mx-auto px-6 mb-10">
@@ -234,6 +202,38 @@ export default function PromptLibrary() {
           </div>
         </div>
       )}
+
+      {/* Search & Filters */}
+      <div className="container mx-auto px-6 mb-8">
+        <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+          <div className="relative flex-1 max-w-md">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+            <input
+              type="text"
+              placeholder="Search prompts..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full bg-[#1a2332] border border-gray-700 rounded-lg pl-10 pr-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-red-500"
+            />
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {CATEGORIES.map(cat => (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border ${
+                  activeCategory === cat
+                    ? 'bg-red-600 text-white border-red-600'
+                    : 'bg-[#1a2332] text-gray-400 border-gray-700 hover:text-white hover:border-gray-600'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </div>
+        <p className="text-xs text-gray-500 mt-3">{filtered.length} prompt{filtered.length !== 1 ? 's' : ''} found</p>
+      </div>
 
       {/* Regular Prompt Cards */}
       <div className="container mx-auto px-6 pb-20">
