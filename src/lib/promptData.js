@@ -185,7 +185,7 @@ Do not rewrite entire pages unless it is required only for proper headings or SE
     tags: ['feedback', 'admin', 'forms', 'user-experience', 'app-building', 'workflow'],
   },
   {
-    id: 15,
+    id: 25,
     slug: 'admin-foundation-rbac-system',
     title: 'Build a Complete Admin Foundation with Role-Based Access Control',
     category: 'App Building',
@@ -299,7 +299,7 @@ Do not stop at partial setup. Fully implement the admin foundation into the exis
     tags: ['admin', 'rbac', 'roles', 'permissions', 'access-control', 'app-building', 'audit-logs'],
   },
   {
-    id: 16,
+    id: 26,
     slug: 'communications-alerts-system',
     title: 'Build a Complete Communications & Alerts System',
     category: 'App Building',
@@ -370,7 +370,7 @@ Summary of current app in relevant areas, what you added, entities/fields change
     tags: ['notifications', 'alerts', 'email', 'admin', 'app-building', 'communications', 'reminders'],
   },
   {
-    id: 17,
+    id: 27,
     slug: 'admin-reporting-visibility-system',
     title: 'Build an Admin Reporting & Visibility System',
     category: 'App Building',
