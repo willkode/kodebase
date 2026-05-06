@@ -10,8 +10,10 @@ import { ONBOARDING_RETENTION } from './prompts/onboardingRetention';
 import { CONVERSION_INTELLIGENCE_SYSTEM } from './prompts/conversionIntelligenceSystem';
 import { BILLING_ACCOUNT_OPERATIONS } from './prompts/billingAccountOperations';
 import { SALES_COPY_REWRITER } from './prompts/salesCopyRewriter';
+import { completeSupportTicketSystem } from './prompts/completeSupportTicketSystem';
 
 export const PROMPTS = [
+  completeSupportTicketSystem,
   SALES_COPY_REWRITER,
   BILLING_ACCOUNT_OPERATIONS,
   CONVERSION_INTELLIGENCE_SYSTEM,
