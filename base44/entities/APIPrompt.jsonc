@@ -1,0 +1,70 @@
+{
+  "name": "APIPrompt",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Title of the API prompt"
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL-friendly version of the title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of what this API prompt does"
+    },
+    "instructions": {
+      "type": "string",
+      "description": "Instructions for using this API prompt"
+    },
+    "prompts": {
+      "type": "string",
+      "description": "The actual prompt content"
+    },
+    "category": {
+      "type": "string",
+      "description": "Category of the API prompt"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tags for filtering and searching"
+    },
+    "featured_image_url": {
+      "type": "string",
+      "description": "URL of the featured image"
+    },
+    "is_featured": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this is a featured prompt"
+    }
+  },
+  "required": [
+    "title",
+    "slug",
+    "description",
+    "category"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
