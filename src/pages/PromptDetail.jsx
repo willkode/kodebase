@@ -110,6 +110,28 @@ export default function PromptDetail() {
         {/* Description */}
         <p className="text-gray-400 text-lg leading-relaxed mt-6 mb-8">{prompt.description}</p>
 
+        {/* Live Series Video — shown on complete-support-ticket-system */}
+        {prompt.slug === 'complete-support-ticket-system' && (
+          <div className="mb-8">
+            <div className="flex items-center gap-2 mb-3">
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider bg-red-600 text-white px-2.5 py-1 rounded-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" /> Live Series — Session 3
+              </span>
+              <span className="text-xs text-gray-400">Watch the full build walkthrough</span>
+            </div>
+            <div className="relative w-full overflow-hidden rounded-xl border border-gray-800 bg-black" style={{ aspectRatio: '16 / 9' }}>
+              <iframe
+                src="https://www.youtube.com/embed/OTgoAz5-3YY"
+                title="Support Ticket System — Build a Client-Ready App in Base44 (Session 3)"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                className="absolute inset-0 w-full h-full"
+              />
+            </div>
+          </div>
+        )}
+
         {/* Instructions */}
         {prompt.instructions && (
           <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-6 mb-8">
