@@ -119,16 +119,28 @@ export default function PromptDetail() {
               </span>
               <span className="text-xs text-gray-400">Watch the full build walkthrough</span>
             </div>
-            <div className="relative w-full overflow-hidden rounded-xl border border-gray-800 bg-black" style={{ aspectRatio: '16 / 9' }}>
-              <iframe
-                src="https://www.youtube.com/embed/OTgoAz5-3YY"
-                title="Support Ticket System — Build a Client-Ready App in Base44 (Session 3)"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-                className="absolute inset-0 w-full h-full"
+            <a
+              href="https://www.youtube.com/live/OTgoAz5-3YY"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Watch Support Ticket System — Session 3 on YouTube"
+              className="group relative block w-full overflow-hidden rounded-xl border border-gray-800 bg-black"
+              style={{ aspectRatio: '16 / 9' }}
+            >
+              <img
+                src="https://media.base44.com/images/public/6929fb00a7a87c74088419c3/f1224981b_image.png"
+                alt="Support Ticket System — Session 3 cover"
+                className="absolute inset-0 w-full h-full object-cover"
               />
-            </div>
+              <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-red-600 group-hover:bg-red-700 flex items-center justify-center shadow-2xl ring-4 ring-white/10 transition-colors">
+                  <svg viewBox="0 0 24 24" fill="white" className="w-10 h-10 md:w-12 md:h-12 ml-1" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </div>
+              </div>
+            </a>
           </div>
         )}
 
