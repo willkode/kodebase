@@ -6,7 +6,8 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, Plus, Pencil, Trash2, Eye, Loader2, Upload } from 'lucide-react';
+import { ArrowLeft, Plus, Pencil, Trash2, Eye, Loader2, Upload, Sparkles } from 'lucide-react';
+import AIBlogIdeasModal from '@/components/admin/AIBlogIdeasModal';
 import {
   Dialog,
   DialogContent,
@@ -26,6 +27,7 @@ const defaultCategoryOptions = ['Guides', 'Tutorials', 'Tips & Tricks', 'Case St
 export default function AdminBlogPosts() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isImportModalOpen, setIsImportModalOpen] = useState(false);
+  const [isAIIdeasOpen, setIsAIIdeasOpen] = useState(false);
   const [editingPost, setEditingPost] = useState(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [categoryOptions, setCategoryOptions] = useState(defaultCategoryOptions);
@@ -240,7 +242,11 @@ Return ONLY the HTML content for the article body (not including title or metada
             </Link>
             <h1 className="text-3xl font-bold text-white">Blog Posts</h1>
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-2 flex-wrap">
+            <Button onClick={() => setIsAIIdeasOpen(true)} variant="outline" className="border-red-500/40 text-red-300 hover:text-white hover:bg-red-500/10">
+              <Sparkles className="w-4 h-4 mr-2" />
+              Generate Ideas with AI
+            </Button>
             <Button onClick={() => setIsImportModalOpen(true)} variant="outline" className="border-gray-700 text-gray-300 hover:text-white hover:bg-white/5">
               <Upload className="w-4 h-4 mr-2" />
               Bulk Import JSON
@@ -562,6 +568,14 @@ Return ONLY the HTML content for the article body (not including title or metada
             </form>
           </DialogContent>
         </Dialog>
+
+        <AIBlogIdeasModal
+          open={isAIIdeasOpen}
+          onClose={() => setIsAIIdeasOpen(false)}
+          onCreated={() => {
+            queryClient.invalidateQueries({ queryKey: ['blogPosts'] });
+          }}
+        />
       </div>
     </div>
   );
