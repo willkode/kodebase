@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Shield, ChevronRight, Play, Sparkles } from "lucide-react";
+import { ShieldCheck, ChevronRight, Sparkles, Lock } from "lucide-react";
 
 export default function Home2CTARedesigned() {
   return (
@@ -34,55 +34,49 @@ export default function Home2CTARedesigned() {
         >
           <span className="inline-flex items-center gap-2 px-3 py-1 text-[10px] uppercase tracking-[0.28em] font-bold text-red-300 border border-red-500/30 bg-red-500/10 rounded-full mb-6 backdrop-blur-sm">
             <Sparkles className="w-3 h-3" />
-            Get Started Today
+            Security Audit + Fix
           </span>
 
           <h2
             className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase mb-5 leading-[1.05] tracking-tight"
             style={{ fontFamily: '"Saira Semi Condensed", sans-serif' }}
           >
-            <span className="text-white">Ready to Secure </span>
+            <span className="text-white">Lock Down </span>
             <span className="bg-gradient-to-r from-red-500 via-rose-400 to-orange-400 bg-clip-text text-transparent">
-              Your Apps?
+              Your Base44 App
             </span>
           </h2>
 
           <p className="text-gray-300 text-base sm:text-lg max-w-xl mx-auto mb-10 leading-relaxed">
-            Deploy Sentinel in minutes. Protect your Base44 apps with AI-powered threat detection today.
+            Get a full expert-led security audit by Will Kode — every entity, RLS rule, role, and backend function reviewed and hardened. All issues fixed, not just reported.
           </p>
 
           <div className="flex flex-wrap justify-center gap-4">
-            <Link to={createPageUrl("Sentinel")}>
+            <Link to="/services/security-audit">
               <Button className="bg-red-600 hover:bg-red-500 text-white px-8 py-7 text-base font-bold uppercase tracking-wider rounded-xl shadow-2xl shadow-red-600/40 hover:shadow-red-600/60 transition-all hover:-translate-y-0.5">
-                <Shield className="w-5 h-5 mr-2" />
-                Get Sentinel Free
+                <ShieldCheck className="w-5 h-5 mr-2" />
+                Get Security Audit + Fix
                 <ChevronRight className="ml-2 w-5 h-5" />
               </Button>
             </Link>
-            <Link to={createPageUrl("Videos")}>
+            <Link to="/services">
               <Button
                 variant="outline"
                 className="border-white/15 bg-white/5 backdrop-blur-md text-white hover:bg-white/10 hover:text-white px-8 py-7 text-base font-bold uppercase tracking-wider rounded-xl transition-all hover:-translate-y-0.5"
               >
-                <Play className="w-5 h-5 mr-2" />
-                Watch Tutorials
+                <Lock className="w-5 h-5 mr-2" />
+                View All Services
               </Button>
             </Link>
           </div>
 
           {/* Trust strip */}
           <div className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs text-gray-500">
-            <div className="flex items-center gap-2">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75" />
-                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-red-500" />
-              </span>
-              <span className="uppercase tracking-wider font-semibold">Live Monitoring</span>
-            </div>
+            <span className="uppercase tracking-wider font-semibold">Full RLS + CRUD Audit</span>
             <span className="hidden sm:block w-px h-3 bg-gray-700" />
-            <span className="uppercase tracking-wider font-semibold">No Credit Card Required</span>
+            <span className="uppercase tracking-wider font-semibold">All Issues Fixed</span>
             <span className="hidden sm:block w-px h-3 bg-gray-700" />
-            <span className="uppercase tracking-wider font-semibold">Built by Will Kode</span>
+            <span className="uppercase tracking-wider font-semibold">By a 30-Year Developer</span>
           </div>
         </motion.div>
       </div>
