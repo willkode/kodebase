@@ -73,7 +73,8 @@ export default function MVPVault() {
         
         // Update user with workspace_id
         await base44.auth.updateMe({ workspace_id: workspaceId });
-        queryClient.invalidateQueries(['user']);
+        await queryClient.invalidateQueries({ queryKey: ['user'] });
+        await queryClient.refetchQueries({ queryKey: ['user'] });
       } catch (error) {
         console.error('Failed to create workspace:', error);
         toast.error('Failed to create workspace');
@@ -97,10 +98,11 @@ export default function MVPVault() {
       setCreateDialogOpen(false);
       setNewMvpName('');
       setNewMvpDescription('');
-      queryClient.invalidateQueries(['mvp-vault']);
+      await queryClient.invalidateQueries({ queryKey: ['mvp-vault'] });
+      await queryClient.refetchQueries({ queryKey: ['mvp-vault'] });
     } catch (error) {
       console.error('Failed to create MVP:', error);
-      toast.error('Failed to create MVP');
+      toast.error(error?.message ? `Failed to create MVP: ${error.message}` : 'Failed to create MVP');
     }
   };
 
