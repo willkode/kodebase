@@ -64,7 +64,7 @@ export default function ToolsShowcaseRedesigned() {
                         <img
                           src={tool.image}
                           alt={tool.name}
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                          className="w-full h-full object-cover scale-105 transition-transform duration-700 group-hover:scale-110"
                           loading="lazy"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#141b28] via-[#141b28]/30 to-transparent" />
