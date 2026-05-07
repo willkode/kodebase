@@ -285,6 +285,19 @@ export default function Resources() {
                     ))}
                   </div>
                 </div>
+
+                {/* Hire Me CTA */}
+                <div className="bg-gradient-to-br from-red-600/20 to-orange-600/10 border border-red-500/30 rounded-xl p-5">
+                  <p className="text-xs uppercase tracking-wider text-red-400 font-bold mb-2">Need Help?</p>
+                  <h4 className="text-white font-bold text-sm mb-2 leading-snug">Work 1-on-1 with Will Kode</h4>
+                  <p className="text-gray-400 text-xs leading-relaxed mb-4">Get expert help building, debugging, or shipping your app.</p>
+                  <a
+                    href="/services/hire-me"
+                    className="block w-full text-center bg-red-600 hover:bg-red-500 text-white text-xs font-bold py-2.5 px-4 rounded-lg transition-colors"
+                  >
+                    Hire Me →
+                  </a>
+                </div>
               </div>
             </aside>
 
