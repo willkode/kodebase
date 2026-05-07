@@ -158,6 +158,18 @@ export default function PromptDetailSidebar() {
   return (
     <div className="space-y-6">
       <PromptedAcademyCTA />
+      <a
+        href="/services/hire-me"
+        className="block bg-gradient-to-br from-red-600/20 to-orange-600/10 border border-red-500/30 rounded-xl p-5 hover:border-red-500/60 transition-colors group"
+      >
+        <p className="text-[10px] font-bold uppercase tracking-wider text-red-400 mb-2">Work with Will</p>
+        <h3 className="text-base font-bold text-white leading-snug mb-2">Need help building your app?</h3>
+        <p className="text-xs text-gray-400 leading-relaxed mb-4">Get expert 1-on-1 help from a 30-year developer — debugging, building, and shipping your Base44 app.</p>
+        <div className="inline-flex items-center gap-2 bg-red-600 group-hover:bg-red-500 text-white text-xs font-semibold px-3 py-2 rounded-md transition-colors">
+          Hire Me
+          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+        </div>
+      </a>
       <RecentPosts />
       <NewsletterSignup />
     </div>
