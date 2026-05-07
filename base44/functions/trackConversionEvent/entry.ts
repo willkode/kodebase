@@ -1,4 +1,4 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.27';
 
 const ALLOWED_EVENT_TYPES = new Set([
   'page_view', 'button_click', 'cta_click', 'form_start', 'form_submit',

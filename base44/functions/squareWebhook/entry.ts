@@ -1,4 +1,4 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.27';
 
 // Sync a paid ServiceOrder into the CRM:
 // - Find or create a CRMContact by email

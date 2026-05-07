@@ -1,4 +1,4 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.27';
 
 // Admin-only. Re-verifies every pending ServiceOrder against Square and flips
 // payment_status to 'paid' / 'failed' based on Square's source of truth.

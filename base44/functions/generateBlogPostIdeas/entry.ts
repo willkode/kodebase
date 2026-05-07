@@ -1,4 +1,4 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.27';
 
 // Admin-only. Generates 5 fresh blog post topic ideas for KodeBase based on
 // existing published BlogPost categories, tags, and recent titles to avoid duplicates.

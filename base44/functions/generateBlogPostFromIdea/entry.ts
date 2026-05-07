@@ -1,4 +1,4 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.27';
 
 // Admin-only. Takes a blog post idea ({ title, description, category, tags })
 // and generates a full HTML blog post + AI featured image, then creates a draft

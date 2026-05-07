@@ -1,4 +1,4 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.27';
 import { Resend } from 'npm:resend';
 
 const resend = new Resend(Deno.env.get('RESEND_API_KEY'));
