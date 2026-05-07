@@ -34,7 +34,7 @@ export default function FooterSubscribe() {
 
   return (
     <div className="pt-8 border-t border-gray-800/50">
-      <div className="w-full lg:w-1/5">
+      <div className="w-full sm:max-w-sm">
         <h4 className="font-bold text-white mb-4">Subscribe</h4>
         <p className="text-gray-500 text-sm mb-4">Get the latest updates and news</p>
         {success ? (
