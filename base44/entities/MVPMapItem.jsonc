@@ -1,0 +1,104 @@
+{
+  "name": "MVPMapItem",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "ID of the project this item belongs to"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "problem",
+        "audience",
+        "feature",
+        "user_flow",
+        "technical_requirement",
+        "nice_to_have"
+      ],
+      "description": "Type of MVP map item"
+    },
+    "title": {
+      "type": "string",
+      "description": "Title of the MVP item"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed description"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "must_have",
+        "should_have",
+        "could_have"
+      ],
+      "default": "should_have",
+      "description": "Priority level"
+    },
+    "group": {
+      "type": "string",
+      "description": "Optional grouping label"
+    },
+    "order_index": {
+      "type": "number",
+      "default": 0,
+      "description": "Order within its type"
+    }
+  },
+  "required": [
+    "project_id",
+    "type",
+    "title"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

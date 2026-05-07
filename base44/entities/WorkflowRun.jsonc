@@ -1,0 +1,107 @@
+{
+  "name": "WorkflowRun",
+  "type": "object",
+  "properties": {
+    "workflow_id": {
+      "type": "string",
+      "description": "ID of the workflow"
+    },
+    "agent_id": {
+      "type": "string",
+      "description": "ID of the agent"
+    },
+    "workspace_id": {
+      "type": "string",
+      "description": "ID of the workspace"
+    },
+    "trigger_source": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "api",
+        "schedule",
+        "webhook"
+      ],
+      "default": "manual",
+      "description": "How the run was triggered"
+    },
+    "input_payload": {
+      "type": "object",
+      "description": "Input data for the workflow"
+    },
+    "output_payload": {
+      "type": "object",
+      "description": "Final output of the workflow"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "running",
+        "completed",
+        "failed",
+        "cancelled"
+      ],
+      "default": "running",
+      "description": "Current run status"
+    },
+    "error_message": {
+      "type": "string",
+      "description": "Error message if failed"
+    }
+  },
+  "required": [
+    "workflow_id",
+    "agent_id",
+    "workspace_id"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "data.workspace_id": "{{user.data.workspace_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "data.workspace_id": "{{user.data.workspace_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.workspace_id": "{{user.data.workspace_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.workspace_id": "{{user.data.workspace_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

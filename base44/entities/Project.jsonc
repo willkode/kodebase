@@ -1,0 +1,152 @@
+{
+  "name": "Project",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string",
+      "description": "ID of the workspace this project belongs to"
+    },
+    "name": {
+      "type": "string",
+      "description": "Project name"
+    },
+    "description": {
+      "type": "string",
+      "description": "Project description"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Project notes and general documentation"
+    },
+    "app_type": {
+      "type": "string",
+      "enum": [
+        "web",
+        "mobile",
+        "desktop",
+        "api",
+        "other"
+      ],
+      "default": "web",
+      "description": "Type of application"
+    },
+    "target_platform": {
+      "type": "string",
+      "enum": [
+        "base44",
+        "react",
+        "nextjs",
+        "vue",
+        "react-native",
+        "flutter",
+        "other"
+      ],
+      "default": "base44",
+      "description": "Target development platform"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planning",
+        "in_progress",
+        "completed",
+        "archived"
+      ],
+      "default": "planning",
+      "description": "Project status"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "mvp",
+        "live_app",
+        "idea",
+        "experiment"
+      ],
+      "default": "mvp",
+      "description": "Project kind"
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "idea",
+        "mapped",
+        "tasks_generated",
+        "in_progress",
+        "launched",
+        "archived"
+      ],
+      "default": "idea",
+      "description": "MVP lifecycle stage"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tags for categorization"
+    },
+    "icon": {
+      "type": "string",
+      "description": "Icon identifier"
+    },
+    "color": {
+      "type": "string",
+      "description": "Color hex code for visual distinction"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "data.workspace_id": "{{user.data.workspace_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "data.workspace_id": "{{user.data.workspace_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.workspace_id": "{{user.data.workspace_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.workspace_id": "{{user.data.workspace_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

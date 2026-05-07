@@ -1,0 +1,137 @@
+{
+  "name": "Task",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "ID of the project this task belongs to"
+    },
+    "map_item_id": {
+      "type": "string",
+      "description": "Optional link to an MVP map item"
+    },
+    "title": {
+      "type": "string",
+      "description": "Task title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Task description"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes for this task"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "spec",
+        "ui",
+        "logic",
+        "data",
+        "integration",
+        "copy",
+        "qa"
+      ],
+      "default": "ui",
+      "description": "Task category"
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "setup",
+        "core",
+        "features",
+        "integrations",
+        "polish",
+        "launch"
+      ],
+      "default": "core",
+      "description": "Build phase for this task"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "idea",
+        "todo",
+        "in_progress",
+        "blocked",
+        "done"
+      ],
+      "default": "todo",
+      "description": "Current task status"
+    },
+    "complexity": {
+      "type": "string",
+      "enum": [
+        "s",
+        "m",
+        "l"
+      ],
+      "default": "m",
+      "description": "Task complexity (small, medium, large)"
+    },
+    "estimated_minutes": {
+      "type": "number",
+      "description": "Estimated time to complete in minutes"
+    },
+    "ai_prompt_config_id": {
+      "type": "string",
+      "description": "Optional reference to a prompt configuration"
+    }
+  },
+  "required": [
+    "project_id",
+    "title"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

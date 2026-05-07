@@ -1,0 +1,109 @@
+{
+  "name": "Workflow",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string",
+      "description": "ID of the workspace"
+    },
+    "agent_id": {
+      "type": "string",
+      "description": "ID of the agent this workflow belongs to"
+    },
+    "name": {
+      "type": "string",
+      "description": "Workflow name"
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL-friendly identifier"
+    },
+    "description": {
+      "type": "string",
+      "description": "What this workflow does"
+    },
+    "use_case": {
+      "type": "string",
+      "description": "Primary use case for this workflow"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "active",
+        "archived"
+      ],
+      "default": "draft",
+      "description": "Workflow status"
+    },
+    "version": {
+      "type": "number",
+      "default": 1,
+      "description": "Version number"
+    },
+    "entry_step_id": {
+      "type": "string",
+      "description": "ID of the first step"
+    },
+    "global_instructions": {
+      "type": "string",
+      "description": "Instructions that apply to all steps"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "agent_id",
+    "name",
+    "slug"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "data.workspace_id": "{{user.data.workspace_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "data.workspace_id": "{{user.data.workspace_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.workspace_id": "{{user.data.workspace_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.workspace_id": "{{user.data.workspace_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

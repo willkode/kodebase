@@ -483,7 +483,7 @@ Extract the following information from the PRD. If something is not mentioned, l
           <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-pink-600/10 rounded-full blur-3xl" />
         </div>
         
-        <div className="relative max-w-4xl mx-auto px-6 py-8">
+        <div className="relative max-w-[1300px] mx-auto px-6 py-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -555,7 +555,7 @@ Extract the following information from the PRD. If something is not mentioned, l
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-6 py-8">
+      <div className="max-w-[1300px] mx-auto px-6 py-8">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentStep}

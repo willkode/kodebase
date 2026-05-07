@@ -1,0 +1,96 @@
+{
+  "name": "Tool",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string",
+      "description": "ID of the workspace"
+    },
+    "name": {
+      "type": "string",
+      "description": "Tool name"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "search",
+        "http",
+        "db",
+        "email",
+        "custom"
+      ],
+      "description": "Type of tool"
+    },
+    "description": {
+      "type": "string",
+      "description": "What this tool does"
+    },
+    "config_schema": {
+      "type": "object",
+      "description": "JSON schema for tool configuration"
+    },
+    "example_call": {
+      "type": "object",
+      "description": "Example usage"
+    },
+    "safety_notes": {
+      "type": "string",
+      "description": "Safety considerations and limitations"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "name",
+    "type"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "data.workspace_id": "{{user.data.workspace_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "data.workspace_id": "{{user.data.workspace_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.workspace_id": "{{user.data.workspace_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.workspace_id": "{{user.data.workspace_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
