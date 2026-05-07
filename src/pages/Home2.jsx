@@ -26,8 +26,8 @@ export default function Home2() {
       <WhyKodeBaseRedesigned />
       <LatestVideosRedesigned />
       <LatestPromptsRedesigned />
-      <ToolsShowcaseRedesigned />
       <RecentContentRedesigned />
+      <ToolsShowcaseRedesigned />
       <Home2CTARedesigned />
     </div>
   );
