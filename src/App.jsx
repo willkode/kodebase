@@ -128,6 +128,9 @@ import CIRecommendations from '@/pages/admin/CIRecommendations';
 import ConversionTrackerMount from '@/lib/ConversionTrackerMount';
 import UserNewsletterSync from '@/lib/UserNewsletterSync';
 import PremiumApps from '@/pages/PremiumApps';
+import Privacy from '@/pages/Privacy';
+import Terms from '@/pages/Terms';
+import Cookies from '@/pages/Cookies';
 
 // Manual pages config
 const Pages = {
@@ -414,6 +417,21 @@ const AuthenticatedApp = () => {
       <Route path="/premium-apps" element={
         <LayoutWrapper currentPageName="PremiumApps">
           <PremiumApps />
+        </LayoutWrapper>
+      } />
+      <Route path="/privacy" element={
+        <LayoutWrapper currentPageName="Privacy">
+          <Privacy />
+        </LayoutWrapper>
+      } />
+      <Route path="/terms" element={
+        <LayoutWrapper currentPageName="Terms">
+          <Terms />
+        </LayoutWrapper>
+      } />
+      <Route path="/cookies" element={
+        <LayoutWrapper currentPageName="Cookies">
+          <Cookies />
         </LayoutWrapper>
       } />
       <Route path="/book/onboarding" element={

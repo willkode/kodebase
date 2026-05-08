@@ -512,9 +512,9 @@ export default function Layout({ children, currentPageName }) {
             © {new Date().getFullYear()} KodeBase. All rights reserved.
           </p>
           <div className="flex items-center gap-6 text-sm text-gray-600">
-            <a href="#" className="hover:text-white transition-colors">Privacy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms</a>
-            <a href="#" className="hover:text-white transition-colors">Cookies</a>
+            <Link to="/privacy" className="hover:text-white transition-colors">Privacy</Link>
+            <Link to="/terms" className="hover:text-white transition-colors">Terms</Link>
+            <Link to="/cookies" className="hover:text-white transition-colors">Cookies</Link>
           </div>
         </div>
       </footer>
