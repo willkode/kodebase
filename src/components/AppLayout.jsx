@@ -69,6 +69,7 @@ const navLinks = [
   },
   { name: 'Portfolio', href: '/portfolio' },
   { name: 'About', page: 'About' },
+  { name: 'Contact', page: 'Contact' },
   { name: 'Hire Me', href: '/services/hire-me', highlight: true },
 ];
 
