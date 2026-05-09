@@ -8,6 +8,7 @@ import V2FreeTools from "@/components/home2/v2/V2FreeTools";
 import V2ExpertBridge from "@/components/home2/v2/V2ExpertBridge";
 import V2PromptLibrary from "@/components/home2/v2/V2PromptLibrary";
 import V2Videos from "@/components/home2/v2/V2Videos";
+import V2Newsletter from "@/components/home2/v2/V2Newsletter";
 import V2Blog from "@/components/home2/v2/V2Blog";
 import V2Problem from "@/components/home2/v2/V2Problem";
 import V2WorkWithMe from "@/components/home2/v2/V2WorkWithMe";
@@ -119,6 +120,9 @@ export default function Home2() {
 
       {/* 3. Latest Videos */}
       <V2Videos />
+
+      {/* 3.5 Newsletter signup */}
+      <V2Newsletter />
 
       {/* 4. Prompt Library — more free expertise */}
       <V2PromptLibrary />
