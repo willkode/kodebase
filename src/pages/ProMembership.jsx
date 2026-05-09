@@ -17,27 +17,31 @@ import PMLaunchSpecial from "@/components/pro-membership/PMLaunchSpecial";
 const FAQ_ITEMS = [
   {
     q: "What does Pro actually unlock?",
-    a: "Unlimited use of MVP Mapper and Prompt Studio — the two tools most builders live in — plus uncapped access to every other KodeBase tool: Code Review, Prompt Analyzer, Prompt Engine, KodeAudit, and the API library.",
+    a: "Unlimited use of every KodeBase tool — MVP Mapper, Prompt Studio, Code Review, Prompt Analyzer, Prompt Engine, KodeAudit, Sentinel, and the API Library. No per-tool limits, no monthly credit caps, no surprise paywalls.",
+  },
+  {
+    q: "Will this actually save me credits?",
+    a: "Yes — that's the whole point. Pro members use MVP Mapper to plan before building, Prompt Studio to write prompts that work the first time, and KodeAudit to catch issues before they break production. Less rebuilding equals fewer wasted credits.",
   },
   {
     q: "Can I cancel anytime?",
-    a: "Yes. Cancel from your Square account at any time. You keep Pro access through the end of your current billing cycle.",
+    a: "Yes. Cancel from your Square account in one click. You keep full Pro access through the end of your current billing cycle — no fees, no friction.",
   },
   {
     q: "Do you offer refunds?",
-    a: "We don't offer refunds for partial months, but you can cancel at any time and won't be charged again. Reach out if something went wrong and we'll make it right.",
+    a: "We don't refund partial months, but you can cancel anytime and you won't be billed again. If something goes wrong on our end, reach out — we'll make it right.",
   },
   {
-    q: "What if I paid with a different email?",
-    a: "No problem. Sign into your KodeBase account, scroll down on this page, and use the Claim Pro form. Enter the email you used at Square checkout and we'll link your subscription to your KodeBase account.",
+    q: "I paid with a different email than my KodeBase account. What now?",
+    a: "Easy fix. Sign into KodeBase, scroll down on this page, and use the Claim Pro form. Drop in the email you used at Square checkout and we'll link your subscription automatically.",
   },
   {
     q: "Do new tools get added to Pro?",
-    a: "Yes — Pro members get early access to new tools the moment they ship, with no extra cost.",
+    a: "Yes. Every new tool we ship goes straight into Pro — at no extra cost, ever. If you're a member when it launches, it's yours.",
   },
   {
     q: "Is my payment secure?",
-    a: "Yes. Checkout is processed by Square — KodeBase never sees or stores your card details.",
+    a: "100%. Checkout runs on Square — KodeBase never sees, touches, or stores your card details.",
   },
 ];
 

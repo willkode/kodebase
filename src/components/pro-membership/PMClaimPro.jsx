@@ -23,7 +23,7 @@ export default function PMClaimPro({ user }) {
             >
               Sign in
             </button>{" "}
-            and we'll help you claim it.
+            and we'll get your Pro access linked in under a minute.
           </div>
         </div>
       </section>
@@ -70,10 +70,10 @@ export default function PMClaimPro({ user }) {
         <div className="rounded-2xl border border-gray-800 bg-[#161b22] p-6 md:p-8">
           <div className="flex items-center gap-2 mb-2">
             <Mail className="w-4 h-4 text-red-400" />
-            <h3 className="text-base font-semibold text-white">Already paid? Claim your Pro</h3>
+            <h3 className="text-base font-semibold text-white">Already paid? Let's get you Pro.</h3>
           </div>
           <p className="text-sm text-gray-400 mb-4">
-            If you used a different email at Square checkout than your KodeBase account email, enter the checkout email below and we'll link the subscription to your account ({user.email}).
+            If you used a different email at Square checkout than your KodeBase login ({user.email}), drop the checkout email below and we'll link your subscription — or your lifetime purchase — to your account in seconds.
           </p>
           <div className="flex flex-col sm:flex-row gap-2">
             <Input
@@ -88,7 +88,7 @@ export default function PMClaimPro({ user }) {
               disabled={claiming}
               className="bg-white hover:bg-gray-100 text-gray-900 h-11 px-6 font-semibold disabled:opacity-60"
             >
-              {claiming ? <Loader2 className="w-4 h-4 animate-spin" /> : "Claim Pro"}
+              {claiming ? <Loader2 className="w-4 h-4 animate-spin" /> : "Claim My Pro Access"}
             </Button>
           </div>
           {claimResult && (

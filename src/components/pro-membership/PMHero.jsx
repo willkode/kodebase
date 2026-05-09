@@ -32,14 +32,14 @@ export default function PMHero({
             </div>
 
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white leading-tight">
-              Every KodeBase tool.{" "}
+              Stop burning credits on{" "}
               <span className="bg-gradient-to-r from-red-400 to-orange-400 bg-clip-text text-transparent">
-                Unlimited.
+                broken apps.
               </span>
             </h1>
 
             <p className="text-gray-300 text-lg max-w-xl mx-auto lg:mx-0 mb-6 leading-relaxed">
-              Pro unlocks unlimited use of every tool in the KodeBase arsenal — MVP Mapper, Prompt Studio, Code Review, Prompt Analyzer, Prompt Engine, KodeAudit, Sentinel, the API Library, and every new tool we ship.
+              Pro gives you unlimited access to the tools that take you from idea to working product the first time — MVP Mapper, Prompt Studio, Code Review, KodeAudit, Sentinel, and every tool we ship next. No credit limits. No rebuilds. No guesswork.
             </p>
 
             <p className="text-base mb-8 font-medium">
@@ -53,8 +53,8 @@ export default function PMHero({
                 <span className="inline-flex items-start gap-2">
                   <Check className="w-4 h-4 mt-0.5 flex-shrink-0" />
                   <span>
-                    Payment received. Your Pro membership is being activated. If you don't see it in a minute,{" "}
-                    {user ? "use the Claim Pro form below." : "sign in or create an account, then return here to claim it."}
+                    Payment received. Your Pro access is activating now. If you don't see it within a minute,{" "}
+                    {user ? "use the Claim Pro form below to link it." : "sign in or create an account, then return here to claim it."}
                   </span>
                 </span>
               </div>
@@ -75,7 +75,7 @@ export default function PMHero({
                     className="bg-[#161b22] border-gray-700 text-white placeholder-gray-500 h-12"
                   />
                   <p className="mt-2 text-xs text-gray-500">
-                    Use the same email when you sign up after checkout — that's how we apply Pro to your account.
+                    Use this same email when you sign up after checkout — that's how we link Pro to your account.
                   </p>
                 </div>
               )}
@@ -90,14 +90,14 @@ export default function PMHero({
                     <Loader2 className="w-4 h-4 animate-spin" /> Starting checkout…
                   </span>
                 ) : (
-                  "Subscribe — $15/month"
+                  "Get Unlimited Access — $15/month"
                 )}
               </Button>
 
               {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
 
               <p className="mt-3 text-xs text-gray-500">
-                Secure checkout via Square. No long-term contract.
+                Secure checkout via Square. Cancel anytime, no contract.
               </p>
             </div>
           </motion.div>
@@ -124,7 +124,7 @@ export default function PMHero({
               </div>
             </div>
             <p className="text-center text-xs text-gray-500 mt-3">
-              Watch MVP Mapper & Prompt Studio in action
+              Watch MVP Mapper & Prompt Studio turn an idea into a shipped MVP — live.
             </p>
           </motion.div>
         </div>

@@ -36,11 +36,11 @@ export default function PMLaunchSpecial({
 
         <div className="text-center mb-10 max-w-2xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
-            Choose your plan
+            Pay monthly. Or pay once. Never again.
           </h2>
           <p className="text-gray-400 text-base md:text-lg">
             {lifetimeActive
-              ? "Pay monthly, or lock in lifetime access for a one-time fee — only available this month."
+              ? "Lock in lifetime access for less than two months of Pro — only available through May 31, 2026."
               : "Pay monthly. Cancel anytime."}
           </p>
         </div>
@@ -60,11 +60,11 @@ export default function PMLaunchSpecial({
             </div>
 
             <ul className="space-y-2.5 mb-6 flex-1">
-              {[
-                "Unlimited use of every KodeBase tool",
-                "Every new tool included automatically",
-                "Cancel anytime, no long-term contract",
-              ].map((item) => (
+            {[
+              "Unlimited use of every KodeBase tool",
+              "Every new tool we ship — included automatically",
+              "Cancel in one click, no contract",
+            ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-sm text-gray-300">
                   <Check className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
                   <span>{item}</span>
@@ -104,16 +104,16 @@ export default function PMLaunchSpecial({
                   <span className="text-gray-300 text-sm">one-time</span>
                 </div>
                 <p className="text-sm text-gray-300 mt-2">
-                  Pay once. Pro forever. Never billed again.
+                  Pay once. Build forever. Never billed again.
                 </p>
               </div>
 
               <ul className="space-y-2.5 mb-6 flex-1">
                 {[
-                  "Everything in Monthly — forever",
-                  "Every future tool, free, for life",
-                  "No subscription, no renewals, no expiration",
-                  "Locked-in price — never goes up",
+                  "Everything in Monthly — for life",
+                  "Every future tool we ship — yours, free, forever",
+                  "No renewals, no expiration, no price hikes — ever",
+                  "Locks in today's price permanently",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm text-gray-200">
                     <Check className="w-4 h-4 text-green-400 mt-0.5 shrink-0" />
@@ -142,7 +142,7 @@ export default function PMLaunchSpecial({
         </div>
 
         <p className="text-center text-xs text-gray-500 mt-8">
-          Secure checkout via Square. No long-term contract.
+          Secure Square checkout. No long-term contract.
         </p>
       </div>
     </section>

@@ -2,9 +2,9 @@ import React from "react";
 import { ShieldCheck, Code2, Users } from "lucide-react";
 
 const STATS = [
-  { icon: Code2, value: "30+ yrs", label: "Developer experience" },
-  { icon: Users, value: "Builders", label: "From around the world" },
-  { icon: ShieldCheck, value: "Secure", label: "Square-powered checkout" },
+  { icon: Code2, value: "30+ yrs", label: "Real developer experience behind every tool" },
+  { icon: Users, value: "Built for builders", label: "Used by indie founders shipping with AI" },
+  { icon: ShieldCheck, value: "Square-secured", label: "Every payment encrypted and PCI-compliant" },
 ];
 
 export default function PMTrust() {
@@ -29,7 +29,7 @@ export default function PMTrust() {
             })}
           </div>
           <div className="mt-6 pt-6 border-t border-gray-800/70 text-center text-sm text-gray-400">
-            Built and maintained by <span className="text-white font-medium">Will Kode</span>, a 30-year developer. KodeBase Pro members get the same tools Will uses to ship his own apps.
+            Built and maintained by <span className="text-white font-medium">Will Kode</span>, a 30-year developer. Pro members use the exact same tools Will uses to plan, ship, and audit his own apps.
           </div>
         </div>
       </div>

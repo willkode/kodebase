@@ -50,10 +50,10 @@ export default function PMComparison() {
       <div className="container mx-auto px-6 max-w-6xl">
         <div className="text-center mb-12 max-w-2xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
-            What's included
+            One subscription. Every tool. Zero caps.
           </h2>
           <p className="text-gray-400 text-base md:text-lg">
-            One subscription. Every tool. No usage caps.
+            No tiers. No add-ons. No "upgrade for full access." If it's a KodeBase tool, Pro unlocks all of it.
           </p>
         </div>
 
@@ -82,7 +82,7 @@ export default function PMComparison() {
         </div>
 
         <p className="text-center text-sm text-gray-500 mt-8">
-          Plus early access to every new tool the moment it ships — at no extra cost.
+          Plus first access to every new tool we ship — included the moment it goes live.
         </p>
       </div>
     </section>
