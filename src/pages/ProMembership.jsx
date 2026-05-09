@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
+import { trackEvent } from "@/components/GoogleAnalytics";
 
 import PMHero from "@/components/pro-membership/PMHero";
 import PMValueProps from "@/components/pro-membership/PMValueProps";
@@ -57,11 +58,36 @@ export default function ProMembership() {
 
   const upgradeSuccess = new URLSearchParams(location.search).get("upgrade") === "success";
 
-  const handleSubscribe = async () => {
+  // Fire GA4 conversion event when user lands back from Square with success flag
+  useEffect(() => {
+    if (upgradeSuccess) {
+      trackEvent("pro_upgrade_success", {
+        page: "pro_membership",
+        is_logged_in: !!user,
+        value: 15,
+        currency: "USD",
+      });
+    }
+  }, [upgradeSuccess, user]);
+
+  const handleSubscribe = async (ctaLocation = "unknown") => {
     setError("");
     const trimmed = (email || "").trim().toLowerCase();
+
+    trackEvent("cta_click", {
+      cta_label: "Subscribe — $15/month",
+      cta_location: ctaLocation,
+      page: "pro_membership",
+      is_logged_in: !!user,
+    });
+
     if (!user && (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed))) {
       setError("Please enter a valid email address.");
+      trackEvent("pro_checkout_error", {
+        page: "pro_membership",
+        reason: "invalid_email",
+        cta_location: ctaLocation,
+      });
       return;
     }
     setLoading(true);
@@ -69,13 +95,33 @@ export default function ProMembership() {
       const res = await base44.functions.invoke("createProSubscriptionPublic", { email: trimmed });
       const url = res?.data?.url;
       if (!url) {
-        setError(res?.data?.error || "Could not start checkout. Please try again.");
+        const errMsg = res?.data?.error || "Could not start checkout. Please try again.";
+        setError(errMsg);
+        trackEvent("pro_checkout_error", {
+          page: "pro_membership",
+          reason: errMsg.slice(0, 100),
+          cta_location: ctaLocation,
+        });
         setLoading(false);
         return;
       }
+      trackEvent("begin_checkout", {
+        page: "pro_membership",
+        cta_location: ctaLocation,
+        is_logged_in: !!user,
+        value: 15,
+        currency: "USD",
+        items: [{ item_id: "pro_membership", item_name: "KodeBase Pro Membership", price: 15, quantity: 1 }],
+      });
       window.location.href = url;
     } catch (e) {
-      setError(e?.message || "Could not start checkout. Please try again.");
+      const errMsg = e?.message || "Could not start checkout. Please try again.";
+      setError(errMsg);
+      trackEvent("pro_checkout_error", {
+        page: "pro_membership",
+        reason: errMsg.slice(0, 100),
+        cta_location: ctaLocation,
+      });
       setLoading(false);
     }
   };
@@ -96,7 +142,7 @@ export default function ProMembership() {
         setEmail={setEmail}
         loading={loading}
         error={error}
-        onSubscribe={handleSubscribe}
+        onSubscribe={() => handleSubscribe("hero")}
         upgradeSuccess={upgradeSuccess}
       />
 
@@ -108,7 +154,7 @@ export default function ProMembership() {
 
       <ServiceFAQ items={FAQ_ITEMS} />
 
-      <PMFinalCTA onSubscribe={handleSubscribe} loading={loading} />
+      <PMFinalCTA onSubscribe={() => handleSubscribe("final_cta")} loading={loading} />
 
       <PMClaimPro user={user} />
     </div>

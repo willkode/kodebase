@@ -3,6 +3,7 @@ import { Mail, Loader2, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { base44 } from "@/api/base44Client";
+import { trackEvent } from "@/components/GoogleAnalytics";
 
 export default function PMClaimPro({ user }) {
   const [claimEmail, setClaimEmail] = useState("");
@@ -32,18 +33,31 @@ export default function PMClaimPro({ user }) {
   const handleClaim = async () => {
     setClaimResult(null);
     const trimmed = (claimEmail || "").trim().toLowerCase();
+
+    trackEvent("claim_pro_attempt", { page: "pro_membership" });
+
     if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
       setClaimResult({ ok: false, message: "Please enter the email you used at checkout." });
+      trackEvent("claim_pro_result", { page: "pro_membership", success: false, reason: "invalid_email" });
       return;
     }
     setClaiming(true);
     try {
       const res = await base44.functions.invoke("claimProMembership", { email: trimmed });
-      setClaimResult(res?.data || { ok: false, message: "Unexpected response." });
+      const data = res?.data || { ok: false, message: "Unexpected response." };
+      setClaimResult(data);
+      trackEvent("claim_pro_result", {
+        page: "pro_membership",
+        success: !!data.ok,
+        reason: data.ok ? "claimed" : (data.message || "unknown").slice(0, 100),
+      });
     } catch (e) {
-      setClaimResult({
-        ok: false,
-        message: e?.response?.data?.error || e?.message || "Claim failed.",
+      const msg = e?.response?.data?.error || e?.message || "Claim failed.";
+      setClaimResult({ ok: false, message: msg });
+      trackEvent("claim_pro_result", {
+        page: "pro_membership",
+        success: false,
+        reason: msg.slice(0, 100),
       });
     } finally {
       setClaiming(false);
