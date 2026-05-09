@@ -1,6 +1,7 @@
 import React from "react";
 import { Helmet } from "react-helmet-async";
 import SEO from "@/components/SEO";
+import SchemaMarkup from "@/components/SchemaMarkup";
 import V2Hero from "@/components/home2/v2/V2Hero";
 import V2TrustBar from "@/components/home2/v2/V2TrustBar";
 import V2FreeTools from "@/components/home2/v2/V2FreeTools";
@@ -18,6 +19,88 @@ export default function Home2() {
   return (
     <div className="bg-[#0a0e17]">
       <SEO pageName="Home2" />
+
+      {/* Base44 Expert structured data — Person + ProfessionalService + FAQPage */}
+      <SchemaMarkup schema={{
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://kodebase.us/#willkode",
+            "name": "Will Kode",
+            "alternateName": "William Burgess",
+            "url": "https://kodebase.us/Home2",
+            "image": "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/fddc6a53f_1will-kode.png",
+            "jobTitle": "Base44 Expert & Full-Stack Developer",
+            "description": "Certified Base44 Expert and full-stack developer since 1997. Builds, fixes, and scales Base44 applications for founders and teams.",
+            "knowsAbout": [
+              "Base44",
+              "Base44 development",
+              "Base44 app building",
+              "AI app development",
+              "Prompt engineering",
+              "Full-stack development",
+              "Vibe coding"
+            ],
+            "hasCredential": {
+              "@type": "EducationalOccupationalCredential",
+              "credentialCategory": "Certification",
+              "name": "Base44 Expert"
+            },
+            "sameAs": [
+              "https://x.com/iamwillkode",
+              "https://www.youtube.com/@kodebaseofficial",
+              "https://www.tiktok.com/@kodebase",
+              "https://www.linkedin.com/in/williamburgess86/"
+            ],
+            "worksFor": { "@id": "https://kodebase.us/#organization" }
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://kodebase.us/#base44expert-service",
+            "name": "Base44 Expert Services by Will Kode",
+            "description": "Hire a certified Base44 Expert for custom Base44 app builds, emergency fixes, security audits, and ongoing support.",
+            "provider": { "@id": "https://kodebase.us/#willkode" },
+            "areaServed": "Worldwide",
+            "url": "https://kodebase.us/services",
+            "serviceType": [
+              "Base44 App Development",
+              "Base44 Emergency Repair",
+              "Base44 Security Audit",
+              "Base44 Consulting"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is a Base44 Expert?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A Base44 Expert is a developer certified by Base44 with proven experience building, fixing, and scaling production apps on the Base44 platform. Will Kode is a certified Base44 Expert with 25+ years of full-stack development experience."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I hire a Base44 Expert?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You can hire Will Kode, a certified Base44 Expert, directly through KodeBase. Services include custom Base44 builds, ER repair for broken apps, security audits, and ongoing KodeCare support."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What free Base44 resources does Will Kode offer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Will Kode shares free Base44 tools (MVP Mapper, Code Review, Prompt Analyzer, Sentinel), expert prompts, video tutorials, and written guides — all at kodebase.us."
+                }
+              }
+            ]
+          }
+        ]
+      }} />
 
       {/* Inter Tight scoped to Home2 only via .font-h2v2 utility class */}
       <Helmet>
