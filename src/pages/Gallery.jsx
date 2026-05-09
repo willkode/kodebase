@@ -4,6 +4,9 @@ import GalleryHero from "@/components/gallery/GalleryHero";
 import GalleryProblem from "@/components/gallery/GalleryProblem";
 import GalleryPaths from "@/components/gallery/GalleryPaths";
 import GalleryServices from "@/components/gallery/GalleryServices";
+import GalleryTools from "@/components/gallery/GalleryTools";
+import GalleryVideos from "@/components/gallery/GalleryVideos";
+import GalleryBlog from "@/components/gallery/GalleryBlog";
 import GalleryProof from "@/components/gallery/GalleryProof";
 import GalleryProcess from "@/components/gallery/GalleryProcess";
 import GalleryAbout from "@/components/gallery/GalleryAbout";
@@ -28,6 +31,9 @@ export default function Gallery() {
       <GalleryProblem />
       <GalleryPaths />
       <GalleryServices />
+      <GalleryTools />
+      <GalleryVideos />
+      <GalleryBlog />
       <GalleryProof />
       <GalleryProcess />
       <GalleryAbout />

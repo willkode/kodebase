@@ -18,4 +18,7 @@ export const GALLERY_IMAGES = {
   bridge: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/b351098b9_generated_image.png",
   about: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/47a96ae81_generated_image.png",
   finale: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/6677b09a0_generated_image.png",
+  videosBg: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/7c76513c2_generated_image.png",
+  blogBg: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/3189d192c_generated_image.png",
+  toolsBg: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/ef7a62397_generated_image.png",
 };
