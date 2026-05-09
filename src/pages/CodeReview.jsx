@@ -1,11 +1,9 @@
 import React, { useState, useEffect } from "react";
-import { Helmet } from "react-helmet-async";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import {
-  Bug, Plus, Globe, Play, Settings, GitBranch, Loader2,
-  AlertCircle, Code2, BarChart3, Sparkles, Trash2, RefreshCw, Lightbulb,
-  ShieldCheck, Zap, FileSearch
+import { 
+  Bug, Plus, Globe, Play, Settings, GitBranch, Loader2, 
+  AlertCircle, Code2, BarChart3, Sparkles, ArrowLeft, Trash2, RefreshCw, Lightbulb
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,21 +12,24 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { StandaloneIssueList } from "@/components/StandaloneIssueList";
 import { CodeReviewSettings } from "@/components/CodeReviewSettings";
 import { CodeReviewDashboard } from "@/components/CodeReviewDashboard";
+import { ProAccessGate } from "@/components/ProAccessGate";
+import { Link } from "react-router-dom";
+import { createPageUrl } from "@/utils";
 import toast from "react-hot-toast";
 import { trackEvent } from '@/components/GoogleAnalytics';
 
-function AISuggestionsPanel({ repos, selectedRepoId, workspaceId, requireAuth }) {
+function AISuggestionsPanel({ repos, selectedRepoId, workspaceId }) {
   const [suggestions, setSuggestions] = useState(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [selectedRepo, setSelectedRepo] = useState(selectedRepoId);
+  const queryClient = useQueryClient();
 
   const generateSuggestions = async () => {
-    if (requireAuth && requireAuth()) return;
     if (!selectedRepo) {
       toast.error('Please select a repository first');
       return;
     }
-
+    
     setIsGenerating(true);
     try {
       const response = await base44.functions.invoke('generateAppSuggestions', {
@@ -45,40 +46,43 @@ function AISuggestionsPanel({ repos, selectedRepoId, workspaceId, requireAuth })
   };
 
   const categoryConfig = {
-    feature: { label: 'New Feature', color: 'text-red-400', bg: 'bg-red-500/15', border: 'border-red-500/30', icon: Sparkles },
-    improvement: { label: 'Improvement', color: 'text-orange-400', bg: 'bg-orange-500/15', border: 'border-orange-500/30', icon: Code2 },
-    integration: { label: 'Integration', color: 'text-yellow-400', bg: 'bg-yellow-500/15', border: 'border-yellow-500/30', icon: GitBranch },
-    ux: { label: 'UX Enhancement', color: 'text-red-300', bg: 'bg-red-500/10', border: 'border-red-500/20', icon: Globe },
-    performance: { label: 'Performance', color: 'text-green-400', bg: 'bg-green-500/15', border: 'border-green-500/30', icon: BarChart3 },
+    feature: { label: 'New Feature', color: 'text-purple-400', bg: 'bg-purple-500/20', border: 'border-purple-500/30', icon: Sparkles },
+    improvement: { label: 'Improvement', color: 'text-blue-400', bg: 'bg-blue-500/20', border: 'border-blue-500/30', icon: Code2 },
+    integration: { label: 'Integration', color: 'text-cyan-400', bg: 'bg-cyan-500/20', border: 'border-cyan-500/30', icon: GitBranch },
+    ux: { label: 'UX Enhancement', color: 'text-pink-400', bg: 'bg-pink-500/20', border: 'border-pink-500/30', icon: Globe },
+    performance: { label: 'Performance', color: 'text-green-400', bg: 'bg-green-500/20', border: 'border-green-500/30', icon: BarChart3 },
   };
 
   return (
     <div className="space-y-6">
       <div className="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden">
-        <div className="p-6 md:p-8">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-11 h-11 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center">
-              <Lightbulb className="w-5 h-5 text-red-400" />
-            </div>
-            <div>
-              <h2 className="font-h2v2 text-xl font-bold text-white">AI Feature Suggestions</h2>
-              <p className="text-sm text-gray-400">Get AI-powered recommendations for your app</p>
+        <div className="h-1 bg-gradient-to-r from-amber-500 to-orange-500" />
+        <div className="p-6">
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 bg-gradient-to-br from-amber-500 to-orange-500 rounded-xl">
+                <Lightbulb className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <h2 className="text-xl font-semibold text-white">AI Feature Suggestions</h2>
+                <p className="text-sm text-gray-400">Get AI-powered recommendations for your app</p>
+              </div>
             </div>
           </div>
 
           {repos.length === 0 ? (
             <div className="text-center py-12">
-              <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center">
-                <GitBranch className="w-7 h-7 text-red-400" />
+              <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 flex items-center justify-center">
+                <GitBranch className="w-8 h-8 text-amber-400" />
               </div>
-              <p className="text-gray-200 mb-2 font-medium">No repositories connected</p>
+              <p className="text-gray-300 mb-2">No repositories connected</p>
               <p className="text-sm text-gray-500">Add a GitHub repository first to get AI suggestions</p>
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="flex flex-col sm:flex-row gap-3 sm:items-end">
+              <div className="flex gap-4 items-end">
                 <div className="flex-1">
-                  <label className="text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2 block">Select Repository</label>
+                  <label className="text-sm text-gray-400 mb-2 block">Select Repository</label>
                   <Select value={selectedRepo || ''} onValueChange={setSelectedRepo}>
                     <SelectTrigger className="bg-[#0d1117] border-gray-700 text-white h-12 rounded-xl">
                       <SelectValue placeholder="Select repository..." />
@@ -97,7 +101,7 @@ function AISuggestionsPanel({ repos, selectedRepoId, workspaceId, requireAuth })
                 <Button
                   onClick={generateSuggestions}
                   disabled={isGenerating || !selectedRepo}
-                  className="bg-red-600 hover:bg-red-500 text-white h-12 px-6 rounded-xl font-semibold shadow-lg shadow-red-600/25"
+                  className="bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 h-12 px-6 rounded-xl"
                 >
                   {isGenerating ? (
                     <>
@@ -114,13 +118,13 @@ function AISuggestionsPanel({ repos, selectedRepoId, workspaceId, requireAuth })
               </div>
 
               {isGenerating && (
-                <div className="p-6 bg-[#0d1117] rounded-xl border border-red-500/30">
+                <div className="p-6 bg-[#0d1117] rounded-xl border border-amber-500/30">
                   <div className="flex items-center gap-3 mb-4">
-                    <Loader2 className="w-5 h-5 text-red-400 animate-spin" />
+                    <Loader2 className="w-5 h-5 text-amber-400 animate-spin" />
                     <span className="text-white font-medium">Analyzing your codebase...</span>
                   </div>
                   <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
-                    <div className="h-full bg-gradient-to-r from-red-500 to-orange-500 rounded-full animate-pulse" style={{ width: '60%' }} />
+                    <div className="h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full animate-pulse" style={{ width: '60%' }} />
                   </div>
                   <p className="text-xs text-gray-400 mt-3">AI is reviewing your code structure, patterns, and identifying opportunities for new features</p>
                 </div>
@@ -129,13 +133,13 @@ function AISuggestionsPanel({ repos, selectedRepoId, workspaceId, requireAuth })
               {suggestions && (
                 <div className="space-y-4 mt-6">
                   <div className="flex items-center justify-between">
-                    <h3 className="font-h2v2 text-lg font-bold text-white">Recommended Additions</h3>
+                    <h3 className="text-lg font-semibold text-white">Recommended Additions</h3>
                     <span className="text-sm text-gray-400">{suggestions.suggestions?.length || 0} suggestions</span>
                   </div>
 
                   {suggestions.summary && (
                     <div className="p-4 bg-[#0d1117] rounded-xl border border-gray-800">
-                      <p className="text-sm text-gray-300 leading-relaxed">{suggestions.summary}</p>
+                      <p className="text-sm text-gray-300">{suggestions.summary}</p>
                     </div>
                   )}
 
@@ -143,9 +147,9 @@ function AISuggestionsPanel({ repos, selectedRepoId, workspaceId, requireAuth })
                     {suggestions.suggestions?.map((suggestion, idx) => {
                       const config = categoryConfig[suggestion.category] || categoryConfig.feature;
                       const Icon = config.icon;
-
+                      
                       return (
-                        <div
+                        <div 
                           key={idx}
                           className={`p-5 bg-[#0d1117] rounded-xl border ${config.border} hover:border-opacity-60 transition-colors`}
                         >
@@ -154,26 +158,26 @@ function AISuggestionsPanel({ repos, selectedRepoId, workspaceId, requireAuth })
                               <Icon className={`w-5 h-5 ${config.color}`} />
                             </div>
                             <div className="flex-1">
-                              <div className="flex items-center gap-2 mb-2 flex-wrap">
+                              <div className="flex items-center gap-2 mb-2">
                                 <h4 className="font-semibold text-white">{suggestion.title}</h4>
                                 <span className={`text-xs px-2 py-0.5 rounded-full ${config.bg} ${config.color}`}>
                                   {config.label}
                                 </span>
                                 {suggestion.priority && (
                                   <span className={`text-xs px-2 py-0.5 rounded-full ${
-                                    suggestion.priority === 'high' ? 'bg-red-500/20 text-red-300' :
-                                    suggestion.priority === 'medium' ? 'bg-yellow-500/20 text-yellow-300' :
-                                    'bg-gray-500/20 text-gray-300'
+                                    suggestion.priority === 'high' ? 'bg-red-500/20 text-red-400' :
+                                    suggestion.priority === 'medium' ? 'bg-yellow-500/20 text-yellow-400' :
+                                    'bg-gray-500/20 text-gray-400'
                                   }`}>
                                     {suggestion.priority} priority
                                   </span>
                                 )}
                               </div>
-                              <p className="text-sm text-gray-300 mb-3 leading-relaxed">{suggestion.description}</p>
+                              <p className="text-sm text-gray-400 mb-3">{suggestion.description}</p>
                               {suggestion.implementation_hint && (
                                 <div className="p-3 bg-gray-900/50 rounded-lg border border-gray-800">
                                   <p className="text-xs text-gray-500 mb-1">Implementation hint:</p>
-                                  <p className="text-sm text-gray-200">{suggestion.implementation_hint}</p>
+                                  <p className="text-sm text-gray-300">{suggestion.implementation_hint}</p>
                                 </div>
                               )}
                             </div>
@@ -205,22 +209,10 @@ export default function CodeReview() {
   const queryClient = useQueryClient();
 
   // Get or create a default workspace for standalone code review
-  const { data: user } = useQuery({
+  const { data: user, isLoading: userLoading } = useQuery({
     queryKey: ['user'],
-    queryFn: () => base44.auth.me(),
-    retry: false,
+    queryFn: () => base44.auth.me()
   });
-
-  const isLoggedIn = !!user;
-
-  // Auth gate: any "use the tool" action triggers login redirect for logged-out users
-  const requireAuth = () => {
-    if (!isLoggedIn) {
-      base44.auth.redirectToLogin();
-      return true;
-    }
-    return false;
-  };
 
   const { data: workspaces = [] } = useQuery({
     queryKey: ['workspaces'],
@@ -333,9 +325,9 @@ export default function CodeReview() {
   // Fetch scanned URLs
   const { data: scannedUrls = [], isLoading: urlsLoading } = useQuery({
     queryKey: ['standalone-scanned-urls', workspaceId],
-    queryFn: () => base44.entities.CodeReviewRun.filter({
-      workspace_id: workspaceId,
-      repo_id: 'url_scan'
+    queryFn: () => base44.entities.CodeReviewRun.filter({ 
+      workspace_id: workspaceId, 
+      repo_id: 'url_scan' 
     }, '-created_date'),
     enabled: !!workspaceId,
     refetchInterval: scanningUrlId ? 3000 : false
@@ -437,153 +429,129 @@ export default function CodeReview() {
   });
 
   const statusConfig = {
-    queued: { label: 'Queued', color: 'text-gray-300', bg: 'bg-gray-700/40' },
-    running: { label: 'Running', color: 'text-orange-300', bg: 'bg-orange-500/15' },
-    completed: { label: 'Completed', color: 'text-green-300', bg: 'bg-green-500/15' },
-    failed: { label: 'Failed', color: 'text-red-300', bg: 'bg-red-500/15' }
+    queued: { label: 'Queued', color: 'text-gray-400', bg: 'bg-gray-600/20' },
+    running: { label: 'Running', color: 'text-blue-400', bg: 'bg-blue-600/20' },
+    completed: { label: 'Completed', color: 'text-green-400', bg: 'bg-green-600/20' },
+    failed: { label: 'Failed', color: 'text-red-400', bg: 'bg-red-600/20' }
   };
 
   const completedScans = scannedUrls.filter(u => u.status === 'completed');
   const totalIssues = completedScans.reduce((sum, u) => sum + (u.total_issues || 0), 0);
 
-  // Wrappers that gate "use the tool" actions for logged-out users
-  const handleAddRepo = () => { if (requireAuth()) return; setShowAddRepo(true); };
-  const handleAddUrl = () => { if (requireAuth()) return; setShowAddUrl(true); };
-  const handleStartReview = () => { if (requireAuth()) return; startReviewMutation.mutate(selectedRepoId); };
-  const handleScanUrl = (runId, url) => { if (requireAuth()) return; scanUrlMutation.mutate({ runId, url }); };
-  const handleRescanUrl = (runId, url) => { if (requireAuth()) return; rescanUrlMutation.mutate({ runId, url }); };
-  const handleDeleteUrl = (runId) => {
-    if (requireAuth()) return;
-    if (confirm('Are you sure you want to delete this URL scan?')) {
-      deleteUrlMutation.mutate(runId);
-    }
-  };
-  const handleOpenSettings = () => { if (requireAuth()) return; setShowSettings(true); };
+  // Show access gate if not logged in
+  if (!userLoading && !user) {
+    return <ProAccessGate isLoggedIn={false} toolName="Code Review" icon={Bug} />;
+  }
+
+  if (!user || !workspaceId) {
+    return (
+      <div className="min-h-screen bg-[#0a0e17] text-white flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-8 h-8 border-2 border-purple-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-gray-400">Loading...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
-      {/* Inter Tight scoped via .font-h2v2, matching Home2/MVPMapper */}
-      <Helmet>
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap"
-          rel="stylesheet"
-        />
-      </Helmet>
-      <style>{`.font-h2v2 { font-family: 'Inter Tight', system-ui, -apple-system, sans-serif; }`}</style>
-
-      {/* HERO */}
-      <section className="relative overflow-hidden border-b border-gray-800/50">
-        <div className="absolute -top-40 -left-40 w-96 h-96 bg-red-600/15 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-orange-500/10 rounded-full blur-[100px] pointer-events-none" />
-
-        <div className="relative max-w-[1300px] mx-auto px-6 pt-16 md:pt-20 pb-12 md:pb-16">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full bg-red-500/10 border border-red-500/30">
-              <Sparkles className="w-3.5 h-3.5 text-red-400" />
-              <span className="text-xs font-semibold text-red-300 tracking-wide uppercase">
-                AI Code Review · Free Tool
-              </span>
+      {/* Hero Header */}
+      <div className="relative overflow-hidden border-b border-gray-800/50">
+        <div className="absolute inset-0">
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-pink-600/10 rounded-full blur-3xl" />
+        </div>
+        
+        <div className="relative max-w-7xl mx-auto px-6 py-8">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            {/* Left: Title */}
+            <div className="flex items-center gap-4">
+              <div className="p-3 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl">
+                <Bug className="w-7 h-7 text-white" />
+              </div>
+              <div>
+                <h1 className="text-3xl font-bold text-white">AI Code Review</h1>
+                <p className="text-gray-400">Scan websites and code for issues</p>
+              </div>
             </div>
 
-            <h1 className="font-h2v2 text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[0.95] mb-5">
-              Find bugs before
-              <br />
-              <span className="bg-gradient-to-r from-red-400 via-orange-400 to-yellow-400 bg-clip-text text-transparent">
-                they ship.
-              </span>
-            </h1>
-
-            <p className="font-h2v2 text-base md:text-lg text-gray-400 max-w-2xl leading-relaxed mb-8">
-              Scan a GitHub repo or any public URL. Get prioritized issues across security, performance, accessibility, and best practices — analyzed by AI in minutes.
-            </p>
-
-            {/* Stats inline */}
-            <div className="flex flex-wrap gap-3">
-              <div className="inline-flex items-center gap-3 px-4 py-2.5 bg-[#161b22] border border-gray-800 rounded-xl">
-                <Globe className="w-4 h-4 text-red-400" />
-                <span className="text-xs text-gray-400 uppercase tracking-wider">URLs Scanned</span>
-                <span className="text-base font-bold text-white">{completedScans.length}</span>
+            {/* Right: Stats & Actions */}
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-3 px-4 py-2.5 bg-[#161b22] border border-gray-800 rounded-xl">
+                <Globe className="w-4 h-4 text-cyan-400" />
+                <span className="text-sm text-gray-400">URLs Scanned</span>
+                <span className="text-lg font-bold text-white">{completedScans.length}</span>
               </div>
-              <div className="inline-flex items-center gap-3 px-4 py-2.5 bg-[#161b22] border border-gray-800 rounded-xl">
-                <AlertCircle className="w-4 h-4 text-orange-400" />
-                <span className="text-xs text-gray-400 uppercase tracking-wider">Issues Found</span>
-                <span className="text-base font-bold text-white">{totalIssues}</span>
-              </div>
-              <div className="inline-flex items-center gap-3 px-4 py-2.5 bg-[#161b22] border border-gray-800 rounded-xl">
-                <ShieldCheck className="w-4 h-4 text-green-400" />
-                <span className="text-xs text-gray-400 uppercase tracking-wider">Built by</span>
-                <span className="text-base font-bold text-white">Will Kode</span>
+              <div className="flex items-center gap-3 px-4 py-2.5 bg-[#161b22] border border-gray-800 rounded-xl">
+                <AlertCircle className="w-4 h-4 text-red-400" />
+                <span className="text-sm text-gray-400">Issues Found</span>
+                <span className="text-lg font-bold text-white">{totalIssues}</span>
               </div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
-      {/* WHAT YOU GET — quick value strip */}
-      <section className="border-b border-gray-800/50 bg-[#0d1117]">
-        <div className="max-w-[1300px] mx-auto px-6 py-12">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {[
-              { icon: ShieldCheck, title: "Security checks", desc: "Common vulnerabilities, exposed secrets, risky patterns." },
-              { icon: Zap, title: "Performance", desc: "Slow queries, render bottlenecks, heavy assets." },
-              { icon: FileSearch, title: "Best practices", desc: "Code structure, patterns, maintainability flags." },
-              { icon: Lightbulb, title: "AI suggestions", desc: "Recommended features and improvements for your app." },
-            ].map((f) => {
-              const Icon = f.icon;
-              return (
-                <div key={f.title} className="bg-[#161b22] border border-gray-800 hover:border-red-500/40 rounded-xl p-5 transition-colors">
-                  <div className="w-10 h-10 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center mb-3">
-                    <Icon className="w-4 h-4 text-red-400" />
-                  </div>
-                  <h3 className="font-h2v2 text-sm font-bold text-white mb-1">{f.title}</h3>
-                  <p className="text-xs text-gray-400 leading-relaxed">{f.desc}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* TOOL SURFACE */}
-      <div className="max-w-[1300px] mx-auto px-6 py-10 md:py-14">
+      <div className="max-w-7xl mx-auto px-6 py-8">
         {/* Tab Navigation */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
-          <div className="flex gap-1 p-1 bg-[#161b22] rounded-xl w-fit border border-gray-800 overflow-x-auto">
-            {[
-              { id: 'review', label: 'Scan & Review', icon: Bug },
-              { id: 'issues', label: 'All Issues', icon: AlertCircle },
-              { id: 'dashboard', label: 'Dashboard', icon: BarChart3 },
-              { id: 'suggestions', label: 'AI Suggestions', icon: Lightbulb },
-            ].map(t => {
-              const Icon = t.icon;
-              const active = activeTab === t.id;
-              return (
-                <button
-                  key={t.id}
-                  onClick={() => setActiveTab(t.id)}
-                  className={`px-4 sm:px-5 py-2.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 whitespace-nowrap ${
-                    active
-                      ? 'bg-red-600 text-white shadow-lg shadow-red-600/25'
-                      : 'text-gray-300 hover:text-white hover:bg-white/5'
-                  }`}
-                >
-                  <Icon className="w-4 h-4" />
-                  {t.label}
-                </button>
-              );
-            })}
+        <div className="flex items-center justify-between mb-8">
+          <div className="flex gap-1 p-1 bg-[#161b22] rounded-xl w-fit border border-gray-800">
+            <button
+              onClick={() => setActiveTab('review')}
+              className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 ${
+                activeTab === 'review'
+                  ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg'
+                  : 'text-gray-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <Bug className="w-4 h-4" />
+              Scan & Review
+            </button>
+            <button
+              onClick={() => setActiveTab('issues')}
+              className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 ${
+                activeTab === 'issues'
+                  ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg'
+                  : 'text-gray-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <AlertCircle className="w-4 h-4" />
+              All Issues
+            </button>
+            <button
+              onClick={() => setActiveTab('dashboard')}
+              className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 ${
+                activeTab === 'dashboard'
+                  ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg'
+                  : 'text-gray-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <BarChart3 className="w-4 h-4" />
+              Dashboard
+            </button>
+            <button
+              onClick={() => setActiveTab('suggestions')}
+              className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 ${
+                activeTab === 'suggestions'
+                  ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg'
+                  : 'text-gray-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <Lightbulb className="w-4 h-4" />
+              AI Suggestions
+            </button>
           </div>
 
           <div className="flex items-center gap-2">
             <Button
               size="sm"
-              onClick={handleOpenSettings}
+              onClick={() => setShowSettings(true)}
               variant="ghost"
-              className="text-gray-300 hover:text-white hover:bg-white/5"
+              className="text-gray-400 hover:text-white hover:bg-white/5"
               title="Custom Rules"
             >
-              <Settings className="w-4 h-4 mr-2" />
-              Custom Rules
+              <Settings className="w-4 h-4" />
             </Button>
           </div>
         </div>
@@ -592,31 +560,32 @@ export default function CodeReview() {
           <div className="space-y-6">
             {/* GitHub Repo Section */}
             <div className="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden">
-              <div className="p-6 md:p-8">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+              <div className="h-1 bg-gradient-to-r from-purple-500 to-pink-500" />
+              <div className="p-6">
+                <div className="flex items-center justify-between mb-6">
                   <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center">
-                      <GitBranch className="w-5 h-5 text-red-400" />
+                    <div className="p-2.5 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl">
+                      <GitBranch className="w-5 h-5 text-white" />
                     </div>
                     <div>
-                      <h2 className="font-h2v2 text-xl font-bold text-white">GitHub Repository</h2>
+                      <h2 className="text-xl font-semibold text-white">GitHub Repository</h2>
                       <p className="text-sm text-gray-400">Connect a repo for full code analysis</p>
                     </div>
                   </div>
                   <Button
-                    onClick={handleAddRepo}
-                    className="bg-red-600 hover:bg-red-500 text-white rounded-xl font-semibold shadow-lg shadow-red-600/25"
+                    onClick={() => setShowAddRepo(true)}
+                    className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 rounded-xl"
                   >
                     <Plus className="w-4 h-4 mr-2" />
                     Add Repository
                   </Button>
                 </div>
 
-                {isLoggedIn && repos.length > 0 ? (
+                {repos.length > 0 ? (
                   <div className="space-y-4">
-                    <div className="flex flex-col sm:flex-row gap-3 sm:items-end">
+                    <div className="flex gap-4 items-end">
                       <div className="flex-1">
-                        <label className="text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2 block">Repository</label>
+                        <label className="text-sm text-gray-400 mb-2 block">Repository</label>
                         <Select value={selectedRepoId || ''} onValueChange={setSelectedRepoId}>
                           <SelectTrigger className="bg-[#0d1117] border-gray-700 text-white h-12 rounded-xl">
                             <SelectValue placeholder="Select repository..." />
@@ -633,9 +602,9 @@ export default function CodeReview() {
                         </Select>
                       </div>
                       <Button
-                        onClick={handleStartReview}
+                        onClick={() => startReviewMutation.mutate(selectedRepoId)}
                         disabled={startReviewMutation.isPending || latestRun?.status === 'running' || latestRun?.status === 'queued'}
-                        className="bg-red-600 hover:bg-red-500 text-white h-12 px-6 rounded-xl font-semibold shadow-lg shadow-red-600/25"
+                        className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 h-12 px-6 rounded-xl"
                       >
                         <Play className="w-4 h-4 mr-2" />
                         {latestRun?.status === 'running' || latestRun?.status === 'queued' ? 'Review in progress...' : 'Run Code Review'}
@@ -644,24 +613,24 @@ export default function CodeReview() {
 
                     {latestRun && (
                       <div className="mt-4 p-4 bg-[#0d1117] rounded-xl border border-gray-800">
-                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                          <div className="flex items-center gap-3 flex-wrap">
-                            <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Last review:</span>
-                            <span className={`text-xs px-3 py-1 rounded-lg font-semibold ${statusConfig[latestRun.status]?.bg} ${statusConfig[latestRun.status]?.color}`}>
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-3">
+                            <span className="text-sm text-gray-400">Last Review:</span>
+                            <span className={`text-xs px-3 py-1.5 rounded-lg font-medium ${statusConfig[latestRun.status]?.bg} ${statusConfig[latestRun.status]?.color}`}>
                               {statusConfig[latestRun.status]?.label}
                             </span>
-                            <span className="text-xs text-gray-500">
+                            <span className="text-sm text-gray-500">
                               {new Date(latestRun.created_date).toLocaleString()}
                             </span>
                           </div>
                           {latestRun.total_issues > 0 && (
-                            <span className="text-sm text-white font-semibold">{latestRun.total_issues} issues found</span>
+                            <span className="text-sm text-white font-medium">{latestRun.total_issues} issues found</span>
                           )}
                         </div>
                         {(latestRun.status === 'running' || latestRun.status === 'queued') && (
                           <div className="mt-3">
                             <div className="h-1.5 bg-gray-800 rounded-full overflow-hidden">
-                              <div className="h-full bg-gradient-to-r from-red-500 to-orange-500 rounded-full animate-pulse" style={{ width: '60%' }} />
+                              <div className="h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full animate-pulse" style={{ width: '60%' }} />
                             </div>
                           </div>
                         )}
@@ -669,17 +638,15 @@ export default function CodeReview() {
                     )}
                   </div>
                 ) : (
-                  <div className="text-center py-10">
-                    <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center">
-                      <GitBranch className="w-7 h-7 text-red-400" />
+                  <div className="text-center py-8">
+                    <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center">
+                      <GitBranch className="w-7 h-7 text-purple-400" />
                     </div>
-                    <p className="text-gray-200 mb-2 font-medium">No repositories connected</p>
-                    <p className="text-sm text-gray-500 mb-5">
-                      {isLoggedIn ? 'Add a GitHub repo for comprehensive code analysis' : 'Sign in and add a GitHub repo to start a full code analysis'}
-                    </p>
-                    <Button
-                      onClick={handleAddRepo}
-                      className="bg-red-600 hover:bg-red-500 text-white rounded-xl font-semibold shadow-lg shadow-red-600/25"
+                    <p className="text-gray-300 mb-2">No repositories connected</p>
+                    <p className="text-sm text-gray-500 mb-4">Add a GitHub repo for comprehensive code analysis</p>
+                    <Button 
+                      onClick={() => setShowAddRepo(true)} 
+                      className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 rounded-xl"
                     >
                       <Plus className="w-4 h-4 mr-2" />
                       Add Repository
@@ -689,45 +656,44 @@ export default function CodeReview() {
               </div>
             </div>
 
-            {/* URL Scanner Section */}
+            {/* Add URL Section */}
             <div className="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden">
-              <div className="p-6 md:p-8">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+              <div className="h-1 bg-gradient-to-r from-cyan-500 to-blue-500" />
+              <div className="p-6">
+                <div className="flex items-center justify-between mb-6">
                   <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center">
-                      <Globe className="w-5 h-5 text-red-400" />
+                    <div className="p-2.5 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-xl">
+                      <Globe className="w-5 h-5 text-white" />
                     </div>
                     <div>
-                      <h2 className="font-h2v2 text-xl font-bold text-white">URL Scanner</h2>
-                      <p className="text-sm text-gray-400">Analyze any website for code quality issues</p>
+                      <h2 className="text-xl font-semibold text-white">URL Scanner</h2>
+                      <p className="text-sm text-gray-400">Analyze websites for code quality issues</p>
                     </div>
                   </div>
                   <Button
-                    onClick={handleAddUrl}
-                    className="bg-red-600 hover:bg-red-500 text-white rounded-xl font-semibold shadow-lg shadow-red-600/25"
+                    onClick={() => setShowAddUrl(true)}
+                    className="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 rounded-xl"
                   >
                     <Plus className="w-4 h-4 mr-2" />
                     Add URL
                   </Button>
                 </div>
 
-                {isLoggedIn && urlsLoading ? (
+                {urlsLoading ? (
                   <div className="text-center py-12">
-                    <div className="w-8 h-8 border-2 border-red-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+                    <div className="w-8 h-8 border-2 border-cyan-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
                     <p className="text-gray-400">Loading...</p>
                   </div>
-                ) : !isLoggedIn || scannedUrls.length === 0 ? (
-                  <div className="text-center py-10">
-                    <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center">
-                      <Globe className="w-7 h-7 text-red-400" />
+                ) : scannedUrls.length === 0 ? (
+                  <div className="text-center py-12">
+                    <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 flex items-center justify-center">
+                      <Globe className="w-8 h-8 text-cyan-400" />
                     </div>
-                    <p className="text-gray-200 mb-2 font-medium">No URLs scanned yet</p>
-                    <p className="text-sm text-gray-500 mb-5">
-                      {isLoggedIn ? 'Add a URL to start analyzing for code issues' : 'Sign in and drop in a URL to scan for security, performance, and accessibility issues'}
-                    </p>
-                    <Button
-                      onClick={handleAddUrl}
-                      className="bg-red-600 hover:bg-red-500 text-white rounded-xl px-6 font-semibold shadow-lg shadow-red-600/25"
+                    <p className="text-gray-300 mb-2">No URLs scanned yet</p>
+                    <p className="text-sm text-gray-500 mb-6">Add a URL to start analyzing for code issues</p>
+                    <Button 
+                      onClick={() => setShowAddUrl(true)} 
+                      className="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 rounded-xl px-6"
                     >
                       <Plus className="w-4 h-4 mr-2" />
                       Add Your First URL
@@ -739,88 +705,92 @@ export default function CodeReview() {
                       const isScanning = scanningUrlId === urlRun.id || urlRun.status === 'running';
                       const isQueued = urlRun.status === 'queued' && scanningUrlId !== urlRun.id;
                       const isCompleted = urlRun.status === 'completed';
-
+                      
                       return (
-                        <div key={urlRun.id} className="p-4 bg-[#0d1117] rounded-xl border border-gray-800 hover:border-gray-700 transition-colors">
-                          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                        <div key={urlRun.id} className="p-4 bg-[#0d1117] rounded-xl border border-gray-800">
+                          <div className="flex items-center justify-between gap-4">
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-2">
-                                <Globe className="w-4 h-4 text-red-400 flex-shrink-0" />
-                                <span className="text-sm text-white truncate font-medium">{urlRun.summary}</span>
+                                <Globe className="w-4 h-4 text-cyan-400 flex-shrink-0" />
+                                <span className="text-sm text-white truncate">{urlRun.summary}</span>
                               </div>
                               <div className="text-xs text-gray-500 mt-1">
                                 {new Date(urlRun.created_date).toLocaleString()}
                               </div>
                             </div>
-
-                            <div className="flex items-center gap-2 flex-wrap">
+                            
+                            <div className="flex items-center gap-2">
                               {isCompleted && (
-                                <span className="text-xs px-2 py-1 rounded-lg bg-green-500/15 text-green-300 font-semibold">
+                                <span className="text-xs px-2 py-1 rounded-lg bg-green-600/20 text-green-400">
                                   {urlRun.total_issues || 0} issues
                                 </span>
                               )}
-
+                              
                               {isQueued && (
                                 <Button
                                   size="sm"
-                                  onClick={() => handleScanUrl(urlRun.id, urlRun.summary)}
+                                  onClick={() => scanUrlMutation.mutate({ runId: urlRun.id, url: urlRun.summary })}
                                   disabled={scanUrlMutation.isPending}
-                                  className="bg-red-600 hover:bg-red-500 text-white rounded-lg text-xs h-8 font-semibold"
+                                  className="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 rounded-lg text-xs h-8"
                                 >
                                   <Play className="w-3 h-3 mr-1" />
                                   Scan
                                 </Button>
                               )}
-
+                              
                               {isScanning && (
-                                <span className="flex items-center gap-2 text-xs text-orange-300 font-semibold">
+                                <span className="flex items-center gap-2 text-xs text-cyan-400">
                                   <Loader2 className="w-4 h-4 animate-spin" />
                                   Scanning...
                                 </span>
                               )}
-
+                              
                               {isCompleted && (
                                 <>
                                   <Button
                                     size="sm"
                                     variant="ghost"
-                                    onClick={() => handleRescanUrl(urlRun.id, urlRun.summary)}
+                                    onClick={() => rescanUrlMutation.mutate({ runId: urlRun.id, url: urlRun.summary })}
                                     disabled={rescanUrlMutation.isPending}
-                                    className="text-red-300 hover:text-red-200 hover:bg-red-500/10 h-8 px-2"
+                                    className="text-cyan-400 hover:text-cyan-300 hover:bg-cyan-500/10 h-8 px-2"
                                     title="Rescan URL"
                                   >
                                     <RefreshCw className="w-3.5 h-3.5" />
                                   </Button>
-                                  <span className={`text-xs px-2 py-1 rounded-lg font-semibold ${statusConfig.completed.bg} ${statusConfig.completed.color}`}>
+                                  <span className={`text-xs px-2 py-1 rounded-lg ${statusConfig.completed.bg} ${statusConfig.completed.color}`}>
                                     Completed
                                   </span>
                                 </>
                               )}
-
+                              
                               <Button
                                 size="sm"
                                 variant="ghost"
-                                onClick={() => handleDeleteUrl(urlRun.id)}
+                                onClick={() => {
+                                  if (confirm('Are you sure you want to delete this URL scan?')) {
+                                    deleteUrlMutation.mutate(urlRun.id);
+                                  }
+                                }}
                                 disabled={isScanning || deleteUrlMutation.isPending}
-                                className="text-gray-400 hover:text-red-300 hover:bg-red-500/10 h-8 px-2"
+                                className="text-gray-400 hover:text-red-400 hover:bg-red-500/10 h-8 px-2"
                                 title="Delete URL"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </Button>
                             </div>
                           </div>
-
+                          
                           {isScanning && (
                             <div className="mt-3">
                               <div className="h-1.5 bg-gray-800 rounded-full overflow-hidden">
-                                <div
-                                  className="h-full bg-gradient-to-r from-red-500 to-orange-500 rounded-full animate-pulse"
+                                <div 
+                                  className="h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full animate-pulse"
                                   style={{ width: '60%' }}
                                 />
                               </div>
                               <div className="flex justify-between mt-1.5 text-xs text-gray-500">
-                                <span className="text-orange-300">Fetching</span>
-                                <span className="text-orange-300">Analyzing</span>
+                                <span className="text-cyan-400">Fetching</span>
+                                <span className="text-cyan-400">Analyzing</span>
                                 <span>Complete</span>
                               </div>
                             </div>
@@ -836,37 +806,18 @@ export default function CodeReview() {
         )}
 
         {activeTab === 'issues' && (
-          isLoggedIn && workspaceId ? (
-            <StandaloneIssueList workspaceId={workspaceId} />
-          ) : (
-            <LoggedOutTabPlaceholder
-              icon={AlertCircle}
-              title="All your issues — in one place"
-              desc="Once you sign in and run a scan, every flagged issue across all your repos and URLs lands here, sorted by severity."
-              onSignIn={() => base44.auth.redirectToLogin()}
-            />
-          )
+          <StandaloneIssueList workspaceId={workspaceId} />
         )}
 
         {activeTab === 'dashboard' && (
-          isLoggedIn ? (
-            <CodeReviewDashboard projectId="standalone" />
-          ) : (
-            <LoggedOutTabPlaceholder
-              icon={BarChart3}
-              title="Your code health dashboard"
-              desc="Track trends across scans — issue counts, severity breakdowns, and improvements over time."
-              onSignIn={() => base44.auth.redirectToLogin()}
-            />
-          )
+          <CodeReviewDashboard projectId="standalone" />
         )}
 
         {activeTab === 'suggestions' && (
-          <AISuggestionsPanel
-            repos={isLoggedIn ? repos : []}
+          <AISuggestionsPanel 
+            repos={repos} 
             selectedRepoId={selectedRepoId}
             workspaceId={workspaceId}
-            requireAuth={requireAuth}
           />
         )}
       </div>
@@ -875,16 +826,16 @@ export default function CodeReview() {
       <Dialog open={showAddUrl} onOpenChange={setShowAddUrl}>
         <DialogContent className="bg-[#0d1117] border-gray-800 text-white">
           <DialogHeader>
-            <DialogTitle className="text-white flex items-center gap-3 font-h2v2">
-              <div className="w-10 h-10 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center">
-                <Globe className="w-5 h-5 text-red-400" />
+            <DialogTitle className="text-white flex items-center gap-3">
+              <div className="p-2 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-lg">
+                <Globe className="w-5 h-5 text-white" />
               </div>
               Add URL to Scan
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-4 mt-4">
             <div>
-              <label className="text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2 block">Website URL</label>
+              <label className="text-sm font-medium mb-2 block text-gray-300">Website URL</label>
               <Input
                 value={newUrl}
                 onChange={(e) => setNewUrl(e.target.value)}
@@ -896,17 +847,17 @@ export default function CodeReview() {
               </p>
             </div>
             <div className="flex gap-3 justify-end pt-4">
-              <Button
-                variant="outline"
-                onClick={() => setShowAddUrl(false)}
-                className="border-gray-700 text-gray-200 hover:bg-white/5 bg-transparent rounded-xl"
+              <Button 
+                variant="outline" 
+                onClick={() => setShowAddUrl(false)} 
+                className="border-gray-700 text-gray-300 hover:bg-white/5 bg-transparent rounded-xl"
               >
                 Cancel
               </Button>
               <Button
                 onClick={() => addUrlMutation.mutate(newUrl)}
                 disabled={addUrlMutation.isPending || !newUrl.trim()}
-                className="bg-red-600 hover:bg-red-500 text-white rounded-xl font-semibold shadow-lg shadow-red-600/25"
+                className="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 rounded-xl"
               >
                 {addUrlMutation.isPending ? (
                   <span className="flex items-center">
@@ -929,16 +880,16 @@ export default function CodeReview() {
       <Dialog open={showAddRepo} onOpenChange={setShowAddRepo}>
         <DialogContent className="bg-[#0d1117] border-gray-800 text-white">
           <DialogHeader>
-            <DialogTitle className="text-white flex items-center gap-3 font-h2v2">
-              <div className="w-10 h-10 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center">
-                <GitBranch className="w-5 h-5 text-red-400" />
+            <DialogTitle className="text-white flex items-center gap-3">
+              <div className="p-2 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg">
+                <GitBranch className="w-5 h-5 text-white" />
               </div>
               Add Code Repository
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-4 mt-4">
             <div>
-              <label className="text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2 block">Repository URL</label>
+              <label className="text-sm font-medium mb-2 block text-gray-300">Repository URL</label>
               <Input
                 value={repoUrl}
                 onChange={(e) => setRepoUrl(e.target.value)}
@@ -950,17 +901,17 @@ export default function CodeReview() {
               </p>
             </div>
             <div className="flex gap-3 justify-end pt-4">
-              <Button
-                variant="outline"
-                onClick={() => setShowAddRepo(false)}
-                className="border-gray-700 text-gray-200 hover:bg-white/5 bg-transparent rounded-xl"
+              <Button 
+                variant="outline" 
+                onClick={() => setShowAddRepo(false)} 
+                className="border-gray-700 text-gray-300 hover:bg-white/5 bg-transparent rounded-xl"
               >
                 Cancel
               </Button>
               <Button
                 onClick={() => addRepoMutation.mutate({ project_id: 'standalone', repo_url: repoUrl, workspace_id: workspaceId })}
                 disabled={addRepoMutation.isPending || !repoUrl.trim()}
-                className="bg-red-600 hover:bg-red-500 text-white rounded-xl font-semibold shadow-lg shadow-red-600/25"
+                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 rounded-xl"
               >
                 {addRepoMutation.isPending ? (
                   <span className="flex items-center">
@@ -980,31 +931,11 @@ export default function CodeReview() {
       </Dialog>
 
       {/* Custom Rules Settings */}
-      {isLoggedIn && workspaceId && (
-        <CodeReviewSettings
-          workspaceId={workspaceId}
-          isOpen={showSettings}
-          onClose={() => setShowSettings(false)}
-        />
-      )}
-    </div>
-  );
-}
-
-function LoggedOutTabPlaceholder({ icon: Icon, title, desc, onSignIn }) {
-  return (
-    <div className="bg-[#161b22] border border-gray-800 rounded-2xl p-10 text-center">
-      <div className="w-14 h-14 mx-auto mb-5 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center">
-        <Icon className="w-7 h-7 text-red-400" />
-      </div>
-      <h3 className="font-h2v2 text-xl font-bold text-white mb-2">{title}</h3>
-      <p className="text-sm text-gray-400 max-w-md mx-auto mb-6 leading-relaxed">{desc}</p>
-      <Button
-        onClick={onSignIn}
-        className="bg-red-600 hover:bg-red-500 text-white rounded-xl font-semibold shadow-lg shadow-red-600/25"
-      >
-        Sign in to view
-      </Button>
+      <CodeReviewSettings
+        workspaceId={workspaceId}
+        isOpen={showSettings}
+        onClose={() => setShowSettings(false)}
+      />
     </div>
   );
 }
