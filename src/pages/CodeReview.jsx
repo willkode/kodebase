@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { 
@@ -46,45 +47,45 @@ function AISuggestionsPanel({ repos, selectedRepoId, workspaceId }) {
   };
 
   const categoryConfig = {
-    feature: { label: 'New Feature', color: 'text-purple-400', bg: 'bg-purple-500/20', border: 'border-purple-500/30', icon: Sparkles },
-    improvement: { label: 'Improvement', color: 'text-blue-400', bg: 'bg-blue-500/20', border: 'border-blue-500/30', icon: Code2 },
-    integration: { label: 'Integration', color: 'text-cyan-400', bg: 'bg-cyan-500/20', border: 'border-cyan-500/30', icon: GitBranch },
-    ux: { label: 'UX Enhancement', color: 'text-pink-400', bg: 'bg-pink-500/20', border: 'border-pink-500/30', icon: Globe },
-    performance: { label: 'Performance', color: 'text-green-400', bg: 'bg-green-500/20', border: 'border-green-500/30', icon: BarChart3 },
+    feature: { label: 'New Feature', color: 'text-red-300', bg: 'bg-red-500/15', border: 'border-red-500/30', icon: Sparkles },
+    improvement: { label: 'Improvement', color: 'text-orange-300', bg: 'bg-orange-500/15', border: 'border-orange-500/30', icon: Code2 },
+    integration: { label: 'Integration', color: 'text-amber-300', bg: 'bg-amber-500/15', border: 'border-amber-500/30', icon: GitBranch },
+    ux: { label: 'UX Enhancement', color: 'text-rose-300', bg: 'bg-rose-500/15', border: 'border-rose-500/30', icon: Globe },
+    performance: { label: 'Performance', color: 'text-yellow-300', bg: 'bg-yellow-500/15', border: 'border-yellow-500/30', icon: BarChart3 },
   };
 
   return (
     <div className="space-y-6">
-      <div className="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden">
-        <div className="h-1 bg-gradient-to-r from-amber-500 to-orange-500" />
-        <div className="p-6">
+      <div className="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden hover:border-red-500/40 transition-colors">
+        <div className="h-1 bg-gradient-to-r from-red-500 to-orange-500" />
+        <div className="p-6 md:p-7">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-gradient-to-br from-amber-500 to-orange-500 rounded-xl">
-                <Lightbulb className="w-5 h-5 text-white" />
+              <div className="w-11 h-11 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center">
+                <Lightbulb className="w-5 h-5 text-red-400" />
               </div>
               <div>
-                <h2 className="text-xl font-semibold text-white">AI Feature Suggestions</h2>
-                <p className="text-sm text-gray-400">Get AI-powered recommendations for your app</p>
+                <h2 className="font-h2v2 text-xl font-bold text-white">AI Feature Suggestions</h2>
+                <p className="text-sm text-gray-400">AI-powered recommendations for your codebase</p>
               </div>
             </div>
           </div>
 
           {repos.length === 0 ? (
             <div className="text-center py-12">
-              <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 flex items-center justify-center">
-                <GitBranch className="w-8 h-8 text-amber-400" />
+              <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center">
+                <GitBranch className="w-8 h-8 text-red-400" />
               </div>
               <p className="text-gray-300 mb-2">No repositories connected</p>
               <p className="text-sm text-gray-500">Add a GitHub repository first to get AI suggestions</p>
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="flex gap-4 items-end">
+              <div className="flex flex-col sm:flex-row gap-4 sm:items-end">
                 <div className="flex-1">
-                  <label className="text-sm text-gray-400 mb-2 block">Select Repository</label>
+                  <label className="text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2 block">Select Repository</label>
                   <Select value={selectedRepo || ''} onValueChange={setSelectedRepo}>
-                    <SelectTrigger className="bg-[#0d1117] border-gray-700 text-white h-12 rounded-xl">
+                    <SelectTrigger className="bg-[#0d1117] border-gray-700 hover:border-gray-600 focus:border-red-500 text-white h-12 rounded-xl transition-colors">
                       <SelectValue placeholder="Select repository..." />
                     </SelectTrigger>
                     <SelectContent className="bg-[#161b22] border-gray-700">
@@ -101,7 +102,7 @@ function AISuggestionsPanel({ repos, selectedRepoId, workspaceId }) {
                 <Button
                   onClick={generateSuggestions}
                   disabled={isGenerating || !selectedRepo}
-                  className="bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 h-12 px-6 rounded-xl"
+                  className="bg-red-600 hover:bg-red-500 disabled:opacity-60 text-white font-semibold h-12 px-6 rounded-xl shadow-lg shadow-red-600/25 hover:shadow-red-600/45 transition-all"
                 >
                   {isGenerating ? (
                     <>
@@ -118,13 +119,13 @@ function AISuggestionsPanel({ repos, selectedRepoId, workspaceId }) {
               </div>
 
               {isGenerating && (
-                <div className="p-6 bg-[#0d1117] rounded-xl border border-amber-500/30">
+                <div className="p-6 bg-[#0d1117] rounded-xl border border-red-500/30">
                   <div className="flex items-center gap-3 mb-4">
-                    <Loader2 className="w-5 h-5 text-amber-400 animate-spin" />
+                    <Loader2 className="w-5 h-5 text-red-400 animate-spin" />
                     <span className="text-white font-medium">Analyzing your codebase...</span>
                   </div>
                   <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
-                    <div className="h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full animate-pulse" style={{ width: '60%' }} />
+                    <div className="h-full bg-gradient-to-r from-red-500 to-orange-500 rounded-full animate-pulse" style={{ width: '60%' }} />
                   </div>
                   <p className="text-xs text-gray-400 mt-3">AI is reviewing your code structure, patterns, and identifying opportunities for new features</p>
                 </div>
@@ -133,7 +134,7 @@ function AISuggestionsPanel({ repos, selectedRepoId, workspaceId }) {
               {suggestions && (
                 <div className="space-y-4 mt-6">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-lg font-semibold text-white">Recommended Additions</h3>
+                    <h3 className="font-h2v2 text-lg font-bold text-white">Recommended Additions</h3>
                     <span className="text-sm text-gray-400">{suggestions.suggestions?.length || 0} suggestions</span>
                   </div>
 
@@ -447,7 +448,7 @@ export default function CodeReview() {
     return (
       <div className="min-h-screen bg-[#0a0e17] text-white flex items-center justify-center">
         <div className="text-center">
-          <div className="w-8 h-8 border-2 border-purple-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <div className="w-8 h-8 border-2 border-red-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
           <p className="text-gray-400">Loading...</p>
         </div>
       </div>
@@ -456,37 +457,50 @@ export default function CodeReview() {
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
+      <Helmet>
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet"
+        />
+      </Helmet>
+      <style>{`.font-h2v2 { font-family: 'Inter Tight', system-ui, -apple-system, sans-serif; }`}</style>
+
       {/* Hero Header */}
       <div className="relative overflow-hidden border-b border-gray-800/50">
-        <div className="absolute inset-0">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-pink-600/10 rounded-full blur-3xl" />
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute -top-20 -left-20 w-96 h-96 bg-red-600/15 rounded-full blur-[120px]" />
+          <div className="absolute -bottom-20 -right-20 w-96 h-96 bg-orange-500/10 rounded-full blur-[100px]" />
         </div>
-        
-        <div className="relative max-w-7xl mx-auto px-6 py-8">
+
+        <div className="relative max-w-7xl mx-auto px-6 py-10">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
             {/* Left: Title */}
             <div className="flex items-center gap-4">
-              <div className="p-3 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl">
-                <Bug className="w-7 h-7 text-white" />
+              <div className="w-14 h-14 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center">
+                <Bug className="w-7 h-7 text-red-400" />
               </div>
               <div>
-                <h1 className="text-3xl font-bold text-white">AI Code Review</h1>
-                <p className="text-gray-400">Scan websites and code for issues</p>
+                <div className="text-xs font-semibold text-red-400 tracking-widest uppercase mb-1">
+                  Code Review Workspace
+                </div>
+                <h1 className="font-h2v2 text-3xl md:text-4xl font-bold text-white tracking-tight leading-[1.05]">
+                  AI Code Review
+                </h1>
+                <p className="text-gray-400 mt-1">Scan websites and codebases. Find issues fast.</p>
               </div>
             </div>
 
-            {/* Right: Stats & Actions */}
+            {/* Right: Stats */}
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-3 px-4 py-2.5 bg-[#161b22] border border-gray-800 rounded-xl">
-                <Globe className="w-4 h-4 text-cyan-400" />
+                <Globe className="w-4 h-4 text-red-400" />
                 <span className="text-sm text-gray-400">URLs Scanned</span>
-                <span className="text-lg font-bold text-white">{completedScans.length}</span>
+                <span className="font-h2v2 text-lg font-bold text-white">{completedScans.length}</span>
               </div>
               <div className="flex items-center gap-3 px-4 py-2.5 bg-[#161b22] border border-gray-800 rounded-xl">
-                <AlertCircle className="w-4 h-4 text-red-400" />
+                <AlertCircle className="w-4 h-4 text-orange-400" />
                 <span className="text-sm text-gray-400">Issues Found</span>
-                <span className="text-lg font-bold text-white">{totalIssues}</span>
+                <span className="font-h2v2 text-lg font-bold text-white">{totalIssues}</span>
               </div>
             </div>
           </div>
@@ -495,13 +509,13 @@ export default function CodeReview() {
 
       <div className="max-w-7xl mx-auto px-6 py-8">
         {/* Tab Navigation */}
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex gap-1 p-1 bg-[#161b22] rounded-xl w-fit border border-gray-800">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-8">
+          <div className="flex gap-1 p-1 bg-[#161b22] rounded-xl w-full sm:w-fit border border-gray-800 overflow-x-auto">
             <button
               onClick={() => setActiveTab('review')}
-              className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 ${
+              className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'review'
-                  ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg'
+                  ? 'bg-red-600 text-white shadow-lg shadow-red-600/25'
                   : 'text-gray-400 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -510,9 +524,9 @@ export default function CodeReview() {
             </button>
             <button
               onClick={() => setActiveTab('issues')}
-              className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 ${
+              className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'issues'
-                  ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg'
+                  ? 'bg-red-600 text-white shadow-lg shadow-red-600/25'
                   : 'text-gray-400 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -521,9 +535,9 @@ export default function CodeReview() {
             </button>
             <button
               onClick={() => setActiveTab('dashboard')}
-              className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 ${
+              className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'dashboard'
-                  ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg'
+                  ? 'bg-red-600 text-white shadow-lg shadow-red-600/25'
                   : 'text-gray-400 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -532,9 +546,9 @@ export default function CodeReview() {
             </button>
             <button
               onClick={() => setActiveTab('suggestions')}
-              className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 ${
+              className={`px-5 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'suggestions'
-                  ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg'
+                  ? 'bg-red-600 text-white shadow-lg shadow-red-600/25'
                   : 'text-gray-400 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -559,22 +573,22 @@ export default function CodeReview() {
         {activeTab === 'review' && (
           <div className="space-y-6">
             {/* GitHub Repo Section */}
-            <div className="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden">
-              <div className="h-1 bg-gradient-to-r from-purple-500 to-pink-500" />
-              <div className="p-6">
-                <div className="flex items-center justify-between mb-6">
+            <div className="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden hover:border-red-500/40 transition-colors">
+              <div className="h-1 bg-gradient-to-r from-red-500 to-orange-500" />
+              <div className="p-6 md:p-7">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
                   <div className="flex items-center gap-3">
-                    <div className="p-2.5 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl">
-                      <GitBranch className="w-5 h-5 text-white" />
+                    <div className="w-11 h-11 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center">
+                      <GitBranch className="w-5 h-5 text-red-400" />
                     </div>
                     <div>
-                      <h2 className="text-xl font-semibold text-white">GitHub Repository</h2>
+                      <h2 className="font-h2v2 text-xl font-bold text-white">GitHub Repository</h2>
                       <p className="text-sm text-gray-400">Connect a repo for full code analysis</p>
                     </div>
                   </div>
                   <Button
                     onClick={() => setShowAddRepo(true)}
-                    className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 rounded-xl"
+                    className="bg-red-600 hover:bg-red-500 text-white font-semibold rounded-xl shadow-lg shadow-red-600/25 hover:shadow-red-600/45 transition-all"
                   >
                     <Plus className="w-4 h-4 mr-2" />
                     Add Repository
@@ -583,11 +597,11 @@ export default function CodeReview() {
 
                 {repos.length > 0 ? (
                   <div className="space-y-4">
-                    <div className="flex gap-4 items-end">
+                    <div className="flex flex-col sm:flex-row gap-4 sm:items-end">
                       <div className="flex-1">
-                        <label className="text-sm text-gray-400 mb-2 block">Repository</label>
+                        <label className="text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2 block">Repository</label>
                         <Select value={selectedRepoId || ''} onValueChange={setSelectedRepoId}>
-                          <SelectTrigger className="bg-[#0d1117] border-gray-700 text-white h-12 rounded-xl">
+                          <SelectTrigger className="bg-[#0d1117] border-gray-700 hover:border-gray-600 focus:border-red-500 text-white h-12 rounded-xl transition-colors">
                             <SelectValue placeholder="Select repository..." />
                           </SelectTrigger>
                           <SelectContent className="bg-[#161b22] border-gray-700">
@@ -604,7 +618,7 @@ export default function CodeReview() {
                       <Button
                         onClick={() => startReviewMutation.mutate(selectedRepoId)}
                         disabled={startReviewMutation.isPending || latestRun?.status === 'running' || latestRun?.status === 'queued'}
-                        className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 h-12 px-6 rounded-xl"
+                        className="bg-red-600 hover:bg-red-500 disabled:opacity-60 text-white font-semibold h-12 px-6 rounded-xl shadow-lg shadow-red-600/25 hover:shadow-red-600/45 transition-all"
                       >
                         <Play className="w-4 h-4 mr-2" />
                         {latestRun?.status === 'running' || latestRun?.status === 'queued' ? 'Review in progress...' : 'Run Code Review'}
@@ -613,8 +627,8 @@ export default function CodeReview() {
 
                     {latestRun && (
                       <div className="mt-4 p-4 bg-[#0d1117] rounded-xl border border-gray-800">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-3">
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                          <div className="flex flex-wrap items-center gap-3">
                             <span className="text-sm text-gray-400">Last Review:</span>
                             <span className={`text-xs px-3 py-1.5 rounded-lg font-medium ${statusConfig[latestRun.status]?.bg} ${statusConfig[latestRun.status]?.color}`}>
                               {statusConfig[latestRun.status]?.label}
@@ -624,13 +638,13 @@ export default function CodeReview() {
                             </span>
                           </div>
                           {latestRun.total_issues > 0 && (
-                            <span className="text-sm text-white font-medium">{latestRun.total_issues} issues found</span>
+                            <span className="text-sm text-white font-semibold">{latestRun.total_issues} issues found</span>
                           )}
                         </div>
                         {(latestRun.status === 'running' || latestRun.status === 'queued') && (
                           <div className="mt-3">
                             <div className="h-1.5 bg-gray-800 rounded-full overflow-hidden">
-                              <div className="h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full animate-pulse" style={{ width: '60%' }} />
+                              <div className="h-full bg-gradient-to-r from-red-500 to-orange-500 rounded-full animate-pulse" style={{ width: '60%' }} />
                             </div>
                           </div>
                         )}
@@ -638,15 +652,15 @@ export default function CodeReview() {
                     )}
                   </div>
                 ) : (
-                  <div className="text-center py-8">
-                    <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center">
-                      <GitBranch className="w-7 h-7 text-purple-400" />
+                  <div className="text-center py-10">
+                    <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center">
+                      <GitBranch className="w-7 h-7 text-red-400" />
                     </div>
                     <p className="text-gray-300 mb-2">No repositories connected</p>
-                    <p className="text-sm text-gray-500 mb-4">Add a GitHub repo for comprehensive code analysis</p>
+                    <p className="text-sm text-gray-500 mb-5">Add a GitHub repo for comprehensive code analysis</p>
                     <Button 
                       onClick={() => setShowAddRepo(true)} 
-                      className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 rounded-xl"
+                      className="bg-red-600 hover:bg-red-500 text-white font-semibold rounded-xl shadow-lg shadow-red-600/25 hover:shadow-red-600/45 transition-all"
                     >
                       <Plus className="w-4 h-4 mr-2" />
                       Add Repository
@@ -657,22 +671,22 @@ export default function CodeReview() {
             </div>
 
             {/* Add URL Section */}
-            <div className="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden">
-              <div className="h-1 bg-gradient-to-r from-cyan-500 to-blue-500" />
-              <div className="p-6">
-                <div className="flex items-center justify-between mb-6">
+            <div className="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden hover:border-red-500/40 transition-colors">
+              <div className="h-1 bg-gradient-to-r from-orange-500 to-red-500" />
+              <div className="p-6 md:p-7">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
                   <div className="flex items-center gap-3">
-                    <div className="p-2.5 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-xl">
-                      <Globe className="w-5 h-5 text-white" />
+                    <div className="w-11 h-11 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center">
+                      <Globe className="w-5 h-5 text-red-400" />
                     </div>
                     <div>
-                      <h2 className="text-xl font-semibold text-white">URL Scanner</h2>
-                      <p className="text-sm text-gray-400">Analyze websites for code quality issues</p>
+                      <h2 className="font-h2v2 text-xl font-bold text-white">URL Scanner</h2>
+                      <p className="text-sm text-gray-400">Analyze any live website for code quality issues</p>
                     </div>
                   </div>
                   <Button
                     onClick={() => setShowAddUrl(true)}
-                    className="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 rounded-xl"
+                    className="bg-red-600 hover:bg-red-500 text-white font-semibold rounded-xl shadow-lg shadow-red-600/25 hover:shadow-red-600/45 transition-all"
                   >
                     <Plus className="w-4 h-4 mr-2" />
                     Add URL
@@ -681,19 +695,19 @@ export default function CodeReview() {
 
                 {urlsLoading ? (
                   <div className="text-center py-12">
-                    <div className="w-8 h-8 border-2 border-cyan-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+                    <div className="w-8 h-8 border-2 border-red-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
                     <p className="text-gray-400">Loading...</p>
                   </div>
                 ) : scannedUrls.length === 0 ? (
                   <div className="text-center py-12">
-                    <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 flex items-center justify-center">
-                      <Globe className="w-8 h-8 text-cyan-400" />
+                    <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center">
+                      <Globe className="w-8 h-8 text-red-400" />
                     </div>
                     <p className="text-gray-300 mb-2">No URLs scanned yet</p>
                     <p className="text-sm text-gray-500 mb-6">Add a URL to start analyzing for code issues</p>
                     <Button 
                       onClick={() => setShowAddUrl(true)} 
-                      className="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 rounded-xl px-6"
+                      className="bg-red-600 hover:bg-red-500 text-white font-semibold rounded-xl px-6 shadow-lg shadow-red-600/25 hover:shadow-red-600/45 transition-all"
                     >
                       <Plus className="w-4 h-4 mr-2" />
                       Add Your First URL
@@ -707,11 +721,11 @@ export default function CodeReview() {
                       const isCompleted = urlRun.status === 'completed';
                       
                       return (
-                        <div key={urlRun.id} className="p-4 bg-[#0d1117] rounded-xl border border-gray-800">
+                        <div key={urlRun.id} className="p-4 bg-[#0d1117] rounded-xl border border-gray-800 hover:border-gray-700 transition-colors">
                           <div className="flex items-center justify-between gap-4">
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-2">
-                                <Globe className="w-4 h-4 text-cyan-400 flex-shrink-0" />
+                                <Globe className="w-4 h-4 text-red-400 flex-shrink-0" />
                                 <span className="text-sm text-white truncate">{urlRun.summary}</span>
                               </div>
                               <div className="text-xs text-gray-500 mt-1">
@@ -719,9 +733,9 @@ export default function CodeReview() {
                               </div>
                             </div>
                             
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-2 flex-wrap">
                               {isCompleted && (
-                                <span className="text-xs px-2 py-1 rounded-lg bg-green-600/20 text-green-400">
+                                <span className="text-xs px-2 py-1 rounded-lg bg-green-500/15 text-green-300 border border-green-500/30">
                                   {urlRun.total_issues || 0} issues
                                 </span>
                               )}
@@ -731,7 +745,7 @@ export default function CodeReview() {
                                   size="sm"
                                   onClick={() => scanUrlMutation.mutate({ runId: urlRun.id, url: urlRun.summary })}
                                   disabled={scanUrlMutation.isPending}
-                                  className="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 rounded-lg text-xs h-8"
+                                  className="bg-red-600 hover:bg-red-500 text-white font-semibold rounded-lg text-xs h-8 shadow-lg shadow-red-600/25 transition-all"
                                 >
                                   <Play className="w-3 h-3 mr-1" />
                                   Scan
@@ -739,7 +753,7 @@ export default function CodeReview() {
                               )}
                               
                               {isScanning && (
-                                <span className="flex items-center gap-2 text-xs text-cyan-400">
+                                <span className="flex items-center gap-2 text-xs text-red-300">
                                   <Loader2 className="w-4 h-4 animate-spin" />
                                   Scanning...
                                 </span>
@@ -752,7 +766,7 @@ export default function CodeReview() {
                                     variant="ghost"
                                     onClick={() => rescanUrlMutation.mutate({ runId: urlRun.id, url: urlRun.summary })}
                                     disabled={rescanUrlMutation.isPending}
-                                    className="text-cyan-400 hover:text-cyan-300 hover:bg-cyan-500/10 h-8 px-2"
+                                    className="text-red-400 hover:text-red-300 hover:bg-red-500/10 h-8 px-2"
                                     title="Rescan URL"
                                   >
                                     <RefreshCw className="w-3.5 h-3.5" />
@@ -784,13 +798,13 @@ export default function CodeReview() {
                             <div className="mt-3">
                               <div className="h-1.5 bg-gray-800 rounded-full overflow-hidden">
                                 <div 
-                                  className="h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full animate-pulse"
+                                  className="h-full bg-gradient-to-r from-red-500 to-orange-500 rounded-full animate-pulse"
                                   style={{ width: '60%' }}
                                 />
                               </div>
                               <div className="flex justify-between mt-1.5 text-xs text-gray-500">
-                                <span className="text-cyan-400">Fetching</span>
-                                <span className="text-cyan-400">Analyzing</span>
+                                <span className="text-red-300">Fetching</span>
+                                <span className="text-red-300">Analyzing</span>
                                 <span>Complete</span>
                               </div>
                             </div>
@@ -826,21 +840,21 @@ export default function CodeReview() {
       <Dialog open={showAddUrl} onOpenChange={setShowAddUrl}>
         <DialogContent className="bg-[#0d1117] border-gray-800 text-white">
           <DialogHeader>
-            <DialogTitle className="text-white flex items-center gap-3">
-              <div className="p-2 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-lg">
-                <Globe className="w-5 h-5 text-white" />
+            <DialogTitle className="text-white flex items-center gap-3 font-h2v2">
+              <div className="w-9 h-9 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center">
+                <Globe className="w-4 h-4 text-red-400" />
               </div>
               Add URL to Scan
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-4 mt-4">
             <div>
-              <label className="text-sm font-medium mb-2 block text-gray-300">Website URL</label>
+              <label className="text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2 block">Website URL</label>
               <Input
                 value={newUrl}
                 onChange={(e) => setNewUrl(e.target.value)}
                 placeholder="https://example.com"
-                className="bg-[#161b22] border-gray-700 text-white placeholder-gray-500 h-12 rounded-xl"
+                className="bg-[#161b22] border-gray-700 hover:border-gray-600 focus:border-red-500 text-white placeholder-gray-500 h-12 rounded-xl transition-colors"
               />
               <p className="text-xs text-gray-400 mt-2">
                 Enter a URL to analyze for security, performance, accessibility, and best practices.
@@ -857,7 +871,7 @@ export default function CodeReview() {
               <Button
                 onClick={() => addUrlMutation.mutate(newUrl)}
                 disabled={addUrlMutation.isPending || !newUrl.trim()}
-                className="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 rounded-xl"
+                className="bg-red-600 hover:bg-red-500 disabled:opacity-60 text-white font-semibold rounded-xl shadow-lg shadow-red-600/25 hover:shadow-red-600/45 transition-all"
               >
                 {addUrlMutation.isPending ? (
                   <span className="flex items-center">
@@ -880,21 +894,21 @@ export default function CodeReview() {
       <Dialog open={showAddRepo} onOpenChange={setShowAddRepo}>
         <DialogContent className="bg-[#0d1117] border-gray-800 text-white">
           <DialogHeader>
-            <DialogTitle className="text-white flex items-center gap-3">
-              <div className="p-2 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg">
-                <GitBranch className="w-5 h-5 text-white" />
+            <DialogTitle className="text-white flex items-center gap-3 font-h2v2">
+              <div className="w-9 h-9 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center">
+                <GitBranch className="w-4 h-4 text-red-400" />
               </div>
               Add Code Repository
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-4 mt-4">
             <div>
-              <label className="text-sm font-medium mb-2 block text-gray-300">Repository URL</label>
+              <label className="text-xs font-semibold text-gray-300 uppercase tracking-wider mb-2 block">Repository URL</label>
               <Input
                 value={repoUrl}
                 onChange={(e) => setRepoUrl(e.target.value)}
                 placeholder="https://github.com/username/repo"
-                className="bg-[#161b22] border-gray-700 text-white placeholder-gray-500 h-12 rounded-xl"
+                className="bg-[#161b22] border-gray-700 hover:border-gray-600 focus:border-red-500 text-white placeholder-gray-500 h-12 rounded-xl transition-colors"
               />
               <p className="text-xs text-gray-400 mt-2">
                 Currently supports public GitHub repositories.
@@ -911,7 +925,7 @@ export default function CodeReview() {
               <Button
                 onClick={() => addRepoMutation.mutate({ project_id: 'standalone', repo_url: repoUrl, workspace_id: workspaceId })}
                 disabled={addRepoMutation.isPending || !repoUrl.trim()}
-                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 rounded-xl"
+                className="bg-red-600 hover:bg-red-500 disabled:opacity-60 text-white font-semibold rounded-xl shadow-lg shadow-red-600/25 hover:shadow-red-600/45 transition-all"
               >
                 {addRepoMutation.isPending ? (
                   <span className="flex items-center">
