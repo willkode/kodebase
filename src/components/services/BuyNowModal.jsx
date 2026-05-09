@@ -71,15 +71,21 @@ export default function BuyNowModal({
       trackEvent("begin_checkout_intent", {
         currency: "USD",
         value: price || 0,
+        // Top-level params so they show up in the standard GA4 Events report
+        item_name: title,
+        service_type: service || "",
+        package: packageType || "",
         items: [{
+          item_id: service || title,
           item_name: title,
           item_category: service || "service",
+          item_variant: packageType || undefined,
           quantity: 1,
           price: price || 0,
         }],
       });
     } catch (_e) { /* non-blocking */ }
-  }, [open, service, title, price]);
+  }, [open, service, title, price, packageType]);
 
   const handleClose = () => {
     if (loading) return;
@@ -141,9 +147,15 @@ export default function BuyNowModal({
         currency: "USD",
         value: price || 0,
         payment_type: "buy_now",
+        // Top-level params so they show up in the standard GA4 Events report
+        item_name: title,
+        service_type: service || "",
+        package: packageType || "",
         items: [{
+          item_id: service || title,
           item_name: title,
           item_category: service || "service",
+          item_variant: packageType || undefined,
           quantity: 1,
           price: price || 0,
         }],

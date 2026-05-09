@@ -253,13 +253,20 @@ export default function Cart() {
       // GA4: add_payment_info — fired right before redirect to payment provider
       try {
         const value = (item.amount_cents || 0) / 100;
+        const itemName = item.service_name || item.serviceType || 'Service';
         trackEvent('add_payment_info', {
           currency: 'USD',
           value,
           payment_type: 'square',
+          // Top-level params so they show up in the standard GA4 Events report
+          item_name: itemName,
+          service_type: item.serviceType || '',
+          package: item.description || '',
           items: [{
-            item_name: item.service_name || item.serviceType || 'Service',
+            item_id: item.serviceType || itemName,
+            item_name: itemName,
             item_category: item.serviceType || 'service',
+            item_variant: item.description || undefined,
             quantity: 1,
             price: value,
           }],

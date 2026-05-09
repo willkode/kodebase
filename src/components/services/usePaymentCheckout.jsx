@@ -11,11 +11,21 @@ export async function redirectToCheckout(params) {
   // Fire GA4 begin_checkout key event before redirecting to the payment page.
   try {
     const value = (params?.amount_cents || 0) / 100;
+    const itemName = params?.service_name || params?.metadata?.service_type || 'Service';
+    const serviceType = params?.metadata?.service_type || '';
+    const packageName = params?.metadata?.package || '';
     trackEvent('begin_checkout', {
       currency: 'USD',
       value,
+      // Top-level params so they show up in the standard GA4 Events report
+      item_name: itemName,
+      service_type: serviceType,
+      package: packageName,
       items: [{
-        item_name: params?.service_name || params?.metadata?.service_type || 'Service',
+        item_id: serviceType || itemName,
+        item_name: itemName,
+        item_category: serviceType || 'service',
+        item_variant: packageName || undefined,
         quantity: 1,
         price: value,
       }],
