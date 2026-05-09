@@ -1,15 +1,16 @@
 User-agent: *
 Allow: /
 
-# Private / authenticated areas
-Disallow: /cart
-Disallow: /Cart
-Disallow: /Dashboard
-Disallow: /Settings
-Disallow: /Admin
+# Disallow admin, CRM, and authenticated tooling
+Disallow: /admin
 Disallow: /admin/
 Disallow: /crm
 Disallow: /crm/
-Disallow: /services/thank-you/
+Disallow: /Dashboard
+Disallow: /Settings
+Disallow: /opportunities
+Disallow: /cart
+Disallow: /BlogPostDetail
 
+Sitemap: https://kodebase.us/functions/sitemap
 Sitemap: https://kodebase.us/sitemap.xml
