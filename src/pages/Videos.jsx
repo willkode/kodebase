@@ -171,6 +171,12 @@ export default function Videos() {
 
       <VideosHero totalCount={videos.length} onBrowse={scrollToBrowse} />
 
+      <VideosUpcomingStream
+        event={nextEvent}
+        timeLeft={timeLeft}
+        onSetReminder={() => setShowReminderModal(true)}
+      />
+
       {isLoading ? (
         <div className="max-w-[1200px] mx-auto px-6 py-20 text-center text-gray-500">
           Loading videos...
@@ -186,12 +192,6 @@ export default function Videos() {
             sideVideos={sideVideos}
             getYouTubeThumbnail={getYouTubeThumbnail}
             onPlay={trackVideoPlay}
-          />
-
-          <VideosUpcomingStream
-            event={nextEvent}
-            timeLeft={timeLeft}
-            onSetReminder={() => setShowReminderModal(true)}
           />
 
           {/* Browse all */}
