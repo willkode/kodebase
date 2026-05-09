@@ -16,14 +16,14 @@ import KSBestFit from "@/components/kode-sessions-redesign/KSBestFit";
 import KSProcess from "@/components/kode-sessions-redesign/KSProcess";
 
 const sessionIncludes = [
-  { icon: Bug, title: "Live Debugging", desc: "Fix bugs together in real time" },
-  { icon: Wrench, title: "App Foundation", desc: "Plan architecture and structure" },
-  { icon: Sparkles, title: "Prompt Improvement", desc: "Refine your AI prompts" },
-  { icon: Monitor, title: "UI Cleanup", desc: "Fix layout and design issues" },
-  { icon: Code, title: "Architecture", desc: "Plan scalable patterns" },
-  { icon: Zap, title: "Feature Build", desc: "Build features live together" },
-  { icon: Shield, title: "Security Review", desc: "Spot vulnerabilities live" },
-  { icon: Users, title: "Screen-share Teaching", desc: "Learn while we build" },
+  { icon: Bug, title: "Live Debugging", desc: "Fix bugs together in real time", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/b3f8e8709_generated_image.png" },
+  { icon: Wrench, title: "App Foundation", desc: "Plan architecture and structure", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/c4deff320_generated_image.png" },
+  { icon: Sparkles, title: "Prompt Improvement", desc: "Refine your AI prompts", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/957b9ad37_generated_image.png" },
+  { icon: Monitor, title: "UI Cleanup", desc: "Fix layout and design issues", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/aef2f2828_generated_image.png" },
+  { icon: Code, title: "Architecture", desc: "Plan scalable patterns", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/d4b8884cc_generated_image.png" },
+  { icon: Zap, title: "Feature Build", desc: "Build features live together", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/f9cbcb5f4_generated_image.png" },
+  { icon: Shield, title: "Security Review", desc: "Spot vulnerabilities live", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/5b479eafc_generated_image.png" },
+  { icon: Users, title: "Screen-share Teaching", desc: "Learn while we build", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/0feedb2bf_generated_image.png" },
 ];
 
 const faqItems = [
