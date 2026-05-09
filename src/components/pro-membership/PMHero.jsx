@@ -113,9 +113,11 @@ export default function PMHero({
               <div className="absolute inset-0 bg-gradient-to-br from-red-500/10 to-orange-500/5 pointer-events-none" />
               <div className="relative aspect-video">
                 <iframe
-                  src="https://www.youtube.com/embed/FHLhvyDq3Lw?rel=0&modestbranding=1"
-                  title="MVP Mapper & Prompt Studio demo"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  src="https://www.youtube.com/embed/FHLhvyDq3Lw?si=RJ01AIwTa5vKwM5_"
+                  title="YouTube video player"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
                   allowFullScreen
                   className="w-full h-full"
                 />
