@@ -5,11 +5,15 @@ import { ArrowRight, Sparkles, Play } from "lucide-react";
 export default function V2Hero() {
   return (
     <section className="relative overflow-hidden border-b border-gray-800/50">
-      {/* Background accents */}
+      {/* Background image */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-red-600/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-orange-600/10 rounded-full blur-3xl" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(239,68,68,0.08),transparent_50%)]" />
+        <img
+          src="https://media.base44.com/images/public/6929fb00a7a87c74088419c3/d32a9ead9_Gemini_Generated_Image_cy4o04cy4o04cy4o.png"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-[#0a0e17]/40" />
       </div>
 
       <div className="relative max-w-[1300px] mx-auto px-6 pt-16 md:pt-20 lg:pt-24">
