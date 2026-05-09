@@ -12,7 +12,7 @@ const TOOLS = [
     icon: Sparkles,
     name: "Prompt Studio",
     desc: "Engineer, analyze, and refine production-grade prompts on demand.",
-    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/4f9112c87_generated_image.png",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/6e740b1fa_generated_image.png",
   },
   {
     icon: SearchCode,
