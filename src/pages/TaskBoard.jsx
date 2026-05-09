@@ -13,6 +13,7 @@ import { TaskDetailModal } from "@/components/TaskDetailModal";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import { motion } from "framer-motion";
 import toast from "react-hot-toast";
+import NoIndex from "@/components/seo/NoIndex";
 
 const statusColumns = [
   { value: 'todo', label: 'To Do', icon: Circle, color: 'text-gray-400', bgColor: 'bg-gray-500/20', borderColor: 'border-gray-500/30', gradient: 'from-gray-500 to-gray-600' },
@@ -100,6 +101,7 @@ export default function TaskBoard() {
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
+      <NoIndex />
       {/* Hero Header */}
       <div className="relative overflow-hidden border-b border-gray-800/50">
         <div className="absolute inset-0">

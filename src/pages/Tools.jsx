@@ -16,7 +16,12 @@ export default function Tools() {
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
-      <SEO pageName="Tools" />
+      <SEO
+        pageName="Tools"
+        title="Free AI Tools for Builders — MVP, Prompts, Audits"
+        description="Free, production-grade AI tools: plan MVPs, engineer prompts, scan code, audit security. Built by a 30-year developer for real shippers."
+        url="https://kodebase.us/Tools"
+      />
 
       <Helmet>
         <link

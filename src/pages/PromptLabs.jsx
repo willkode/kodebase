@@ -1,6 +1,7 @@
 import React from 'react';
 import { Button } from "@/components/ui/button";
 import { FlaskConical, Zap, ArrowRight, Play, History, Share2, Save } from "lucide-react";
+import NoIndex from "@/components/seo/NoIndex";
 
 const features = [
   { icon: <Play className="w-6 h-6" />, title: 'Live Testing', description: 'Test prompts in real-time with multiple AI models' },
@@ -12,6 +13,7 @@ const features = [
 export default function PromptLabs() {
   return (
     <div className="bg-[#0a0e17] min-h-screen">
+      <NoIndex />
       {/* Hero */}
       <section className="relative pt-20 pb-24 overflow-hidden">
         <div className="absolute top-20 left-10 w-72 h-72 bg-red-600/20 rounded-full blur-[120px]"></div>

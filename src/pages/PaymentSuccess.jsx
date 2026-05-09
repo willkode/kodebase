@@ -6,6 +6,7 @@ import { CheckCircle, ArrowRight, Home, Loader2, AlertCircle, Shield } from "luc
 import { base44 } from "@/api/base44Client";
 import PromptPackageDownload from "@/components/PromptPackageDownload";
 import { getStoredAffiliateRef, clearAffiliateRef } from "@/lib/affiliateTracking";
+import NoIndex from "@/components/seo/NoIndex";
 
 export default function PaymentSuccess() {
   const [sessionId, setSessionId] = useState(null);
@@ -133,6 +134,7 @@ export default function PaymentSuccess() {
 
   return (
     <div className="bg-[#0a0e17] min-h-screen flex items-center justify-center p-6">
+      <NoIndex />
       <div className="max-w-md w-full text-center">
         <div className="bg-[#1a2332] border border-green-500/30 rounded-2xl p-12">
           {verifying ? (

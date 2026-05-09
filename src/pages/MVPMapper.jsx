@@ -5,6 +5,10 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { motion } from 'framer-motion';
 import { trackEvent } from '@/components/GoogleAnalytics';
+import SEO from '@/components/SEO';
+import SoftwareAppSchema from '@/components/seo/SoftwareAppSchema';
+import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
+import { ROUTE_SEO } from '@/components/seo/seoConfig';
 
 import MMHero from '@/components/mvp-mapper/MMHero';
 import MMHowItWorks from '@/components/mvp-mapper/MMHowItWorks';
@@ -38,6 +42,18 @@ export default function MVPMapper() {
 
   return (
     <div className="bg-[#0a0e17] min-h-screen text-white">
+      <SEO
+        pageName="MVPMapper"
+        title={ROUTE_SEO.mvpMapper.title}
+        description={ROUTE_SEO.mvpMapper.description}
+        url="https://kodebase.us/MVPMapper"
+      />
+      <SoftwareAppSchema
+        name="MVP Mapper"
+        description={ROUTE_SEO.mvpMapper.description}
+        url="/MVPMapper"
+      />
+      <BreadcrumbSchema items={ROUTE_SEO.mvpMapper.breadcrumbs} />
       {/* Inter Tight scoped via .font-h2v2 utility, matching Home2 */}
       <Helmet>
         <link

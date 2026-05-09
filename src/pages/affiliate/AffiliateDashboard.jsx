@@ -129,7 +129,7 @@ export default function AffiliateDashboard() {
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
-      <SEO pageName="AffiliateDashboard" title="Affiliate Dashboard — KodeBase" />
+      <SEO pageName="AffiliateDashboard" title="Affiliate Dashboard — KodeBase" noindex />
 
       <div className="max-w-6xl mx-auto px-6 py-10">
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
@@ -235,7 +235,7 @@ function StatusBadge({ status }) {
 function StateScreen({ icon: Icon, iconColor, bg, title, message, action }) {
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white flex items-center justify-center px-6">
-      <SEO pageName="AffiliateDashboard" title="Affiliate Dashboard — KodeBase" />
+      <SEO pageName="AffiliateDashboard" title="Affiliate Dashboard — KodeBase" noindex />
       <div className="max-w-md w-full bg-[#161b22] border border-gray-800 rounded-2xl p-8 text-center">
         <div className={`w-14 h-14 rounded-full ${bg} flex items-center justify-center mx-auto mb-5`}>
           <Icon className={`w-7 h-7 ${iconColor}`} />

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Button } from "@/components/ui/button";
 import { CheckSquare, Zap, ArrowRight, Kanban, Users, Calendar, Bell } from "lucide-react";
+import NoIndex from "@/components/seo/NoIndex";
 
 const features = [
   { icon: <Kanban className="w-6 h-6" />, title: 'Kanban Boards', description: 'Visualize your workflow with drag-and-drop boards' },
@@ -12,6 +13,7 @@ const features = [
 export default function Tasks() {
   return (
     <div className="bg-[#0a0e17] min-h-screen">
+      <NoIndex />
       {/* Hero */}
       <section className="relative pt-20 pb-24 overflow-hidden">
         <div className="absolute top-20 left-10 w-72 h-72 bg-red-600/20 rounded-full blur-[120px]"></div>

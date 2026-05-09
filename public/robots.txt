@@ -1,16 +1,41 @@
 User-agent: *
 Allow: /
 
-# Disallow admin, CRM, and authenticated tooling
-Disallow: /admin
-Disallow: /admin/
-Disallow: /crm
-Disallow: /crm/
+# Private / authenticated routes
 Disallow: /Dashboard
 Disallow: /Settings
-Disallow: /opportunities
+Disallow: /Projects
+Disallow: /Spaces
+Disallow: /MVPMap
+Disallow: /MVPVault
+Disallow: /MVPWizard
+Disallow: /ProjectOverview
+Disallow: /Tasks
+Disallow: /TaskBoard
+Disallow: /TemplateImprovement
+Disallow: /PromptStudio
+Disallow: /PromptAnalytics
+Disallow: /PromptLabs
+Disallow: /UIGenerator
+Disallow: /WorkflowApp
+Disallow: /Base44er
+Disallow: /SentinelConsole
 Disallow: /cart
-Disallow: /BlogPostDetail
+Disallow: /PaymentSuccess
+Disallow: /PaymentCancelled
+Disallow: /opportunities
+Disallow: /kodeaudit/tool
+Disallow: /affiliate/dashboard
+
+# Service thank-you pages
+Disallow: /services/thank-you/
+
+# Admin routes
+Disallow: /Admin
+Disallow: /admin/
+
+# CRM routes
+Disallow: /crm/
 
 Sitemap: https://kodebase.us/functions/sitemap
 Sitemap: https://kodebase.us/sitemap.xml

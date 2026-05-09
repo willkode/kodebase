@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { Sparkles, Copy, CheckCircle2, Loader, Zap } from 'lucide-react';
+import NoIndex from '@/components/seo/NoIndex';
 
 export default function WorkflowApp() {
   const [loading, setLoading] = useState(false);
@@ -65,6 +66,7 @@ Format the output as a ready-to-use prompt that can be copied directly into Base
 
   return (
     <div className="min-h-screen bg-[#0a0e17]">
+      <NoIndex />
       {/* Header */}
       <div className="bg-[#0B0F14] border-b border-gray-800">
         <div className="max-w-7xl mx-auto px-6 py-8">

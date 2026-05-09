@@ -10,6 +10,10 @@ import {
   Layers, RefreshCw, Code, Wand2
 } from "lucide-react";
 import PEResults from "@/components/prompt-engine/PEResults";
+import SEO from "@/components/SEO";
+import SoftwareAppSchema from "@/components/seo/SoftwareAppSchema";
+import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
+import { ROUTE_SEO } from "@/components/seo/seoConfig";
 
 const FEATURES = [
   { icon: Sparkles, title: "Context-aware", desc: "Engine reads your idea and builds a prompt with role, task, constraints, and output format." },
@@ -110,6 +114,18 @@ export default function PromptEngine() {
 
   return (
     <div className="bg-[#0a0e17] min-h-screen text-white">
+      <SEO
+        pageName="PromptEngine"
+        title={ROUTE_SEO.promptEngine.title}
+        description={ROUTE_SEO.promptEngine.description}
+        url="https://kodebase.us/PromptEngine"
+      />
+      <SoftwareAppSchema
+        name="Prompt Engine"
+        description={ROUTE_SEO.promptEngine.description}
+        url="/PromptEngine"
+      />
+      <BreadcrumbSchema items={ROUTE_SEO.promptEngine.breadcrumbs} />
       <Helmet>
         <link
           href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap"

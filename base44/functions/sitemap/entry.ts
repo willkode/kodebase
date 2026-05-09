@@ -69,6 +69,8 @@ const STATIC_ROUTES = [
 
   // Products
   { path: '/premium-apps', priority: '0.8', changefreq: 'monthly' },
+  { path: '/pro-membership', priority: '0.9', changefreq: 'weekly' },
+  { path: '/learn/ai-llm-guide', priority: '0.7', changefreq: 'monthly' },
 
   // Affiliate
   { path: '/affiliate', priority: '0.6', changefreq: 'monthly' },

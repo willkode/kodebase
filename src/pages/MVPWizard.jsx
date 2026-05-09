@@ -14,6 +14,7 @@ import WizardSidebar from "@/components/mvp-wizard/WizardSidebar";
 import WizardLivePreview from "@/components/mvp-wizard/WizardLivePreview";
 import WizardAIAssistant from "@/components/mvp-wizard/WizardAIAssistant";
 import WizardStepContent from "@/components/mvp-wizard/WizardStepContent";
+import NoIndex from "@/components/seo/NoIndex";
 
 // Unified red/orange gradient — matches Home2 design system across all steps
 const BRAND_GRADIENT = 'from-red-500 to-orange-500';
@@ -334,6 +335,7 @@ Extract the following information from the PRD. If something is not mentioned, l
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
+      <NoIndex />
       <Helmet>
         <link
           href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap"

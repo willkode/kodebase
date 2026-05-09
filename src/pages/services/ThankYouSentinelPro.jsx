@@ -63,7 +63,7 @@ export default function ThankYouSentinelPro() {
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white flex items-center justify-center px-6 py-20">
-      <SEO pageName="ThankYouSentinelPro" title="Order Confirmed — Sentinel Pro" />
+      <SEO pageName="ThankYouSentinelPro" title="Order Confirmed — Sentinel Pro" noindex />
       <div className="max-w-lg w-full text-center">
         <CheckCircle2 className="w-16 h-16 text-green-400 mx-auto mb-6" />
         <h1 className="text-3xl font-bold text-white mb-2">Order Confirmed!</h1>

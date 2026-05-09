@@ -7,7 +7,7 @@ import SEO from "@/components/SEO";
 export default function ThankYouSession() {
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white flex items-center justify-center px-6">
-      <SEO pageName="ThankYouSession" title="Session Request Received — KodeBase" />
+      <SEO pageName="ThankYouSession" title="Session Request Received — KodeBase" noindex />
       <div className="max-w-lg text-center">
         <CheckCircle2 className="w-16 h-16 text-green-400 mx-auto mb-6" />
         <h1 className="text-3xl font-bold text-white mb-4">Your session request is in.</h1>

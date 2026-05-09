@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import toast from "react-hot-toast";
+import NoIndex from "@/components/seo/NoIndex";
 
 export default function TemplateImprovement() {
   const [searchParams] = useSearchParams();
@@ -95,6 +96,7 @@ export default function TemplateImprovement() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 to-gray-800 text-white p-6">
+      <NoIndex />
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
           <Link to={createPageUrl('PromptAnalytics')}>

@@ -18,7 +18,7 @@ export default function SentinelConsole() {
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white" style={{ fontFamily: '"Saira Semi Condensed", sans-serif' }}>
       <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-      <SEO pageName="SentinelConsole" title="Sentinel Console — Security Monitoring Dashboard" />
+      <SEO pageName="SentinelConsole" title="Sentinel Console — Security Monitoring Dashboard" noindex />
 
       {/* Header */}
       <div className="border-b border-white/5 bg-[#0c1120]">

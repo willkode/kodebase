@@ -13,6 +13,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { motion } from "framer-motion";
 import toast from "react-hot-toast";
 import { ProAccessGate } from "@/components/ProAccessGate";
+import NoIndex from "@/components/seo/NoIndex";
 
 export default function MVPVault() {
   const [search, setSearch] = useState("");
@@ -140,6 +141,7 @@ export default function MVPVault() {
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
+      <NoIndex />
       {/* Hero Header */}
       <div className="relative overflow-hidden border-b border-gray-800/50">
         <div className="absolute inset-0">

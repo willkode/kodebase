@@ -78,9 +78,9 @@ export default function BlogPostDetail() {
       {/* SEO + Schema — preserved exactly */}
       <SEO
         pageName={post.slug}
-        title={post.title}
-        description={post.excerpt}
-        image={post.featured_image}
+        title={post.meta_title || post.title}
+        description={post.meta_description || post.excerpt}
+        image={post.og_image || post.featured_image}
         type="article"
         author={post.author || 'Will Kode'}
         publishedTime={post.created_date}

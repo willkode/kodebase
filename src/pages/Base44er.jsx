@@ -43,7 +43,7 @@ const testimonials = [
 export default function Base44er() {
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
-      <SEO pageName="Base44er" />
+      <SEO pageName="Base44er" noindex />
 
       {/* Hero */}
       <section className="relative overflow-hidden pt-20 pb-24">

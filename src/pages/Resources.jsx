@@ -4,6 +4,8 @@ import { Loader2, BookOpen } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import SchemaMarkup from "@/components/SchemaMarkup";
+import SEO from "@/components/SEO";
+import { ROUTE_SEO } from "@/components/seo/seoConfig";
 import { trackEvent } from '@/components/GoogleAnalytics';
 
 import ResourcesHero from '@/components/resources-redesign/ResourcesHero';
@@ -159,6 +161,12 @@ export default function Resources() {
 
   return (
     <div className="bg-[#0a0e17] min-h-screen">
+      <SEO
+        pageName="Resources"
+        title={ROUTE_SEO.resources.title}
+        description={ROUTE_SEO.resources.description}
+        url="https://kodebase.us/Resources"
+      />
       {/* Schema Markup — preserved */}
       {dbPostsMapped.length > 0 && (
         <SchemaMarkup schema={{

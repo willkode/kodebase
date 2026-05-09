@@ -13,6 +13,7 @@ import { ProjectChangeLogPanel } from "@/components/ProjectChangeLogPanel";
 import { AIInsightsPanel } from "@/components/AIInsightsPanel";
 import { motion } from "framer-motion";
 import toast from "react-hot-toast";
+import NoIndex from "@/components/seo/NoIndex";
 
 export default function ProjectOverview() {
   const [searchParams] = useSearchParams();
@@ -139,6 +140,7 @@ export default function ProjectOverview() {
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
+      <NoIndex />
       {/* Hero Header */}
       <div className="relative overflow-hidden border-b border-gray-800/50">
         <div className="absolute inset-0">

@@ -3,10 +3,12 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
 import { Button } from "@/components/ui/button";
 import { XCircle, ArrowLeft } from "lucide-react";
+import NoIndex from "@/components/seo/NoIndex";
 
 export default function PaymentCancelled() {
   return (
     <div className="bg-[#0a0e17] min-h-screen flex items-center justify-center p-6">
+      <NoIndex />
       <div className="max-w-md w-full text-center">
         <div className="bg-[#1a2332] border border-gray-800 rounded-2xl p-12">
           <div className="w-20 h-20 bg-gray-500/20 rounded-full flex items-center justify-center mx-auto mb-6">

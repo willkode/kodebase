@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { motion } from "framer-motion";
 import toast from "react-hot-toast";
+import NoIndex from "@/components/seo/NoIndex";
 
 export default function Settings() {
   const [fullName, setFullName] = useState('');
@@ -146,6 +147,7 @@ export default function Settings() {
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
+      <NoIndex />
       {/* Background effects */}
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/3 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl" />

@@ -3,6 +3,8 @@ import { useParams, useNavigate, Link } from "react-router-dom";
 import { Library, ArrowLeft, CheckCircle2, ShoppingCart, Sparkles, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
+import ProductSchema from "@/components/seo/ProductSchema";
+import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import { getPromptPackageBySlug, promptPackages } from "@/lib/promptPackages";
 import { useCart } from "@/components/useCart";
@@ -107,6 +109,21 @@ export default function PromptPackageDetail() {
         pageName="PromptPackageDetail"
         title={`${pkg.name} — Prompt Package`}
         description={pkg.short_description}
+        url={`https://kodebase.us/services/prompt-packages/${pkg.slug}`}
+        type="product"
+      />
+      <ProductSchema
+        name={pkg.name}
+        description={pkg.short_description}
+        url={`/services/prompt-packages/${pkg.slug}`}
+        price={String(pkg.salePercent ? pkg.salePrice : pkg.price)}
+      />
+      <BreadcrumbSchema
+        items={[
+          { name: "Products", url: "/" },
+          { name: "Prompt Packages", url: "/services/prompt-packages" },
+          { name: pkg.name, url: `/services/prompt-packages/${pkg.slug}` },
+        ]}
       />
 
       {/* Hero */}

@@ -247,7 +247,7 @@ export default function RLSAuditor() {
   if (!user) {
     return (
       <div className="min-h-screen bg-[#0a0e17]">
-        <SEO title="KodeAudit — AI Security & Code Auditor" description="Scan your Base44 app for RLS misconfigurations, code vulnerabilities, and security gaps." />
+        <SEO title="KodeAudit — AI Security & Code Auditor" description="Scan your Base44 app for RLS misconfigurations, code vulnerabilities, and security gaps." noindex />
         <div className="flex items-center justify-center min-h-screen px-6">
           <div className="bg-[#161b22] border border-gray-800 rounded-2xl p-10 max-w-md w-full text-center">
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-red-500/10 border border-red-500/30 mb-6">
@@ -561,7 +561,7 @@ ${issuesSummary}${repoContext}`,
 
   return (
     <div className="min-h-screen bg-[#0a0e17]">
-      <SEO title="KodeAudit — AI Security & Code Auditor" description="Scan your Base44 app for RLS misconfigurations, code vulnerabilities, and security gaps. Get AI-powered fix prompts in minutes." />
+      <SEO title="KodeAudit — AI Security & Code Auditor" description="Scan your Base44 app for RLS misconfigurations, code vulnerabilities, and security gaps. Get AI-powered fix prompts in minutes." noindex />
 
       {/* Hero */}
       <section className="relative py-16 overflow-hidden">

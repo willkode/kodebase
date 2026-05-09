@@ -7,6 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { UserManagement } from "@/components/admin/UserManagement";
 import BypassCodeManager from "@/components/admin/BypassCodeManager";
+import NoIndex from "@/components/seo/NoIndex";
 
 const menuItems = [
   { name: 'Blog Posts', icon: FileText, page: 'AdminBlogPosts' },
@@ -40,6 +41,7 @@ export default function Admin() {
 
   return (
     <div className="bg-[#0a0e17] min-h-screen py-12">
+      <NoIndex />
       <div className="container mx-auto px-6">
         <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-8">
           <h1 className="text-3xl font-bold text-white">Admin Dashboard</h1>

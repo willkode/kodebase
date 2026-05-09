@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { motion, AnimatePresence } from "framer-motion";
 import toast from "react-hot-toast";
 import MVPChartView from "@/components/MVPChartView";
+import NoIndex from "@/components/seo/NoIndex";
 
 const itemTypes = [
   { value: 'problem', label: 'Problem', icon: AlertTriangle, color: 'text-red-400', bgColor: 'bg-red-500/20', borderColor: 'border-red-500/30', gradient: 'from-red-500 to-rose-500' },
@@ -128,6 +129,7 @@ export default function MVPMap() {
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
+      <NoIndex />
       {/* Hero Header */}
       <div className="relative overflow-hidden border-b border-gray-800/50">
         <div className="absolute inset-0">

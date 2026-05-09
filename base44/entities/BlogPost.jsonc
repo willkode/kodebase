@@ -40,6 +40,18 @@
       "type": "string",
       "description": "URL of the featured image"
     },
+    "meta_title": {
+      "type": "string",
+      "description": "Optional SEO title override (max 60 chars). Falls back to title if empty."
+    },
+    "meta_description": {
+      "type": "string",
+      "description": "Optional SEO meta description override (max 160 chars). Falls back to excerpt if empty."
+    },
+    "og_image": {
+      "type": "string",
+      "description": "Optional Open Graph image URL override. Falls back to featured_image if empty."
+    },
     "status": {
       "type": "string",
       "enum": [

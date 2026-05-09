@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { ArrowLeft, Plus, Pencil, Trash2, Eye, Loader2, Upload, Sparkles } from 'lucide-react';
 import AIBlogIdeasModal from '@/components/admin/AIBlogIdeasModal';
+import NoIndex from '@/components/seo/NoIndex';
 import {
   Dialog,
   DialogContent,
@@ -248,6 +249,7 @@ Return ONLY the HTML content for the article body (not including title or metada
 
   return (
     <div className="bg-[#0a0e17] min-h-screen py-12">
+      <NoIndex />
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-4">

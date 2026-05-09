@@ -3,6 +3,8 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, Sparkles, Star, Check, TrendingUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
+import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
+import SchemaMarkup from '@/components/SchemaMarkup';
 import { PROMPTS } from '@/lib/promptData';
 import PromptDetailSidebar from '@/components/prompt/PromptDetailSidebar';
 import PromptEmailGateModal from '@/components/prompt/PromptEmailGateModal';
@@ -58,7 +60,30 @@ export default function PromptDetail() {
 
   return (
     <div className="min-h-screen bg-[#0a0e17]">
-      <SEO title={`${prompt.title} — Prompt Library`} description={prompt.description} />
+      <SEO
+        title={`${prompt.title} — Prompt Library`}
+        description={prompt.description}
+        url={`https://kodebase.us/prompts/${prompt.slug}`}
+        type="article"
+      />
+      <BreadcrumbSchema
+        items={[
+          { name: "Prompt Library", url: "/PromptLibrary" },
+          { name: prompt.title, url: `/prompts/${prompt.slug}` },
+        ]}
+      />
+      <SchemaMarkup
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          name: prompt.title,
+          description: prompt.description,
+          author: { "@type": "Person", name: "Will Kode" },
+          publisher: { "@id": "https://kodebase.us/#organization" },
+          url: `https://kodebase.us/prompts/${prompt.slug}`,
+          keywords: (prompt.tags || []).join(", "),
+        }}
+      />
 
       <PDHero prompt={prompt} />
 

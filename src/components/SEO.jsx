@@ -11,7 +11,8 @@ export default function SEO({
   url: propUrl,
   type = 'website',
   author,
-  publishedTime
+  publishedTime,
+  noindex: propNoIndex = false
 }) {
   const { data: seoSettings } = useQuery({
     queryKey: ['pageSEO', pageName],
@@ -30,7 +31,7 @@ export default function SEO({
   const image = seoSettings?.image || propImage || 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/6929fb00a7a87c74088419c3/7feb47fe7_kode-base-logo-white.png';
   const url = seoSettings?.canonical_url || propUrl || 'https://kodebase.us';
   const keywords = seoSettings?.keywords || 'vibe coding, AI development, prompt engineering, no-code, low-code, app building, Will Kode, KodeBase';
-  const noIndex = seoSettings?.no_index || false;
+  const noIndex = propNoIndex || seoSettings?.no_index || false;
 
   const fullTitle = title.includes('KodeBase') ? title : `${title} | KodeBase`;
 

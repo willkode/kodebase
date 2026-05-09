@@ -1,10 +1,14 @@
 import React, { useState, useEffect } from "react";
-import { Helmet } from "react-helmet-async";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import { trackEvent } from "@/components/GoogleAnalytics";
+import SEO from "@/components/SEO";
+import ProductSchema from "@/components/seo/ProductSchema";
+import FAQSchema from "@/components/seo/FAQSchema";
+import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
+import { ROUTE_SEO } from "@/components/seo/seoConfig";
 
 import PMHero from "@/components/pro-membership/PMHero";
 import PMValueProps from "@/components/pro-membership/PMValueProps";
@@ -195,13 +199,21 @@ export default function ProMembership() {
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
-      <Helmet>
-        <title>Pro Membership — KodeBase</title>
-        <meta
-          name="description"
-          content="Unlock unlimited access to every KodeBase tool for $15/month. MVP Mapper, Code Review, Prompt Engine, KodeAudit, and more. Cancel anytime."
-        />
-      </Helmet>
+      <SEO
+        pageName="ProMembership"
+        title={ROUTE_SEO.proMembership.title}
+        description={ROUTE_SEO.proMembership.description}
+        url="https://kodebase.us/pro-membership"
+        type="product"
+      />
+      <ProductSchema
+        name="KodeBase Pro Membership"
+        description="Unlimited access to every KodeBase tool — MVP Mapper, Code Review, Prompt Studio, KodeAudit, Sentinel, and the API Library. New tools included automatically."
+        url="/pro-membership"
+        price="15"
+      />
+      <BreadcrumbSchema items={ROUTE_SEO.proMembership.breadcrumbs} />
+      <FAQSchema items={FAQ_ITEMS} />
 
       <PMHero
         user={user}

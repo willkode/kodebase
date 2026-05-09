@@ -1,6 +1,7 @@
 import React from 'react';
 import { Button } from "@/components/ui/button";
 import { Cloud, Zap, ArrowRight, Server, Terminal, Shield, Cpu } from "lucide-react";
+import NoIndex from "@/components/seo/NoIndex";
 
 const features = [
   { icon: <Server className="w-6 h-6" />, title: 'Instant Deploy', description: 'Spin up a new environment in seconds' },
@@ -12,6 +13,7 @@ const features = [
 export default function Spaces() {
   return (
     <div className="bg-[#0a0e17] min-h-screen">
+      <NoIndex />
       {/* Hero */}
       <section className="relative pt-20 pb-24 overflow-hidden">
         <div className="absolute top-20 left-10 w-72 h-72 bg-red-600/20 rounded-full blur-[120px]"></div>

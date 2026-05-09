@@ -5,6 +5,8 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Sparkles, ArrowRight, ExternalLink, Eye, Tag } from "lucide-react";
 import SEO from "@/components/SEO";
+import SchemaMarkup from "@/components/SchemaMarkup";
+import { ROUTE_SEO } from "@/components/seo/seoConfig";
 import AddToCartButton from "@/components/services/AddToCartButton";
 import { trackEvent } from "@/components/GoogleAnalytics";
 
@@ -193,9 +195,26 @@ export default function PremiumApps() {
     <div className="min-h-screen bg-[#0a0e17] text-white">
       <SEO
         pageName="PremiumApps"
-        title="Premium Apps"
-        description="Premium apps built for builders — buy ready-to-use apps you can deploy, customize, and ship faster."
+        title={ROUTE_SEO.premiumApps.title}
+        description={ROUTE_SEO.premiumApps.description}
+        url="https://kodebase.us/premium-apps"
       />
+      {Array.isArray(apps) && apps.length > 0 && (
+        <SchemaMarkup
+          schema={{
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: "KodeBase Premium Apps",
+            description: ROUTE_SEO.premiumApps.description,
+            itemListElement: apps.map((a, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: a.name,
+              url: `https://kodebase.us/premium-apps`,
+            })),
+          }}
+        />
+      )}
 
       {/* Hero */}
       <section className="relative pt-16 pb-12 overflow-hidden">

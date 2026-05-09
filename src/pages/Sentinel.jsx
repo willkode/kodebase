@@ -7,6 +7,9 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
+import SoftwareAppSchema from "@/components/seo/SoftwareAppSchema";
+import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
+import { ROUTE_SEO } from "@/components/seo/seoConfig";
 import SentinelPromptsSection from "@/components/sentinel/SentinelPromptsSection";
 import SuperAgentFeatures from "@/components/sentinel/SuperAgentFeatures";
 import SensitiveTargets from "@/components/sentinel/SensitiveTargets";
@@ -56,9 +59,16 @@ export default function Sentinel() {
 
       <SEO
         pageName="Sentinel"
-        title="Base44 Sentinel — Intrusion Detection & Security Monitoring"
-        description="AI-powered security monitoring for your Base44 apps. Detect unauthorized access, privilege escalation, and suspicious activity automatically."
+        title={ROUTE_SEO.sentinel.title}
+        description={ROUTE_SEO.sentinel.description}
+        url="https://kodebase.us/Sentinel"
       />
+      <SoftwareAppSchema
+        name="Sentinel"
+        description={ROUTE_SEO.sentinel.description}
+        url="/Sentinel"
+      />
+      <BreadcrumbSchema items={ROUTE_SEO.sentinel.breadcrumbs} />
 
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-gray-800/50">

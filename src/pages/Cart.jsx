@@ -310,7 +310,7 @@ export default function Cart() {
 
   return (
     <>
-      <SEO pageName="Cart" title="Shopping Cart" />
+      <SEO pageName="Cart" title="Shopping Cart" noindex />
       <Helmet>
         <link
           href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap"

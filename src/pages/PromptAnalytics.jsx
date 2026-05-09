@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { RefactorTemplateModal } from "@/components/RefactorTemplateModal";
 import { motion } from "framer-motion";
+import NoIndex from "@/components/seo/NoIndex";
 
 export default function PromptAnalytics() {
   const [minUses, setMinUses] = useState(0);
@@ -89,6 +90,7 @@ export default function PromptAnalytics() {
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
+      <NoIndex />
       {/* Background effects */}
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl" />

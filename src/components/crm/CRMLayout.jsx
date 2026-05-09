@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { LayoutDashboard, Users, Building2, Target, ShoppingCart, MessageSquare, ArrowLeft, Columns3, Zap } from 'lucide-react';
+import NoIndex from '@/components/seo/NoIndex';
 
 const navItems = [
   { name: 'Dashboard', path: '/crm', icon: LayoutDashboard },
@@ -18,6 +19,7 @@ export default function CRMLayout({ children }) {
 
   return (
     <div className="min-h-screen bg-[#0a0e17]">
+      <NoIndex />
       {/* Top bar */}
       <div className="border-b border-gray-800 bg-[#0d1220]">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6">

@@ -18,6 +18,10 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import toast from "react-hot-toast";
 import { trackEvent } from '@/components/GoogleAnalytics';
+import SEO from '@/components/SEO';
+import SoftwareAppSchema from '@/components/seo/SoftwareAppSchema';
+import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
+import { ROUTE_SEO } from '@/components/seo/seoConfig';
 
 function AISuggestionsPanel({ repos, selectedRepoId, workspaceId }) {
   const [suggestions, setSuggestions] = useState(null);
@@ -457,6 +461,18 @@ export default function CodeReview() {
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
+      <SEO
+        pageName="CodeReview"
+        title={ROUTE_SEO.codeReview.title}
+        description={ROUTE_SEO.codeReview.description}
+        url="https://kodebase.us/CodeReview"
+      />
+      <SoftwareAppSchema
+        name="AI Code Review"
+        description={ROUTE_SEO.codeReview.description}
+        url="/CodeReview"
+      />
+      <BreadcrumbSchema items={ROUTE_SEO.codeReview.breadcrumbs} />
       <Helmet>
         <link
           href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap"

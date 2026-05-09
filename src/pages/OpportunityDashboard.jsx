@@ -4,6 +4,7 @@ import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
 import { ExternalLink, ChevronRight, X, Loader2, Zap } from 'lucide-react';
 import { format } from 'date-fns';
+import NoIndex from '@/components/seo/NoIndex';
 
 const PLATFORM_COLORS = {
   Reddit: 'bg-orange-500/20 text-orange-400 border-orange-500/30',
@@ -105,6 +106,7 @@ Keep it conversational and not salesy.`,
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
+      <NoIndex />
       {/* Header */}
       <div className="border-b border-gray-800 bg-[#0f1923] sticky top-0 z-40">
         <div className="container mx-auto px-6 py-6">

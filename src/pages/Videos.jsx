@@ -3,6 +3,8 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import StreamReminderModal from '../components/home/StreamReminderModal';
 import SchemaMarkup from '@/components/SchemaMarkup';
+import SEO from '@/components/SEO';
+import { ROUTE_SEO } from '@/components/seo/seoConfig';
 import { trackEvent } from '@/components/GoogleAnalytics';
 import { Play } from 'lucide-react';
 
@@ -140,6 +142,12 @@ export default function Videos() {
 
   return (
     <div className="bg-[#0a0e17] min-h-screen">
+      <SEO
+        pageName="Videos"
+        title={ROUTE_SEO.videos.title}
+        description={ROUTE_SEO.videos.description}
+        url="https://kodebase.us/Videos"
+      />
       {videos.length > 0 && (
         <SchemaMarkup schema={{
           "@context": "https://schema.org",

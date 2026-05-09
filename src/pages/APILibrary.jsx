@@ -8,6 +8,10 @@ import {
   Library, ArrowRight, Search, Copy, Check, Sparkles, Zap,
   Loader2, Star, Layers, BookOpen, Code2
 } from "lucide-react";
+import SEO from "@/components/SEO";
+import SoftwareAppSchema from "@/components/seo/SoftwareAppSchema";
+import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
+import { ROUTE_SEO } from "@/components/seo/seoConfig";
 
 const FEATURES = [
   { icon: Layers, title: "Ready-to-paste prompts", desc: "Each prompt is pre-engineered for the API it targets — no rewriting required." },
@@ -61,6 +65,18 @@ export default function APILibrary() {
 
   return (
     <div className="bg-[#0a0e17] min-h-screen text-white">
+      <SEO
+        pageName="APILibrary"
+        title={ROUTE_SEO.apiLibrary.title}
+        description={ROUTE_SEO.apiLibrary.description}
+        url="https://kodebase.us/APILibrary"
+      />
+      <SoftwareAppSchema
+        name="API Library"
+        description={ROUTE_SEO.apiLibrary.description}
+        url="/APILibrary"
+      />
+      <BreadcrumbSchema items={ROUTE_SEO.apiLibrary.breadcrumbs} />
       <Helmet>
         <link
           href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap"

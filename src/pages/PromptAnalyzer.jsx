@@ -9,6 +9,10 @@ import {
   Loader2, Lock, ArrowRight, ShieldCheck, Wand2
 } from "lucide-react";
 import PAResults from "@/components/prompt-analyzer/PAResults";
+import SEO from "@/components/SEO";
+import SoftwareAppSchema from "@/components/seo/SoftwareAppSchema";
+import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
+import { ROUTE_SEO } from "@/components/seo/seoConfig";
 
 const FEATURES = [
   { icon: BarChart3, title: "Quality Scoring", desc: "Get a 0–100 score and four sub-scores: clarity, specificity, context, and actionability." },
@@ -98,6 +102,18 @@ export default function PromptAnalyzer() {
 
   return (
     <div className="bg-[#0a0e17] min-h-screen text-white">
+      <SEO
+        pageName="PromptAnalyzer"
+        title={ROUTE_SEO.promptAnalyzer.title}
+        description={ROUTE_SEO.promptAnalyzer.description}
+        url="https://kodebase.us/PromptAnalyzer"
+      />
+      <SoftwareAppSchema
+        name="Prompt Analyzer"
+        description={ROUTE_SEO.promptAnalyzer.description}
+        url="/PromptAnalyzer"
+      />
+      <BreadcrumbSchema items={ROUTE_SEO.promptAnalyzer.breadcrumbs} />
       <Helmet>
         <link
           href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap"
