@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -14,16 +15,19 @@ import WizardLivePreview from "@/components/mvp-wizard/WizardLivePreview";
 import WizardAIAssistant from "@/components/mvp-wizard/WizardAIAssistant";
 import WizardStepContent from "@/components/mvp-wizard/WizardStepContent";
 
+// Unified red/orange gradient — matches Home2 design system across all steps
+const BRAND_GRADIENT = 'from-red-500 to-orange-500';
+
 const STEPS = [
-  { key: 'vision', label: 'Vision', icon: Eye, gradient: 'from-blue-500 to-cyan-500' },
-  { key: 'audience', label: 'Audience', icon: Users, gradient: 'from-amber-500 to-orange-500' },
-  { key: 'jobs', label: 'Jobs', icon: Target, gradient: 'from-green-500 to-emerald-500' },
-  { key: 'features', label: 'Features', icon: Layers, gradient: 'from-purple-500 to-pink-500' },
-  { key: 'journeys', label: 'Journeys', icon: GitBranch, gradient: 'from-cyan-500 to-teal-500' },
-  { key: 'technical', label: 'Technical', icon: Wrench, gradient: 'from-red-500 to-rose-500' },
-  { key: 'business', label: 'Business', icon: DollarSign, gradient: 'from-emerald-500 to-green-500' },
-  { key: 'constraints', label: 'Constraints', icon: Shield, gradient: 'from-indigo-500 to-purple-500' },
-  { key: 'review', label: 'Review', icon: Sparkles, gradient: 'from-purple-500 to-pink-500' }
+  { key: 'vision', label: 'Vision', icon: Eye, gradient: BRAND_GRADIENT },
+  { key: 'audience', label: 'Audience', icon: Users, gradient: BRAND_GRADIENT },
+  { key: 'jobs', label: 'Jobs', icon: Target, gradient: BRAND_GRADIENT },
+  { key: 'features', label: 'Features', icon: Layers, gradient: BRAND_GRADIENT },
+  { key: 'journeys', label: 'Journeys', icon: GitBranch, gradient: BRAND_GRADIENT },
+  { key: 'technical', label: 'Technical', icon: Wrench, gradient: BRAND_GRADIENT },
+  { key: 'business', label: 'Business', icon: DollarSign, gradient: BRAND_GRADIENT },
+  { key: 'constraints', label: 'Constraints', icon: Shield, gradient: BRAND_GRADIENT },
+  { key: 'review', label: 'Review', icon: Sparkles, gradient: BRAND_GRADIENT }
 ];
 
 export default function MVPWizard() {
@@ -330,29 +334,42 @@ Extract the following information from the PRD. If something is not mentioned, l
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
+      <Helmet>
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet"
+        />
+      </Helmet>
+      <style>{`.font-h2v2 { font-family: 'Inter Tight', system-ui, -apple-system, sans-serif; }`}</style>
+
       {/* Hero Header */}
       <div className="relative overflow-hidden border-b border-gray-800/50">
-        <div className="absolute inset-0">
-          <div className={`absolute top-0 left-1/4 w-96 h-96 bg-gradient-to-br ${currentStepData.gradient} opacity-10 rounded-full blur-3xl`} />
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-pink-600/10 rounded-full blur-3xl" />
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute -top-20 -left-20 w-96 h-96 bg-red-600/15 rounded-full blur-[120px]" />
+          <div className="absolute -bottom-20 -right-20 w-96 h-96 bg-orange-500/10 rounded-full blur-[100px]" />
         </div>
 
-        <div className="relative max-w-[1300px] mx-auto px-6 py-8">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <div className="flex items-center justify-between gap-4 mb-6 flex-wrap">
+        <div className="relative max-w-[1300px] mx-auto px-6 py-10">
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: "easeOut" }}>
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-7">
               <div className="flex items-center gap-4">
-                <div className={`p-3 bg-gradient-to-br ${currentStepData.gradient} rounded-xl`}>
-                  <Wand2 className="w-7 h-7 text-white" />
+                <div className="w-14 h-14 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center">
+                  <Wand2 className="w-7 h-7 text-red-400" />
                 </div>
                 <div>
-                  <h1 className="text-3xl font-bold text-white">MVP Wizard</h1>
-                  <p className="text-gray-400">Plan your MVP with AI-powered guidance</p>
+                  <div className="text-xs font-semibold text-red-400 tracking-widest uppercase mb-1">
+                    MVP Workspace
+                  </div>
+                  <h1 className="font-h2v2 text-3xl md:text-4xl font-bold text-white tracking-tight leading-[1.05]">
+                    MVP Wizard
+                  </h1>
+                  <p className="text-gray-400 mt-1">Plan your MVP step-by-step. AI-guided. Ready to ship.</p>
                 </div>
               </div>
               <Button
                 onClick={() => setShowPRDModal(true)}
                 variant="outline"
-                className="border-cyan-500/50 text-cyan-400 hover:bg-cyan-500/10 bg-transparent rounded-xl"
+                className="border-red-500/40 text-red-300 hover:bg-red-500/10 hover:border-red-500/60 hover:text-red-200 bg-transparent rounded-xl h-12 px-5 transition-colors"
               >
                 <FileText className="w-4 h-4 mr-2" />
                 Import from PRD
@@ -361,16 +378,18 @@ Extract the following information from the PRD. If something is not mentioned, l
 
             {/* Progress Bar */}
             <div>
-              <div className="flex items-center justify-between text-xs mb-2">
-                <span className="text-gray-500">Step {currentStep + 1} of {STEPS.length} — {currentStepData.label}</span>
-                <span className="text-gray-400">{Math.round(progress)}% Complete</span>
+              <div className="flex items-center justify-between text-xs mb-2.5">
+                <span className="font-semibold text-gray-300 uppercase tracking-wider">
+                  Step {currentStep + 1} of {STEPS.length} — <span className="text-white">{currentStepData.label}</span>
+                </span>
+                <span className="font-h2v2 text-sm font-bold text-red-300">{Math.round(progress)}% Complete</span>
               </div>
-              <div className="h-2 bg-gray-800 rounded-full overflow-hidden">
+              <div className="h-2 bg-gray-800/80 rounded-full overflow-hidden">
                 <motion.div
-                  className={`h-full bg-gradient-to-r ${currentStepData.gradient}`}
+                  className="h-full bg-gradient-to-r from-red-500 to-orange-500 rounded-full"
                   initial={{ width: 0 }}
                   animate={{ width: `${progress}%` }}
-                  transition={{ duration: 0.3 }}
+                  transition={{ duration: 0.4, ease: "easeOut" }}
                 />
               </div>
             </div>
@@ -398,14 +417,14 @@ Extract the following information from the PRD. If something is not mentioned, l
                 exit={{ opacity: 0, x: -20 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="bg-[#161b22] border border-gray-800 rounded-2xl overflow-hidden mb-6">
-                  <div className={`h-1 bg-gradient-to-r ${currentStepData.gradient}`} />
+                <div className="bg-[#161b22] border border-gray-800 hover:border-red-500/30 rounded-2xl overflow-hidden mb-6 transition-colors">
+                  <div className="h-1 bg-gradient-to-r from-red-500 to-orange-500" />
                   <div className="p-6 md:p-8">
                     <div className="flex items-center gap-3 mb-8">
-                      <div className={`p-2 rounded-lg bg-gradient-to-br ${currentStepData.gradient}`}>
-                        <StepIcon className="w-5 h-5 text-white" />
+                      <div className="w-11 h-11 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center">
+                        <StepIcon className="w-5 h-5 text-red-400" />
                       </div>
-                      <h2 className="text-2xl font-bold text-white">{currentStepData.label}</h2>
+                      <h2 className="font-h2v2 text-2xl font-bold text-white tracking-tight">{currentStepData.label}</h2>
                     </div>
 
                     <WizardStepContent
@@ -420,12 +439,12 @@ Extract the following information from the PRD. If something is not mentioned, l
                 </div>
 
                 {/* Navigation */}
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-3">
                   <Button
                     variant="outline"
                     onClick={handleBack}
                     disabled={currentStep === 0}
-                    className="border-gray-700 text-gray-300 hover:bg-white/5 hover:text-white hover:border-gray-600 bg-transparent px-6 py-5 rounded-xl disabled:opacity-40"
+                    className="border-gray-700 text-gray-300 hover:bg-white/5 hover:text-white hover:border-gray-600 bg-transparent px-6 h-12 rounded-xl disabled:opacity-40 transition-all"
                   >
                     <ArrowLeft className="w-4 h-4 mr-2" />
                     Back
@@ -434,7 +453,7 @@ Extract the following information from the PRD. If something is not mentioned, l
                   {currentStep < STEPS.length - 1 ? (
                     <Button
                       onClick={handleNext}
-                      className={`bg-gradient-to-r ${currentStepData.gradient} hover:opacity-90 text-white px-6 py-5 rounded-xl shadow-lg`}
+                      className="bg-red-600 hover:bg-red-500 text-white font-semibold px-6 h-12 rounded-xl shadow-lg shadow-red-600/25 hover:shadow-red-600/45 transition-all"
                     >
                       Next
                       <ArrowRight className="w-4 h-4 ml-2" />
@@ -443,7 +462,7 @@ Extract the following information from the PRD. If something is not mentioned, l
                     <Button
                       onClick={handleComplete}
                       disabled={creating || !wizardData.projectName.trim()}
-                      className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-5 rounded-xl shadow-lg shadow-purple-500/20 disabled:opacity-50"
+                      className="bg-red-600 hover:bg-red-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold px-8 h-12 rounded-xl shadow-lg shadow-red-600/25 hover:shadow-red-600/45 transition-all"
                     >
                       <Sparkles className="w-4 h-4 mr-2" />
                       {creating ? 'Creating...' : 'Create MVP'}
@@ -470,22 +489,22 @@ Extract the following information from the PRD. If something is not mentioned, l
       <Dialog open={showPRDModal} onOpenChange={setShowPRDModal}>
         <DialogContent className="bg-[#0d1117] border-gray-800 text-white sm:max-w-2xl">
           <DialogHeader>
-            <DialogTitle className="text-xl font-semibold text-white flex items-center gap-3">
-              <div className="p-2 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-lg">
-                <FileText className="w-5 h-5 text-white" />
+            <DialogTitle className="font-h2v2 text-xl font-bold text-white flex items-center gap-3">
+              <div className="w-9 h-9 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center">
+                <FileText className="w-4 h-4 text-red-400" />
               </div>
               Import from PRD
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-4 mt-4">
-            <p className="text-sm text-gray-400">
+            <p className="text-sm text-gray-400 leading-relaxed">
               Paste your Product Requirements Document (PRD) below. The AI will extract relevant information to pre-fill the wizard fields.
             </p>
             <Textarea
               value={prdText}
               onChange={(e) => setPrdText(e.target.value)}
               placeholder="Paste your PRD content here..."
-              className="bg-[#161b22] border-gray-700 text-white placeholder-gray-500 min-h-[300px] rounded-xl focus:border-cyan-500 focus:ring-cyan-500/20"
+              className="bg-[#161b22] border-gray-700 hover:border-gray-600 focus:border-red-500 text-white placeholder-gray-500 min-h-[300px] rounded-xl focus:ring-red-500/20 transition-colors"
             />
             <div className="flex gap-3 justify-end pt-2">
               <Button
@@ -498,7 +517,7 @@ Extract the following information from the PRD. If something is not mentioned, l
               <Button
                 onClick={handleImportPRD}
                 disabled={parsingPRD || !prdText.trim()}
-                className="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white rounded-xl"
+                className="bg-red-600 hover:bg-red-500 disabled:opacity-60 text-white font-semibold rounded-xl shadow-lg shadow-red-600/25 hover:shadow-red-600/45 transition-all"
               >
                 {parsingPRD ? (
                   <>
@@ -521,9 +540,9 @@ Extract the following information from the PRD. If something is not mentioned, l
       <Dialog open={creating} onOpenChange={() => {}}>
         <DialogContent className="bg-[#0d1117] border-gray-800 text-white sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-xl font-semibold text-white flex items-center gap-3">
-              <div className="p-2 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg animate-pulse">
-                <Sparkles className="w-5 h-5 text-white" />
+            <DialogTitle className="font-h2v2 text-xl font-bold text-white flex items-center gap-3">
+              <div className="w-9 h-9 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center animate-pulse">
+                <Sparkles className="w-4 h-4 text-red-400" />
               </div>
               Creating Your MVP
             </DialogTitle>
@@ -531,12 +550,12 @@ Extract the following information from the PRD. If something is not mentioned, l
           <div className="space-y-6 mt-4">
             <div className="space-y-3">
               <div className="flex items-center justify-between text-sm">
-                <span className="text-gray-400">Progress</span>
-                <span className="text-white font-semibold">{creationProgress}%</span>
+                <span className="text-gray-400 font-semibold uppercase tracking-wider text-xs">Progress</span>
+                <span className="font-h2v2 text-white font-bold">{creationProgress}%</span>
               </div>
               <div className="h-3 bg-gray-800 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-purple-600 to-pink-600 transition-all duration-500 ease-out rounded-full"
+                  className="h-full bg-gradient-to-r from-red-500 to-orange-500 transition-all duration-500 ease-out rounded-full"
                   style={{ width: `${creationProgress}%` }}
                 />
               </div>
@@ -544,8 +563,8 @@ Extract the following information from the PRD. If something is not mentioned, l
 
             <div className="p-4 bg-[#161b22] rounded-xl border border-gray-800">
               <div className="flex items-center gap-3">
-                <Loader2 className="w-5 h-5 text-purple-400 animate-spin flex-shrink-0" />
-                <span className="text-gray-300">{creationPhase}</span>
+                <Loader2 className="w-5 h-5 text-red-400 animate-spin flex-shrink-0" />
+                <span className="text-gray-300 text-sm">{creationPhase}</span>
               </div>
             </div>
 

@@ -12,7 +12,7 @@ function ArrayInputs({ field, items, placeholder, maxItems, updateArrayField, ad
             value={item}
             onChange={(e) => updateArrayField(field, idx, e.target.value)}
             placeholder={`${placeholder} ${idx + 1}`}
-            className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 h-12 rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+            className="bg-[#0d1117] border-gray-700 hover:border-gray-600 text-white placeholder-gray-500 h-12 rounded-xl focus:border-red-500 focus:ring-red-500/20 transition-colors"
           />
           {idx > 0 && (
             <Button
@@ -58,7 +58,7 @@ export default function WizardStepContent({
             value={wizardData.projectName}
             onChange={(e) => updateField("projectName", e.target.value)}
             placeholder="e.g., TaskMaster Pro"
-            className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 h-12 rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+            className="bg-[#0d1117] border-gray-700 hover:border-gray-600 text-white placeholder-gray-500 h-12 rounded-xl focus:border-red-500 focus:ring-red-500/20 transition-colors"
           />
         </div>
         <div>
@@ -67,7 +67,7 @@ export default function WizardStepContent({
             value={wizardData.oneLiner}
             onChange={(e) => updateField("oneLiner", e.target.value)}
             placeholder="e.g., Helps teams manage projects and track progress in real-time"
-            className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 h-12 rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+            className="bg-[#0d1117] border-gray-700 hover:border-gray-600 text-white placeholder-gray-500 h-12 rounded-xl focus:border-red-500 focus:ring-red-500/20 transition-colors"
           />
         </div>
         <div>
@@ -76,7 +76,7 @@ export default function WizardStepContent({
             value={wizardData.vision}
             onChange={(e) => updateField("vision", e.target.value)}
             placeholder="What does success look like? Paint the picture of your product's future..."
-            className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 min-h-[140px] rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+            className="bg-[#0d1117] border-gray-700 hover:border-gray-600 text-white placeholder-gray-500 min-h-[140px] rounded-xl focus:border-red-500 focus:ring-red-500/20 transition-colors"
           />
         </div>
       </div>
@@ -92,7 +92,7 @@ export default function WizardStepContent({
             value={wizardData.primaryAudience}
             onChange={(e) => updateField("primaryAudience", e.target.value)}
             placeholder="e.g., Solo founders, marketing teams, contractors"
-            className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 h-12 rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+            className="bg-[#0d1117] border-gray-700 hover:border-gray-600 text-white placeholder-gray-500 h-12 rounded-xl focus:border-red-500 focus:ring-red-500/20 transition-colors"
           />
         </div>
         <div>
@@ -105,7 +105,7 @@ export default function WizardStepContent({
             value={wizardData.mainProblem}
             onChange={(e) => updateField("mainProblem", e.target.value)}
             placeholder="Describe the core pain point your product addresses..."
-            className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 min-h-[100px] rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+            className="bg-[#0d1117] border-gray-700 hover:border-gray-600 text-white placeholder-gray-500 min-h-[100px] rounded-xl focus:border-red-500 focus:ring-red-500/20 transition-colors"
           />
         </div>
       </div>
@@ -121,7 +121,7 @@ export default function WizardStepContent({
             value={wizardData.firstWeekOutcome}
             onChange={(e) => updateField("firstWeekOutcome", e.target.value)}
             placeholder="What should users accomplish in their first week?"
-            className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 min-h-[100px] rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+            className="bg-[#0d1117] border-gray-700 hover:border-gray-600 text-white placeholder-gray-500 min-h-[100px] rounded-xl focus:border-red-500 focus:ring-red-500/20 transition-colors"
           />
         </div>
         <div>
@@ -161,7 +161,7 @@ export default function WizardStepContent({
             value={wizardData.signupJourney}
             onChange={(e) => updateField("signupJourney", e.target.value)}
             placeholder="How do users reach their 'aha moment'?"
-            className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 min-h-[100px] rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+            className="bg-[#0d1117] border-gray-700 hover:border-gray-600 text-white placeholder-gray-500 min-h-[100px] rounded-xl focus:border-red-500 focus:ring-red-500/20 transition-colors"
           />
         </div>
         <div>
@@ -170,7 +170,7 @@ export default function WizardStepContent({
             value={wizardData.dailyWorkflow}
             onChange={(e) => updateField("dailyWorkflow", e.target.value)}
             placeholder="What steps does a typical user take in a session?"
-            className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 min-h-[100px] rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+            className="bg-[#0d1117] border-gray-700 hover:border-gray-600 text-white placeholder-gray-500 min-h-[100px] rounded-xl focus:border-red-500 focus:ring-red-500/20 transition-colors"
           />
         </div>
         <div>
@@ -190,7 +190,7 @@ export default function WizardStepContent({
             value={wizardData.authRequirements}
             onChange={(e) => updateField("authRequirements", e.target.value)}
             placeholder="e.g., Social login, magic links, SSO"
-            className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 h-12 rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+            className="bg-[#0d1117] border-gray-700 hover:border-gray-600 text-white placeholder-gray-500 h-12 rounded-xl focus:border-red-500 focus:ring-red-500/20 transition-colors"
           />
         </div>
         <div>
@@ -199,7 +199,7 @@ export default function WizardStepContent({
             value={wizardData.rolesPermissions}
             onChange={(e) => updateField("rolesPermissions", e.target.value)}
             placeholder="e.g., Owner, admin, member, viewer"
-            className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 h-12 rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+            className="bg-[#0d1117] border-gray-700 hover:border-gray-600 text-white placeholder-gray-500 h-12 rounded-xl focus:border-red-500 focus:ring-red-500/20 transition-colors"
           />
         </div>
         <div>
@@ -212,7 +212,7 @@ export default function WizardStepContent({
             value={wizardData.compliance}
             onChange={(e) => updateField("compliance", e.target.value)}
             placeholder="e.g., Audit logs, data retention, regional storage"
-            className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 min-h-[80px] rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+            className="bg-[#0d1117] border-gray-700 hover:border-gray-600 text-white placeholder-gray-500 min-h-[80px] rounded-xl focus:border-red-500 focus:ring-red-500/20 transition-colors"
           />
         </div>
       </div>
@@ -229,7 +229,7 @@ export default function WizardStepContent({
             value={wizardData.monetizationModel}
             onChange={(e) => updateField("monetizationModel", e.target.value)}
             placeholder="e.g., $19/mo subscription, free tier + paid plans, one-time purchase, freemium with usage limits..."
-            className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 min-h-[100px] rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+            className="bg-[#0d1117] border-gray-700 hover:border-gray-600 text-white placeholder-gray-500 min-h-[100px] rounded-xl focus:border-red-500 focus:ring-red-500/20 transition-colors"
           />
         </div>
         <div>
@@ -239,7 +239,7 @@ export default function WizardStepContent({
             value={wizardData.successMetrics}
             onChange={(e) => updateField("successMetrics", e.target.value)}
             placeholder="e.g., 100 signups in first month, 30% week-2 retention, 10 paying customers, NPS > 40..."
-            className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 min-h-[100px] rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+            className="bg-[#0d1117] border-gray-700 hover:border-gray-600 text-white placeholder-gray-500 min-h-[100px] rounded-xl focus:border-red-500 focus:ring-red-500/20 transition-colors"
           />
         </div>
       </div>
@@ -255,7 +255,7 @@ export default function WizardStepContent({
             value={wizardData.designPreferences}
             onChange={(e) => updateField("designPreferences", e.target.value)}
             placeholder="e.g., Dark mode, minimalist, specific colors or styles"
-            className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 min-h-[80px] rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+            className="bg-[#0d1117] border-gray-700 hover:border-gray-600 text-white placeholder-gray-500 min-h-[80px] rounded-xl focus:border-red-500 focus:ring-red-500/20 transition-colors"
           />
         </div>
         <div>
@@ -264,7 +264,7 @@ export default function WizardStepContent({
             value={wizardData.timeline}
             onChange={(e) => updateField("timeline", e.target.value)}
             placeholder="e.g., Launch in 2 weeks, 30 days, 90 days"
-            className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 h-12 rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+            className="bg-[#0d1117] border-gray-700 hover:border-gray-600 text-white placeholder-gray-500 h-12 rounded-xl focus:border-red-500 focus:ring-red-500/20 transition-colors"
           />
         </div>
         <div>
@@ -273,7 +273,7 @@ export default function WizardStepContent({
             value={wizardData.mustNots}
             onChange={(e) => updateField("mustNots", e.target.value)}
             placeholder="Things the app should NOT do or include"
-            className="bg-[#0d1117] border-gray-700 text-white placeholder-gray-500 min-h-[80px] rounded-xl focus:border-purple-500 focus:ring-purple-500/20"
+            className="bg-[#0d1117] border-gray-700 hover:border-gray-600 text-white placeholder-gray-500 min-h-[80px] rounded-xl focus:border-red-500 focus:ring-red-500/20 transition-colors"
           />
         </div>
       </div>
@@ -283,7 +283,7 @@ export default function WizardStepContent({
   if (stepKey === "review") {
     return (
       <div className="space-y-6">
-        <div className="p-6 bg-gradient-to-r from-blue-500/10 to-cyan-500/10 border border-blue-500/30 rounded-xl">
+        <div className="p-6 bg-red-500/5 border border-red-500/20 rounded-xl">
           <h3 className="font-semibold text-white mb-3">Project Summary</h3>
           <div className="space-y-2">
             <p className="text-gray-300"><span className="text-gray-500">Name:</span> {wizardData.projectName || "Not set"}</p>
@@ -314,14 +314,14 @@ export default function WizardStepContent({
             <div className="text-sm text-gray-500">Could-Have</div>
           </div>
           <div className="p-5 bg-[#0d1117] rounded-xl border border-gray-800">
-            <div className="text-3xl font-bold text-cyan-400">
+            <div className="text-3xl font-bold text-orange-300">
               {wizardData.jobs.filter((j) => j.trim()).length}
             </div>
             <div className="text-sm text-gray-500">Jobs</div>
           </div>
         </div>
 
-        <div className="p-6 bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/30 rounded-xl">
+        <div className="p-6 bg-red-500/5 border border-red-500/20 rounded-xl">
           <h4 className="font-semibold mb-2 text-white">Ready to Generate</h4>
           <p className="text-gray-400">
             We'll create your project with all MVP items and generate initial tasks for must-have features.
