@@ -12,6 +12,7 @@ import PMComparison from "@/components/pro-membership/PMComparison";
 import PMTrust from "@/components/pro-membership/PMTrust";
 import PMFinalCTA from "@/components/pro-membership/PMFinalCTA";
 import PMClaimPro from "@/components/pro-membership/PMClaimPro";
+import PMLaunchSpecial from "@/components/pro-membership/PMLaunchSpecial";
 
 const FAQ_ITEMS = [
   {
@@ -43,6 +44,7 @@ const FAQ_ITEMS = [
 export default function ProMembership() {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
+  const [loadingLifetime, setLoadingLifetime] = useState(false);
   const [error, setError] = useState("");
   const location = useLocation();
 
@@ -126,6 +128,67 @@ export default function ProMembership() {
     }
   };
 
+  const handleLifetime = async (ctaLocation = "launch_special") => {
+    setError("");
+    const trimmed = (email || "").trim().toLowerCase();
+
+    trackEvent("cta_click", {
+      cta_label: "Get Lifetime — $25",
+      cta_location: ctaLocation,
+      page: "pro_membership",
+      plan: "lifetime",
+      is_logged_in: !!user,
+    });
+
+    if (!user && (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed))) {
+      setError("Please enter a valid email address above before purchasing lifetime.");
+      trackEvent("pro_checkout_error", {
+        page: "pro_membership",
+        plan: "lifetime",
+        reason: "invalid_email",
+        cta_location: ctaLocation,
+      });
+      return;
+    }
+    setLoadingLifetime(true);
+    try {
+      const res = await base44.functions.invoke("createProLifetimeCheckoutPublic", { email: trimmed });
+      const url = res?.data?.url;
+      if (!url) {
+        const errMsg = res?.data?.error || "Could not start checkout. Please try again.";
+        setError(errMsg);
+        trackEvent("pro_checkout_error", {
+          page: "pro_membership",
+          plan: "lifetime",
+          reason: errMsg.slice(0, 100),
+          cta_location: ctaLocation,
+        });
+        setLoadingLifetime(false);
+        return;
+      }
+      trackEvent("begin_checkout", {
+        page: "pro_membership",
+        cta_location: ctaLocation,
+        plan: "lifetime",
+        is_logged_in: !!user,
+        value: 25,
+        currency: "USD",
+        items: [{ item_id: "pro_lifetime", item_name: "KodeBase Pro Lifetime Membership", price: 25, quantity: 1 }],
+      });
+      window.location.href = url;
+    } catch (e) {
+      const errMsg = e?.message || "Could not start checkout. Please try again.";
+      setError(errMsg);
+      trackEvent("pro_checkout_error", {
+        page: "pro_membership",
+        plan: "lifetime",
+        reason: errMsg.slice(0, 100),
+        cta_location: ctaLocation,
+      });
+      setLoadingLifetime(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
       <Helmet>
@@ -144,6 +207,13 @@ export default function ProMembership() {
         error={error}
         onSubscribe={() => handleSubscribe("hero")}
         upgradeSuccess={upgradeSuccess}
+      />
+
+      <PMLaunchSpecial
+        onSubscribeMonthly={() => handleSubscribe("launch_special_monthly")}
+        onSubscribeLifetime={() => handleLifetime("launch_special_lifetime")}
+        loadingMonthly={loading}
+        loadingLifetime={loadingLifetime}
       />
 
       <PMTrust />

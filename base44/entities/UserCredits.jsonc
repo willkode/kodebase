@@ -50,7 +50,8 @@
         "active",
         "cancelled",
         "past_due",
-        "ended"
+        "ended",
+        "lifetime"
       ],
       "default": "none",
       "description": "Current subscription state"
@@ -64,6 +65,20 @@
       "type": "boolean",
       "default": false,
       "description": "Whether the one-time launch welcome bonus has been granted"
+    },
+    "lifetime": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this user has lifetime Pro access (one-time payment, never expires)"
+    },
+    "lifetime_purchased_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the user purchased lifetime access"
+    },
+    "lifetime_square_order_id": {
+      "type": "string",
+      "description": "Square order ID for the lifetime purchase (audit trail)"
     }
   },
   "required": [

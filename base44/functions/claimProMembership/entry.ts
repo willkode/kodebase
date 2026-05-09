@@ -107,11 +107,46 @@ Deno.serve(async (req) => {
       }
     }
 
-    if (!matchedSubscription) {
+    // 2b. If no subscription found, also check for a LIFETIME (one-time) order for this email.
+    let matchedLifetimeOrderId = null;
+    if (!matchedSubscription && customers.length > 0) {
+      for (const customer of customers) {
+        try {
+          const ordersRes = await fetch(`${apiBase}/v2/orders/search`, {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${accessToken}`,
+              'Content-Type': 'application/json',
+              'Square-Version': '2024-12-18',
+            },
+            body: JSON.stringify({
+              location_ids: [locationId],
+              query: {
+                filter: {
+                  customer_filter: { customer_ids: [customer.id] },
+                  state_filter: { states: ['COMPLETED'] },
+                },
+              },
+              limit: 50,
+            }),
+          });
+          const ordersData = await ordersRes.json();
+          if (!ordersRes.ok) continue;
+          const orders = ordersData?.orders || [];
+          const lifetimeOrder = orders.find(o => o?.metadata?.kb_purpose === 'pro_lifetime');
+          if (lifetimeOrder) {
+            matchedLifetimeOrderId = lifetimeOrder.id;
+            break;
+          }
+        } catch (_e) { /* keep looking */ }
+      }
+    }
+
+    if (!matchedSubscription && !matchedLifetimeOrderId) {
       return Response.json({
         ok: false,
         reason: 'no_subscription',
-        message: 'No active Pro subscription found on that email. If you just paid, please wait a minute and try again.',
+        message: 'No active Pro subscription or lifetime purchase found on that email. If you just paid, please wait a minute and try again.',
       }, { status: 200 });
     }
 
@@ -131,22 +166,30 @@ Deno.serve(async (req) => {
       });
     }
 
-    await base44.asServiceRole.entities.UserCredits.update(record.id, {
-      plan: 'pro',
-      subscription_status: 'active',
-      stripe_subscription_id: matchedSubscription.id,
-      subscription_ends_at: null,
-    });
+    const updates = { plan: 'pro', subscription_ends_at: null };
+    if (matchedLifetimeOrderId) {
+      updates.lifetime = true;
+      updates.lifetime_purchased_at = new Date().toISOString();
+      updates.lifetime_square_order_id = matchedLifetimeOrderId;
+      updates.subscription_status = 'lifetime';
+    } else {
+      updates.subscription_status = 'active';
+      updates.stripe_subscription_id = matchedSubscription.id;
+    }
+
+    await base44.asServiceRole.entities.UserCredits.update(record.id, updates);
 
     try {
       await base44.asServiceRole.entities.CreditTransaction.create({
         user_email: userEmail,
         tool: 'system',
-        action: 'subscription_claim',
+        action: matchedLifetimeOrderId ? 'lifetime_claim' : 'subscription_claim',
         credits: 0,
         balance_after: record.balance,
         type: 'subscription_grant',
-        notes: `Pro claimed via /pro-membership. Square sub ${matchedSubscription.id} (paid email: ${claimedEmail})`,
+        notes: matchedLifetimeOrderId
+          ? `Lifetime Pro claimed via /pro-membership. Square order ${matchedLifetimeOrderId} (paid email: ${claimedEmail})`
+          : `Pro claimed via /pro-membership. Square sub ${matchedSubscription.id} (paid email: ${claimedEmail})`,
       });
     } catch (txErr) {
       console.error('CreditTransaction log failed (non-blocking):', txErr.message);
@@ -154,8 +197,11 @@ Deno.serve(async (req) => {
 
     return Response.json({
       ok: true,
-      message: 'Pro membership applied to your account.',
-      subscription_id: matchedSubscription.id,
+      message: matchedLifetimeOrderId
+        ? 'Lifetime Pro membership applied to your account.'
+        : 'Pro membership applied to your account.',
+      subscription_id: matchedSubscription?.id || null,
+      lifetime_order_id: matchedLifetimeOrderId,
     });
   } catch (error) {
     console.error('claimProMembership error:', error.message);

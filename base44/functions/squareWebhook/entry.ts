@@ -207,6 +207,93 @@ Deno.serve(async (req) => {
                 return Response.json({ received: true });
             }
 
+            // Check for LIFETIME Pro purchase via order metadata.
+            // We look up the order to read kb_purpose=pro_lifetime; if matched and payment is paid,
+            // we flip the buyer's UserCredits to permanent Pro.
+            if (status === 'COMPLETED' || status === 'APPROVED') {
+                try {
+                    const apiBase = environment === 'production'
+                        ? 'https://connect.squareup.com'
+                        : 'https://connect.squareupsandbox.com';
+                    const orderRes = await fetch(`${apiBase}/v2/orders/${orderId}`, {
+                        headers: {
+                            'Authorization': `Bearer ${accessToken}`,
+                            'Square-Version': '2024-12-18',
+                        },
+                    });
+                    const orderJson = await orderRes.json();
+                    const sqOrder = orderJson?.order;
+                    const purpose = sqOrder?.metadata?.kb_purpose;
+
+                    if (purpose === 'pro_lifetime') {
+                        const buyerEmail = (
+                            sqOrder?.metadata?.kb_user_email
+                            || payment?.buyer_email_address
+                            || ''
+                        ).toLowerCase();
+
+                        if (!buyerEmail) {
+                            console.warn('Lifetime payment with no email; skipping grant.');
+                        } else {
+                            let records = await base44.asServiceRole.entities.UserCredits.filter({ user_email: buyerEmail });
+                            let record = records?.[0];
+                            if (!record) {
+                                record = await base44.asServiceRole.entities.UserCredits.create({
+                                    user_email: buyerEmail,
+                                    plan: 'free',
+                                    balance: 50,
+                                    monthly_allotment: 50,
+                                    last_reset_date: new Date().toISOString(),
+                                    lifetime_used: 0,
+                                    subscription_status: 'none',
+                                });
+                            }
+
+                            await base44.asServiceRole.entities.UserCredits.update(record.id, {
+                                plan: 'pro',
+                                lifetime: true,
+                                lifetime_purchased_at: new Date().toISOString(),
+                                lifetime_square_order_id: orderId,
+                                subscription_status: 'lifetime',
+                                subscription_ends_at: null,
+                            });
+                            console.log(`Lifetime Pro granted to ${buyerEmail} (order ${orderId})`);
+
+                            try {
+                                await base44.asServiceRole.entities.CreditTransaction.create({
+                                    user_email: buyerEmail,
+                                    tool: 'system',
+                                    action: 'lifetime_purchase',
+                                    credits: 0,
+                                    balance_after: record.balance,
+                                    type: 'subscription_grant',
+                                    notes: `Lifetime Pro membership purchased. Square order ${orderId}.`,
+                                });
+                            } catch (txErr) {
+                                console.error('CreditTransaction log failed (non-blocking):', txErr.message);
+                            }
+
+                            // Send confirmation email
+                            try {
+                                await base44.asServiceRole.integrations.Core.SendEmail({
+                                    to: buyerEmail,
+                                    subject: 'Welcome to KodeBase Pro — Lifetime Access Confirmed',
+                                    body: `Hi there,\n\nThank you for purchasing the KodeBase Pro Lifetime Membership!\n\nYour Pro access is now active and will never expire — every tool, no caps, every future tool included, forever.\n\nIf you signed up at KodeBase with the same email (${buyerEmail}), you're all set. If you used a different email, sign in to KodeBase and use the "Claim Pro" form on /pro-membership to link your purchase.\n\nWelcome to Pro.\n\nWill Kode\nKodeBase`,
+                                });
+                            } catch (emailErr) {
+                                console.error('Lifetime email failed (non-blocking):', emailErr.message);
+                            }
+
+                            // Don't return — let the rest of the handler still process the ServiceOrder match below
+                            // in case this same payment is also tracked there. (It won't be for lifetime — no ServiceOrder
+                            // is created for lifetime — but staying safe.)
+                        }
+                    }
+                } catch (lifetimeErr) {
+                    console.error('Lifetime grant lookup failed (non-blocking):', lifetimeErr.message);
+                }
+            }
+
             // Find matching ServiceOrder by square_order_id
             let orders = await base44.asServiceRole.entities.ServiceOrder.filter({
                 square_order_id: orderId,
