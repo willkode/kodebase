@@ -314,7 +314,7 @@ export default function BlogPostDetail() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: 'easeOut', delay: 0.1 }}
-            className="lg:sticky lg:top-24 lg:self-start space-y-6"
+            className="space-y-6"
           >
             <BlogSidebarHireCTA />
             <BlogSidebarRecentPosts currentSlug={slug} />
