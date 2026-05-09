@@ -10,14 +10,22 @@ const getYouTubeId = (url) => {
   return match ? match[1] : null;
 };
 
+const getThumb = (video) => {
+  const ytId = getYouTubeId(video.youtube_url);
+  return video.cover_image || (ytId ? `https://img.youtube.com/vi/${ytId}/maxresdefault.jpg` : null);
+};
+
 export default function V2Videos() {
   const { data: videos = [] } = useQuery({
-    queryKey: ['home2-videos'],
-    queryFn: () => base44.entities.Video.filter({ status: 'published' }, '-created_date', 3),
+    queryKey: ['home2-videos-v2'],
+    queryFn: () => base44.entities.Video.filter({ status: 'published' }, '-created_date', 4),
     staleTime: 5 * 60 * 1000,
   });
 
   if (videos.length === 0) return null;
+
+  const [featured, ...rest] = videos;
+  const sideVideos = rest.slice(0, 3);
 
   return (
     <section className="border-b border-gray-800/50">
@@ -40,46 +48,86 @@ export default function V2Videos() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {videos.map((video) => {
-            const ytId = getYouTubeId(video.youtube_url);
-            const thumb = video.cover_image || (ytId ? `https://img.youtube.com/vi/${ytId}/maxresdefault.jpg` : null);
-            return (
-              <a
-                key={video.id}
-                href={video.youtube_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block rounded-2xl bg-[#161b22] border border-gray-800 hover:border-red-500/40 transition-all duration-200 overflow-hidden hover:-translate-y-1"
-              >
-                <div className="relative aspect-video overflow-hidden bg-black">
-                  {thumb && (
-                    <img
-                      src={thumb}
-                      alt={video.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-14 h-14 rounded-full bg-red-600 flex items-center justify-center shadow-lg shadow-red-600/50 group-hover:scale-110 transition-transform">
-                      <Play className="w-5 h-5 text-white ml-0.5" fill="currentColor" />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6">
+          {/* LEFT — Featured (most recent) */}
+          <a
+            href={featured.youtube_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group block rounded-2xl bg-[#161b22] border border-gray-800 hover:border-red-500/40 transition-all duration-200 overflow-hidden hover:-translate-y-1"
+          >
+            <div className="relative aspect-video overflow-hidden bg-black">
+              {getThumb(featured) && (
+                <img
+                  src={getThumb(featured)}
+                  alt={featured.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+              <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-600 text-white text-[10px] font-bold tracking-widest uppercase">
+                <span className="w-1.5 h-1.5 bg-white rounded-full" />
+                Latest
+              </div>
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="w-16 h-16 rounded-full bg-red-600 flex items-center justify-center shadow-lg shadow-red-600/50 group-hover:scale-110 transition-transform">
+                  <Play className="w-6 h-6 text-white ml-0.5" fill="currentColor" />
+                </div>
+              </div>
+            </div>
+            <div className="p-6">
+              {featured.category && (
+                <div className="text-[10px] font-bold text-red-400 tracking-widest uppercase mb-2">
+                  {featured.category}
+                </div>
+              )}
+              <h3 className="font-h2v2 text-xl md:text-2xl font-bold text-white leading-tight line-clamp-2">
+                {featured.title}
+              </h3>
+            </div>
+          </a>
+
+          {/* RIGHT — Stacked list */}
+          <div className="flex flex-col gap-4">
+            {sideVideos.map((video) => {
+              const thumb = getThumb(video);
+              return (
+                <a
+                  key={video.id}
+                  href={video.youtube_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex gap-4 rounded-2xl bg-[#161b22] border border-gray-800 hover:border-red-500/40 transition-all duration-200 overflow-hidden hover:-translate-y-0.5"
+                >
+                  <div className="relative w-40 sm:w-52 aspect-video shrink-0 overflow-hidden bg-black">
+                    {thumb && (
+                      <img
+                        src={thumb}
+                        alt={video.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-full bg-red-600 flex items-center justify-center shadow-lg shadow-red-600/50 group-hover:scale-110 transition-transform">
+                        <Play className="w-4 h-4 text-white ml-0.5" fill="currentColor" />
+                      </div>
                     </div>
                   </div>
-                </div>
-                <div className="p-5">
-                  {video.category && (
-                    <div className="text-[10px] font-bold text-red-400 tracking-widest uppercase mb-2">
-                      {video.category}
-                    </div>
-                  )}
-                  <h3 className="font-h2v2 text-base font-bold text-white leading-tight line-clamp-2">
-                    {video.title}
-                  </h3>
-                </div>
-              </a>
-            );
-          })}
+                  <div className="flex-1 py-3 pr-4 min-w-0">
+                    {video.category && (
+                      <div className="text-[10px] font-bold text-red-400 tracking-widest uppercase mb-1.5">
+                        {video.category}
+                      </div>
+                    )}
+                    <h3 className="font-h2v2 text-sm sm:text-base font-bold text-white leading-snug line-clamp-3">
+                      {video.title}
+                    </h3>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
         </div>
 
         <div className="mt-10 md:hidden text-center">
