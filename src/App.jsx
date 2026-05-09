@@ -131,6 +131,7 @@ import PremiumApps from '@/pages/PremiumApps';
 import Privacy from '@/pages/Privacy';
 import Terms from '@/pages/Terms';
 import Cookies from '@/pages/Cookies';
+import Gallery from '@/pages/Gallery';
 
 // Manual pages config
 const Pages = {
@@ -432,6 +433,11 @@ const AuthenticatedApp = () => {
       <Route path="/cookies" element={
         <LayoutWrapper currentPageName="Cookies">
           <Cookies />
+        </LayoutWrapper>
+      } />
+      <Route path="/gallery" element={
+        <LayoutWrapper currentPageName="Gallery">
+          <Gallery />
         </LayoutWrapper>
       } />
       <Route path="/book/onboarding" element={
