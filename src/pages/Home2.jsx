@@ -1,34 +1,28 @@
 import React from "react";
 import SEO from "@/components/SEO";
-import HeroSection from "@/components/home/HeroSection";
-import SocialBar from "@/components/home/SocialBar";
-import NextEvents from "@/components/home/NextEvents";
-import UpcomingStreamsRedesigned from "@/components/home2/redesign/UpcomingStreamsRedesigned";
-import LatestVideosRedesigned from "@/components/home2/redesign/LatestVideosRedesigned";
-import LatestPromptsRedesigned from "@/components/home2/redesign/LatestPromptsRedesigned";
-import AboutWillKodeRedesigned from "@/components/home2/redesign/AboutWillKodeRedesigned";
-import ServicesShowcaseRedesigned from "@/components/home2/redesign/ServicesShowcaseRedesigned";
-import ToolsShowcaseRedesigned from "@/components/home2/redesign/ToolsShowcaseRedesigned";
-import WhyKodeBaseRedesigned from "@/components/home2/redesign/WhyKodeBaseRedesigned";
-import RecentContentRedesigned from "@/components/home2/redesign/RecentContentRedesigned";
-import Home2CTARedesigned from "@/components/home2/redesign/Home2CTARedesigned";
+import Home2InterTightStyle from "@/components/home2/v2/Home2InterTightStyle";
+import Hero from "@/components/home2/v2/Hero";
+import ProofBar from "@/components/home2/v2/ProofBar";
+import ProblemSection from "@/components/home2/v2/ProblemSection";
+import SolutionSection from "@/components/home2/v2/SolutionSection";
+import ProcessSection from "@/components/home2/v2/ProcessSection";
+import TestimonialsSection from "@/components/home2/v2/TestimonialsSection";
+import FinalCTA from "@/components/home2/v2/FinalCTA";
 
 export default function Home2() {
   return (
-    <div className="bg-[#0a0e17]">
-      <SEO pageName="Home2" />
-      <HeroSection />
-      <SocialBar />
-      <NextEvents />
-      <UpcomingStreamsRedesigned />
-      <ServicesShowcaseRedesigned />
-      <AboutWillKodeRedesigned />
-      <WhyKodeBaseRedesigned />
-      <LatestVideosRedesigned />
-      <LatestPromptsRedesigned />
-      <RecentContentRedesigned />
-      <ToolsShowcaseRedesigned />
-      <Home2CTARedesigned />
-    </div>
+    <>
+      <Home2InterTightStyle />
+      <div className="home2-v2 bg-[#0a0e17]">
+        <SEO pageName="Home2" />
+        <Hero />
+        <ProofBar />
+        <ProblemSection />
+        <SolutionSection />
+        <ProcessSection />
+        <TestimonialsSection />
+        <FinalCTA />
+      </div>
+    </>
   );
 }
