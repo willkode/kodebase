@@ -1,101 +1,399 @@
-import React from 'react';
-import { Button } from "@/components/ui/button";
-import { BarChart3, Zap, Check, ArrowRight, Target, Lightbulb, TrendingUp } from "lucide-react";
+import React, { useState } from "react";
+import { Helmet } from "react-helmet-async";
+import { motion } from "framer-motion";
+import { useQuery } from "@tanstack/react-query";
+import { base44 } from "@/api/base44Client";
+import { trackEvent } from "@/components/GoogleAnalytics";
+import {
+  BarChart3, Zap, Sparkles, Target, Lightbulb, TrendingUp,
+  Loader2, Lock, ArrowRight, ShieldCheck, Wand2
+} from "lucide-react";
+import PAResults from "@/components/prompt-analyzer/PAResults";
 
-const features = [
-  { icon: <BarChart3 className="w-6 h-6" />, title: 'Quality Scoring', description: 'Get a detailed score breakdown of your prompt quality' },
-  { icon: <Target className="w-6 h-6" />, title: 'Specificity Analysis', description: 'Measure how specific and actionable your prompt is' },
-  { icon: <Lightbulb className="w-6 h-6" />, title: 'Smart Suggestions', description: 'Receive AI-powered suggestions to improve your prompts' },
-  { icon: <TrendingUp className="w-6 h-6" />, title: 'Optimization Tips', description: 'Learn best practices for better AI responses' },
+const FEATURES = [
+  { icon: BarChart3, title: "Quality Scoring", desc: "Get a 0–100 score and four sub-scores: clarity, specificity, context, and actionability." },
+  { icon: Target, title: "Specificity Analysis", desc: "Find vague language and missing constraints that lead to weak AI output." },
+  { icon: Lightbulb, title: "Smart Suggestions", desc: "Concrete, ranked improvements you can apply in seconds — not generic advice." },
+  { icon: Wand2, title: "Improved Rewrite", desc: "Get a stronger, ready-to-paste version of your prompt with one click to copy." },
+];
+
+const STEPS = [
+  { num: "01", title: "Paste your prompt", desc: "Drop in any prompt — for ChatGPT, Claude, Base44, or any AI tool." },
+  { num: "02", title: "Get a quality score", desc: "AI grades it across four dimensions and tells you what's working — and what isn't." },
+  { num: "03", title: "Apply the rewrite", desc: "Copy the improved version, paste it, and get noticeably better results." },
 ];
 
 export default function PromptAnalyzer() {
+  const [prompt, setPrompt] = useState("");
+  const [analysis, setAnalysis] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+
+  const { data: user } = useQuery({
+    queryKey: ["user"],
+    queryFn: () => base44.auth.me(),
+    retry: false,
+  });
+
+  const isLoggedIn = !!user;
+
+  const handleAnalyze = async () => {
+    setError("");
+
+    if (!isLoggedIn) {
+      base44.auth.redirectToLogin();
+      return;
+    }
+
+    const trimmed = prompt.trim();
+    if (!trimmed) {
+      setError("Please paste a prompt to analyze.");
+      return;
+    }
+    if (trimmed.length < 12) {
+      setError("Prompt is too short. Add more detail to get a useful analysis.");
+      return;
+    }
+
+    setSubmitting(true);
+    setAnalysis(null);
+
+    try {
+      try {
+        trackEvent("tool_started", {
+          tool_name: "Prompt Analyzer",
+          tool_id: "prompt_analyzer",
+          prompt_length: trimmed.length,
+        });
+      } catch (_e) { /* non-blocking */ }
+
+      const res = await base44.functions.invoke("analyzePrompt", { prompt: trimmed });
+
+      if (res.data?.error) {
+        setError(res.data.error);
+      } else if (res.data?.analysis) {
+        setAnalysis(res.data.analysis);
+        try {
+          trackEvent("tool_completed", {
+            tool_name: "Prompt Analyzer",
+            tool_id: "prompt_analyzer",
+            score: Math.round(res.data.analysis.overall_score || 0),
+          });
+        } catch (_e) { /* non-blocking */ }
+
+        // Smooth-scroll to results
+        setTimeout(() => {
+          const el = document.getElementById("pa-results");
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 80);
+      } else {
+        setError("Analysis failed. Please try again.");
+      }
+    } catch (e) {
+      setError(e?.response?.data?.error || "Something went wrong. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
-    <div className="bg-[#0a0e17] min-h-screen">
-      {/* Hero */}
-      <section className="relative pt-20 pb-24 overflow-hidden">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-red-600/20 rounded-full blur-[120px]"></div>
-        <div className="absolute bottom-20 right-20 w-96 h-96 bg-rose-500/15 rounded-full blur-[150px]"></div>
+    <div className="bg-[#0a0e17] min-h-screen text-white">
+      <Helmet>
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet"
+        />
+      </Helmet>
+      <style>{`.font-h2v2 { font-family: 'Inter Tight', system-ui, -apple-system, sans-serif; }`}</style>
 
-        <div className="container mx-auto px-6">
+      {/* HERO */}
+      <section className="relative overflow-hidden border-b border-gray-800/50">
+        <div className="absolute -top-40 -left-40 w-96 h-96 bg-red-600/15 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-orange-500/10 rounded-full blur-[100px] pointer-events-none" />
+
+        <div className="relative max-w-[1300px] mx-auto px-6 pt-20 md:pt-28 pb-20 md:pb-24">
           <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 bg-green-600/20 border border-green-500/30 rounded-full px-4 py-2 text-sm text-green-300 mb-6">
-              <BarChart3 className="w-4 h-4" />
-              Free Tool
-            </div>
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
+              className="inline-flex items-center gap-2 px-4 py-1.5 mb-7 rounded-full bg-red-500/10 border border-red-500/30"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-red-400" />
+              <span className="text-xs font-semibold text-red-300 tracking-wide uppercase">
+                Free Tool · No Signup Wall
+              </span>
+            </motion.div>
 
-            <div className="text-6xl mb-6">📊</div>
-            <h1 className="text-5xl md:text-6xl font-black text-white mb-6">
-              Prompt <span className="bg-gradient-to-r from-red-400 to-rose-400 bg-clip-text text-transparent">Analyzer</span>
-            </h1>
-            <p className="text-gray-400 text-xl mb-10 max-w-2xl mx-auto">
-              Deep quality analysis with optimization suggestions. Analyze and score your prompts to get better AI responses.
-            </p>
+            <motion.h1
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.05, ease: "easeOut" }}
+              className="font-h2v2 text-5xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-[0.95] mb-6"
+            >
+              Your prompt is
+              <br />
+              <span className="bg-gradient-to-r from-red-400 via-orange-400 to-yellow-400 bg-clip-text text-transparent">
+                weaker than you think.
+              </span>
+            </motion.h1>
 
-            <div className="flex flex-wrap justify-center gap-4">
-              <Button className="bg-red-600 hover:bg-red-700 text-white px-8 py-6 text-lg font-semibold">
-                <Zap className="w-5 h-5 mr-2" />
-                Analyze a Prompt
-              </Button>
-              <Button variant="outline" className="border-gray-600 text-gray-300 hover:bg-gray-800/50 px-8 py-6 text-lg">
-                View Sample Analysis
-              </Button>
-            </div>
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.1, ease: "easeOut" }}
+              className="font-h2v2 text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed"
+            >
+              Paste any prompt. Get a quality score, ranked improvements, and a stronger rewrite — in seconds.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.15, ease: "easeOut" }}
+              className="flex flex-col sm:flex-row gap-3 items-center justify-center"
+            >
+              <a href="#analyze">
+                <button className="group inline-flex items-center justify-center gap-2 px-7 h-14 bg-red-600 hover:bg-red-500 text-white font-semibold rounded-xl transition-all shadow-lg shadow-red-600/25 hover:shadow-red-600/45 hover:-translate-y-0.5 w-full sm:w-auto">
+                  <Zap className="w-4 h-4" />
+                  Analyze a Prompt
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                </button>
+              </a>
+              <a href="#how-it-works">
+                <button className="inline-flex items-center justify-center gap-2 px-7 h-14 bg-white/5 hover:bg-white/10 text-white font-semibold rounded-xl border border-white/15 hover:border-white/30 transition-all w-full sm:w-auto">
+                  See how it works
+                </button>
+              </a>
+            </motion.div>
+
+            {/* Trust strip */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.25 }}
+              className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-gray-500"
+            >
+              <div className="flex items-center gap-2">
+                <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
+                <span>Built by a Base44 Expert</span>
+              </div>
+              <div className="hidden sm:block w-px h-4 bg-gray-800" />
+              <div>500+ apps shipped</div>
+              <div className="hidden sm:block w-px h-4 bg-gray-800" />
+              <div>Coding since 1997</div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Features */}
-      <section className="py-20 bg-[#0f1923]">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-white mb-4">Analysis Features</h2>
-            <p className="text-gray-400 text-lg">Comprehensive prompt evaluation</p>
+      {/* HOW IT WORKS */}
+      <section id="how-it-works" className="border-b border-gray-800/50 scroll-mt-20">
+        <div className="max-w-[1300px] mx-auto px-6 py-20 md:py-24">
+          <div className="max-w-2xl mb-12">
+            <div className="text-xs font-semibold text-red-400 tracking-widest uppercase mb-3">
+              How it works
+            </div>
+            <h2 className="font-h2v2 text-3xl md:text-5xl font-bold text-white tracking-tight leading-[1.05] mb-4">
+              Three steps. Real feedback.
+            </h2>
+            <p className="font-h2v2 text-lg text-gray-400 leading-relaxed">
+              No fluff, no generic tips — get a graded breakdown and a copy-paste-ready rewrite.
+            </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
-            {features.map((feature, index) => (
-              <div key={index} className="bg-[#1a2332] border border-gray-800 rounded-xl p-6 hover:border-red-500/50 transition-all">
-                <div className="w-12 h-12 bg-red-500/20 rounded-lg flex items-center justify-center text-red-400 mb-4">
-                  {feature.icon}
+          <div className="grid md:grid-cols-3 gap-4 md:gap-5">
+            {STEPS.map((s, i) => (
+              <motion.div
+                key={s.num}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.35, delay: Math.min(i * 0.05, 0.15), ease: "easeOut" }}
+                className="group relative bg-[#161b22] border border-gray-800 hover:border-red-500/40 rounded-2xl p-6 md:p-7 transition-all hover:-translate-y-0.5"
+              >
+                <div className="flex items-start justify-between mb-4">
+                  <div className="w-11 h-11 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center">
+                    <span className="font-h2v2 text-base font-bold text-red-300">{s.num.split('')[1]}</span>
+                  </div>
+                  <span className="font-h2v2 text-3xl font-bold text-gray-700 group-hover:text-red-500/40 transition-colors">
+                    {s.num}
+                  </span>
                 </div>
-                <h3 className="text-lg font-semibold text-white mb-2">{feature.title}</h3>
-                <p className="text-gray-500 text-sm">{feature.description}</p>
-              </div>
+                <h3 className="font-h2v2 text-lg font-bold text-white mb-2">{s.title}</h3>
+                <p className="text-sm text-gray-400 leading-relaxed">{s.desc}</p>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Demo Area */}
-      <section className="py-20">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            <div className="bg-[#1a2332] border border-gray-800 rounded-2xl p-8">
-              <h3 className="text-2xl font-bold text-white mb-6">Analyze Your Prompt</h3>
-              <div className="space-y-4">
-                <div>
-                  <label className="text-gray-400 text-sm mb-2 block">Paste your prompt here</label>
-                  <textarea 
-                    className="w-full bg-[#0a0e17] border border-gray-700 rounded-lg p-4 text-white placeholder-gray-500 focus:border-red-500 focus:outline-none min-h-[120px]"
-                    placeholder="Enter the prompt you want to analyze..."
-                  />
-                </div>
-                <Button className="w-full bg-red-600 hover:bg-red-700 text-white py-4 font-semibold">
-                  <BarChart3 className="w-5 h-5 mr-2" />
-                  Analyze Prompt
-                </Button>
-              </div>
+      {/* WHAT YOU GET */}
+      <section className="border-b border-gray-800/50 bg-[#0d1117]">
+        <div className="max-w-[1300px] mx-auto px-6 py-20 md:py-24">
+          <div className="max-w-2xl mb-12">
+            <div className="text-xs font-semibold text-red-400 tracking-widest uppercase mb-3">
+              What you get
             </div>
+            <h2 className="font-h2v2 text-3xl md:text-5xl font-bold text-white tracking-tight leading-[1.05] mb-4">
+              A real breakdown.<br />Not a vibe check.
+            </h2>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {FEATURES.map((f, i) => {
+              const Icon = f.icon;
+              return (
+                <motion.div
+                  key={f.title}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.35, delay: Math.min(i * 0.05, 0.15), ease: "easeOut" }}
+                  className="group bg-[#161b22] border border-gray-800 hover:border-red-500/40 rounded-2xl p-6 transition-all hover:-translate-y-0.5"
+                >
+                  <div className="w-11 h-11 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center mb-5">
+                    <Icon className="w-5 h-5 text-red-400" />
+                  </div>
+                  <h3 className="font-h2v2 text-base font-bold text-white mb-2">{f.title}</h3>
+                  <p className="text-sm text-gray-400 leading-relaxed">{f.desc}</p>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-20 bg-gradient-to-br from-green-900/20 to-emerald-900/20">
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="text-4xl font-bold text-white mb-4">100% Free Prompt Analyzer</h2>
-          <p className="text-gray-400 text-lg mb-8">Analyze unlimited prompts completely free - no subscription required</p>
+      {/* ANALYZER */}
+      <section id="analyze" className="relative border-b border-gray-800/50 scroll-mt-20">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-red-600/10 rounded-full blur-[120px] pointer-events-none" />
+
+        <div className="relative max-w-[1300px] mx-auto px-6 py-20 md:py-24">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.4, ease: "easeOut" }}
+            className="max-w-3xl mx-auto"
+          >
+            <div className="text-center mb-8">
+              <div className="text-xs font-semibold text-red-400 tracking-widest uppercase mb-3">
+                Analyze your prompt
+              </div>
+              <h2 className="font-h2v2 text-3xl md:text-5xl font-bold text-white tracking-tight leading-[1.05] mb-4">
+                Paste it in. Get the truth.
+              </h2>
+              <p className="font-h2v2 text-lg text-gray-400 leading-relaxed max-w-xl mx-auto">
+                Works on prompts for any AI tool. Your prompt stays private — analyzed only for you.
+              </p>
+            </div>
+
+            <div className="bg-[#161b22] border border-gray-800 rounded-2xl p-6 md:p-8">
+              <label
+                htmlFor="prompt-input"
+                className="block text-xs font-semibold text-gray-300 uppercase tracking-wider mb-3"
+              >
+                Your prompt
+              </label>
+              <textarea
+                id="prompt-input"
+                className="w-full bg-[#0d1117] border border-gray-700 hover:border-gray-600 focus:border-red-500 focus:ring-1 focus:ring-red-500 rounded-xl p-4 text-white placeholder-gray-500 focus:outline-none min-h-[200px] resize-none transition-colors text-sm leading-relaxed"
+                placeholder="Example: Write a blog post about AI tools for developers..."
+                value={prompt}
+                onChange={(e) => setPrompt(e.target.value)}
+                maxLength={8000}
+                disabled={submitting}
+              />
+              <div className="flex items-center justify-between mt-2 text-[11px] text-gray-500">
+                <span>{prompt.length} / 8000</span>
+                <span>Max 8000 characters</span>
+              </div>
+
+              {error && (
+                <div className="mt-4 px-4 py-3 rounded-lg bg-red-500/10 border border-red-500/30 text-sm text-red-300">
+                  {error}
+                </div>
+              )}
+
+              <button
+                onClick={handleAnalyze}
+                disabled={submitting}
+                className="mt-5 w-full inline-flex items-center justify-center gap-2 h-14 bg-red-600 hover:bg-red-500 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold rounded-xl transition-all shadow-lg shadow-red-600/25 hover:shadow-red-600/45 hover:-translate-y-0.5"
+              >
+                {submitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    Analyzing your prompt...
+                  </>
+                ) : isLoggedIn ? (
+                  <>
+                    <BarChart3 className="w-4 h-4" />
+                    Analyze Prompt
+                  </>
+                ) : (
+                  <>
+                    <Lock className="w-4 h-4" />
+                    Sign in to Analyze
+                  </>
+                )}
+              </button>
+
+              <p className="text-[11px] text-gray-500 text-center mt-4">
+                Free to use. Unlimited analyses.
+              </p>
+            </div>
+
+            {/* Results */}
+            {analysis && (
+              <div id="pa-results" className="mt-8 scroll-mt-20">
+                <PAResults analysis={analysis} />
+              </div>
+            )}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* FINAL CTA */}
+      <section className="relative">
+        <div className="absolute -top-40 -right-40 w-96 h-96 bg-red-600/15 rounded-full blur-[120px] pointer-events-none" />
+
+        <div className="relative max-w-[1300px] mx-auto px-6 py-20 md:py-24">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.4, ease: "easeOut" }}
+            className="relative max-w-3xl mx-auto rounded-3xl border border-gray-800 bg-[#0d1117] overflow-hidden"
+          >
+            <div className="absolute -top-32 -right-32 w-96 h-96 bg-red-600/15 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-orange-600/10 rounded-full blur-3xl pointer-events-none" />
+
+            <div className="relative p-8 md:p-12 text-center">
+              <div className="inline-flex items-center gap-2 px-3 py-1 mb-5 rounded-full bg-red-500/10 border border-red-500/30">
+                <ShieldCheck className="w-3 h-3 text-red-400" />
+                <span className="text-[10px] font-bold uppercase tracking-widest text-red-300">
+                  100% Free
+                </span>
+              </div>
+
+              <h2 className="font-h2v2 text-3xl md:text-4xl font-bold text-white tracking-tight leading-[1.05] mb-4">
+                Want better prompts? Just write better prompts.
+              </h2>
+              <p className="font-h2v2 text-base md:text-lg text-gray-400 max-w-xl mx-auto mb-8 leading-relaxed">
+                Run as many analyses as you want — no limits, no subscription, no catch.
+              </p>
+
+              <a href="#analyze">
+                <button className="group inline-flex items-center justify-center gap-2 h-14 px-8 bg-red-600 hover:bg-red-500 text-white font-semibold rounded-xl transition-all shadow-lg shadow-red-600/25 hover:shadow-red-600/45 hover:-translate-y-0.5">
+                  Analyze Another Prompt
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                </button>
+              </a>
+
+              <p className="text-xs text-gray-500 mt-5">
+                Built by Will Kode · 30-year developer · Base44 Expert
+              </p>
+            </div>
+          </motion.div>
         </div>
       </section>
     </div>
