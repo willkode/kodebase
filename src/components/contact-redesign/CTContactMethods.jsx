@@ -2,6 +2,13 @@ import React from "react";
 import { motion } from "framer-motion";
 import { MessageSquare, Briefcase, Headphones, Share2 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { trackEvent } from "@/components/GoogleAnalytics";
+
+const trackCta = (params) => {
+  try {
+    trackEvent("cta_click", params);
+  } catch (_e) { /* non-blocking */ }
+};
 
 const SOCIALS = [
   {
@@ -107,6 +114,7 @@ export default function CTContactMethods() {
                           href={s.href}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={() => trackCta({ cta_label: s.name, cta_location: 'contact_page_social', destination: s.href })}
                           className="group flex items-center gap-2.5 text-xs text-gray-300 hover:text-white transition-colors"
                         >
                           <span className="w-7 h-7 rounded-md bg-white/5 border border-gray-700/60 flex items-center justify-center text-gray-400 group-hover:text-red-400 group-hover:border-red-500/40 transition-colors">
@@ -152,11 +160,21 @@ export default function CTContactMethods() {
             transition={{ duration: 0.3, delay: Math.min(i * 0.05, 0.2), ease: "easeOut" }}
           >
             {m.external ? (
-              <a href={m.href} target="_blank" rel="noopener noreferrer">
+              <a
+                href={m.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackCta({ cta_label: m.title, cta_location: 'contact_page_methods', destination: m.href })}
+              >
                 {content}
               </a>
             ) : (
-              <Link to={m.href}>{content}</Link>
+              <Link
+                to={m.href}
+                onClick={() => trackCta({ cta_label: m.title, cta_location: 'contact_page_methods', destination: m.href })}
+              >
+                {content}
+              </Link>
             )}
           </motion.div>
         );

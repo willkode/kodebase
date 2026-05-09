@@ -24,36 +24,45 @@ export default function Contact() {
     e.preventDefault();
     setSubmitting(true);
 
-    // Send email notification via Resend
-    await sendResendEmail({
-      to: "will@kodeagency.us",
-      subject: `[Contact Form] ${formData.subject} — ${formData.name}`,
-      body: `New contact form submission\n\nName: ${formData.name}\nEmail: ${formData.email}\nSubject: ${formData.subject}\n\nMessage:\n${formData.message}`
-    });
-
-    // CRM auto-intake
     try {
-      await base44.functions.invoke('crmIntake', {
-        full_name: formData.name,
-        email: formData.email,
-        service_type: 'General Inquiry',
-        source_page: 'Contact Page',
-        lead_type: 'inquiry',
-        urgency: 'low',
-        notes: `Subject: ${formData.subject}\n\n${formData.message}`,
-        form_data: formData,
+      // Send email notification via Resend
+      await sendResendEmail({
+        to: "will@kodeagency.us",
+        subject: `[Contact Form] ${formData.subject} — ${formData.name}`,
+        body: `New contact form submission\n\nName: ${formData.name}\nEmail: ${formData.email}\nSubject: ${formData.subject}\n\nMessage:\n${formData.message}`
       });
+
+      // CRM auto-intake
+      try {
+        await base44.functions.invoke('crmIntake', {
+          full_name: formData.name,
+          email: formData.email,
+          service_type: 'General Inquiry',
+          source_page: 'Contact Page',
+          lead_type: 'inquiry',
+          urgency: 'low',
+          notes: `Subject: ${formData.subject}\n\n${formData.message}`,
+          form_data: formData,
+        });
+      } catch (err) {
+        console.warn('CRM intake failed (non-blocking):', err);
+      }
+
+      trackEvent('generate_lead', {
+        event_category: 'contact_form',
+        service_type: 'General Inquiry',
+      });
+
+      setSubmitted(true);
     } catch (err) {
-      console.warn('CRM intake failed (non-blocking):', err);
+      trackEvent('form_submit_error', {
+        form_id: 'contact_form',
+        error_message: String(err?.message || err || 'unknown'),
+      });
+      console.error('Contact form submission failed:', err);
+    } finally {
+      setSubmitting(false);
     }
-
-    trackEvent('generate_lead', {
-      event_category: 'contact_form',
-      service_type: 'General Inquiry',
-    });
-
-    setSubmitted(true);
-    setSubmitting(false);
   };
 
   return (

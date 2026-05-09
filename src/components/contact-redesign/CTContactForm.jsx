@@ -1,9 +1,10 @@
-import React from "react";
+import React, { useRef } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Send, CheckCircle, Loader2 } from "lucide-react";
+import { trackEvent } from "@/components/GoogleAnalytics";
 
 export default function CTContactForm({
   formData,
@@ -12,6 +13,24 @@ export default function CTContactForm({
   submitting,
   onSubmit,
 }) {
+  const startedRef = useRef(false);
+
+  const handleFieldFocus = (fieldName) => {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    trackEvent("form_start", {
+      form_id: "contact_form",
+      first_field: fieldName,
+    });
+  };
+
+  const handleSubmitWithTracking = (e) => {
+    trackEvent("form_submit", {
+      form_id: "contact_form",
+      subject: formData.subject || "",
+    });
+    onSubmit(e);
+  };
   if (submitted) {
     return (
       <motion.div
@@ -37,7 +56,7 @@ export default function CTContactForm({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.35, ease: "easeOut" }}
-      onSubmit={onSubmit}
+      onSubmit={handleSubmitWithTracking}
       className="bg-[#161b22] border border-gray-800 rounded-2xl p-6 md:p-8 space-y-5"
     >
       <div className="mb-2">
@@ -57,6 +76,7 @@ export default function CTContactForm({
             placeholder="Your name"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+            onFocus={() => handleFieldFocus("name")}
             className="bg-[#0d1117] border-gray-700 text-white placeholder:text-gray-500 focus:border-red-500"
             required
           />
@@ -70,6 +90,7 @@ export default function CTContactForm({
             placeholder="your@email.com"
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            onFocus={() => handleFieldFocus("email")}
             className="bg-[#0d1117] border-gray-700 text-white placeholder:text-gray-500 focus:border-red-500"
             required
           />
@@ -85,6 +106,7 @@ export default function CTContactForm({
           placeholder="What's this about?"
           value={formData.subject}
           onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+          onFocus={() => handleFieldFocus("subject")}
           className="bg-[#0d1117] border-gray-700 text-white placeholder:text-gray-500 focus:border-red-500"
           required
         />
@@ -98,6 +120,7 @@ export default function CTContactForm({
           placeholder="Share a few details — goals, timeline, links, or questions."
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+          onFocus={() => handleFieldFocus("message")}
           className="bg-[#0d1117] border-gray-700 text-white placeholder:text-gray-500 focus:border-red-500 min-h-[150px]"
           required
         />
