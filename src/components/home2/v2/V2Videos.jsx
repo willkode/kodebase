@@ -87,8 +87,8 @@ export default function V2Videos() {
             </div>
           </a>
 
-          {/* RIGHT — Stacked list */}
-          <div className="flex flex-col gap-4">
+          {/* RIGHT — Stacked list (matches left column height) */}
+          <div className="flex flex-col gap-4 lg:gap-5 lg:h-full">
             {sideVideos.map((video) => {
               const thumb = getThumb(video);
               return (
@@ -97,9 +97,9 @@ export default function V2Videos() {
                   href={video.youtube_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex gap-4 rounded-2xl bg-[#161b22] border border-gray-800 hover:border-red-500/40 transition-all duration-200 overflow-hidden hover:-translate-y-0.5"
+                  className="group flex gap-4 rounded-2xl bg-[#161b22] border border-gray-800 hover:border-red-500/40 transition-all duration-200 overflow-hidden hover:-translate-y-0.5 lg:flex-1 lg:min-h-0"
                 >
-                  <div className="relative w-40 sm:w-52 aspect-video shrink-0 overflow-hidden bg-black">
+                  <div className="relative w-44 sm:w-56 lg:w-[42%] aspect-video shrink-0 overflow-hidden bg-black lg:aspect-auto lg:h-full">
                     {thumb && (
                       <img
                         src={thumb}
@@ -109,14 +109,14 @@ export default function V2Videos() {
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-10 h-10 rounded-full bg-red-600 flex items-center justify-center shadow-lg shadow-red-600/50 group-hover:scale-110 transition-transform">
+                      <div className="w-11 h-11 rounded-full bg-red-600 flex items-center justify-center shadow-lg shadow-red-600/50 group-hover:scale-110 transition-transform">
                         <Play className="w-4 h-4 text-white ml-0.5" fill="currentColor" />
                       </div>
                     </div>
                   </div>
-                  <div className="flex-1 py-3 pr-4 min-w-0">
+                  <div className="flex-1 py-4 pr-5 min-w-0 flex flex-col justify-center">
                     {video.category && (
-                      <div className="text-[10px] font-bold text-red-400 tracking-widest uppercase mb-1.5">
+                      <div className="text-[10px] font-bold text-red-400 tracking-widest uppercase mb-2">
                         {video.category}
                       </div>
                     )}
