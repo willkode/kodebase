@@ -74,7 +74,7 @@ export default function V2Hero() {
             <img
               src="https://media.base44.com/images/public/6929fb00a7a87c74088419c3/922b4c857_1will-kode.png"
               alt="Will Kode"
-              className="relative max-h-[480px] md:max-h-[560px] lg:max-h-[640px] w-auto object-contain object-bottom"
+              className="relative max-h-[600px] md:max-h-[760px] lg:max-h-[860px] w-auto object-contain object-bottom"
             />
           </div>
         </div>
