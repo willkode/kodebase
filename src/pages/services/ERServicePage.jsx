@@ -14,12 +14,12 @@ import ERPricing from "@/components/er-service-redesign/ERPricing";
 import ERProcess from "@/components/er-service-redesign/ERProcess";
 
 const includes = [
-  { icon: Search, title: "App Review", desc: "Complete walkthrough of your entire app" },
-  { icon: Bug, title: "Issue Discovery", desc: "Every bug and problem identified" },
-  { icon: FileText, title: "Written Report", desc: "Detailed findings grouped by priority" },
-  { icon: Wrench, title: "Fix Prompts", desc: "Copy-paste prompts to fix every issue" },
-  { icon: Layers, title: "Grouped Findings", desc: "Issues organized by category and severity" },
-  { icon: CheckCircle2, title: "Next Steps", desc: "Recommended action plan" },
+  { icon: Search, title: "App Review", desc: "Complete walkthrough of your entire app", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/0fc09f55b_generated_image.png" },
+  { icon: Bug, title: "Issue Discovery", desc: "Every bug and problem identified", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/e7649e493_generated_image.png" },
+  { icon: FileText, title: "Written Report", desc: "Detailed findings grouped by priority", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/f4a083726_generated_image.png" },
+  { icon: Wrench, title: "Fix Prompts", desc: "Copy-paste prompts to fix every issue", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/004c4d76c_generated_image.png" },
+  { icon: Layers, title: "Grouped Findings", desc: "Issues organized by category and severity", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/d7b8a23fa_generated_image.png" },
+  { icon: CheckCircle2, title: "Next Steps", desc: "Recommended action plan", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/ae800c705_generated_image.png" },
 ];
 
 const checkItems = [

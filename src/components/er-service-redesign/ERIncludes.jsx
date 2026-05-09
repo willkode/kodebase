@@ -27,13 +27,26 @@ export default function ERIncludes({ items }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.35, delay: Math.min(i * 0.04, 0.2), ease: "easeOut" }}
-                className="bg-[#161b22] border border-gray-800 hover:border-red-500/40 rounded-xl p-5 transition-all hover:-translate-y-0.5"
+                className="group flex flex-col bg-[#161b22] border border-gray-800 hover:border-red-500/40 rounded-xl overflow-hidden transition-all hover:-translate-y-0.5"
               >
-                <div className="w-10 h-10 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center mb-4">
-                  <Icon className="w-4 h-4 text-red-400" />
+                {item.image && (
+                  <div className="relative aspect-[16/9] overflow-hidden bg-black">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#161b22] via-[#161b22]/30 to-transparent" />
+                    <div className="absolute top-3 left-3 w-9 h-9 rounded-lg bg-black/70 backdrop-blur-sm border border-red-500/30 flex items-center justify-center">
+                      <Icon className="w-4 h-4 text-red-400" />
+                    </div>
+                  </div>
+                )}
+                <div className="p-5">
+                  <h3 className="text-white font-bold text-sm mb-1.5">{item.title}</h3>
+                  <p className="text-gray-400 text-xs leading-relaxed">{item.desc}</p>
                 </div>
-                <h3 className="text-white font-bold text-sm mb-1.5">{item.title}</h3>
-                <p className="text-gray-400 text-xs leading-relaxed">{item.desc}</p>
               </motion.div>
             );
           })}
