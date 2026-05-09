@@ -8,24 +8,28 @@ const PILLARS = [
     title: "AI & Automation",
     desc: "Base44 agents, prompt systems, retrieval, and AI-assisted workflows that actually ship.",
     items: ["Base44 agents", "Prompt engineering", "Task orchestration", "Internal AI tools"],
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/6e330d91a_generated_image.png",
   },
   {
     icon: Code,
     title: "Full-Stack Development",
     desc: "End-to-end apps with TypeScript, Node, Deno, Python, and clean APIs.",
     items: ["TS / JavaScript", "Node / Deno", "Python", "REST APIs · Stripe"],
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/16b9805c6_generated_image.png",
   },
   {
     icon: Cloud,
     title: "Cloud & Edge",
     desc: "Serverless deployments, edge functions, schedulers, and webhooks at scale.",
     items: ["Cloudflare Workers", "D1 / KV / R2", "Serverless functions", "Cron · webhooks"],
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/d017961b4_generated_image.png",
   },
   {
     icon: ShieldCheck,
     title: "Infrastructure & Security",
     desc: "The unsexy work that keeps your app online — locked down, monitored, recoverable.",
     items: ["Linux / Windows", "IAM / RBAC", "SSL / firewalls", "Backups · monitoring"],
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/8a85ad173_generated_image.png",
   },
 ];
 
@@ -55,9 +59,21 @@ export default function ABExpertise() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.3, delay: Math.min(i * 0.04, 0.16), ease: "easeOut" }}
-                className="group bg-[#161b22] border border-gray-800 hover:border-red-500/40 rounded-xl p-6 transition-all hover:-translate-y-0.5"
+                className="group bg-[#161b22] border border-gray-800 hover:border-red-500/40 rounded-xl overflow-hidden transition-all hover:-translate-y-0.5"
               >
-                <div className="flex items-start gap-4">
+                {/* Featured image */}
+                <div className="relative aspect-[16/9] overflow-hidden bg-[#0d1117]">
+                  <img
+                    src={p.image}
+                    alt={`${p.title} illustration`}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#161b22] via-[#161b22]/30 to-transparent pointer-events-none" />
+                </div>
+
+                {/* Content */}
+                <div className="p-6 flex items-start gap-4">
                   <div className="w-11 h-11 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5 text-red-400" />
                   </div>
