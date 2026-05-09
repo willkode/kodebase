@@ -19,7 +19,7 @@ export default function V2Videos() {
   const { data: videos = [] } = useQuery({
     queryKey: ['home2-videos-v2'],
     queryFn: () => base44.entities.Video.filter({ status: 'published' }, '-created_date', 4),
-    staleTime: 5 * 60 * 1000,
+    staleTime: 5 * 60 * 1000
   });
 
   if (videos.length === 0) return null;
@@ -54,16 +54,16 @@ export default function V2Videos() {
             href={featured.youtube_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex flex-col rounded-2xl bg-[#161b22] border border-gray-800 hover:border-red-500/40 transition-all duration-200 overflow-hidden hover:-translate-y-1 h-full"
-          >
+            className="group flex flex-col rounded-2xl bg-[#161b22] border border-gray-800 hover:border-red-500/40 transition-all duration-200 overflow-hidden hover:-translate-y-1 h-full">
+            
             <div className="relative aspect-video overflow-hidden bg-black shrink-0">
-              {getThumb(featured) && (
-                <img
-                  src={getThumb(featured)}
-                  alt={featured.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              )}
+              {getThumb(featured) &&
+              <img
+                src={getThumb(featured)}
+                alt={featured.title}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+
+              }
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
               <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-600 text-white text-[10px] font-bold tracking-widest uppercase">
                 <span className="w-1.5 h-1.5 bg-white rounded-full" />
@@ -75,12 +75,12 @@ export default function V2Videos() {
                 </div>
               </div>
             </div>
-            <div className="p-6 flex-1 flex flex-col">
-              {featured.category && (
-                <div className="text-[10px] font-bold text-red-400 tracking-widest uppercase mb-2">
+            <div className="flex-1 flex flex-col px-6 py-6">
+              {featured.category &&
+              <div className="text-[10px] font-bold text-red-400 tracking-widest uppercase mb-2">
                   {featured.category}
                 </div>
-              )}
+              }
               <h3 className="font-h2v2 text-xl md:text-2xl font-bold text-white leading-tight line-clamp-2 mb-3">
                 {featured.title}
               </h3>
@@ -102,16 +102,16 @@ export default function V2Videos() {
                   href={video.youtube_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex gap-4 rounded-2xl bg-[#161b22] border border-gray-800 hover:border-red-500/40 transition-all duration-200 overflow-hidden hover:-translate-y-0.5 lg:flex-1 lg:min-h-0"
-                >
+                  className="group flex gap-4 rounded-2xl bg-[#161b22] border border-gray-800 hover:border-red-500/40 transition-all duration-200 overflow-hidden hover:-translate-y-0.5 lg:flex-1 lg:min-h-0">
+                  
                   <div className="relative w-44 sm:w-56 lg:w-[42%] aspect-video shrink-0 overflow-hidden bg-black lg:aspect-auto lg:h-full">
-                    {thumb && (
-                      <img
-                        src={thumb}
-                        alt={video.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    )}
+                    {thumb &&
+                    <img
+                      src={thumb}
+                      alt={video.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+
+                    }
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                     <div className="absolute inset-0 flex items-center justify-center">
                       <div className="w-11 h-11 rounded-full bg-red-600 flex items-center justify-center shadow-lg shadow-red-600/50 group-hover:scale-110 transition-transform">
@@ -120,17 +120,17 @@ export default function V2Videos() {
                     </div>
                   </div>
                   <div className="flex-1 py-4 pr-5 min-w-0 flex flex-col justify-center">
-                    {video.category && (
-                      <div className="text-[10px] font-bold text-red-400 tracking-widest uppercase mb-2">
+                    {video.category &&
+                    <div className="text-[10px] font-bold text-red-400 tracking-widest uppercase mb-2">
                         {video.category}
                       </div>
-                    )}
+                    }
                     <h3 className="font-h2v2 text-sm sm:text-base font-bold text-white leading-snug line-clamp-3">
                       {video.title}
                     </h3>
                   </div>
-                </a>
-              );
+                </a>);
+
             })}
           </div>
         </div>
@@ -142,6 +142,6 @@ export default function V2Videos() {
           </Link>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 }
