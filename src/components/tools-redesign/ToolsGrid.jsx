@@ -16,6 +16,7 @@ const CATEGORIES = [
         tier: "Pro",
         cta: "Learn More",
         path: createPageUrl("MVPStudioLP"),
+        image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/231b60337_generated_image.png",
       },
       {
         icon: Bug,
@@ -24,6 +25,7 @@ const CATEGORIES = [
         tier: "Free",
         cta: "Learn More",
         path: createPageUrl("CodeQualityReviewerLP"),
+        image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/9161d508b_generated_image.png",
       },
     ],
   },
@@ -38,6 +40,7 @@ const CATEGORIES = [
         tier: "Free",
         cta: "Learn More",
         path: createPageUrl("APILibraryLP"),
+        image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/bb97f24a5_generated_image.png",
       },
       {
         icon: BarChart3,
@@ -46,6 +49,7 @@ const CATEGORIES = [
         tier: "Free",
         cta: "Learn More",
         path: createPageUrl("PromptAnalyzerLP"),
+        image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/584f7f6aa_generated_image.png",
       },
       {
         icon: Wand2,
@@ -54,6 +58,7 @@ const CATEGORIES = [
         tier: "Free",
         cta: "Learn More",
         path: createPageUrl("PromptGeneratorLP"),
+        image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/2b7a644f1_generated_image.png",
       },
     ],
   },
@@ -68,6 +73,7 @@ const CATEGORIES = [
         tier: "Free",
         cta: "Run Audit",
         path: "/kodeaudit",
+        image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/e31f86d27_generated_image.png",
       },
       {
         icon: ScanSearch,
@@ -76,6 +82,7 @@ const CATEGORIES = [
         tier: "Free",
         cta: "Learn More",
         path: createPageUrl("Sentinel"),
+        image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/416bc7533_generated_image.png",
       },
     ],
   },
@@ -139,21 +146,38 @@ export default function ToolsGrid() {
                     >
                       <Link
                         to={t.path}
-                        className="group block h-full rounded-2xl bg-[#161b22] border border-gray-800 hover:border-red-500/40 transition-all duration-200 p-6 hover:-translate-y-1"
+                        className="group block h-full rounded-2xl bg-[#161b22] border border-gray-800 hover:border-red-500/40 transition-all duration-200 overflow-hidden hover:-translate-y-1"
                       >
-                        <div className="flex items-start justify-between mb-5">
-                          <div className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-red-500/10 group-hover:border-red-500/30 transition-colors">
-                            <Icon className="w-5 h-5 text-gray-300 group-hover:text-red-400 transition-colors" />
+                        {/* Feature image */}
+                        <div className="relative aspect-[16/9] overflow-hidden bg-[#0a0e17]">
+                          <img
+                            src={t.image}
+                            alt={t.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#161b22] via-transparent to-transparent" />
+                          <div className="absolute top-3 right-3">
+                            <TierBadge tier={t.tier} />
                           </div>
-                          <TierBadge tier={t.tier} />
                         </div>
 
-                        <h4 className="font-tools text-lg font-bold text-white mb-2">{t.title}</h4>
-                        <p className="text-sm text-gray-400 leading-relaxed mb-5">{t.desc}</p>
+                        {/* Content */}
+                        <div className="p-6">
+                          {/* Header — icon + title side by side */}
+                          <div className="flex items-center gap-3 mb-3">
+                            <div className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:bg-red-500/10 group-hover:border-red-500/30 transition-colors">
+                              <Icon className="w-4.5 h-4.5 text-gray-300 group-hover:text-red-400 transition-colors" style={{ width: 18, height: 18 }} />
+                            </div>
+                            <h4 className="font-tools text-lg font-bold text-white">{t.title}</h4>
+                          </div>
 
-                        <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-red-400 group-hover:gap-2.5 transition-all">
-                          {t.cta}
-                          <ArrowRight className="w-3.5 h-3.5" />
+                          <p className="text-sm text-gray-400 leading-relaxed mb-5">{t.desc}</p>
+
+                          <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-red-400 group-hover:gap-2.5 transition-all">
+                            {t.cta}
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </div>
                         </div>
                       </Link>
                     </motion.div>
