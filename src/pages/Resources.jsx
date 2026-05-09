@@ -1,12 +1,17 @@
-import React, { useState, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useMemo, useRef } from 'react';
 import { createPageUrl } from '../utils';
-import { Button } from "@/components/ui/button";
-import { Search, Clock, ArrowRight, BookOpen, Loader2 } from "lucide-react";
+import { Loader2, BookOpen } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import SchemaMarkup from "@/components/SchemaMarkup";
 import { trackEvent } from '@/components/GoogleAnalytics';
+
+import ResourcesHero from '@/components/resources-redesign/ResourcesHero';
+import ResourcesFeatured from '@/components/resources-redesign/ResourcesFeatured';
+import ResourcesFilters from '@/components/resources-redesign/ResourcesFilters';
+import ResourcesPostCard from '@/components/resources-redesign/ResourcesPostCard';
+import ResourcesNewsletter from '@/components/resources-redesign/ResourcesNewsletter';
+import ResourcesHireCTA from '@/components/resources-redesign/ResourcesHireCTA';
 
 const STATIC_CATEGORIES = ['Tutorials', 'Guides', 'Case Studies', 'Tips & Tricks'];
 
@@ -63,9 +68,18 @@ const posts = [
   }
 ];
 
+const buildPostUrl = (post) => {
+  if (post.isDb) {
+    const cat = (post.category || 'guides').toLowerCase().replace(/\s+&\s+/g, '-and-').replace(/\s+/g, '-');
+    return `/resources/${cat}/${post.slug}`;
+  }
+  return createPageUrl(post.slug || 'Resources');
+};
+
 export default function Resources() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const browseRef = useRef(null);
 
   const { data: dbPosts = [], isLoading } = useQuery({
     queryKey: ['blogPosts'],
@@ -103,8 +117,8 @@ export default function Resources() {
   }, [searchQuery]);
 
   const filteredPosts = useMemo(() => allPosts.filter(post => {
-    const matchesCategory = activeCategory === 'All' 
-      || post.category === activeCategory 
+    const matchesCategory = activeCategory === 'All'
+      || post.category === activeCategory
       || (post.categories && post.categories.includes(activeCategory));
     const matchesSearch = post.title.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
@@ -128,8 +142,8 @@ export default function Resources() {
     counts['All'] = allPosts.filter(p => !p.series).length - 1;
     categories.forEach(cat => {
       if (cat !== 'All') {
-        counts[cat] = allPosts.filter(p => 
-          !p.series && 
+        counts[cat] = allPosts.filter(p =>
+          !p.series &&
           (p.category === cat || (p.categories && p.categories.includes(cat)))
         ).length - (featuredPost && (featuredPost.category === cat || featuredPost.categories?.includes(cat)) ? 1 : 0);
       }
@@ -137,8 +151,15 @@ export default function Resources() {
     return counts;
   }, [allPosts, categories, featuredPost]);
 
+  const gridPosts = filteredPosts.filter(p => p.id !== featuredPost?.id && !p.series);
+
+  const scrollToBrowse = () => {
+    browseRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <div className="bg-[#0a0e17] min-h-screen">
+      {/* Schema Markup — preserved */}
       {dbPostsMapped.length > 0 && (
         <SchemaMarkup schema={{
           "@context": "https://schema.org",
@@ -167,183 +188,68 @@ export default function Resources() {
           { "@type": "ListItem", "position": 2, "name": "Resources", "item": "https://kodebase.us/Resources" }
         ]
       }} />
-      <section className="relative pt-12 pb-16 overflow-hidden">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-red-600/20 rounded-full blur-[120px]"></div>
-        <div className="absolute bottom-20 right-20 w-96 h-96 bg-rose-500/15 rounded-full blur-[150px]"></div>
 
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 bg-red-600/20 border border-red-500/30 rounded-full px-4 py-2 mb-6">
-              <BookOpen className="w-4 h-4 text-red-400" />
-              <span className="text-sm text-red-300">Resource Library</span>
+      <ResourcesHero totalCount={allPosts.length} onBrowse={scrollToBrowse} />
+
+      {featuredPost && (
+        <ResourcesFeatured post={featuredPost} postUrl={buildPostUrl(featuredPost)} />
+      )}
+
+      {/* Browse all */}
+      <section ref={browseRef} className="border-b border-gray-800/50">
+        <div className="max-w-[1200px] mx-auto px-6 py-16 md:py-20">
+          <div className="mb-10">
+            <div className="text-xs font-semibold text-red-400 tracking-widest uppercase mb-3">
+              The full library
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Blog & Resources</h1>
-            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-              Guides, tutorials, and insights to help you build better apps faster
+            <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight leading-tight mb-3">
+              Browse all articles
+            </h2>
+            <p className="text-gray-400 text-base md:text-lg max-w-2xl leading-relaxed">
+              Filter by category, search by keyword, and find the article you need.
             </p>
           </div>
 
-          {/* Featured Post */}
-          {featuredPost && (
-            <Link
-              to={`/resources/${(featuredPost.category || 'guides').toLowerCase().replace(/\s+&\s+/g, '-and-').replace(/\s+/g, '-')}/${featuredPost.slug}`}
-              onClick={() => window.scrollTo(0, 0)}
-              className="grid lg:grid-cols-2 gap-0 mb-12 bg-[#1a2332] rounded-2xl overflow-hidden border border-gray-800 hover:border-red-500/50 transition-colors group block"
-            >
-              <img 
-                src={featuredPost.image} 
-                alt={featuredPost.title}
-                className="w-full h-64 lg:h-full object-cover group-hover:scale-105 transition-transform duration-300"
-              />
-              <div className="p-6 md:p-8 flex flex-col justify-center">
-                <span className="inline-block bg-red-600 text-white text-xs px-3 py-1 rounded-full mb-4 w-fit">Featured</span>
-                <span className="text-red-400 text-sm font-medium mb-2">{featuredPost.category}</span>
-                <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-white mb-4 group-hover:text-red-400 transition-colors">{featuredPost.title}</h2>
-                <p className="text-gray-400 mb-6">{featuredPost.excerpt}</p>
-                <div className="flex items-center gap-4 text-gray-500 text-sm mb-6">
-                  <span>{featuredPost.author}</span>
-                  <span>{featuredPost.date}</span>
-                  <span className="flex items-center gap-1"><Clock className="w-4 h-4" /> {featuredPost.readTime}</span>
-                </div>
-                <div>
-                  <Button className="bg-red-600 hover:bg-red-700 text-white w-fit pointer-events-none">
-                    Read Article <ArrowRight className="w-4 h-4 ml-2" />
-                  </Button>
-                </div>
-              </div>
-            </Link>
-          )}
-
-          {/* Newsletter Signup */}
-          <div className="mb-12 bg-[#1a2332] border border-gray-800 rounded-2xl p-6 md:p-8 max-h-[250px] flex items-center">
-            <div className="w-full max-w-3xl mx-auto">
-              <div className="flex items-center gap-6">
-                <div className="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center shrink-0">
-                  <BookOpen className="w-6 h-6 text-gray-400" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-xl font-bold text-white mb-2">
-                    Never Miss a Resource
-                  </h3>
-                  <p className="text-gray-400 text-sm mb-4">
-                    Get the latest guides and tutorials delivered to your inbox.
-                  </p>
-                  <form className="flex gap-3">
-                    <input 
-                      type="email" 
-                      placeholder="Enter your email"
-                      className="flex-1 bg-[#0a0e17] border border-gray-700 rounded-lg px-4 h-11 text-white placeholder-gray-500 focus:outline-none focus:border-gray-600"
-                      required
-                    />
-                    <Button type="submit" className="bg-gray-700 hover:bg-gray-600 text-white px-6 h-11 rounded-lg font-medium">
-                      Subscribe
-                    </Button>
-                  </form>
-                </div>
-              </div>
-            </div>
-          </div>
-
-
-
-          {/* Main content area with sidebar */}
-          <div className="flex flex-col lg:flex-row gap-8">
-            {/* Left Sidebar - Search & Categories */}
-            <aside className="lg:w-60 shrink-0">
-              <div className="lg:sticky lg:top-24 space-y-5">
-                {/* Search */}
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
-                  <input
-                    type="text"
-                    placeholder="Search articles..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full bg-[#1a2332] border border-gray-700 rounded-lg pl-10 pr-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-red-500"
-                  />
-                </div>
-
-                {/* Category Tags */}
-                <div>
-                  <h3 className="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-3">Categories</h3>
-                  <div className="flex flex-col gap-2">
-                    {categories.filter(cat => cat === 'All' || (categoryCounts[cat] || 0) > 0).map(category => (
-                      <button
-                        key={category}
-                        onClick={() => setActiveCategory(category)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-medium text-left transition-colors border flex items-center justify-between ${
-                          activeCategory === category
-                            ? 'bg-red-600 text-white border-red-600'
-                            : 'bg-[#1a2332] text-gray-400 border-gray-700/50 hover:text-white hover:border-gray-600'
-                        }`}
-                      >
-                        <span>{category}</span>
-                        <span className={`text-xs ${activeCategory === category ? 'text-white/80' : 'text-gray-500'}`}>
-                          {categoryCounts[category] || 0}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Hire Me CTA */}
-                <div className="bg-gradient-to-br from-red-600/20 to-orange-600/10 border border-red-500/30 rounded-xl p-5">
-                  <p className="text-xs uppercase tracking-wider text-red-400 font-bold mb-2">Need Help?</p>
-                  <h4 className="text-white font-bold text-sm mb-2 leading-snug">Work 1-on-1 with Will Kode</h4>
-                  <p className="text-gray-400 text-xs leading-relaxed mb-4">Get expert help building, debugging, or shipping your app.</p>
-                  <a
-                    href="/services/hire-me"
-                    className="block w-full text-center bg-red-600 hover:bg-red-500 text-white text-xs font-bold py-2.5 px-4 rounded-lg transition-colors"
-                  >
-                    Hire Me →
-                  </a>
-                </div>
+          <div className="flex flex-col lg:flex-row gap-10">
+            {/* Sidebar */}
+            <aside className="lg:w-64 shrink-0 order-2 lg:order-1">
+              <div className="lg:sticky lg:top-24">
+                <ResourcesHireCTA />
               </div>
             </aside>
 
-            {/* Right - Posts Grid */}
-            <div className="flex-1 min-w-0">
+            {/* Main */}
+            <div className="flex-1 min-w-0 order-1 lg:order-2">
+              <ResourcesFilters
+                search={searchQuery}
+                setSearch={setSearchQuery}
+                activeCategory={activeCategory}
+                setActiveCategory={setActiveCategory}
+                categories={categories}
+                categoryCounts={categoryCounts}
+                resultsCount={gridPosts.length}
+              />
+
               {isLoading && (
-                <div className="flex items-center justify-center py-12">
+                <div className="flex items-center justify-center py-12 mt-10">
                   <Loader2 className="w-6 h-6 animate-spin text-red-500" />
                 </div>
               )}
-              <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">
-                {filteredPosts.filter(p => p.id !== featuredPost?.id && !p.series).map(post => {
-                  const postUrl = post.isDb 
-                    ? `/resources/${(post.category || 'guides').toLowerCase().replace(/\s+&\s+/g, '-and-').replace(/\s+/g, '-')}/${post.slug}`
-                    : createPageUrl(post.slug || 'Resources');
-                  return (
-                  <Link key={post.id} to={postUrl} onClick={() => window.scrollTo(0, 0)} className="bg-[#1a2332] rounded-xl overflow-hidden border border-gray-800 hover:border-red-500/50 transition-colors group cursor-pointer block">
-                    <div className="relative overflow-hidden">
-                      <img 
-                        src={post.image} 
-                        alt={post.title}
-                        className="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                      <div className="absolute top-3 left-3">
-                        <span className="bg-[#0a0e17]/80 text-red-400 text-xs px-3 py-1 rounded-full">
-                          {post.category}
-                        </span>
-                      </div>
-                    </div>
-                    <div className="p-5">
-                      <h3 className="font-semibold text-white group-hover:text-red-400 transition-colors line-clamp-2 mb-2">
-                        {post.title}
-                      </h3>
-                      <p className="text-gray-500 text-sm line-clamp-2 mb-4">{post.excerpt}</p>
-                      <div className="flex items-center justify-between text-gray-500 text-xs">
-                        <span>{post.date}</span>
-                        <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {post.readTime}</span>
-                      </div>
-                    </div>
-                  </Link>
-                  );
-                })}
+
+              <div className="grid sm:grid-cols-2 gap-5 mt-10">
+                {gridPosts.map(post => (
+                  <ResourcesPostCard
+                    key={post.id}
+                    post={post}
+                    postUrl={buildPostUrl(post)}
+                  />
+                ))}
               </div>
-              {!isLoading && filteredPosts.filter(p => p.id !== featuredPost?.id && !p.series).length === 0 && (
-                <div className="text-center py-16 text-gray-500">
-                  <p className="text-lg">No articles found</p>
+
+              {!isLoading && gridPosts.length === 0 && (
+                <div className="text-center py-20 text-gray-500">
+                  <BookOpen className="w-10 h-10 mx-auto mb-3 opacity-50" />
+                  <p className="text-base font-medium text-gray-400">No articles found</p>
                   <p className="text-sm mt-1">Try a different search or category</p>
                 </div>
               )}
@@ -351,6 +257,8 @@ export default function Resources() {
           </div>
         </div>
       </section>
+
+      <ResourcesNewsletter />
     </div>
   );
 }
