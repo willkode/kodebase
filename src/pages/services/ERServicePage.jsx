@@ -1,17 +1,17 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
-import { Bug, Shield, Code, Wrench, FileText, Search, AlertTriangle, Layers, CheckCircle2 } from "lucide-react";
+import { Bug, Wrench, FileText, Search, Layers, CheckCircle2 } from "lucide-react";
 import SEO from "@/components/SEO";
 import SchemaMarkup from "@/components/SchemaMarkup";
-import ServiceHero from "@/components/services/ServiceHero";
-import ServiceIncludes from "@/components/services/ServiceIncludes";
-import ServicePricingCards from "@/components/services/ServicePricingCards";
-import ServiceProcess from "@/components/services/ServiceProcess";
-import ServiceBestFit from "@/components/services/ServiceBestFit";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
 import BuyNowModal from "@/components/services/BuyNowModal";
 import { trackEvent } from "@/components/GoogleAnalytics";
+
+import ERHero from "@/components/er-service-redesign/ERHero";
+import ERIncludes from "@/components/er-service-redesign/ERIncludes";
+import ERChecklist from "@/components/er-service-redesign/ERChecklist";
+import ERPricing from "@/components/er-service-redesign/ERPricing";
+import ERProcess from "@/components/er-service-redesign/ERProcess";
 
 const includes = [
   { icon: Search, title: "App Review", desc: "Complete walkthrough of your entire app" },
@@ -39,8 +39,15 @@ const checkItems = [
   { title: "Desktop UI Review", desc: "Layout, spacing, visual hierarchy, and design consistency" },
 ];
 
+const faqItems = [
+  { q: "What kinds of apps do you audit?", a: "Primarily Base44 apps, but I can review apps on other platforms too. Just share the details." },
+  { q: "Do you need login access?", a: "It helps for a deeper review, but it's not required. I can work with screenshots and screen recordings too." },
+  { q: "What if I only want the report?", a: "That's what Audit Only is for. You get the full report with fix prompts you can use yourself." },
+  { q: "What if I want the fixes later?", a: "You can start with Audit Only and upgrade to include fixes at any time." },
+  { q: "How do I receive the report?", a: "You'll receive a detailed PDF or document by email within 24–48 hours." },
+];
+
 export default function ERServicePage() {
-  const navigate = useNavigate();
   const [buyNow, setBuyNow] = React.useState(null);
 
   React.useEffect(() => {
@@ -56,7 +63,8 @@ export default function ERServicePage() {
     } catch (_e) { /* non-blocking */ }
   }, []);
 
-  const scrollToPricing = () => document.querySelector('.pricing-section')?.scrollIntoView({ behavior: "smooth" });
+  const scrollToPricing = () =>
+    document.getElementById('pricing')?.scrollIntoView({ behavior: "smooth" });
 
   const handleBuyNow = (packageType) => {
     const prices = { "audit": 50, "audit-fix": 125 };
@@ -96,67 +104,20 @@ export default function ERServicePage() {
         ]
       }} />
 
-      <ServiceHero
-        badge="Professional App Audit"
-        badgeIcon={Bug}
-        headline="ER Service: Fast App Audit +"
-        highlightedText="Fix Prompts"
-        subheadline="I scan your app, identify issues, and deliver a report with prompts to fix them."
-        priceCallout="Audit Only — $50  |  Audit + Fix — $125"
-        buttons={[
-          { label: "Start Audit", onClick: scrollToPricing },
-          { label: "Order Audit + Fix", onClick: scrollToPricing },
-        ]}
+      <ERHero
+        onPrimary={scrollToPricing}
+        onSecondary={scrollToPricing}
       />
 
-      <ServiceIncludes title="What's Included" items={includes} columns={3} />
+      <ERIncludes items={includes} />
 
-      {/* What I Check */}
-      <section className="py-16">
-        <div className="container mx-auto px-6">
-          <h2 className="text-3xl font-bold text-white text-center mb-10">What I Check</h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
-            {checkItems.map((item, i) => (
-              <div key={i} className="bg-[#161b22] border border-gray-800 rounded-xl p-5">
-                <h3 className="text-white font-semibold text-sm mb-1">{item.title}</h3>
-                <p className="text-gray-400 text-xs">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ERChecklist items={checkItems} />
 
-      <div className="pricing-section">
-        <ServicePricingCards cards={[
-        {
-          icon: FileText, title: "Audit Only", subtitle: "Report + prompts", price: "$50", priceNote: "one-time",
-          features: ["Complete app review", "All issues identified", "Detailed report", "Copy-paste fix prompts", "Recommended next steps"],
-          ctaLabel: "Buy Now", onCTA: () => handleBuyNow("audit"),
-        },
-        {
-          icon: Wrench, title: "Audit + Fix", subtitle: "Report + direct fix implementation", price: "$125", priceNote: "one-time",
-          features: ["Everything in Audit Only", "Will fixes all issues found", "Same-day turnaround", "Verified working after fix"],
-          ctaLabel: "Buy Now", onCTA: () => handleBuyNow("audit-fix"), featured: true, badge: "Most Popular",
-        },
-      ]} />
-      </div>
+      <ERPricing onBuy={handleBuyNow} />
 
-      <ServiceProcess steps={[
-        { title: "Choose your package", desc: "Audit Only or Audit + Fix." },
-        { title: "Add to cart", desc: "Select your package and proceed to checkout." },
-        { title: "Complete intake form", desc: "Share your app details and known issues." },
-        { title: "Schedule intake call", desc: "Pick a time for the initial review call." },
-        { title: "Audit begins", desc: "Will reviews your app and identifies all issues." },
-        { title: "Get your report", desc: "Detailed findings with fix prompts delivered." },
-      ]} />
+      <ERProcess />
 
-      <ServiceFAQ items={[
-        { q: "What kinds of apps do you audit?", a: "Primarily Base44 apps, but I can review apps on other platforms too. Just share the details." },
-        { q: "Do you need login access?", a: "It helps for a deeper review, but it's not required. I can work with screenshots and screen recordings too." },
-        { q: "What if I only want the report?", a: "That's what Audit Only is for. You get the full report with fix prompts you can use yourself." },
-        { q: "What if I want the fixes later?", a: "You can start with Audit Only and upgrade to include fixes at any time." },
-        { q: "How do I receive the report?", a: "You'll receive a detailed PDF or document by email within 24–48 hours." },
-      ]} />
+      <ServiceFAQ items={faqItems} />
 
       <ServiceCTA
         headline="Need a second set of expert eyes on your app?"
