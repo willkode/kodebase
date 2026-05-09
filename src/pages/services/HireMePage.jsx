@@ -17,14 +17,14 @@ const scrollToForm = () => document.getElementById("form")?.scrollIntoView({ beh
 const scrollToHelpWith = () => document.getElementById("help-with")?.scrollIntoView({ behavior: "smooth" });
 
 const helpWith = [
-  { icon: Code, title: "Custom App Builds", desc: "Full-stack apps from scratch" },
-  { icon: Wrench, title: "Architecture Cleanup", desc: "Restructure messy codebases" },
-  { icon: Zap, title: "Feature Development", desc: "Build specific features fast" },
-  { icon: Monitor, title: "Debugging & Rescue", desc: "Fix broken or stuck projects" },
-  { icon: Sparkles, title: "Advanced Prompts", desc: "Complex AI prompt systems" },
-  { icon: Shield, title: "Security Hardening", desc: "Lock down your app properly" },
-  { icon: Rocket, title: "Product Strategy", desc: "Plan your build before you code" },
-  { icon: Users, title: "UI & Workflow", desc: "Refine user experience and flows" },
+  { icon: Code, title: "Custom App Builds", desc: "Full-stack apps from scratch", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/d5f7ed17f_generated_image.png" },
+  { icon: Wrench, title: "Architecture Cleanup", desc: "Restructure messy codebases", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/50b61dc7e_generated_image.png" },
+  { icon: Zap, title: "Feature Development", desc: "Build specific features fast", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/aed8a93a8_generated_image.png" },
+  { icon: Monitor, title: "Debugging & Rescue", desc: "Fix broken or stuck projects", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/f7aa32e96_generated_image.png" },
+  { icon: Sparkles, title: "Advanced Prompts", desc: "Complex AI prompt systems", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/3500c976d_generated_image.png" },
+  { icon: Shield, title: "Security Hardening", desc: "Lock down your app properly", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/7737a11a7_generated_image.png" },
+  { icon: Rocket, title: "Product Strategy", desc: "Plan your build before you code", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/a3706c280_generated_image.png" },
+  { icon: Users, title: "UI & Workflow", desc: "Refine user experience and flows", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/ec53fdc24_generated_image.png" },
 ];
 
 const formFields = [
