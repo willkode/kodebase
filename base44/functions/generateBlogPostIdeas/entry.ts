@@ -28,7 +28,12 @@ Deno.serve(async (req) => {
 
     const prompt = `You are a senior content strategist for KodeBase — a platform that teaches "vibe coding": building full-stack apps fast with AI assistance, hosted by Will Kode (a 30-year developer).
 
-Your job: suggest 5 fresh, high-value blog post ideas that would resonate with the KodeBase audience (indie builders, vibe coders, no-code/low-code app makers, founders shipping MVPs with AI tools like Base44).
+Your job: suggest 5 fresh, high-value blog post ideas that would resonate with the KodeBase audience (indie builders, vibe coders, no-code/low-code app makers, founders shipping MVPs with AI assistance).
+
+PLATFORM-AGNOSTIC RULE (IMPORTANT):
+- Do NOT bias suggestions toward any single platform (e.g. Base44, Cursor, Lovable, Bolt, v0, Replit, Windsurf, Claude, ChatGPT, etc.).
+- Topics should apply broadly across AI-assisted app building, prompt engineering, MVP strategy, shipping fast, debugging, security, growth, and the builder mindset.
+- It's fine to mention specific platforms only when the topic genuinely calls for a comparison or a tool-specific tip — but the overall mix of 5 ideas must NOT be platform-specific.
 
 EXISTING CATEGORIES IN USE:
 ${allCategories.length > 0 ? allCategories.join(', ') : '(none yet)'}
