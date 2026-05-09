@@ -1,32 +1,39 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
-import { Shield, Lock, Eye, AlertTriangle, UserX, Database, Code, Server, ArrowRight } from "lucide-react";
+import { Shield, Lock, Eye, AlertTriangle, UserX, Database, Code, Server } from "lucide-react";
 import SEO from "@/components/SEO";
 import SchemaMarkup from "@/components/SchemaMarkup";
-import ServiceHero from "@/components/services/ServiceHero";
-import ServiceIncludes from "@/components/services/ServiceIncludes";
-import ServicePricingCards from "@/components/services/ServicePricingCards";
-import ServiceProcess from "@/components/services/ServiceProcess";
-import ServiceBestFit from "@/components/services/ServiceBestFit";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
-import AddToCartButton from "@/components/services/AddToCartButton";
 import BuyNowModal from "@/components/services/BuyNowModal";
 import { trackEvent } from "@/components/GoogleAnalytics";
 
+import SAHero from "@/components/security-audit-redesign/SAHero";
+import SAFocusAreas from "@/components/security-audit-redesign/SAFocusAreas";
+import SABestFit from "@/components/security-audit-redesign/SABestFit";
+import SAPricing from "@/components/security-audit-redesign/SAPricing";
+import SAProcess from "@/components/security-audit-redesign/SAProcess";
+import SAFreeTools from "@/components/security-audit-redesign/SAFreeTools";
+
 const focusAreas = [
-  { icon: Lock, title: "Role Enforcement", desc: "Admin, user, and custom role checks" },
-  { icon: Database, title: "Entity Access Rules", desc: "RLS and data-level permissions" },
-  { icon: Eye, title: "Public Data Exposure", desc: "Sensitive data visible to wrong users" },
-  { icon: AlertTriangle, title: "Privilege Escalation", desc: "Users gaining unauthorized access" },
-  { icon: UserX, title: "Unsafe Writes", desc: "Unprotected create/update/delete operations" },
-  { icon: Shield, title: "Weak Ownership Rules", desc: "Records accessible across tenants" },
-  { icon: Code, title: "Admin Exposure", desc: "Admin-only functions callable by users" },
-  { icon: Server, title: "Insecure Functions", desc: "Backend functions without proper auth" },
+  { icon: Lock, title: "Role Enforcement", desc: "Admin, user, and custom role checks", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/f476a9e90_generated_image.png" },
+  { icon: Database, title: "Entity Access Rules", desc: "RLS and data-level permissions", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/b60a3f291_generated_image.png" },
+  { icon: Eye, title: "Public Data Exposure", desc: "Sensitive data visible to wrong users", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/f4d77348e_generated_image.png" },
+  { icon: AlertTriangle, title: "Privilege Escalation", desc: "Users gaining unauthorized access", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/77a20a3d4_generated_image.png" },
+  { icon: UserX, title: "Unsafe Writes", desc: "Unprotected create/update/delete operations", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/84b04c907_generated_image.png" },
+  { icon: Shield, title: "Weak Ownership Rules", desc: "Records accessible across tenants", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/8740b1e64_generated_image.png" },
+  { icon: Code, title: "Admin Exposure", desc: "Admin-only functions callable by users", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/21970d334_generated_image.png" },
+  { icon: Server, title: "Insecure Functions", desc: "Backend functions without proper auth", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/bf8a4c764_generated_image.png" },
+];
+
+const faqItems = [
+  { q: "Is this different from ER Service?", a: "Yes. ER Service is a general app audit covering bugs, UI, and code quality. Security Audit focuses specifically on auth, permissions, data exposure, and attack surface." },
+  { q: "What security issues do you look for?", a: "RLS misconfigurations, missing auth checks, privilege escalation, public data exposure, unsafe writes, and insecure backend functions." },
+  { q: "Do I need to provide login access?", a: "It helps for a deeper review, but we can work with screenshots and app URLs too." },
+  { q: "Can I buy the audit now and fixes later?", a: "Yes. Start with the audit, then add the fix package anytime." },
+  { q: "Will this help before launch?", a: "Absolutely. This is the best time to catch security issues — before real users are affected." },
 ];
 
 export default function SecurityAuditPage() {
-  const navigate = useNavigate();
   const [buyNow, setBuyNow] = React.useState(null);
 
   React.useEffect(() => {
@@ -42,7 +49,8 @@ export default function SecurityAuditPage() {
     } catch (_e) { /* non-blocking */ }
   }, []);
 
-  const scrollToPricing = () => document.querySelector('.pricing-section')?.scrollIntoView({ behavior: "smooth" });
+  const scrollToPricing = () =>
+    document.getElementById('pricing')?.scrollIntoView({ behavior: "smooth" });
 
   const handleBuyNow = (packageType) => {
     setBuyNow({
@@ -80,60 +88,22 @@ export default function SecurityAuditPage() {
         ]
       }} />
 
-      <ServiceHero
-        badge="Security-Focused Audit"
-        badgeIcon={Shield}
-        headline="Security Audit + Fix for"
-        highlightedText="Vibe-Coded Apps"
-        subheadline="Find auth, access, role, and data exposure issues before they become real problems."
-        priceCallout="Security Audit — $50  |  Security Audit + Fix — $125"
-        buttons={[
-          { label: "Start Security Audit", onClick: () => handleBuyNow("audit") },
-          { label: "Get Audit + Fix", onClick: () => handleBuyNow("audit-fix") },
-        ]}
+      <SAHero
+        onPrimary={() => handleBuyNow("audit")}
+        onSecondary={() => handleBuyNow("audit-fix")}
       />
 
-      <ServiceIncludes title="What This Service Focuses On" items={focusAreas} />
+      <SAFocusAreas items={focusAreas} />
 
-      <ServiceBestFit items={[
-        "Apps with users",
-        "Apps with admin roles",
-        "Apps storing customer data",
-        "Internal tools with sensitive data",
-        "Builders getting ready to launch",
-      ]} />
+      <SABestFit />
 
-      <div className="pricing-section">
-        <ServicePricingCards cards={[
-          {
-            icon: Eye, title: "Security Audit", subtitle: "Report + prompts", price: "$50", priceNote: "one-time",
-            features: ["RLS & permission review", "Auth flow analysis", "Data exposure check", "Vulnerability report", "Fix prompts included"],
-            ctaLabel: "Buy Now", onCTA: () => handleBuyNow("audit"),
-          },
-          {
-            icon: Lock, title: "Security Audit + Fix", subtitle: "Report + remediation", price: "$125", priceNote: "one-time",
-            features: ["Everything in Security Audit", "All vulnerabilities patched", "RLS rules fixed", "Verified secure after fix"],
-            ctaLabel: "Buy Now", onCTA: () => handleBuyNow("audit-fix"), featured: true, badge: "Recommended",
-          },
-        ]} />
-      </div>
+      <SAPricing onBuy={handleBuyNow} />
 
-      <ServiceProcess steps={[
-        { title: "Choose your package", desc: "Security Audit or Security Audit + Fix." },
-        { title: "Fill out the intake form", desc: "Share your app details and security concerns." },
-        { title: "Submit your app details", desc: "Provide URL and optional login access." },
-        { title: "Pay", desc: "Payment link sent after submission." },
-        { title: "Review starts", desc: "Security-focused analysis begins immediately." },
-        { title: "Receive findings", desc: "Detailed report with severity levels and fix prompts." },
-      ]} />
+      <SAProcess />
 
-      <ServiceFAQ items={[
-        { q: "Is this different from ER Service?", a: "Yes. ER Service is a general app audit covering bugs, UI, and code quality. Security Audit focuses specifically on auth, permissions, data exposure, and attack surface." },
-        { q: "What security issues do you look for?", a: "RLS misconfigurations, missing auth checks, privilege escalation, public data exposure, unsafe writes, and insecure backend functions." },
-        { q: "Do I need to provide login access?", a: "It helps for a deeper review, but we can work with screenshots and app URLs too." },
-        { q: "Can I buy the audit now and fixes later?", a: "Yes. Start with the audit, then add the fix package anytime." },
-        { q: "Will this help before launch?", a: "Absolutely. This is the best time to catch security issues — before real users are affected." },
-      ]} />
+      <ServiceFAQ items={faqItems} />
+
+      <SAFreeTools />
 
       <ServiceCTA
         headline="Lock down your app before problems grow."
@@ -152,26 +122,6 @@ export default function SecurityAuditPage() {
         price={buyNow?.price}
         notesLabel="App URL and any specific security concerns (optional)"
       />
-
-      {/* Free tools cross-link */}
-      <section className="pb-20 -mt-4">
-        <div className="container mx-auto px-6 max-w-3xl">
-          <div className="bg-[#161b22] border border-gray-800 rounded-2xl p-6 text-center">
-            <p className="text-gray-300 text-sm mb-3">
-              Want to scan for free first?
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <a href="/kodeaudit" className="inline-flex items-center gap-2 text-red-400 hover:text-red-300 font-semibold text-sm">
-                Run a free KodeAudit <ArrowRight className="w-4 h-4" />
-              </a>
-              <span className="text-gray-700">·</span>
-              <a href="/Sentinel" className="inline-flex items-center gap-2 text-red-400 hover:text-red-300 font-semibold text-sm">
-                Set up free Sentinel monitoring <ArrowRight className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
