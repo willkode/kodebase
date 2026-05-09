@@ -103,61 +103,119 @@ Deno.serve(async (req) => {
       (a, b) => (phaseOrder[a] || 99) - (phaseOrder[b] || 99)
     );
 
-    // 5. Build the prompt
-    let promptBody = `# Development Prompt: ${project.name}
-
-## Project Overview
-${project.description || 'No description provided.'}
-
-**Platform:** Base44 (React, Tailwind CSS, TypeScript-ready)
-**Target:** ${project.target_platform || 'Web Application'}
-
----
-
-## Tasks to Implement
-
-`;
-
-    for (const phase of sortedPhases) {
+    // 5. Build a compact task summary for the LLM (kept tight to control tokens)
+    const taskSummaryForLLM = sortedPhases.map(phase => {
       const categories = tasksByPhase[phase];
-      promptBody += `### ${phaseLabels[phase] || phase}\n\n`;
-
+      const lines = [`### ${phaseLabels[phase] || phase}`];
       for (const [category, categoryTasks] of Object.entries(categories)) {
-        promptBody += `#### ${categoryLabels[category] || category}\n\n`;
-        
+        lines.push(`#### ${categoryLabels[category] || category}`);
         for (const task of categoryTasks) {
-          promptBody += `**${task.title}**\n`;
-          if (task.description) {
-            promptBody += `${task.description}\n`;
-          }
-          if (task.complexity) {
-            promptBody += `- Complexity: ${task.complexity.toUpperCase()}\n`;
-          }
-          if (task.notes) {
-            promptBody += `- Notes: ${task.notes}\n`;
-          }
-          promptBody += '\n';
+          const complexity = task.complexity ? ` [${task.complexity.toUpperCase()}]` : '';
+          lines.push(`- **${task.title}**${complexity}: ${(task.description || '').slice(0, 400)}`);
         }
       }
-    }
+      return lines.join('\n');
+    }).join('\n\n');
 
-    promptBody += `---
+    // 6. Ask the LLM to synthesize a production-grade development prompt
+    const llmInstruction = `You are a senior product architect. Given a project and a list of build tasks, write a production-grade Development Prompt that a senior developer or AI coding agent could follow to build the MVP.
 
-## Implementation Guidelines
+PROJECT
+- Name: ${project.name}
+- Description: ${project.description || '(none provided)'}
+- Target Platform: ${project.target_platform || 'base44'}
+- App Type: ${project.app_type || 'web'}
+- Tags: ${(project.tags || []).join(', ') || '(none)'}
 
-1. Follow Base44 platform patterns and best practices
-2. Use existing shadcn/ui components from @/components/ui
-3. Use Tailwind CSS for styling
-4. Create focused, reusable components
-5. Handle loading and error states appropriately
-6. Ensure responsive design for mobile and desktop
+TASKS (${tasks.length} total, grouped by phase and category):
+${taskSummaryForLLM}
+
+Produce ONE Markdown document with these top-level sections IN THIS ORDER:
+
+# Development Prompt: <project name>
+
+## Role
+Define the senior role/expertise the implementer should embody for THIS specific product. Be specific to the product domain.
+
+## Task
+A clear directive describing what to design and implement, including the core capabilities the platform must deliver. Infer these from the project description and the task list. Use a short bulleted list of platform capabilities.
+
+## Context
+### Product Overview
+A 2–3 sentence positioning summary of what the product does.
+
+### Target Users
+A bulleted list of likely target user segments (infer from project name, description, and tasks).
+
+### Platform Stack
+- Base44
+- React
+- Tailwind CSS
+- TypeScript-ready architecture
+- shadcn/ui components
+- Responsive web application
+
+### Core Product Goals
+4–6 bulleted high-level goals inferred from the project and tasks.
+
+## Constraints
+### Technical Constraints
+Bulleted list of technical constraints (Base44 patterns, shadcn/ui, Tailwind, TS compatibility, responsive, loading/empty/error states, etc.).
+
+### UX Constraints
+Bulleted list specific to this product's UX needs.
+
+### Business Constraints
+Bulleted list (MVP-first, scalability, compliance readiness, etc., adjusted to the product).
+
+## Implementation Tasks
+Reorganize the provided tasks into 5–8 strategic, numbered groups (e.g. "1. Core SEO Audit System", "2. Issue Processing", "3. UX & Dashboards", etc.) named for THIS product's domain — NOT generic phase names like "Core Functionality" or "Setup".
+
+For each group:
+- Numbered heading (e.g. "### 1. <Strategic Group Name>")
+- For each task in that group:
+  - Bold task title
+  - 2–6 bullets expanding what it must do (you may enrich beyond the original description with reasonable, domain-specific detail)
+  - "Complexity: S/M/L" line at the end
+
+Every original task MUST appear exactly once across the groups. Do not drop any. Do not invent new tasks.
+
+## Final Requirements
+### Development Standards
+Bulleted list (scalable architecture, reusable abstractions, clean separation, accessibility, performance, etc.).
+
+### Deliverables
+Bulleted list of what the implementation must produce (frontend UI, backend workflows, auth, dashboards, integrations, docs, QA, etc., adapted to this product).
 
 ## Summary
+### Product
+One-line product description.
 
-- **Total Tasks:** ${tasks.length}
-- **Phases:** ${sortedPhases.map(p => phaseLabels[p] || p).join(', ')}
+### Total Focus Areas
+Bulleted list of focus areas covered.
 
-Please implement these tasks in the order presented, ensuring each builds upon the previous work.`;
+### Objective
+One sentence stating the overall objective.
+
+RULES:
+- Output ONLY the Markdown document. No preamble, no commentary, no code fences around the whole document.
+- Use confident, specific, domain-aware language.
+- Keep it scannable — short bullets, not paragraphs.
+- All ${tasks.length} tasks must be represented.`;
+
+    const llmResponse = await base44.asServiceRole.integrations.Core.InvokeLLM({
+      prompt: llmInstruction,
+      model: 'gpt_5_4'
+    });
+
+    const promptBody = (typeof llmResponse === 'string' ? llmResponse : (llmResponse?.text || llmResponse?.content || ''))
+      .trim()
+      .replace(/^```(?:markdown)?\s*\n/i, '')
+      .replace(/\n```\s*$/i, '');
+
+    if (!promptBody || promptBody.length < 200) {
+      return Response.json({ error: 'Prompt generation failed — empty or invalid output' }, { status: 500 });
+    }
 
     const title = tasks.length === 1 
       ? `Dev prompt for: ${tasks[0].title}`
@@ -176,9 +234,9 @@ Please implement these tasks in the order presented, ensuring each builds upon t
         task_ids: task_ids,
         phases: sortedPhases
       },
-      model_used: 'Base44 AI',
+      model_used: 'gpt_5_4',
       agent_name: 'Base44 Code Agent',
-      notes: `Generated for ${tasks.length} tasks across ${sortedPhases.length} phase(s)`
+      notes: `LLM-generated dev prompt for ${tasks.length} tasks across ${sortedPhases.length} phase(s)`
     });
 
     return Response.json({
