@@ -115,6 +115,84 @@ Deno.serve(async (req) => {
     console.log(`Square event received: ${event.type} (${event.event_id})`);
 
     try {
+        // Pro subscription lifecycle — flip UserCredits.plan based on Square subscription state.
+        if (event.type === 'subscription.created' || event.type === 'subscription.updated') {
+            const sub = event?.data?.object?.subscription;
+            if (!sub) return Response.json({ received: true });
+
+            const buyerEmail = (sub.buyer_email || '').toLowerCase();
+            if (!buyerEmail) {
+                console.warn('Subscription event with no buyer_email; skipping.');
+                return Response.json({ received: true });
+            }
+
+            const status = sub.status; // ACTIVE | CANCELED | DEACTIVATED | PAUSED | PENDING
+            const subscriptionId = sub.id;
+            const chargedThroughDate = sub.charged_through_date; // ISO date
+
+            // Find or create the UserCredits record by email.
+            let records = await base44.asServiceRole.entities.UserCredits.filter({ user_email: buyerEmail });
+            let record = records?.[0];
+            if (!record) {
+                record = await base44.asServiceRole.entities.UserCredits.create({
+                    user_email: buyerEmail,
+                    plan: 'free',
+                    balance: 50,
+                    monthly_allotment: 50,
+                    last_reset_date: new Date().toISOString(),
+                    lifetime_used: 0,
+                    subscription_status: 'none',
+                });
+            }
+
+            const updates = { stripe_subscription_id: subscriptionId };
+
+            if (status === 'ACTIVE' || status === 'PENDING') {
+                updates.plan = 'pro';
+                updates.subscription_status = 'active';
+                updates.subscription_ends_at = null;
+            } else if (status === 'CANCELED') {
+                // User cancelled — keep Pro until end of billing period.
+                updates.subscription_status = 'cancelled';
+                if (chargedThroughDate) {
+                    updates.subscription_ends_at = new Date(chargedThroughDate).toISOString();
+                }
+            } else if (status === 'DEACTIVATED') {
+                // Fully ended — drop to free.
+                updates.plan = 'free';
+                updates.subscription_status = 'ended';
+            } else if (status === 'PAUSED') {
+                updates.subscription_status = 'past_due';
+            }
+
+            await base44.asServiceRole.entities.UserCredits.update(record.id, updates);
+            console.log(`UserCredits ${buyerEmail} updated: ${JSON.stringify(updates)}`);
+
+            // Log a transaction for the audit trail.
+            try {
+                await base44.asServiceRole.entities.CreditTransaction.create({
+                    user_email: buyerEmail,
+                    tool: 'system',
+                    action: `subscription_${status.toLowerCase()}`,
+                    credits: 0,
+                    balance_after: record.balance,
+                    type: 'subscription_grant',
+                    notes: `Square subscription ${subscriptionId} -> ${status}`,
+                });
+            } catch (txErr) {
+                console.error('CreditTransaction log failed (non-blocking):', txErr.message);
+            }
+
+            return Response.json({ received: true });
+        }
+
+        // Invoice payment events — useful for renewal confirmation, but state is already
+        // handled by subscription.updated. Just log.
+        if (event.type === 'invoice.payment_made' || event.type === 'invoice.published') {
+            console.log(`Square invoice event ${event.type} acknowledged.`);
+            return Response.json({ received: true });
+        }
+
         if (event.type === 'payment.updated' || event.type === 'payment.created') {
             const payment = event?.data?.object?.payment;
             if (!payment) {
