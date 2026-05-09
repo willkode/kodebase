@@ -1,32 +1,37 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
-import { Shield, Eye, Lock, Monitor, Bell, Wrench, Server, FileText } from "lucide-react";
+import { Shield, Eye, Lock, Monitor, Bell, Wrench, FileText } from "lucide-react";
 import SEO from "@/components/SEO";
 import SchemaMarkup from "@/components/SchemaMarkup";
-import ServiceHero from "@/components/services/ServiceHero";
-import ServiceIncludes from "@/components/services/ServiceIncludes";
-import ServicePricingCards from "@/components/services/ServicePricingCards";
-import ServiceProcess from "@/components/services/ServiceProcess";
-import ServiceBestFit from "@/components/services/ServiceBestFit";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
 import BuyNowModal from "@/components/services/BuyNowModal";
 import { trackEvent } from "@/components/GoogleAnalytics";
 
+import SPHero from "@/components/sentinel-pro-redesign/SPHero";
+import SPIncludes from "@/components/sentinel-pro-redesign/SPIncludes";
+import SPBestFit from "@/components/sentinel-pro-redesign/SPBestFit";
+import SPPricing from "@/components/sentinel-pro-redesign/SPPricing";
+import SPProcess from "@/components/sentinel-pro-redesign/SPProcess";
+
 const includes = [
-  { icon: Shield, title: "Sentinel Setup Guidance", desc: "Complete agent configuration tailored to your app" },
-  { icon: Monitor, title: "Monitored Entity Review", desc: "Identify and configure protected entities" },
-  { icon: Wrench, title: "Safe Pattern Planning", desc: "Define allowlists and ignore rules" },
-  { icon: Bell, title: "Alert Routing Setup", desc: "Email alerts for high-severity events" },
-  { icon: Eye, title: "Security Audit", desc: "Full security review of your app" },
-  { icon: Lock, title: "Hardening Recommendations", desc: "Actionable steps to strengthen your app" },
-  { icon: FileText, title: "Implementation Strategy", desc: "Step-by-step plan to deploy and maintain" },
+  { icon: Shield, title: "Sentinel Setup Guidance", desc: "Complete agent configuration tailored to your app", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/5bef7da5b_generated_image.png" },
+  { icon: Monitor, title: "Monitored Entity Review", desc: "Identify and configure protected entities", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/545609830_generated_image.png" },
+  { icon: Wrench, title: "Safe Pattern Planning", desc: "Define allowlists and ignore rules", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/39d834dea_generated_image.png" },
+  { icon: Bell, title: "Alert Routing Setup", desc: "Email alerts for high-severity events", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/44998d1c6_generated_image.png" },
+  { icon: Eye, title: "Security Audit", desc: "Full security review of your app", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/e3660fc80_generated_image.png" },
+  { icon: Lock, title: "Hardening Recommendations", desc: "Actionable steps to strengthen your app", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/c62c7e0d2_generated_image.png" },
+  { icon: FileText, title: "Implementation Strategy", desc: "Step-by-step plan to deploy and maintain", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/9d5c7cf18_generated_image.png" },
 ];
 
-
+const faqItems = [
+  { q: "Is Sentinel Pro only for Base44?", a: "Currently yes. Sentinel is built for Base44 apps specifically." },
+  { q: "Do I need Sentinel already installed?", a: "No. The entire setup is done for you as part of this package." },
+  { q: "What happens after I order?", a: "You'll immediately be able to schedule a 30-minute onboarding call. Will kicks off setup right after that call." },
+  { q: "Is this a one-time setup or ongoing?", a: "It's a one-time setup. Once configured, Sentinel monitors automatically. You can add Kode Sessions for ongoing support." },
+  { q: "Can this include a live session?", a: "The setup includes direct guidance. For ongoing live sessions, you can add Kode Sessions separately." },
+];
 
 export default function SentinelProPage() {
-  const navigate = useNavigate();
   const [buyNowOpen, setBuyNowOpen] = React.useState(false);
 
   React.useEffect(() => {
@@ -44,7 +49,11 @@ export default function SentinelProPage() {
     } catch (_e) { /* non-blocking */ }
   }, []);
 
-  const scrollToPricing = () => document.querySelector('.pricing-section')?.scrollIntoView({ behavior: "smooth" });
+  const scrollToPricing = () =>
+    document.getElementById('pricing')?.scrollIntoView({ behavior: "smooth" });
+
+  const scrollToIncludes = () =>
+    document.getElementById('includes')?.scrollIntoView({ behavior: "smooth" });
 
   const handleBuyNow = () => setBuyNowOpen(true);
 
@@ -74,72 +83,26 @@ export default function SentinelProPage() {
         ]
       }} />
 
-      <ServiceHero
-        badge="Premium Security Package"
-        badgeIcon={Shield}
-        headline="Sentinel Pro Setup +"
-        highlightedText="Security Hardening"
-        subheadline="Custom Sentinel setup, app review, and security guidance for builders who need serious protection."
-        priceCallout="$250 one-time fee"
-        buttons={[
-          { label: "Order Sentinel Pro", onClick: scrollToPricing },
-          { label: "See What's Included", onClick: () => document.querySelector('.includes-section')?.scrollIntoView({ behavior: "smooth" }) },
-        ]}
+      <SPHero
+        onPrimary={scrollToPricing}
+        onSecondary={scrollToIncludes}
       />
 
-      <div className="includes-section">
-        <ServiceIncludes title="What's Included" items={includes} columns={3} />
-      </div>
+      <SPIncludes items={includes} />
 
-      <ServiceBestFit items={[
-        "Apps with real users",
-        "Apps with admin systems",
-        "Apps with customer data",
-        "Builders scaling beyond MVP",
-        "Founders wanting proactive security",
-      ]} />
+      <SPBestFit />
 
-      <div className="pricing-section">
-        <ServicePricingCards cards={[
-          {
-            icon: Shield, title: "Sentinel Pro Package", price: "$250", priceNote: "one-time fee",
-            badge: "All-In-One", featured: true,
-            features: [
-              "Full security audit of your app",
-              "Custom Sentinel agent setup",
-              "Console app configured for you",
-              "Protected entities defined",
-              "Entity automations wired up",
-              "Allowlists & ignore rules set",
-              "Email alerts configured",
-              "All security issues fixed",
-            ],
-             ctaLabel: "Buy Now", onCTA: handleBuyNow,
-          },
-        ]} />
-      </div>
+      <SPPricing onBuy={handleBuyNow} />
 
-      <ServiceProcess steps={[
-        { title: "Place your order", desc: "Fill out the order form with your app details and pay $250." },
-        { title: "Schedule your onboarding call", desc: "Pick a 30-minute slot for a kickoff call with Will." },
-        { title: "Kickoff call", desc: "Will reviews your app, confirms the setup plan, and answers questions." },
-        { title: "Setup & hardening", desc: "Sentinel agent, console, automations, and security fixes are configured for you." },
-        { title: "Go live", desc: "Your app is protected and monitoring starts automatically." },
-      ]} />
+      <SPProcess />
 
-      <ServiceFAQ items={[
-        { q: "Is Sentinel Pro only for Base44?", a: "Currently yes. Sentinel is built for Base44 apps specifically." },
-        { q: "Do I need Sentinel already installed?", a: "No. The entire setup is done for you as part of this package." },
-        { q: "What happens after I order?", a: "You'll immediately be able to schedule a 30-minute onboarding call. Will kicks off setup right after that call." },
-        { q: "Is this a one-time setup or ongoing?", a: "It's a one-time setup. Once configured, Sentinel monitors automatically. You can add Kode Sessions for ongoing support." },
-        { q: "Can this include a live session?", a: "The setup includes direct guidance. For ongoing live sessions, you can add Kode Sessions separately." },
-      ]} />
+      <ServiceFAQ items={faqItems} />
 
       <ServiceCTA
         headline="Ready to protect your app?"
         buttons={[
           { label: "Order Sentinel Pro", onClick: scrollToPricing },
-          { label: "Have Questions? Book a Call", onClick: () => window.location.href = "/services/kode-sessions" },
+          { label: "Have questions? Book a call", onClick: () => window.location.href = "/services/kode-sessions" },
         ]}
       />
 
