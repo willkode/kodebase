@@ -1,36 +1,41 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
-import { Heart, Clock, Zap, Code, Compass, Wrench, CheckCircle2 } from "lucide-react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Heart, Zap, Code, Compass, Wrench } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import SEO from "@/components/SEO";
 import SchemaMarkup from "@/components/SchemaMarkup";
-import ServiceHero from "@/components/services/ServiceHero";
-import ServiceIncludes from "@/components/services/ServiceIncludes";
-import ServicePricingCards from "@/components/services/ServicePricingCards";
-import ServiceProcess from "@/components/services/ServiceProcess";
-import ServiceBestFit from "@/components/services/ServiceBestFit";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
 import KodeCareAvailability from "@/components/kodecare/KodeCareAvailability";
 import BuyNowModal from "@/components/services/BuyNowModal";
 import { trackEvent } from "@/components/GoogleAnalytics";
 
+import KCHero from "@/components/kodecare-redesign/KCHero";
+import KCIncludes from "@/components/kodecare-redesign/KCIncludes";
+import KCBestFit from "@/components/kodecare-redesign/KCBestFit";
+import KCPricing from "@/components/kodecare-redesign/KCPricing";
+import KCProcess from "@/components/kodecare-redesign/KCProcess";
+import KCBookCall from "@/components/kodecare-redesign/KCBookCall";
+
 const includesItems = [
   {
     icon: Code, title: "Development Support",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/5ab323138_generated_image.png",
     items: ["New features", "Page updates", "UI improvements", "Bug fixes", "Technical troubleshooting", "Integrations"],
   },
   {
     icon: Zap, title: "Optimization",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/ba4b5f7d2_generated_image.png",
     items: ["Conversion improvements", "UX refinements", "Performance tuning", "Funnel improvements", "Workflow cleanup"],
   },
   {
     icon: Compass, title: "Strategic Support",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/d10fa1b1f_generated_image.png",
     items: ["Feature planning", "Technical direction", "Priority guidance", "Execution planning"],
   },
   {
     icon: Wrench, title: "Ongoing Maintenance",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/44ed18eb1_generated_image.png",
     items: ["Content updates", "Design revisions", "Recurring technical tasks", "Quality checks"],
   },
 ];
@@ -47,8 +52,6 @@ const faqItems = [
 ];
 
 export default function KodeCarePage() {
-  const navigate = useNavigate();
-  const queryClient = useQueryClient();
   const [buyNow, setBuyNow] = React.useState(null);
 
   React.useEffect(() => {
@@ -64,8 +67,10 @@ export default function KodeCarePage() {
     } catch (_e) { /* non-blocking */ }
   }, []);
 
-  const scrollToPricing = () => document.querySelector('.pricing-section')?.scrollIntoView({ behavior: "smooth" });
-  const scrollToCall = () => document.getElementById("call-section")?.scrollIntoView({ behavior: "smooth" });
+  const scrollToPricing = () =>
+    document.getElementById('pricing')?.scrollIntoView({ behavior: "smooth" });
+  const scrollToCall = () =>
+    document.getElementById("call-section")?.scrollIntoView({ behavior: "smooth" });
 
   const handleBuyNow = (plan) => {
     const prices = { "kodecare-10": 500, "kodecare-20": 1000, "kodecare-40": 2000 };
@@ -96,24 +101,6 @@ export default function KodeCarePage() {
     .reduce((sum, o) => sum + (o.hours || 0), 0);
   const availableHours = Math.max(0, totalHours - usedHours);
   const loading = loadingCapacity || loadingOrders;
-
-  const pricingCards = [
-    {
-      title: "KodeCare 10", subtitle: "10 hours per month", price: "$500", priceNote: "/month",
-      features: ["10 dedicated hours", "Priority scheduling", "Ongoing support access", "Best for maintenance and small improvements"],
-      ctaLabel: "Buy Now", onCTA: () => handleBuyNow("kodecare-10"),
-    },
-    {
-      title: "KodeCare 20", subtitle: "20 hours per month", price: "$1,000", priceNote: "/month",
-      features: ["20 dedicated hours", "Priority scheduling", "Better continuity", "Best for recurring support and active projects"],
-      ctaLabel: "Buy Now", onCTA: () => handleBuyNow("kodecare-20"), featured: true, badge: "Most Popular",
-    },
-    {
-      title: "KodeCare 40", subtitle: "40 hours per month", price: "$2,000", priceNote: "/month",
-      features: ["40 dedicated hours", "Top priority access", "Deepest continuity", "Best for consistent execution and deeper support"],
-      ctaLabel: "Buy Now", onCTA: () => handleBuyNow("kodecare-40"),
-    },
-  ];
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
@@ -147,90 +134,38 @@ export default function KodeCarePage() {
         ]
       }} />
 
-      <ServiceHero
-        badge="Monthly Support Retainer"
-        badgeIcon={Heart}
-        headline=""
-        highlightedText="KodeCare"
-        subheadline="Monthly support for development, fixes, and growth. Get ongoing help with updates, improvements, troubleshooting, and technical execution — without hiring a full in-house team."
-        priceCallout="$50/hr · 10hr minimum/month · Priority scheduling"
-        buttons={[
-          { label: "View Pricing", onClick: scrollToPricing },
-          { label: "Book a Call", onClick: scrollToCall },
-        ]}
+      <KCHero
+        onPrimary={scrollToPricing}
+        onSecondary={scrollToCall}
       />
 
       {/* Availability indicator */}
-      <section className="pb-10 -mt-4">
-        <div className="container mx-auto px-6 max-w-md">
-          <KodeCareAvailability availableHours={availableHours} loading={loading} />
+      <section className="border-b border-gray-800/50">
+        <div className="max-w-[1200px] mx-auto px-6 py-8">
+          <div className="max-w-md mx-auto">
+            <KodeCareAvailability availableHours={availableHours} loading={loading} />
+          </div>
         </div>
       </section>
 
-      <ServiceIncludes title="What's Included" items={includesItems} columns={4} />
+      <KCIncludes items={includesItems} />
 
-      <ServiceBestFit title="Who KodeCare Is For" items={[
-        "Businesses needing ongoing development support",
-        "Founders maintaining and growing live apps",
-        "Teams without a dedicated developer",
-        "Apps requiring regular updates and improvements",
-        "Projects needing consistent month-to-month progress",
-        "Builders who want priority access and lower rates",
-      ]} />
+      <KCBestFit />
 
-      <ServiceProcess
-        title="How KodeCare Works"
-        steps={[
-          { title: "Choose your monthly level", desc: "Pick the retainer that matches your ongoing support needs." },
-          { title: "Submit requests as needed", desc: "Send tasks, priorities, fixes, or improvements as they come up." },
-          { title: "Work gets scheduled and completed", desc: "Requests are handled based on urgency, complexity, and your monthly hours." },
-          { title: "Keep moving each month", desc: "Consistent progress instead of reactive one-off work." },
-        ]}
-      />
+      <KCPricing onBuy={handleBuyNow} />
 
-      <div className="pricing-section">
-        <ServicePricingCards cards={pricingCards} />
-      </div>
-
-      {/* Pricing notes */}
-      <section className="pb-16 -mt-8">
-        <div className="container mx-auto px-6 max-w-3xl space-y-3 text-center">
-          <p className="text-gray-300 text-sm">
-            Standard hourly rate: <span className="text-white font-semibold">$75/hr</span> · KodeCare retainer rate: <span className="text-red-400 font-semibold">$50/hr</span>
-          </p>
-          <p className="text-gray-500 text-xs leading-relaxed max-w-xl mx-auto">
-            KodeCare retainers reserve dedicated monthly capacity and are billed in advance. Unused hours expire at the end of the billing cycle and do not roll over.
-          </p>
-        </div>
-      </section>
+      <KCProcess />
 
       <ServiceFAQ items={faqItems} />
 
-      {/* Book a Call section */}
-      <section className="py-16 bg-[#0d1117]" id="call-section">
-        <div className="container mx-auto px-6 max-w-xl text-center">
-          <h2 className="text-2xl font-bold text-white mb-4">Book a KodeCare Call</h2>
-          <p className="text-gray-300 text-sm mb-6">
-            Let's talk through what you need, how much ongoing support makes sense, and which plan fits best.
-          </p>
-          <a href="mailto:will@kodeagency.us?subject=KodeCare%20Call%20Request">
-            <button className="bg-red-600 hover:bg-red-700 text-white px-8 py-4 text-base font-semibold rounded-lg shadow-lg shadow-red-500/25 transition-colors">
-              Schedule a Call
-            </button>
-          </a>
-          <p className="text-gray-500 text-xs mt-4">
-            Not sure which level fits? Let's talk through it.{" "}
-            <a href="/book/onboarding" className="text-red-400 hover:text-red-300 font-medium">Or book an onboarding slot →</a>
-          </p>
-        </div>
-      </section>
+      <KCBookCall />
 
       <ServiceCTA
         headline="Need consistent support each month?"
         subheadline="KodeCare gives you reliable monthly support for development, fixes, optimization, and ongoing growth."
         buttons={[
-          { label: "View Pricing", onClick: scrollToPricing },
-          { label: "Book a Call", onClick: scrollToCall },
+          { label: "View pricing", onClick: scrollToPricing },
+          { label: "Book a call", onClick: scrollToCall },
         ]}
       />
 
