@@ -44,7 +44,8 @@ export default function AdminBlogPosts() {
     prompt: '',
     content: '',
     featured_image: '',
-    status: 'draft'
+    status: 'draft',
+    scheduled_publish_date: ''
   });
 
   const queryClient = useQueryClient();
@@ -135,7 +136,11 @@ Return ONLY the HTML content for the article body (not including title or metada
       ...formData,
       slug,
       tags: formData.tags.split(',').map(t => t.trim()).filter(Boolean),
-      author: 'Will Kode'
+      author: 'Will Kode',
+      // Convert empty string to null so the backend doesn't reject it
+      scheduled_publish_date: formData.scheduled_publish_date
+        ? new Date(formData.scheduled_publish_date).toISOString()
+        : null
     };
 
     // Only generate content if no content was provided
@@ -156,6 +161,13 @@ Return ONLY the HTML content for the article body (not including title or metada
   const openModal = (post = null) => {
     if (post) {
       setEditingPost(post);
+      // Convert ISO UTC → "yyyy-MM-ddTHH:mm" local string for datetime-local input
+      let scheduledLocal = '';
+      if (post.scheduled_publish_date) {
+        const d = new Date(post.scheduled_publish_date);
+        const pad = n => String(n).padStart(2, '0');
+        scheduledLocal = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
       setFormData({
         title: post.title,
         categories: post.categories || [],
@@ -163,7 +175,8 @@ Return ONLY the HTML content for the article body (not including title or metada
         prompt: post.prompt || '',
         content: post.content || '',
         featured_image: post.featured_image || '',
-        status: post.status || 'draft'
+        status: post.status || 'draft',
+        scheduled_publish_date: scheduledLocal
       });
     } else {
       setEditingPost(null);
@@ -174,7 +187,8 @@ Return ONLY the HTML content for the article body (not including title or metada
         prompt: '',
         content: '',
         featured_image: '',
-        status: 'draft'
+        status: 'draft',
+        scheduled_publish_date: ''
       });
     }
     setIsModalOpen(true);
@@ -291,13 +305,25 @@ Return ONLY the HTML content for the article body (not including title or metada
                       </div>
                     </td>
                     <td className="px-6 py-4">
-                      <span className={`text-xs px-2 py-1 rounded ${
-                        post.status === 'published' 
-                          ? 'bg-green-500/20 text-green-400' 
-                          : 'bg-yellow-500/20 text-yellow-400'
-                      }`}>
-                        {post.status}
-                      </span>
+                      <div className="flex flex-col gap-1">
+                        <span className={`text-xs px-2 py-1 rounded inline-block w-fit ${
+                          post.status === 'published'
+                            ? 'bg-green-500/20 text-green-400'
+                            : post.status === 'scheduled'
+                              ? 'bg-blue-500/20 text-blue-300'
+                              : 'bg-yellow-500/20 text-yellow-400'
+                        }`}>
+                          {post.status}
+                        </span>
+                        {post.status === 'scheduled' && post.scheduled_publish_date && (
+                          <span className="text-[11px] text-blue-300/80">
+                            {new Date(post.scheduled_publish_date).toLocaleString('en-US', {
+                              month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
+                              timeZone: 'America/Chicago'
+                            })} CT
+                          </span>
+                        )}
+                      </div>
                     </td>
                     <td className="px-6 py-4 text-gray-400 text-sm">
                       {post.views || 0}
@@ -545,10 +571,28 @@ Return ONLY the HTML content for the article body (not including title or metada
                   </SelectTrigger>
                   <SelectContent className="bg-[#1a2332] border-gray-700">
                     <SelectItem value="draft">Draft</SelectItem>
+                    <SelectItem value="scheduled">Scheduled</SelectItem>
                     <SelectItem value="published">Published</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
+
+              {formData.status === 'scheduled' && (
+                <div>
+                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                    Scheduled Publish Date <span className="text-gray-500 font-normal">(your local time)</span>
+                  </label>
+                  <Input
+                    type="datetime-local"
+                    value={formData.scheduled_publish_date}
+                    onChange={(e) => setFormData({ ...formData, scheduled_publish_date: e.target.value })}
+                    className="bg-[#0a0e17] border-gray-700 text-white"
+                  />
+                  <p className="text-xs text-gray-500 mt-1.5">
+                    Auto-publishes within 15 minutes of this time.
+                  </p>
+                </div>
+              )}
 
               <div className="flex justify-end gap-3 pt-4">
                 <Button type="button" variant="ghost" onClick={closeModal} className="text-gray-400">

@@ -7,7 +7,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { Sparkles, Loader2, RefreshCw, Wand2, ArrowLeft } from 'lucide-react';
+import { Sparkles, Loader2, RefreshCw, Wand2, ArrowLeft, CalendarClock, CheckSquare, Square } from 'lucide-react';
 
 export default function AIBlogIdeasModal({ open, onClose, onCreated }) {
   const [ideas, setIdeas] = useState([]);
@@ -15,6 +15,8 @@ export default function AIBlogIdeasModal({ open, onClose, onCreated }) {
   const [ideasError, setIdeasError] = useState('');
   const [generatingIdx, setGeneratingIdx] = useState(null);
   const [createError, setCreateError] = useState('');
+  const [selected, setSelected] = useState(new Set());
+  const [isScheduling, setIsScheduling] = useState(false);
 
   const fetchIdeas = async () => {
     setIsLoadingIdeas(true);
@@ -44,12 +46,29 @@ export default function AIBlogIdeasModal({ open, onClose, onCreated }) {
       setIdeasError('');
       setCreateError('');
       setGeneratingIdx(null);
+      setSelected(new Set());
       fetchIdeas();
     }
   }, [open]);
 
+  const toggleSelect = (idx) => {
+    setSelected(prev => {
+      const next = new Set(prev);
+      if (next.has(idx)) next.delete(idx); else next.add(idx);
+      return next;
+    });
+  };
+
+  const toggleAll = () => {
+    if (selected.size === ideas.length) {
+      setSelected(new Set());
+    } else {
+      setSelected(new Set(ideas.map((_, i) => i)));
+    }
+  };
+
   const handleGenerate = async (idea, idx) => {
-    if (generatingIdx !== null) return;
+    if (generatingIdx !== null || isScheduling) return;
     setGeneratingIdx(idx);
     setCreateError('');
     try {
@@ -75,7 +94,29 @@ export default function AIBlogIdeasModal({ open, onClose, onCreated }) {
     }
   };
 
-  const isBusy = generatingIdx !== null;
+  const handleScheduleSelected = async () => {
+    if (selected.size === 0 || isScheduling || generatingIdx !== null) return;
+    setIsScheduling(true);
+    setCreateError('');
+    try {
+      const chosen = ideas.filter((_, i) => selected.has(i));
+      const res = await base44.functions.invoke('scheduleBlogPostsBatch', { ideas: chosen });
+      const data = res?.data || {};
+      if (data.error) {
+        setCreateError(data.error);
+      } else {
+        onCreated?.(data.created);
+        onClose?.();
+      }
+    } catch (e) {
+      setCreateError(e.message || 'Failed to schedule selected posts');
+    } finally {
+      setIsScheduling(false);
+    }
+  };
+
+  const isBusy = generatingIdx !== null || isScheduling;
+  const allSelected = ideas.length > 0 && selected.size === ideas.length;
 
   return (
     <Dialog open={open} onOpenChange={(v) => { if (!v && !isBusy) onClose?.(); }}>
@@ -88,9 +129,9 @@ export default function AIBlogIdeasModal({ open, onClose, onCreated }) {
         </DialogHeader>
 
         <div className="mt-2">
-          <div className="flex items-center justify-between gap-3 mb-4">
-            <p className="text-sm text-gray-400">
-              Fresh topic ideas based on your existing posts. Pick one and AI will write the full post + cover image as a draft.
+          <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
+            <p className="text-sm text-gray-400 flex-1 min-w-[200px]">
+              Pick one to generate now, or select multiple to auto-schedule (8am &amp; 3pm CT, 2/day).
             </p>
             <Button
               type="button"
@@ -132,15 +173,52 @@ export default function AIBlogIdeasModal({ open, onClose, onCreated }) {
             </div>
           )}
 
+          {ideas.length > 0 && (
+            <div className="flex items-center justify-between mb-3 px-1">
+              <button
+                type="button"
+                onClick={toggleAll}
+                disabled={isBusy}
+                className="flex items-center gap-2 text-xs text-gray-300 hover:text-white"
+              >
+                {allSelected ? (
+                  <CheckSquare className="w-4 h-4 text-red-400" />
+                ) : (
+                  <Square className="w-4 h-4" />
+                )}
+                {allSelected ? 'Deselect all' : 'Select all'}
+              </button>
+              <span className="text-xs text-gray-500">
+                {selected.size} selected
+              </span>
+            </div>
+          )}
+
           <div className="space-y-3">
             {ideas.map((idea, idx) => {
               const isThisGenerating = generatingIdx === idx;
+              const isChecked = selected.has(idx);
               return (
                 <div
                   key={idx}
-                  className="bg-[#0f1520] border border-gray-800 rounded-xl p-4 hover:border-red-500/40 transition-colors"
+                  className={`bg-[#0f1520] border rounded-xl p-4 transition-colors ${
+                    isChecked ? 'border-red-500/60' : 'border-gray-800 hover:border-red-500/40'
+                  }`}
                 >
-                  <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-start gap-3">
+                    <button
+                      type="button"
+                      onClick={() => toggleSelect(idx)}
+                      disabled={isBusy}
+                      aria-label={isChecked ? 'Deselect idea' : 'Select idea'}
+                      className="mt-1 shrink-0 text-gray-400 hover:text-white"
+                    >
+                      {isChecked ? (
+                        <CheckSquare className="w-5 h-5 text-red-400" />
+                      ) : (
+                        <Square className="w-5 h-5" />
+                      )}
+                    </button>
                     <div className="flex-1 min-w-0">
                       <h3 className="text-white font-semibold text-base mb-1.5">{idea.title}</h3>
                       <p className="text-gray-400 text-sm mb-3 leading-relaxed">{idea.description}</p>
@@ -178,11 +256,13 @@ export default function AIBlogIdeasModal({ open, onClose, onCreated }) {
 
           {isBusy && (
             <p className="text-xs text-gray-500 text-center mt-4">
-              Writing the post and creating the AI cover image — this can take 20–40 seconds.
+              {isScheduling
+                ? `Scheduling ${selected.size} post(s) — this can take 30–60 seconds per post.`
+                : 'Writing the post and creating the AI cover image — this can take 20–40 seconds.'}
             </p>
           )}
 
-          <div className="flex justify-end pt-5 mt-2 border-t border-gray-800">
+          <div className="flex flex-wrap justify-between gap-3 pt-5 mt-2 border-t border-gray-800">
             <Button
               type="button"
               variant="ghost"
@@ -191,6 +271,18 @@ export default function AIBlogIdeasModal({ open, onClose, onCreated }) {
               className="text-gray-400"
             >
               <ArrowLeft className="w-4 h-4 mr-1.5" /> Close
+            </Button>
+            <Button
+              type="button"
+              onClick={handleScheduleSelected}
+              disabled={isBusy || selected.size === 0}
+              className="bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white"
+            >
+              {isScheduling ? (
+                <><Loader2 className="w-4 h-4 mr-1.5 animate-spin" /> Scheduling {selected.size}…</>
+              ) : (
+                <><CalendarClock className="w-4 h-4 mr-1.5" /> Schedule {selected.size > 0 ? selected.size : ''} selected</>
+              )}
             </Button>
           </div>
         </div>

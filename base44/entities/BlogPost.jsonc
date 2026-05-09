@@ -1,0 +1,104 @@
+{
+  "name": "BlogPost",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "The title of the blog post"
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL-friendly version of the title"
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Categories for the blog post"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tags for the blog post"
+    },
+    "prompt": {
+      "type": "string",
+      "description": "Instructions for AI to generate the content"
+    },
+    "content": {
+      "type": "string",
+      "description": "The generated HTML content of the blog post"
+    },
+    "excerpt": {
+      "type": "string",
+      "description": "Short description for previews"
+    },
+    "featured_image": {
+      "type": "string",
+      "description": "URL of the featured image"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "scheduled",
+        "published"
+      ],
+      "default": "draft"
+    },
+    "scheduled_publish_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO datetime (UTC) when this post should be auto-published. Used when status='scheduled'."
+    },
+    "author": {
+      "type": "string",
+      "default": "Will Kode"
+    },
+    "read_time": {
+      "type": "string",
+      "description": "Estimated read time"
+    },
+    "views": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of views"
+    }
+  },
+  "required": [
+    "title",
+    "prompt"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.status": "published"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
