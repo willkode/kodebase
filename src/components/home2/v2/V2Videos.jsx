@@ -48,15 +48,15 @@ export default function V2Videos() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6 lg:items-stretch">
           {/* LEFT — Featured (most recent) */}
           <a
             href={featured.youtube_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group block rounded-2xl bg-[#161b22] border border-gray-800 hover:border-red-500/40 transition-all duration-200 overflow-hidden hover:-translate-y-1"
+            className="group flex flex-col rounded-2xl bg-[#161b22] border border-gray-800 hover:border-red-500/40 transition-all duration-200 overflow-hidden hover:-translate-y-1 h-full"
           >
-            <div className="relative aspect-video overflow-hidden bg-black">
+            <div className="relative aspect-video overflow-hidden bg-black shrink-0">
               {getThumb(featured) && (
                 <img
                   src={getThumb(featured)}
@@ -75,15 +75,20 @@ export default function V2Videos() {
                 </div>
               </div>
             </div>
-            <div className="p-6">
+            <div className="p-6 flex-1 flex flex-col">
               {featured.category && (
                 <div className="text-[10px] font-bold text-red-400 tracking-widest uppercase mb-2">
                   {featured.category}
                 </div>
               )}
-              <h3 className="font-h2v2 text-xl md:text-2xl font-bold text-white leading-tight line-clamp-2">
+              <h3 className="font-h2v2 text-xl md:text-2xl font-bold text-white leading-tight line-clamp-2 mb-3">
                 {featured.title}
               </h3>
+              <div className="mt-auto pt-3 inline-flex items-center gap-2 text-red-400 group-hover:text-red-300 text-sm font-semibold">
+                <Play className="w-4 h-4" fill="currentColor" />
+                Watch now
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              </div>
             </div>
           </a>
 
