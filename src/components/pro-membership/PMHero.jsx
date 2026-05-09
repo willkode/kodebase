@@ -30,14 +30,14 @@ export default function PMHero({
           </div>
 
           <h1 className="text-4xl md:text-6xl font-bold mb-6 text-white leading-tight">
-            Unlimited tools.{" "}
+            Unlimited MVP Mapper{" "}
             <span className="bg-gradient-to-r from-red-400 to-orange-400 bg-clip-text text-transparent">
-              One flat price.
+              & Prompt Studio.
             </span>
           </h1>
 
           <p className="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto mb-6 leading-relaxed">
-            Free gives you 50 credits a month. Pro removes the cap on every KodeBase tool — MVP Mapper, Code Review, Prompt Engine, KodeAudit, and everything we ship next.
+            Pro unlocks unlimited use of MVP Mapper and Prompt Studio — the two tools serious builders use every day to plan apps and craft production-grade prompts. Plus every other KodeBase tool, with no cap.
           </p>
 
           <p className="text-base mb-8 font-medium">

@@ -1,21 +1,23 @@
 import React from "react";
-import { Infinity as InfinityIcon, Zap, Library, ShieldCheck } from "lucide-react";
+import { Map, Sparkles, Zap, ShieldCheck } from "lucide-react";
 
 const PROPS = [
   {
-    icon: InfinityIcon,
-    title: "Unlimited credits",
-    desc: "Use MVP Mapper, Code Review, Prompt Engine, Prompt Analyzer, and KodeAudit as much as you want. No monthly cap.",
+    icon: Map,
+    title: "Unlimited MVP Mapper",
+    desc: "Map out unlimited app ideas — features, user flows, technical requirements, priorities. Turn rough ideas into structured MVP plans on demand.",
+    highlight: true,
+  },
+  {
+    icon: Sparkles,
+    title: "Unlimited Prompt Studio",
+    desc: "Craft, analyze, and refine production-grade prompts as often as you want. Build a personal library of prompts that actually ship results.",
+    highlight: true,
   },
   {
     icon: Zap,
-    title: "Priority access to new tools",
-    desc: "Pro members get early access to upcoming features and Pro-only utilities the moment they ship.",
-  },
-  {
-    icon: Library,
-    title: "Premium prompt library",
-    desc: "Pro-only prompts and templates from the KodeBase prompt vault — written by Will Kode.",
+    title: "Every other tool, uncapped",
+    desc: "Code Review, Prompt Analyzer, Prompt Engine, KodeAudit, the API library — all included with no monthly limits.",
   },
   {
     icon: ShieldCheck,
@@ -29,9 +31,9 @@ export default function PMValueProps() {
     <section className="py-16">
       <div className="container mx-auto px-6">
         <div className="text-center mb-12 max-w-2xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">What you get with Pro</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Built for builders who ship</h2>
           <p className="text-gray-400 text-base md:text-lg">
-            Everything you already love about KodeBase — without the credit cap.
+            MVP Mapper and Prompt Studio are the two tools serious KodeBase users live in. Pro removes the cap.
           </p>
         </div>
 
@@ -41,10 +43,18 @@ export default function PMValueProps() {
             return (
               <div
                 key={p.title}
-                className="p-6 rounded-2xl bg-[#161b22] border border-gray-800 hover:border-gray-700 transition-colors"
+                className={`p-6 rounded-2xl border transition-colors ${
+                  p.highlight
+                    ? "bg-gradient-to-br from-red-600/10 to-orange-600/5 border-red-500/30 hover:border-red-500/50"
+                    : "bg-[#161b22] border-gray-800 hover:border-gray-700"
+                }`}
               >
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center justify-center shrink-0">
+                  <div className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 ${
+                    p.highlight
+                      ? "bg-red-500/15 border-red-500/40"
+                      : "bg-red-500/10 border-red-500/30"
+                  }`}>
                     <Icon className="w-5 h-5 text-red-400" />
                   </div>
                   <div>

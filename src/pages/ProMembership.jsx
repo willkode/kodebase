@@ -14,12 +14,12 @@ import PMClaimPro from "@/components/pro-membership/PMClaimPro";
 
 const FAQ_ITEMS = [
   {
-    q: "How does the credit cap work on Free?",
-    a: "Free accounts get 50 credits per month, refilled automatically. Different tools cost different amounts — full pricing is in your dashboard. Pro removes the cap entirely.",
+    q: "What does Pro actually unlock?",
+    a: "Unlimited use of MVP Mapper and Prompt Studio — the two tools most builders live in — plus uncapped access to every other KodeBase tool: Code Review, Prompt Analyzer, Prompt Engine, KodeAudit, and the API library.",
   },
   {
     q: "Can I cancel anytime?",
-    a: "Yes. Cancel from your Square account at any time. You keep Pro access through the end of your current billing cycle, then drop back to Free with 50 credits/month.",
+    a: "Yes. Cancel from your Square account at any time. You keep Pro access through the end of your current billing cycle.",
   },
   {
     q: "Do you offer refunds?",
@@ -30,8 +30,8 @@ const FAQ_ITEMS = [
     a: "No problem. Sign into your KodeBase account, scroll down on this page, and use the Claim Pro form. Enter the email you used at Square checkout and we'll link your subscription to your KodeBase account.",
   },
   {
-    q: "Which tools are included?",
-    a: "All of them: MVP Mapper, Code Review, Prompt Engine, Prompt Analyzer, KodeAudit, the API library, and any new tools we ship. Pro members also get early access.",
+    q: "Do new tools get added to Pro?",
+    a: "Yes — Pro members get early access to new tools the moment they ship, with no extra cost.",
   },
   {
     q: "Is my payment secure?",
