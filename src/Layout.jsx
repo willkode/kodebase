@@ -55,6 +55,7 @@ const navLinks = [
   {
     name: 'Products',
     dropdown: [
+      { name: 'Pro Membership', href: '/pro-membership', icon: Sparkles, desc: 'Unlimited access to every tool — $15/mo', isNew: true },
       { name: 'Premium Apps', href: '/premium-apps', icon: Boxes, desc: 'Production-ready apps you can buy' },
       { name: 'Premium Prompts', href: '/services/prompt-packages', icon: Package, desc: 'Expert prompt packages for your apps' },
     ]
