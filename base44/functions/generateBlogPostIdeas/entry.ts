@@ -26,14 +26,15 @@ Deno.serve(async (req) => {
       recentPosts.flatMap(p => Array.isArray(p.tags) ? p.tags : [])
     )).filter(Boolean);
 
-    const prompt = `You are a senior content strategist for KodeBase — a platform that teaches "vibe coding": building full-stack apps fast with AI assistance, hosted by Will Kode (a 30-year developer).
+    const prompt = `You are a senior content strategist for KodeBase — a Base44-focused platform that teaches "vibe coding": building full-stack apps fast with AI assistance on Base44, hosted by Will Kode (a 30-year developer and Base44 expert).
 
-Your job: suggest 5 fresh, high-value blog post ideas that would resonate with the KodeBase audience (indie builders, vibe coders, no-code/low-code app makers, founders shipping MVPs with AI assistance).
+Your job: suggest 5 fresh, high-value blog post ideas that would resonate with the KodeBase audience (indie builders, vibe coders, founders, and no-code/low-code app makers shipping MVPs on Base44).
 
-PLATFORM-AGNOSTIC RULE (IMPORTANT):
-- Do NOT bias suggestions toward any single platform (e.g. Base44, Cursor, Lovable, Bolt, v0, Replit, Windsurf, Claude, ChatGPT, etc.).
-- Topics should apply broadly across AI-assisted app building, prompt engineering, MVP strategy, shipping fast, debugging, security, growth, and the builder mindset.
-- It's fine to mention specific platforms only when the topic genuinely calls for a comparison or a tool-specific tip — but the overall mix of 5 ideas must NOT be platform-specific.
+BASE44-FOCUSED RULE (IMPORTANT):
+- ALL suggestions must be Base44-centric. Will Kode is the Base44 expert and KodeBase serves the Base44 community.
+- Topics should cover: Base44 features, Base44 entities & RLS, Base44 backend functions, Base44 integrations & connectors, Base44 prompting tips, Base44 MVP workflows, Base44 debugging, Base44 security, Base44 deployment & domains, Base44 use cases, Base44 vs alternatives (only when it serves Base44 readers), and tactical playbooks for shipping on Base44.
+- Do NOT suggest generic AI-coding topics that don't tie back to Base44.
+- Do NOT recommend or position rival platforms (Cursor, Lovable, Bolt, v0, Replit, Windsurf, etc.) as the focus of a post.
 
 EXISTING CATEGORIES IN USE:
 ${allCategories.length > 0 ? allCategories.join(', ') : '(none yet)'}
