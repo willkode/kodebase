@@ -1,0 +1,77 @@
+{
+  "name": "CreditTransaction",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email of the user this transaction belongs to"
+    },
+    "tool": {
+      "type": "string",
+      "description": "Which tool the credits were spent on (e.g. mvp_mapper, code_review, prompt_engine)"
+    },
+    "action": {
+      "type": "string",
+      "description": "Specific action key (e.g. create_mvp, scan_url, engineer_prompt)"
+    },
+    "credits": {
+      "type": "number",
+      "description": "Number of credits (negative = spent, positive = grant/refund)"
+    },
+    "balance_after": {
+      "type": "number",
+      "description": "User's balance after this transaction"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "spend",
+        "grant",
+        "refund",
+        "monthly_reset",
+        "welcome_bonus",
+        "subscription_grant"
+      ],
+      "default": "spend",
+      "description": "Transaction type"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional context"
+    }
+  },
+  "required": [
+    "user_email",
+    "credits",
+    "type"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

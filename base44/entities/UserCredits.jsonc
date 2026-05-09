@@ -1,0 +1,108 @@
+{
+  "name": "UserCredits",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email of the user this record belongs to"
+    },
+    "plan": {
+      "type": "string",
+      "enum": [
+        "free",
+        "pro"
+      ],
+      "default": "free",
+      "description": "Current plan tier"
+    },
+    "balance": {
+      "type": "number",
+      "default": 50,
+      "description": "Current credit balance (Free plan only \u2014 Pro is unlimited)"
+    },
+    "monthly_allotment": {
+      "type": "number",
+      "default": 50,
+      "description": "How many credits this user gets refilled to each month on Free plan"
+    },
+    "last_reset_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this user's balance was last reset"
+    },
+    "lifetime_used": {
+      "type": "number",
+      "default": 0,
+      "description": "Total credits ever spent by this user"
+    },
+    "stripe_customer_id": {
+      "type": "string",
+      "description": "Stripe customer ID"
+    },
+    "stripe_subscription_id": {
+      "type": "string",
+      "description": "Active Stripe subscription ID for Pro plan"
+    },
+    "subscription_status": {
+      "type": "string",
+      "enum": [
+        "none",
+        "active",
+        "cancelled",
+        "past_due",
+        "ended"
+      ],
+      "default": "none",
+      "description": "Current subscription state"
+    },
+    "subscription_ends_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When Pro access ends (set when user cancels \u2014 they keep Pro until this date)"
+    },
+    "welcome_bonus_granted": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the one-time launch welcome bonus has been granted"
+    }
+  },
+  "required": [
+    "user_email"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
