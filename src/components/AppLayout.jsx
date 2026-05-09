@@ -58,11 +58,15 @@ const navLinks = [
       { name: 'SEO Audit + Fix', href: '/services/seo-audit', icon: TrendingUp, desc: 'Find and fix what hurts your rankings', isNew: true },
       { name: 'Sentinel Pro', href: '/services/sentinel-pro', icon: MonitorCheck, desc: 'Premium monitoring', isNew: true },
       { name: 'KodeCare', href: '/services/kodecare', icon: Heart, desc: 'Ongoing monthly support retainers' },
-      { name: 'Go To Market', href: '/services/go-to-market', icon: Target, desc: 'Build your audience the right way' },
-      { name: 'Prompt Packages', href: '/services/prompt-packages', icon: Package, desc: 'Pro-grade prompt libraries for builders', isNew: true },
     ]
   },
-  { name: 'Premium Apps', href: '/premium-apps' },
+  {
+    name: 'Products',
+    dropdown: [
+      { name: 'Premium Apps', href: '/premium-apps', icon: ShoppingCart, desc: 'Production-ready apps you can buy' },
+      { name: 'Premium Prompts', href: '/services/prompt-packages', icon: Package, desc: 'Pro-grade prompt libraries for builders', isNew: true },
+    ]
+  },
   { name: 'Portfolio', href: '/portfolio' },
   { name: 'Contest', href: '/contest' },
   { name: 'About', page: 'About' },
