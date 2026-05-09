@@ -37,14 +37,14 @@ export default function Home2() {
       {/* 3. Latest Videos */}
       <V2Videos />
 
-      {/* 4. Free Tools — proof of expertise */}
+      {/* 4. Prompt Library — more free expertise */}
+      <V2PromptLibrary />
+
+      {/* 5. Free Tools — proof of expertise */}
       <V2FreeTools />
 
-      {/* 5. Quick service mention */}
+      {/* 6. Quick service mention */}
       <V2ExpertBridge />
-
-      {/* 6. Prompt Library — more free expertise */}
-      <V2PromptLibrary />
 
       {/* 7. Latest Blog */}
       <V2Blog />
