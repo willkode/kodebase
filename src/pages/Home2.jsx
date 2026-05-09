@@ -34,17 +34,17 @@ export default function Home2() {
       {/* 2. Trust signals */}
       <V2TrustBar />
 
-      {/* 3. Free Tools — proof of expertise */}
+      {/* 3. Latest Videos */}
+      <V2Videos />
+
+      {/* 4. Free Tools — proof of expertise */}
       <V2FreeTools />
 
-      {/* 4. Quick service mention */}
+      {/* 5. Quick service mention */}
       <V2ExpertBridge />
 
-      {/* 5. Prompt Library — more free expertise */}
+      {/* 6. Prompt Library — more free expertise */}
       <V2PromptLibrary />
-
-      {/* 6. Latest Videos */}
-      <V2Videos />
 
       {/* 7. Latest Blog */}
       <V2Blog />
