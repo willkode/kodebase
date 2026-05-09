@@ -40,14 +40,14 @@ export default function Home2() {
       {/* 4. Prompt Library — more free expertise */}
       <V2PromptLibrary />
 
-      {/* 5. Free Tools — proof of expertise */}
+      {/* 5. Latest Blog */}
+      <V2Blog />
+
+      {/* 6. Free Tools — proof of expertise */}
       <V2FreeTools />
 
-      {/* 6. Quick service mention */}
+      {/* 7. Quick service mention */}
       <V2ExpertBridge />
-
-      {/* 7. Latest Blog */}
-      <V2Blog />
 
       {/* 8. The problem (sets up the deep dive) */}
       <V2Problem />
