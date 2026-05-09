@@ -50,22 +50,30 @@ export default function AgentSkillCard({ skill }) {
   return (
     <div className="bg-[#111827] border border-gray-800 rounded-2xl overflow-hidden hover:border-red-500/30 transition-colors flex flex-col">
       {/* Feature image banner */}
-      <div className={`relative h-32 bg-gradient-to-br ${skill.gradient} overflow-hidden`}>
-        {/* Subtle grid overlay for visual texture */}
-        <div
-          className="absolute inset-0 opacity-20"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, rgba(255,255,255,0.15) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.15) 1px, transparent 1px)',
-            backgroundSize: '24px 24px',
-          }}
-          aria-hidden="true"
-        />
+      <div className={`relative h-40 bg-gradient-to-br ${skill.gradient} overflow-hidden`}>
+        {skill.image ? (
+          <img
+            src={skill.image}
+            alt={skill.title}
+            loading="lazy"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+        ) : (
+          <div
+            className="absolute inset-0 opacity-20"
+            style={{
+              backgroundImage:
+                'linear-gradient(to right, rgba(255,255,255,0.15) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.15) 1px, transparent 1px)',
+              backgroundSize: '24px 24px',
+            }}
+            aria-hidden="true"
+          />
+        )}
         {/* Dark fade at bottom */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" aria-hidden="true" />
-        {/* Big icon */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <Icon className="w-14 h-14 text-white drop-shadow-lg" strokeWidth={1.5} />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" aria-hidden="true" />
+        {/* Icon badge */}
+        <div className="absolute top-3 left-3 w-10 h-10 rounded-lg bg-black/70 backdrop-blur-sm border border-white/20 flex items-center justify-center">
+          <Icon className="w-5 h-5 text-white" strokeWidth={2} />
         </div>
         {/* Copy prompt button */}
         <button

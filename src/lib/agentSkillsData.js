@@ -6,6 +6,7 @@ export const AGENT_SKILLS = [
     name: 'bug-finder',
     title: 'Bug Finder',
     icon: 'Bug',
+    image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/5dd06e6e1_generated_image.png',
     gradient: 'from-red-600 via-rose-600 to-orange-500',
     description:
       'Scans a Base44 app for broken flows, bad routes, failed forms, missing states, interface bugs, logic issues, and user-facing problems before launch.',
@@ -92,6 +93,7 @@ Hard rules:
     name: 'seo-audit',
     title: 'SEO Audit',
     icon: 'Search',
+    image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/0bb2b2eaf_generated_image.png',
     gradient: 'from-emerald-600 via-teal-600 to-cyan-600',
     description:
       'Reviews public pages, metadata, headings, slugs, internal links, Open Graph tags, content structure, and Base44-specific SEO limitations.',
@@ -194,6 +196,7 @@ Hard rules:
     name: 'mobile-optimization',
     title: 'Mobile Optimization',
     icon: 'Smartphone',
+    image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/c06424ee9_generated_image.png',
     gradient: 'from-blue-600 via-indigo-600 to-purple-600',
     description:
       'Audits mobile and tablet layouts for spacing, responsiveness, touch targets, navigation, modals, forms, tables, and mobile conversion issues.',
@@ -287,6 +290,7 @@ Hard rules:
     name: 'data-model-review',
     title: 'Data Model Review',
     icon: 'Database',
+    image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/030ac2d92_generated_image.png',
     gradient: 'from-amber-600 via-orange-600 to-red-600',
     description:
       'Reviews Base44 data entities, fields, relationships, ownership logic, duplicate data, unused entities, scalability risks, and permission concerns.',
@@ -393,6 +397,7 @@ Hard rules:
     name: 'backend-function-review',
     title: 'Backend Function Review',
     icon: 'Server',
+    image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/601850417_generated_image.png',
     gradient: 'from-violet-600 via-purple-600 to-fuchsia-600',
     description:
       'Audits backend functions for authentication, permissions, input validation, service-role safety, error handling, logging, rate limits, and reliability.',
@@ -487,6 +492,7 @@ Hard rules:
     name: 'automation-builder',
     title: 'Automation Builder',
     icon: 'Workflow',
+    image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/8b0e69e0d_generated_image.png',
     gradient: 'from-pink-600 via-rose-600 to-red-600',
     description:
       'Reviews or creates automations for onboarding, alerts, reminders, follow-ups, reports, support workflows, status changes, and admin notifications.',
@@ -590,6 +596,7 @@ Hard rules:
     name: 'launch-readiness',
     title: 'Launch Readiness',
     icon: 'Rocket',
+    image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/6be3726c5_generated_image.png',
     gradient: 'from-orange-600 via-red-600 to-pink-600',
     description:
       'Checks whether a Base44 app is ready for real users by reviewing security, mobile, SEO, support, analytics, admin tools, onboarding, and core flows.',
@@ -698,6 +705,7 @@ Hard rules:
     name: 'client-ready-app',
     title: 'Client-Ready App',
     icon: 'Briefcase',
+    image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/40032659a_generated_image.png',
     gradient: 'from-cyan-600 via-blue-600 to-indigo-600',
     description:
       'Audits or upgrades an app so it feels complete for paying clients, including admin tools, support, onboarding, analytics, documentation, and handoff readiness.',
@@ -806,6 +814,7 @@ Hard rules:
     name: 'analytics-builder',
     title: 'Analytics Builder',
     icon: 'BarChart3',
+    image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/1a651e1b3_generated_image.png',
     gradient: 'from-green-600 via-emerald-600 to-teal-600',
     description:
       'Plans or builds analytics tracking for user behavior, conversions, feature usage, signups, drop-offs, engagement, retention, revenue, support, and errors.',
@@ -922,6 +931,7 @@ Hard rules:
     name: 'error-tracking',
     title: 'Error Tracking',
     icon: 'AlertTriangle',
+    image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/de00d4706_generated_image.png',
     gradient: 'from-yellow-600 via-amber-600 to-orange-600',
     description:
       'Adds or audits error tracking for frontend errors, backend failures, failed forms, failed automations, application programming interface issues, severity, status, and admin review.',
@@ -1025,6 +1035,7 @@ Hard rules:
     name: 'documentation-generator',
     title: 'Documentation Generator',
     icon: 'BookOpen',
+    image: 'https://media.base44.com/images/public/6929fb00a7a87c74088419c3/bfd3e4d41_generated_image.png',
     gradient: 'from-slate-600 via-gray-600 to-zinc-700',
     description:
       'Scans the app and creates clear user guides, admin guides, feature docs, permission notes, troubleshooting docs, maintenance checklists, and client handoff notes.',
