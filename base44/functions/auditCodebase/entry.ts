@@ -31,6 +31,26 @@ Deno.serve(async (req) => {
     const body = await req.json().catch(() => ({}));
     const { files, batchIndex, totalBatches, rlsSummary } = body;
 
+    // Credit check (admin + pro = bypass, free = deduct)
+    // Only charge on the first batch so a multi-batch audit = 1 charge
+    if ((batchIndex || 0) === 0) {
+      try {
+        const creditCheck = await base44.functions.invoke('checkAndDeductCredits', {
+          tool: 'codereview',
+          action: 'start_review'
+        });
+        if (creditCheck?.data?.ok === false) {
+          return Response.json(creditCheck.data, { status: 402 });
+        }
+      } catch (creditErr) {
+        const status = creditErr?.response?.status;
+        if (status === 402) {
+          return Response.json(creditErr.response.data || { error: 'Insufficient credits' }, { status: 402 });
+        }
+        console.error('Credit check failed (failing open):', status, creditErr.message);
+      }
+    }
+
     if (!files || !Array.isArray(files) || files.length === 0) {
       return Response.json({ error: 'files array is required' }, { status: 400 });
     }

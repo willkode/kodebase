@@ -9,6 +9,23 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
+    // Credit check (admin + pro = bypass, free = deduct)
+    try {
+      const creditCheck = await base44.functions.invoke('checkAndDeductCredits', {
+        tool: 'codereview',
+        action: 'generate_docs'
+      });
+      if (creditCheck?.data?.ok === false) {
+        return Response.json(creditCheck.data, { status: 402 });
+      }
+    } catch (creditErr) {
+      const status = creditErr?.response?.status;
+      if (status === 402) {
+        return Response.json(creditErr.response.data || { error: 'Insufficient credits' }, { status: 402 });
+      }
+      console.error('Credit check failed (failing open):', status, creditErr.message);
+    }
+
     const { code_snippet, file_path, context } = await req.json();
 
     const prompt = `You are a technical documentation expert. Generate comprehensive documentation for the following code.

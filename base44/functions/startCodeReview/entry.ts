@@ -13,6 +13,23 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
+    // Credit check (admin + pro = bypass, free = deduct)
+    try {
+      const creditCheck = await base44.functions.invoke('checkAndDeductCredits', {
+        tool: 'codereview',
+        action: 'start_review'
+      });
+      if (creditCheck?.data?.ok === false) {
+        return Response.json(creditCheck.data, { status: 402 });
+      }
+    } catch (creditErr) {
+      const status = creditErr?.response?.status;
+      if (status === 402) {
+        return Response.json(creditErr.response.data || { error: 'Insufficient credits' }, { status: 402 });
+      }
+      console.error('Credit check failed (failing open):', status, creditErr.message);
+    }
+
     const { repo_id, branch } = await req.json();
     
     if (!repo_id) {
