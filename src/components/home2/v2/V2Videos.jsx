@@ -75,7 +75,7 @@ export default function V2Videos() {
                 </div>
               </div>
             </div>
-            <div className="flex-1 flex flex-col px-6 py-6">
+            <div className="flex-1 flex flex-col px-6 py-12">
               {featured.category &&
               <div className="text-[10px] font-bold text-red-400 tracking-widest uppercase mb-2">
                   {featured.category}
