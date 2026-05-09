@@ -5,9 +5,12 @@ import V2Hero from "@/components/home2/v2/V2Hero";
 import V2TrustBar from "@/components/home2/v2/V2TrustBar";
 import V2Problem from "@/components/home2/v2/V2Problem";
 import V2TwoPaths from "@/components/home2/v2/V2TwoPaths";
+import V2FreeTools from "@/components/home2/v2/V2FreeTools";
 import V2Services from "@/components/home2/v2/V2Services";
 import V2Process from "@/components/home2/v2/V2Process";
 import V2Proof from "@/components/home2/v2/V2Proof";
+import V2Videos from "@/components/home2/v2/V2Videos";
+import V2Blog from "@/components/home2/v2/V2Blog";
 import V2FinalCTA from "@/components/home2/v2/V2FinalCTA";
 
 export default function Home2() {
@@ -28,9 +31,12 @@ export default function Home2() {
       <V2TrustBar />
       <V2Problem />
       <V2TwoPaths />
+      <V2FreeTools />
       <V2Services />
       <V2Process />
       <V2Proof />
+      <V2Videos />
+      <V2Blog />
       <V2FinalCTA />
     </div>
   );
