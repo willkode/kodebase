@@ -21,9 +21,9 @@ export default function V2Hero() {
           {/* Soft glow */}
           <div className="absolute bottom-0 right-10 w-[60%] h-[50%] bg-red-500/20 blur-3xl rounded-full" />
           <img
-            src="https://media.base44.com/images/public/6929fb00a7a87c74088419c3/d20df2fff_1will-kode.png"
+            src="https://media.base44.com/images/public/6929fb00a7a87c74088419c3/fddc6a53f_1will-kode.png"
             alt=""
-            className="relative max-h-[700px] xl:max-h-[820px] w-auto object-contain object-bottom"
+            className="relative w-auto h-auto object-contain object-bottom"
           />
         </div>
 
@@ -88,9 +88,9 @@ export default function V2Hero() {
           <div className="lg:hidden relative flex justify-center items-end -mt-4">
             <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[80%] h-[60%] bg-red-500/20 blur-3xl rounded-full pointer-events-none" />
             <img
-              src="https://media.base44.com/images/public/6929fb00a7a87c74088419c3/d20df2fff_1will-kode.png"
+              src="https://media.base44.com/images/public/6929fb00a7a87c74088419c3/fddc6a53f_1will-kode.png"
               alt="Will Kode"
-              className="relative max-h-[480px] md:max-h-[600px] w-auto object-contain object-bottom"
+              className="relative w-auto h-auto object-contain object-bottom"
             />
           </div>
         </div>
