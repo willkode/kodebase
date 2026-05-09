@@ -14,6 +14,7 @@ import { Helmet, HelmetProvider } from 'react-helmet-async';
 import Sentinel from '@/pages/Sentinel';
 import SentinelConsole from '@/pages/SentinelConsole';
 import Home2 from '@/pages/Home2';
+import Home3 from '@/pages/Home3';
 import ServicesHub from '@/pages/services/ServicesHub';
 import KodeSessionsPage from '@/pages/services/KodeSessionsPage';
 import ERServicePage from '@/pages/services/ERServicePage';
@@ -204,6 +205,11 @@ const AuthenticatedApp = () => {
         </LayoutWrapper>
       } />
       <Route path="/Home2" element={<Navigate to="/" replace />} />
+      <Route path="/Home3" element={
+        <LayoutWrapper currentPageName="Home3">
+          <Home3 />
+        </LayoutWrapper>
+      } />
       <Route path="/KodeSessions" element={<Navigate to="/services/kode-sessions" replace />} />
       <Route path="/ERService" element={<Navigate to="/services/er-service" replace />} />
       <Route path="/SecurityAudit" element={<Navigate to="/services/security-audit" replace />} />
