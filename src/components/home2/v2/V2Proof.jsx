@@ -3,25 +3,25 @@ import { Link } from "react-router-dom";
 import { Quote, Star, ArrowRight } from "lucide-react";
 
 const TESTIMONIALS = [
-  {
-    quote:
-      "Will fixed in 2 hours what my dev team couldn't fix in 2 weeks. My app is finally live and the security holes are patched.",
-    name: "Sarah M.",
-    role: "SaaS Founder",
-  },
-  {
-    quote:
-      "Best $99 I ever spent. The Kode Session unblocked my project completely — Will showed me exactly how to prompt and what to build.",
-    name: "Marcus T.",
-    role: "Vibe Coder",
-  },
-  {
-    quote:
-      "I thought I needed a full agency. I needed Will. Shipped my MVP in 3 weeks for a fraction of what others quoted me.",
-    name: "Priya K.",
-    role: "Indie Founder",
-  },
-];
+{
+  quote:
+  "Will fixed in 2 hours what my dev team couldn't fix in 2 weeks. My app is finally live and the security holes are patched.",
+  name: "Sarah M.",
+  role: "SaaS Founder"
+},
+{
+  quote:
+  "Best $99 I ever spent. The Kode Session unblocked my project completely — Will showed me exactly how to prompt and what to build.",
+  name: "Marcus T.",
+  role: "Vibe Coder"
+},
+{
+  quote:
+  "I thought I needed a full agency. I needed Will. Shipped my MVP in 3 weeks for a fraction of what others quoted me.",
+  name: "Priya K.",
+  role: "Indie Founder"
+}];
+
 
 export default function V2Proof() {
   return (
@@ -40,16 +40,16 @@ export default function V2Proof() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {TESTIMONIALS.map((t, idx) => (
-            <div
-              key={idx}
-              className="p-7 rounded-2xl bg-[#161b22] border border-gray-800 hover:border-red-500/30 transition-all duration-200 flex flex-col"
-            >
+          {TESTIMONIALS.map((t, idx) =>
+          <div
+            key={idx}
+            className="p-7 rounded-2xl bg-[#161b22] border border-gray-800 hover:border-red-500/30 transition-all duration-200 flex flex-col">
+            
               <Quote className="w-7 h-7 text-red-400/40 mb-4" />
               <div className="flex gap-0.5 mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />
-                ))}
+                {[...Array(5)].map((_, i) =>
+              <Star key={i} className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />
+              )}
               </div>
               <p className="text-gray-300 leading-relaxed mb-6 flex-1">"{t.quote}"</p>
               <div className="pt-5 border-t border-gray-800">
@@ -57,7 +57,7 @@ export default function V2Proof() {
                 <div className="text-xs text-gray-500 mt-0.5">{t.role}</div>
               </div>
             </div>
-          ))}
+          )}
         </div>
 
         {/* About strip */}
@@ -69,8 +69,8 @@ export default function V2Proof() {
             <div className="text-xs font-semibold text-red-400 tracking-widest uppercase mb-2">
               About Will
             </div>
-            <h3 className="font-h2v2 text-2xl md:text-3xl font-bold text-white mb-3 tracking-tight">
-              30 years of code. No-fluff teaching.
+            <h3 className="font-h2v2 text-2xl md:text-3xl font-bold text-white mb-3 tracking-tight">30 years of code. No-BS teaching.
+
             </h3>
             <p className="text-gray-400 leading-relaxed mb-5 max-w-2xl">
               Built and shipped software since dial-up. Now I help vibe coders ship real, working apps with AI — and rescue projects when things go sideways.
@@ -82,6 +82,6 @@ export default function V2Proof() {
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 }
