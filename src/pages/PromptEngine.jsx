@@ -289,15 +289,6 @@ export default function PromptEngine() {
             transition={{ duration: 0.4, ease: "easeOut" }}
             className="max-w-3xl mx-auto"
           >
-            <div className="mb-8 rounded-2xl overflow-hidden border border-gray-800 bg-[#0d1117]">
-              <img
-                src="https://media.base44.com/images/public/6929fb00a7a87c74088419c3/825382b0c_generated_image.png"
-                alt="Abstract glowing circuits and neural network visualization"
-                className="w-full h-auto object-cover"
-                loading="lazy"
-              />
-            </div>
-
             <div className="text-center mb-8">
               <div className="text-xs font-semibold text-red-400 tracking-widest uppercase mb-3">
                 Build your prompt
