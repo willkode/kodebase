@@ -13,9 +13,23 @@ export default function V2Hero() {
       </div>
 
       <div className="relative max-w-[1300px] mx-auto px-6 pt-16 md:pt-20 lg:pt-24">
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-end">
+        {/* Profile image — absolute background, bottom-right of the wrapper */}
+        <div
+          aria-hidden="true"
+          className="hidden lg:block absolute bottom-0 right-0 pointer-events-none z-0"
+        >
+          {/* Soft glow */}
+          <div className="absolute bottom-0 right-10 w-[60%] h-[50%] bg-red-500/20 blur-3xl rounded-full" />
+          <img
+            src="https://media.base44.com/images/public/6929fb00a7a87c74088419c3/d20df2fff_1will-kode.png"
+            alt=""
+            className="relative max-h-[700px] xl:max-h-[820px] w-auto object-contain object-bottom"
+          />
+        </div>
+
+        <div className="relative z-10 grid lg:grid-cols-2 gap-10 lg:gap-12 items-end">
           {/* LEFT — Message + CTAs */}
-          <div className="pb-16 lg:pb-24 text-center lg:text-left">
+          <div className="pb-16 lg:pb-28 text-center lg:text-left">
             {/* Eyebrow */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-7 rounded-full bg-red-500/10 border border-red-500/30">
               <Sparkles className="w-3.5 h-3.5 text-red-400" />
@@ -67,14 +81,16 @@ export default function V2Hero() {
             </div>
           </div>
 
-          {/* RIGHT — Profile image (align center bottom) */}
-          <div className="relative flex justify-center items-end self-end">
-            {/* Soft glow behind image */}
+          {/* RIGHT — empty spacer column on desktop (image lives behind) */}
+          <div className="hidden lg:block" />
+
+          {/* Mobile/tablet image — shows inline below text */}
+          <div className="lg:hidden relative flex justify-center items-end -mt-4">
             <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[80%] h-[60%] bg-red-500/20 blur-3xl rounded-full pointer-events-none" />
             <img
               src="https://media.base44.com/images/public/6929fb00a7a87c74088419c3/d20df2fff_1will-kode.png"
               alt="Will Kode"
-              className="relative max-h-[600px] md:max-h-[760px] lg:max-h-[860px] w-auto object-contain object-bottom"
+              className="relative max-h-[480px] md:max-h-[600px] w-auto object-contain object-bottom"
             />
           </div>
         </div>
