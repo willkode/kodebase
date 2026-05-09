@@ -15,7 +15,6 @@ import Sentinel from '@/pages/Sentinel';
 import SentinelConsole from '@/pages/SentinelConsole';
 import Home2 from '@/pages/Home2';
 import Home3 from '@/pages/Home3';
-import Tools2 from '@/pages/Tools2';
 import ServicesHub from '@/pages/services/ServicesHub';
 import KodeSessionsPage from '@/pages/services/KodeSessionsPage';
 import ERServicePage from '@/pages/services/ERServicePage';
@@ -211,11 +210,7 @@ const AuthenticatedApp = () => {
           <Home3 />
         </LayoutWrapper>
       } />
-      <Route path="/Tools2" element={
-        <LayoutWrapper currentPageName="Tools2">
-          <Tools2 />
-        </LayoutWrapper>
-      } />
+
       <Route path="/KodeSessions" element={<Navigate to="/services/kode-sessions" replace />} />
       <Route path="/ERService" element={<Navigate to="/services/er-service" replace />} />
       <Route path="/SecurityAudit" element={<Navigate to="/services/security-audit" replace />} />
