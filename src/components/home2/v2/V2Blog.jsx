@@ -45,7 +45,7 @@ export default function V2Blog() {
                 to={href}
                 className="group block rounded-2xl bg-[#161b22] border border-gray-800 hover:border-red-500/40 transition-all duration-200 overflow-hidden hover:-translate-y-1"
               >
-                <div className="relative aspect-[16/10] overflow-hidden bg-black">
+                <div className="relative aspect-[4/3] overflow-hidden bg-black">
                   {post.featured_image ? (
                     <img
                       src={post.featured_image}
