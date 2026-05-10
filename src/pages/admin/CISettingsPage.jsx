@@ -5,6 +5,7 @@ import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
 import { ArrowLeft, Settings, Save } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import NoIndex from '@/components/seo/NoIndex';
 
 const FREQ = ['weekly', 'biweekly', 'monthly', 'manual'];
 
@@ -87,6 +88,7 @@ export default function CISettingsPage() {
 
   return (
     <div className="bg-[#0a0e17] min-h-screen py-12">
+      <NoIndex />
       <div className="container mx-auto px-6 max-w-4xl">
         <Link to="/admin/conversion-intelligence" className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-white mb-3">
           <ArrowLeft className="w-4 h-4" /> Back to Conversion Intelligence

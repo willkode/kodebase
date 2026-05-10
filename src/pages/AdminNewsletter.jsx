@@ -14,6 +14,7 @@ import {
 } from '@/components/ui/dialog';
 import toast from 'react-hot-toast';
 import moment from 'moment';
+import NoIndex from '@/components/seo/NoIndex';
 
 export default function AdminNewsletter() {
   const queryClient = useQueryClient();
@@ -178,6 +179,7 @@ export default function AdminNewsletter() {
 
   return (
     <div className="min-h-screen bg-[#0a0e17] py-10 px-6">
+      <NoIndex />
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="flex items-center justify-between mb-8 flex-wrap gap-4">

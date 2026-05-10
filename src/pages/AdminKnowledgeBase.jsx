@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { Sparkles, BookOpen, Trash2, RefreshCw, Loader2, AlertCircle } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
+import NoIndex from '@/components/seo/NoIndex';
 
 export default function AdminKnowledgeBase() {
   const qc = useQueryClient();
@@ -88,6 +89,7 @@ export default function AdminKnowledgeBase() {
 
   return (
     <div className="bg-[#0a0e17] min-h-screen py-12">
+      <NoIndex />
       <div className="container mx-auto px-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">

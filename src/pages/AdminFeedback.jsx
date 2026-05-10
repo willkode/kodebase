@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Search, Filter, ChevronDown, X, ExternalLink, Archive, CheckCircle2, Clock, AlertCircle, Bug, Lightbulb, MessageSquare, Zap, BarChart3, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import NoIndex from '@/components/seo/NoIndex';
 
 const STATUSES = ['New', 'Under Review', 'Planned', 'In Progress', 'Resolved', 'Rejected', 'Archived'];
 const TYPES = ['Bug Report', 'Feature Request', 'General Feedback', 'UI / UX Issue', 'Performance Issue', 'Other'];
@@ -219,6 +220,7 @@ export default function AdminFeedback() {
 
   return (
     <div className="bg-[#0a0e17] min-h-screen py-10">
+      <NoIndex />
       <div className="container mx-auto px-6">
         <h1 className="text-3xl font-bold text-white mb-2">Feedback Management</h1>
         <p className="text-gray-400 text-sm mb-8">Review, sort, and action user-submitted feedback.</p>

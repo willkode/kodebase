@@ -62,7 +62,7 @@ export default function AdminAffiliates() {
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
-      <SEO pageName="AdminAffiliates" title="Affiliates Admin — KodeBase" />
+      <SEO pageName="AdminAffiliates" title="Affiliates Admin — KodeBase" noindex />
 
       <div className="max-w-7xl mx-auto px-6 py-10">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">

@@ -8,6 +8,7 @@ import {
   AlertTriangle, CheckCircle2, X, ChevronRight, Eye, Hammer, XCircle, ArrowRight,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import NoIndex from '@/components/seo/NoIndex';
 
 const PRIORITY_STYLES = {
   urgent: 'bg-red-500/15 text-red-300 border-red-500/40',
@@ -89,6 +90,7 @@ export default function CIRecommendations() {
 
   return (
     <div className="bg-[#0a0e17] min-h-screen py-12">
+      <NoIndex />
       <div className="container mx-auto px-6">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">

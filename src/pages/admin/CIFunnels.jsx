@@ -5,6 +5,7 @@ import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
 import { ArrowLeft, Plus, Trash2, GitBranch, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import NoIndex from '@/components/seo/NoIndex';
 
 const MATCH_TYPES = ['page_path', 'page_path_prefix', 'event_type', 'event_name'];
 
@@ -72,6 +73,7 @@ export default function CIFunnels() {
 
   return (
     <div className="bg-[#0a0e17] min-h-screen py-12">
+      <NoIndex />
       <div className="container mx-auto px-6">
         <Link to="/admin/conversion-intelligence" className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-white mb-3">
           <ArrowLeft className="w-4 h-4" /> Back to Conversion Intelligence

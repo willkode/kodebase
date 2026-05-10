@@ -105,7 +105,7 @@ export default function AdminAffiliatePayouts() {
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
-      <SEO pageName="AdminAffiliatePayouts" title="Affiliate Payouts — Admin" />
+      <SEO pageName="AdminAffiliatePayouts" title="Affiliate Payouts — Admin" noindex />
 
       <div className="max-w-7xl mx-auto px-6 py-10">
         <Link to="/admin/affiliates" className="inline-flex items-center text-sm text-gray-400 hover:text-white mb-6">

@@ -22,6 +22,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { format } from 'date-fns';
+import NoIndex from '@/components/seo/NoIndex';
 
 export default function AdminEvents() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -164,6 +165,7 @@ export default function AdminEvents() {
 
   return (
     <div className="bg-[#0a0e17] min-h-screen py-12">
+      <NoIndex />
       <div className="container mx-auto px-6">
         <Link to={createPageUrl('Admin')} className="inline-flex items-center gap-2 text-gray-400 hover:text-white mb-6 transition-colors">
           <ArrowLeft className="w-4 h-4" />

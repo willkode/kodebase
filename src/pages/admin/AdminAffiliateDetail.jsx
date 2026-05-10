@@ -100,7 +100,7 @@ export default function AdminAffiliateDetail() {
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white">
-      <SEO pageName="AdminAffiliateDetail" title={`${affiliate.full_name} — Affiliate Admin`} />
+      <SEO pageName="AdminAffiliateDetail" title={`${affiliate.full_name} — Affiliate Admin`} noindex />
 
       <div className="max-w-6xl mx-auto px-6 py-10">
         <Link to="/admin/affiliates" className="inline-flex items-center text-sm text-gray-400 hover:text-white mb-6">

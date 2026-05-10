@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import CIStatCard from '@/components/conversion/CIStatCard';
+import NoIndex from '@/components/seo/NoIndex';
 
 const RANGES = [
   { label: '7d', days: 7 },
@@ -60,6 +61,7 @@ export default function ConversionIntelligence() {
 
   return (
     <div className="bg-[#0a0e17] min-h-screen py-12">
+      <NoIndex />
       <div className="container mx-auto px-6">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">

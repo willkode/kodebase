@@ -11,6 +11,7 @@ import ContentEditModal from "@/components/admin/ContentEditModal";
 import ApproveAllProgressModal from "@/components/admin/ApproveAllProgressModal";
 import GenerateWithAIModal from "@/components/admin/GenerateWithAIModal";
 import toast from "react-hot-toast";
+import NoIndex from "@/components/seo/NoIndex";
 
 const contentTypes = [
   { key: "blog", label: "Blog Posts", icon: FileText, entity: "BlogPost", color: "text-blue-400" },
@@ -242,6 +243,7 @@ export default function AdminMarketing() {
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white py-12">
+      <NoIndex />
       <div className="container mx-auto px-6">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">

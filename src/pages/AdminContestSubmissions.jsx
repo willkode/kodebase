@@ -6,6 +6,7 @@ import {
   Inbox, Mail, User, Youtube, Calendar
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import NoIndex from '@/components/seo/NoIndex';
 
 const STATUSES = ['submitted', 'selected', 'built', 'archived'];
 
@@ -201,6 +202,7 @@ export default function AdminContestSubmissions() {
 
   return (
     <div className="bg-[#0a0e17] min-h-screen py-10">
+      <NoIndex />
       <div className="container mx-auto px-6">
         <h1 className="text-3xl font-bold text-white mb-2">Contest Submissions</h1>
         <p className="text-gray-400 text-sm mb-8">All "Build My App" contest entries.</p>

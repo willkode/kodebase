@@ -6,6 +6,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowLeft, Plus, Pencil, Trash2, Loader2, Upload } from 'lucide-react';
+import NoIndex from '@/components/seo/NoIndex';
 import {
   Dialog,
   DialogContent,
@@ -116,6 +117,7 @@ export default function AdminVideos() {
 
   return (
     <div className="bg-[#0a0e17] min-h-screen py-12">
+      <NoIndex />
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center gap-4">

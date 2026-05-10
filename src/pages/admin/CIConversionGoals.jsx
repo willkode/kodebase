@@ -5,6 +5,7 @@ import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
 import { ArrowLeft, Plus, Trash2, Target } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import NoIndex from '@/components/seo/NoIndex';
 
 const GOAL_TYPES = ['lead', 'purchase', 'form_submit', 'checkout_start', 'booked_call', 'email_signup', 'product_interest', 'service_interest', 'custom_event'];
 
@@ -61,6 +62,7 @@ export default function CIConversionGoals() {
 
   return (
     <div className="bg-[#0a0e17] min-h-screen py-12">
+      <NoIndex />
       <div className="container mx-auto px-6">
         <Link to="/admin/conversion-intelligence" className="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-white mb-3">
           <ArrowLeft className="w-4 h-4" /> Back to Conversion Intelligence

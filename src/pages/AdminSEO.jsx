@@ -23,6 +23,7 @@ import {
 import { Search, Plus, Pencil, Trash2, Globe, ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '../utils';
+import NoIndex from '@/components/seo/NoIndex';
 
 const defaultPages = [
   { name: 'Home', title: 'KodeBase - Master the Art of Vibe Coding', description: 'Learn to build full-stack apps with AI, master prompt engineering, and get access to pro tools, templates, and a community of builders.' },
@@ -134,6 +135,7 @@ export default function AdminSEO() {
 
   return (
     <div className="min-h-screen bg-[#0a0e17] text-white p-6">
+      <NoIndex />
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="flex items-center gap-4 mb-8">

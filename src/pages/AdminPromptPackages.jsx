@@ -98,7 +98,7 @@ export default function AdminPromptPackages() {
 
   return (
     <>
-      <SEO pageName="AdminPromptPackages" title="Admin · Prompt Package PDFs" />
+      <SEO pageName="AdminPromptPackages" title="Admin · Prompt Package PDFs" noindex />
       <div className="min-h-screen bg-[#0a0e17] text-white pt-24 pb-16">
         <div className="container mx-auto px-6 max-w-3xl">
           <div className="mb-10">

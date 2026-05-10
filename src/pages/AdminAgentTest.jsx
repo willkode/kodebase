@@ -5,6 +5,7 @@ import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { AlertCircle, CheckCircle, Loader } from 'lucide-react';
+import NoIndex from '@/components/seo/NoIndex';
 
 const DEFAULT_BASE_URL = 'https://api.base44.com/api/agents';
 const FETCH_TIMEOUT = 15000;
@@ -192,6 +193,7 @@ export default function AdminAgentTest() {
 
   return (
     <div className="p-6">
+      <NoIndex />
       <div className="max-w-4xl mx-auto">
         <h1 className="text-3xl font-bold text-gray-900 mb-8">SuperAgent API Test</h1>
 

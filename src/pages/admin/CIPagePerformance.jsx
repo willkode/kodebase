@@ -6,6 +6,7 @@ import { useAuth } from '@/lib/AuthContext';
 import { ArrowLeft, Search, RefreshCw, FileBarChart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import PageDetailDrawer from '@/components/conversion/PageDetailDrawer';
+import NoIndex from '@/components/seo/NoIndex';
 
 const RANGES = [
   { label: '7d', days: 7 },
@@ -56,6 +57,7 @@ export default function CIPagePerformance() {
 
   return (
     <div className="bg-[#0a0e17] min-h-screen py-12">
+      <NoIndex />
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
           <div>
