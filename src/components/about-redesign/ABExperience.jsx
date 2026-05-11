@@ -5,10 +5,10 @@ import { ChevronRight, GraduationCap } from "lucide-react";
 const TIMELINE = [
   {
     period: "2022 — Present",
-    role: "Base44 Partner & Moderator",
+    role: "Base44 Expert · OG Partner · Founding Ambassador",
     company: "Base44",
     outcome:
-      "Build AI agents, secure client portals, and internal tools. Guide community best practices.",
+      "Top 3 OG Partner. Founding Ambassador. Trusted Discord & Reddit Moderator. Featured by Base44 across socials and newsletter. Direct access to the dev team. 10–12 hrs/day supporting the community.",
   },
   {
     period: "2021 — 2025",
@@ -117,8 +117,7 @@ export default function ABExperience() {
                 Leadership (CWRU) · Exploratory Data Analysis (JHU)
               </p>
               <p className="text-gray-400 text-sm leading-relaxed">
-                Base44 Partner & Trusted Moderator — mentor builders, publish templates and prompts,
-                and support production use cases.
+                Base44 OG Partner (top 3 signups), Founding Ambassador, and Trusted Moderator on Discord & Reddit. Featured by Base44. Direct access to the Base44 development team — mentoring builders, publishing templates and prompts, and supporting production use cases 10–12 hours a day.
               </p>
             </div>
           </div>

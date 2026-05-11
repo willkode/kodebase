@@ -22,7 +22,7 @@ export default function ABHero() {
             <div className="inline-flex items-center gap-2 bg-red-600/10 border border-red-500/30 rounded-full px-4 py-1.5 mb-6">
               <ShieldCheck className="w-3.5 h-3.5 text-red-400" />
               <span className="text-xs font-semibold text-red-300 tracking-wider uppercase">
-                Base44 Expert · Trusted Moderator
+                Base44 Expert · OG Partner · Founding Ambassador
               </span>
             </div>
 
@@ -30,15 +30,14 @@ export default function ABHero() {
               Hi, I'm Will Kode.
             </h1>
             <p className="text-lg md:text-xl text-gray-300 leading-relaxed mb-4">
-              I'm a{" "}
+              I'm the{" "}
               <span className="bg-gradient-to-r from-red-400 to-orange-400 bg-clip-text text-transparent font-semibold">
                 Base44 Expert
               </span>{" "}
-              and full-stack developer who's been shipping production software since 1997.
+              — OG Partner (one of the first 3 signups), Founding Ambassador, and trusted Discord & Reddit Moderator. Full-stack developer shipping production software since 1997.
             </p>
             <p className="text-base text-gray-400 leading-relaxed max-w-2xl mb-8">
-              I build, fix, and scale apps for founders who need it done right —
-              and I share everything I learn along the way.
+              Featured by Base44 across their social media and newsletter. I have direct access to the Base44 development team and spend 10–12 hours a day inside the Base44 communities helping founders ship apps that work.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 mb-8">

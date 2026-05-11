@@ -3,9 +3,9 @@ import { motion } from "framer-motion";
 
 const STATS = [
   { value: "28+", label: "Years coding" },
-  { value: "500+", label: "Apps shipped" },
-  { value: "$60M+", label: "Revenue scaled" },
-  { value: "Base44", label: "Certified Expert" },
+  { value: "OG", label: "Base44 Partner (Top 3)" },
+  { value: "Founding", label: "Base44 Ambassador" },
+  { value: "10–12 hrs", label: "Daily community support" },
 ];
 
 export default function ABStatBar() {

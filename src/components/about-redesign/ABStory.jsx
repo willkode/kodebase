@@ -22,8 +22,9 @@ const CHAPTERS = [
     period: "2022 – Now",
     title: "The Build",
     body: [
-      "I went all-in on Base44 the moment I saw it. I'm now a certified Base44 Expert and trusted moderator — building AI agents, internal tools, payments, and edge deployments for founders, teams, and agencies.",
-      "KodeBase is where I publish everything I learn: free tools, prompt libraries, tutorials, and services for the people building next.",
+      "I went all-in on Base44 the moment I saw it — literally one of the first 3 people to sign up as an OG Partner. Today I'm a certified Base44 Expert, Founding Ambassador, and trusted Moderator on both the Base44 Discord and Reddit communities.",
+      "I've been featured multiple times by Base44 across their social media and newsletter, and I have direct access to the Base44 development team — meeting with them regularly to provide product feedback that shapes the platform.",
+      "I spend 10–12 hours a day inside the Base44 communities answering questions and giving free expert advice. KodeBase is where I publish everything I learn: free tools, prompt libraries, tutorials, and services for the people building next.",
     ],
   },
 ];

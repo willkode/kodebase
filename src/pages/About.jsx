@@ -13,8 +13,8 @@ export default function About() {
   return (
     <div className="bg-[#0a0e17] min-h-screen">
       <SEO
-        title="About Will Kode — Base44 Expert & Full-Stack Developer"
-        description="Will Kode is a certified Base44 Expert and full-stack developer with 28+ years of experience. Hire me to build, fix, or scale your app."
+        title="Base44 Expert — Will Kode | OG Partner & Trusted Moderator"
+        description="Will Kode is the Base44 Expert: OG Partner (top 3 signups), Founding Ambassador, Discord & Reddit Moderator. Featured by Base44. Direct access to the dev team."
         pageName="About"
       />
 

@@ -166,8 +166,8 @@ export const ROUTE_SEO = {
   },
   // ── Tier 3: Static & supporting ──────────────────────────────────────────
   about: {
-    title: "About Will Kode — 30-Year Developer & Founder",
-    description: "The story behind KodeBase: how a 30-year developer ended up teaching vibe coders to build real, revenue-ready apps with AI.",
+    title: "Base44 Expert — Will Kode | OG Partner & Trusted Moderator",
+    description: "Will Kode is the Base44 Expert: OG Partner (top 3 signups), Founding Ambassador, Discord & Reddit Moderator. Featured by Base44. Direct access to the dev team.",
   },
   community: {
     title: "Community — Join the KodeBase Discord",
