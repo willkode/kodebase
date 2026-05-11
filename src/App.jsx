@@ -134,6 +134,7 @@ import Terms from '@/pages/Terms';
 import Cookies from '@/pages/Cookies';
 import Gallery from '@/pages/Gallery';
 import ProMembership from '@/pages/ProMembership';
+import Specials from '@/pages/Specials';
 
 // Manual pages config
 const Pages = {
@@ -431,6 +432,11 @@ const AuthenticatedApp = () => {
       <Route path="/pro-membership" element={
         <LayoutWrapper currentPageName="ProMembership">
           <ProMembership />
+        </LayoutWrapper>
+      } />
+      <Route path="/specials" element={
+        <LayoutWrapper currentPageName="Specials">
+          <Specials />
         </LayoutWrapper>
       } />
       <Route path="/privacy" element={
