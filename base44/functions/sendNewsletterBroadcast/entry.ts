@@ -64,8 +64,13 @@ Deno.serve(async (req) => {
     let failed = 0;
     const errors = [];
 
-    // Send one-by-one (Resend supports batch but keeping it simple + per-recipient unsubscribe friendly)
-    for (const sub of subscribers) {
+    // Resend free tier allows 5 requests/sec. We send in batches of 4 per second to stay safely under the limit.
+    const BATCH_SIZE = 4;
+    const BATCH_DELAY_MS = 1100; // slightly over 1s for safety
+
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    const sendOne = async (sub, attempt = 0) => {
       try {
         const { error } = await resend.emails.send({
           from: fromHeader,
@@ -74,6 +79,11 @@ Deno.serve(async (req) => {
           html: broadcast.html,
         });
         if (error) {
+          // Retry once on rate-limit errors after a short backoff
+          if (attempt === 0 && /rate limit|too many requests/i.test(error.message || '')) {
+            await sleep(1500);
+            return sendOne(sub, 1);
+          }
           failed++;
           errors.push(`${sub.email}: ${error.message}`);
         } else {
@@ -82,6 +92,14 @@ Deno.serve(async (req) => {
       } catch (e) {
         failed++;
         errors.push(`${sub.email}: ${e.message}`);
+      }
+    };
+
+    for (let i = 0; i < subscribers.length; i += BATCH_SIZE) {
+      const batch = subscribers.slice(i, i + BATCH_SIZE);
+      await Promise.all(batch.map((sub) => sendOne(sub)));
+      if (i + BATCH_SIZE < subscribers.length) {
+        await sleep(BATCH_DELAY_MS);
       }
     }
 
