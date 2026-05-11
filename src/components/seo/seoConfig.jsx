@@ -121,8 +121,8 @@ export const ROUTE_SEO = {
     breadcrumbs: [{ name: "Tools", url: "/Tools" }, { name: "Code Review", url: "/CodeReview" }],
   },
   promptAnalyzer: {
-    title: "Prompt Analyzer — Score & Optimize Any AI Prompt",
-    description: "Free tool that scores your prompt against a strict rubric and returns an optimized version that actually ships working features.",
+    title: "AI Prompt Analyzer – Score & Optimize Prompts | KodeBase",
+    description: "Analyze, score, and optimize your AI prompts for ChatGPT, Claude, Gemini, and more. Find weaknesses, improve structure, and get better responses instantly.",
     breadcrumbs: [{ name: "Tools", url: "/Tools" }, { name: "Prompt Analyzer", url: "/PromptAnalyzer" }],
   },
   promptEngine: {
