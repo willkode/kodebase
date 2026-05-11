@@ -10,7 +10,7 @@ export const DEFAULT_OG_IMAGE = "https://qtrypzzcjebvfcihiynt.supabase.co/storag
 export const ROUTE_SEO = {
   // ── Tier 1: Revenue critical ─────────────────────────────────────────────
   home: {
-    title: "KodeBase — Master the Art of Vibe Coding",
+    title: "Base44 Expert – Learn, Build & Hire | Will Kode",
     description: "Build full-stack apps with AI faster. Free tools, expert prompts, and pro services from a 30-year developer to ship without burning credits.",
   },
   proMembership: {
