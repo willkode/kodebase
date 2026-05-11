@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Bug, Shield, CheckCircle2, Clock, Tag, ArrowRight } from "lucide-react";
+import { Bug, Shield, CheckCircle2, Clock, Tag, ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
 import NoIndex from "@/components/seo/NoIndex";
@@ -47,14 +47,30 @@ const SECURITY_COVERAGE = [
 ];
 
 // ─── Offer Card ────────────────────────────────────────────────────────────
-function OfferCard({ icon: Icon, accent, eyebrow, title, subtitle, coverage, onBuy, learnHref }) {
+function OfferCard({
+  icon: Icon,
+  accent,
+  eyebrow,
+  title,
+  subtitle,
+  coverage,
+  onBuy,
+  learnHref,
+  salePrice = SALE_PRICE,
+  originalPrice = ORIGINAL_PRICE,
+  ribbonLabel,
+  featured = false,
+  ctaLabel,
+}) {
+  const discountPct = Math.round(((originalPrice - salePrice) / originalPrice) * 100);
+
   return (
-    <div className={`relative rounded-2xl border ${accent.border} bg-[#111827] overflow-hidden`}>
+    <div className={`relative rounded-2xl border ${accent.border} bg-[#111827] overflow-hidden ${featured ? "lg:scale-[1.02] lg:shadow-2xl lg:shadow-emerald-500/10" : ""}`}>
       {/* Discount ribbon */}
       <div className="absolute top-4 right-4 z-10">
         <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full ${accent.ribbonBg} ${accent.ribbonText} text-xs font-bold uppercase tracking-wider shadow-lg`}>
           <Tag className="w-3.5 h-3.5" />
-          {DISCOUNT_PCT}% OFF
+          {ribbonLabel || `${discountPct}% OFF`}
         </div>
       </div>
 
@@ -73,8 +89,8 @@ function OfferCard({ icon: Icon, accent, eyebrow, title, subtitle, coverage, onB
 
         {/* Price */}
         <div className="mt-6 flex items-end gap-3">
-          <span className="text-4xl sm:text-5xl font-bold text-white">${SALE_PRICE.toFixed(2)}</span>
-          <span className="text-lg text-gray-500 line-through mb-1">${ORIGINAL_PRICE}</span>
+          <span className="text-4xl sm:text-5xl font-bold text-white">${salePrice.toFixed(2)}</span>
+          <span className="text-lg text-gray-500 line-through mb-1">${originalPrice}</span>
           <span className={`mb-1.5 text-xs font-bold ${accent.iconText}`}>USD</span>
         </div>
         <p className="text-xs text-gray-500 mt-1">One-time payment • Limited time offer</p>
@@ -98,12 +114,14 @@ function OfferCard({ icon: Icon, accent, eyebrow, title, subtitle, coverage, onB
             onClick={onBuy}
             className={`w-full ${accent.btnBg} ${accent.btnHover} text-white py-6 text-base font-bold`}
           >
-            Order Now — ${SALE_PRICE.toFixed(2)}
+            {ctaLabel || `Order Now — $${salePrice.toFixed(2)}`}
             <ArrowRight className="w-4 h-4 ml-2" />
           </Button>
-          <Link to={learnHref} className="block text-center text-sm text-gray-400 hover:text-white transition-colors py-2">
-            Learn more about this service →
-          </Link>
+          {learnHref && (
+            <Link to={learnHref} className="block text-center text-sm text-gray-400 hover:text-white transition-colors py-2">
+              Learn more about this service →
+            </Link>
+          )}
         </div>
       </div>
     </div>
@@ -128,18 +146,28 @@ export default function Specials() {
       "er-service": {
         title: "ER Service Audit + Fix — 50% Off Special",
         notes: "App URL and known issues (optional)",
+        price: SALE_PRICE,
+        packageType: "audit-fix",
       },
       "security-audit": {
         title: "Security Audit + Fix — 50% Off Special",
         notes: "App URL and any specific security concerns (optional)",
+        price: SALE_PRICE,
+        packageType: "audit-fix",
+      },
+      "audit-bundle": {
+        title: "ER + Security Audit Bundle — Best Value",
+        notes: "App URL and any specific concerns (optional)",
+        price: 125,
+        packageType: "audit-fix-bundle",
       },
     }[service];
 
     setBuyNow({
       service,
-      packageType: "audit-fix",
+      packageType: meta.packageType,
       title: meta.title,
-      price: SALE_PRICE,
+      price: meta.price,
       notesLabel: meta.notes,
     });
 
@@ -192,7 +220,7 @@ export default function Specials() {
       {/* Offer Cards */}
       <section className="pb-16 sm:pb-24">
         <div className="container mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-6 lg:gap-8 max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-3 gap-6 lg:gap-8 max-w-7xl mx-auto">
             <OfferCard
               icon={Bug}
               accent={{
@@ -229,6 +257,36 @@ export default function Specials() {
               coverage={SECURITY_COVERAGE}
               onBuy={() => openBuy("security-audit")}
               learnHref="/services/security-audit"
+            />
+
+            <OfferCard
+              icon={Sparkles}
+              accent={{
+                border: "border-emerald-500/40",
+                iconBg: "bg-emerald-500/15",
+                iconText: "text-emerald-400",
+                ribbonBg: "bg-emerald-500",
+                ribbonText: "text-white",
+                btnBg: "bg-emerald-600",
+                btnHover: "hover:bg-emerald-700",
+              }}
+              eyebrow="Best Value"
+              title="Order Both — ER + Security"
+              subtitle="Get both audits done together. Full ER review plus a complete security audit — with every fix implemented in your app."
+              coverage={[
+                "Everything in ER Service Audit + Fix",
+                "Everything in Security Audit + Fix",
+                "Both audits done together for maximum coverage",
+                "Single combined report — bugs + security",
+                "All fixes implemented directly in your app",
+                "Priority scheduling",
+              ]}
+              salePrice={125}
+              originalPrice={250}
+              ribbonLabel="SAVE $125"
+              featured
+              ctaLabel="Order Both — $125.00"
+              onBuy={() => openBuy("audit-bundle")}
             />
           </div>
 
