@@ -52,7 +52,7 @@ export default function V2Hero() {
             </h1>
 
             {/* Sub */}
-            <p className="font-h2v2 text-lg md:text-xl text-gray-400 max-w-xl mx-auto lg:mx-0 mb-9 leading-relaxed">I'm Will Kode — full-stack since 1997, 20+ years building production apps, 15+ years in marketing, and a certified Base44 Expert. I architect, audit, secure, and ship AI-first App — the kind that survives real users.
+            <p className="font-h2v2 text-lg md:text-xl text-gray-400 max-w-xl mx-auto lg:mx-0 mb-9 leading-relaxed">I'm Will Kode — full-stack since 1997, 20+ years building production apps, 15+ years in marketing, and a certified Base44 Expert. I architect, audit, secure, and ship AI-first Apps — the kind that survives real users.
 
             </p>
 
