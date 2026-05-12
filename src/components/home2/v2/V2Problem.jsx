@@ -4,23 +4,23 @@ import { AlertCircle, Bug, Clock, MessageSquareWarning } from "lucide-react";
 const PAINS = [
   {
     icon: Bug,
-    title: "Your Base44 app is breaking in production",
-    body: "Failed flows, broken auth, RLS holes, prompts drifting. Every fix creates two new bugs. You need a senior who actually understands the platform.",
-  },
-  {
-    icon: AlertCircle,
-    title: "You hired the wrong AI builder",
-    body: "Prompt-only developers ship apps that look great until real users hit them. No architecture, no security, no scale. You're left holding broken software.",
-  },
-  {
-    icon: MessageSquareWarning,
-    title: "Your app isn't secure — and you know it",
-    body: "Exposed entities, weak roles, admin functions any user can call, leaky backend endpoints. One audit away from a serious incident.",
+    title: "Your AI app is broken",
+    body: "It worked yesterday. Now it's throwing errors, the database is a mess, and you have no idea why.",
   },
   {
     icon: Clock,
-    title: "You're stuck and burning time",
-    body: "Founders ship. Agencies ghost. Cheap freelancers vanish mid-project. You don't need another voice — you need execution from someone who's done this for 20+ years.",
+    title: "You're stuck in tutorial hell",
+    body: "Course after course. YouTube rabbit hole after rabbit hole. Still no shipped app to show for it.",
+  },
+  {
+    icon: MessageSquareWarning,
+    title: "Your prompts don't work",
+    body: "You tell the AI what you want. It builds the wrong thing. You re-prompt. It breaks something else.",
+  },
+  {
+    icon: AlertCircle,
+    title: "You're not a developer",
+    body: "But you're tired of waiting on dev shops, agencies, and freelancers who ghost or overcharge.",
   },
 ];
 
@@ -30,15 +30,15 @@ export default function V2Problem() {
       <div className="max-w-[1300px] mx-auto px-6 py-20 md:py-28">
         <div className="max-w-2xl mb-14">
           <div className="text-xs font-semibold text-red-400 tracking-widest uppercase mb-4">
-            Why most Base44 apps fail
+            The Problem
           </div>
           <h2 className="font-h2v2 text-4xl md:text-5xl font-bold text-white tracking-tight leading-[1.05] mb-5">
-            Prompts won't save
+            Vibe coding is amazing.
             <br />
-            <span className="text-gray-500">a broken app.</span>
+            <span className="text-gray-500">Until it isn't.</span>
           </h2>
           <p className="font-h2v2 text-lg text-gray-400 leading-relaxed">
-            Execution beats prompting. Architecture beats vibes. If any of this sounds familiar, you're not stuck — you're hiring the wrong help.
+            Most builders hit the same walls. You're not alone — and these walls are exactly what I help you break through.
           </p>
         </div>
 

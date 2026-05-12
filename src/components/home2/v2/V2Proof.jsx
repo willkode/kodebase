@@ -29,13 +29,13 @@ export default function V2Proof() {
       <div className="max-w-[1300px] mx-auto px-6 py-20 md:py-28">
         <div className="max-w-2xl mb-14">
           <div className="text-xs font-semibold text-red-400 tracking-widest uppercase mb-4">
-            Client results
+            Real results
           </div>
           <h2 className="font-h2v2 text-4xl md:text-5xl font-bold text-white tracking-tight leading-[1.05] mb-5">
-            Founders ship with me.
+            Builders ship with me.
           </h2>
           <p className="font-h2v2 text-lg text-gray-400 leading-relaxed">
-            SaaS founders, agencies, and serious operators hire me to build, fix, and secure their Base44 apps.
+            Founders, indie hackers, and vibe coders trust me to fix, build, and audit.
           </p>
         </div>
 
@@ -67,13 +67,13 @@ export default function V2Proof() {
           </div>
           <div className="flex-1 text-center md:text-left">
             <div className="text-xs font-semibold text-red-400 tracking-widest uppercase mb-2">
-              About Will Kode
+              About Will
             </div>
-            <h3 className="font-h2v2 text-2xl md:text-3xl font-bold text-white mb-3 tracking-tight">
-              Senior developer. Certified Base44 Expert. Built to ship.
+            <h3 className="font-h2v2 text-2xl md:text-3xl font-bold text-white mb-3 tracking-tight">30 years of code. No-BS teaching.
+
             </h3>
             <p className="text-gray-400 leading-relaxed mb-5 max-w-2xl">
-              Full-stack since 1997. 20+ years building production apps, 15+ years in marketing, and 500+ projects shipped. Certified Base44 Expert, OG Partner, and Founding Ambassador. I architect, secure, and scale the apps founders bet their business on.
+              Built and shipped software since dial-up. Now I help vibe coders ship real, working apps with AI — and rescue projects when things go sideways.
             </p>
             <Link to="/About" className="inline-flex items-center gap-2 text-red-400 hover:text-red-300 font-semibold text-sm">
               More about Will

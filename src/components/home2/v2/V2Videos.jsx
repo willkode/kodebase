@@ -33,13 +33,13 @@ export default function V2Videos() {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
           <div className="max-w-2xl">
             <div className="text-xs font-semibold text-red-400 tracking-widest uppercase mb-4">
-              Watch me work
+              Latest Videos
             </div>
             <h2 className="font-h2v2 text-4xl md:text-5xl font-bold text-white tracking-tight leading-[1.05] mb-5">
-              How I solve real Base44 problems.
+              Watch and learn.
             </h2>
             <p className="font-h2v2 text-lg text-gray-400 leading-relaxed">
-              Live builds, security teardowns, and architecture deep-dives — see how a senior developer actually thinks through this stuff.
+              Live builds, tutorials, and breakdowns from the channel.
             </p>
           </div>
           <Link to="/Videos" className="hidden md:inline-flex items-center gap-2 text-red-400 hover:text-red-300 font-semibold text-sm">

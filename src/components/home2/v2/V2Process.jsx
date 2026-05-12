@@ -5,23 +5,23 @@ const STEPS = [
   {
     number: "01",
     icon: MessageSquare,
-    title: "Scope & strategy call",
+    title: "We talk it through",
     description:
-      "We map your problem, stack, and goals. I give you a senior assessment — architecture, risk, and the cleanest path forward. Fixed quote, no hourly games.",
+      "Book a session or send me your project. I'll review your stack, your problem, and your goals — no fluff.",
   },
   {
     number: "02",
     icon: Code,
-    title: "I architect, build & secure",
+    title: "I do the work",
     description:
-      "I write the code, harden the security, optimize performance, and tune the UX for conversion. 20+ years of production experience in every commit.",
+      "Whether it's a fix, an audit, or a full build — I write the code, run the tests, and document everything.",
   },
   {
     number: "03",
     icon: Rocket,
-    title: "You ship — production-ready",
+    title: "You ship",
     description:
-      "Working app, documented handoff, optional ongoing support via KodeCare or Sentinel Pro. Built to scale, not just to launch.",
+      "Working app. Clear handoff. You walk away with something that actually runs in production.",
   },
 ];
 
@@ -31,15 +31,13 @@ export default function V2Process() {
       <div className="max-w-[1300px] mx-auto px-6 py-20 md:py-28">
         <div className="max-w-2xl mb-16">
           <div className="text-xs font-semibold text-red-400 tracking-widest uppercase mb-4">
-            How I work
+            How it works
           </div>
           <h2 className="font-h2v2 text-4xl md:text-5xl font-bold text-white tracking-tight leading-[1.05] mb-5">
-            Senior delivery.
-            <br />
-            <span className="text-gray-500">No agency overhead.</span>
+            Three steps. No surprises.
           </h2>
           <p className="font-h2v2 text-lg text-gray-400 leading-relaxed">
-            No discovery decks. No subcontractors. No 6-week kickoffs. You get a 20-year senior developer working directly on your code.
+            I keep it simple because that's what works. No discovery decks. No 6-week kickoffs.
           </p>
         </div>
 

@@ -2,9 +2,9 @@ import React from "react";
 import { Award, Code2, Users, Zap } from "lucide-react";
 
 const STATS = [
-  { icon: Code2, value: "20+", label: "Years Building Production Apps" },
+  { icon: Code2, value: "30+", label: "Years Building" },
   { icon: Zap, value: "500+", label: "Apps Shipped" },
-  { icon: Users, value: "15+", label: "Years in Marketing" },
+  { icon: Users, value: "10k+", label: "Vibe Coders Helped" },
   { icon: Award, value: "Base44", label: "Certified Expert" },
 ];
 
