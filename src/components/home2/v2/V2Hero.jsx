@@ -43,8 +43,8 @@ export default function V2Hero() {
             </div>
 
             {/* H1 */}
-            <h1 className="font-h2v2 text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[0.95] tracking-tight mb-6">
-              The Base44 Expert
+            <h1 className="font-h2v2 text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[0.95] tracking-tight mb-6 whitespace-nowrap lg:whitespace-normal">
+              <span className="whitespace-nowrap">The Base44 Expert</span>
               <br />
               <span className="bg-gradient-to-r from-red-400 via-orange-400 to-yellow-400 bg-clip-text text-transparent">
                 Serious Brands Trust
