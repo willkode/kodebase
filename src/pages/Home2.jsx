@@ -14,6 +14,7 @@ import V2Problem from "@/components/home2/v2/V2Problem";
 import V2WorkWithMe from "@/components/home2/v2/V2WorkWithMe";
 import V2Process from "@/components/home2/v2/V2Process";
 import V2Proof from "@/components/home2/v2/V2Proof";
+import V2HireFAQ from "@/components/home2/v2/V2HireFAQ";
 import V2FinalCTA from "@/components/home2/v2/V2FinalCTA";
 
 export default function Home2() {
@@ -112,43 +113,46 @@ export default function Home2() {
       </Helmet>
       <style>{`.font-h2v2 { font-family: 'Inter Tight', system-ui, -apple-system, sans-serif; }`}</style>
 
-      {/* 1. Hero — leads with "I share everything free" */}
+      {/* 1. Hero — hire-first positioning */}
       <V2Hero />
 
-      {/* 2. Trust signals */}
+      {/* 2. Trust signals / authority numbers */}
       <V2TrustBar />
 
-      {/* 3. Latest Videos */}
-      <V2Videos />
-
-      {/* 3.5 Newsletter signup */}
-      <V2Newsletter />
-
-      {/* 4. Prompt Library — more free expertise */}
-      <V2PromptLibrary />
-
-      {/* 5. Latest Blog */}
-      <V2Blog />
-
-      {/* 6. Free Tools — proof of expertise */}
-      <V2FreeTools />
-
-      {/* 7. Quick service mention */}
-      <V2ExpertBridge />
-
-      {/* 8. The problem (sets up the deep dive) */}
+      {/* 3. The problem — why most Base44 apps fail */}
       <V2Problem />
 
-      {/* 9. Work With Me — services + prompt packages combined */}
+      {/* 4. Work With Me — services up front */}
       <V2WorkWithMe />
 
-      {/* 10. Process */}
+      {/* 5. How I work */}
       <V2Process />
 
-      {/* 11. Proof / testimonials */}
+      {/* 6. Proof / testimonials */}
       <V2Proof />
 
-      {/* 12. Final CTA */}
+      {/* 7. FAQ — what serious clients ask first */}
+      <V2HireFAQ />
+
+      {/* 8. Bridge to free content — proof of expertise */}
+      <V2ExpertBridge />
+
+      {/* 9. Free Tools — same tools I use on paid projects */}
+      <V2FreeTools />
+
+      {/* 10. Prompt Library — more expertise on display */}
+      <V2PromptLibrary />
+
+      {/* 11. Latest Videos */}
+      <V2Videos />
+
+      {/* 12. Latest Blog */}
+      <V2Blog />
+
+      {/* 13. Newsletter signup */}
+      <V2Newsletter />
+
+      {/* 14. Final CTA */}
       <V2FinalCTA />
     </div>
   );

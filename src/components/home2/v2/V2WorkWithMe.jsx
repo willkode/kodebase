@@ -5,20 +5,20 @@ import { promptPackages } from "@/lib/promptPackages";
 
 const SERVICES = [
   {
-    icon: Headphones,
-    title: "Kode Sessions",
-    price: "From $99",
-    description: "1-on-1 expert sessions. Bring your problem, leave with a fix.",
-    href: "/services/kode-sessions",
-    accent: "text-blue-400",
-    bg: "bg-blue-500/10",
-    border: "group-hover:border-blue-500/40",
+    icon: Briefcase,
+    title: "Hire Me — Custom Base44 Build",
+    price: "Custom",
+    description: "Full-stack Base44 SaaS, AI app, or internal system — architected, built, and shipped end-to-end.",
+    href: "/services/hire-me",
+    accent: "text-red-400",
+    bg: "bg-red-500/10",
+    border: "group-hover:border-red-500/40",
   },
   {
     icon: Wrench,
-    title: "ER Service",
+    title: "ER Service — App Repair",
     price: "From $249",
-    description: "Emergency app repair when everything is broken and you need it fixed now.",
+    description: "Broken Base44 app? I diagnose, fix, and document everything. Same expert. Fast turnaround.",
     href: "/services/er-service",
     accent: "text-orange-400",
     bg: "bg-orange-500/10",
@@ -29,17 +29,27 @@ const SERVICES = [
     icon: ShieldCheck,
     title: "Security Audit + Fix",
     price: "From $499",
-    description: "Full RLS, auth, and code security review with all findings patched.",
+    description: "RLS, auth, role enforcement, backend functions, data exposure — full review with every finding patched.",
     href: "/services/security-audit",
     accent: "text-green-400",
     bg: "bg-green-500/10",
     border: "group-hover:border-green-500/40",
   },
   {
+    icon: Headphones,
+    title: "Kode Sessions — Consulting",
+    price: "From $99",
+    description: "1-on-1 strategy and architecture review. Bring your stack, leave with a senior plan.",
+    href: "/services/kode-sessions",
+    accent: "text-blue-400",
+    bg: "bg-blue-500/10",
+    border: "group-hover:border-blue-500/40",
+  },
+  {
     icon: MonitorCheck,
-    title: "Sentinel Pro",
+    title: "Sentinel Pro — 24/7 Monitoring",
     price: "Monthly",
-    description: "24/7 security monitoring, alerts, and incident response for your live app.",
+    description: "Real-time security monitoring, alerts, and incident response for live Base44 apps.",
     href: "/services/sentinel-pro",
     accent: "text-purple-400",
     bg: "bg-purple-500/10",
@@ -48,23 +58,13 @@ const SERVICES = [
   },
   {
     icon: Heart,
-    title: "KodeCare",
+    title: "KodeCare — Ongoing Support",
     price: "Monthly retainer",
-    description: "Ongoing monthly support — bug fixes, tweaks, peace of mind.",
+    description: "Monthly senior developer on retainer — bug fixes, optimizations, CRO, and feature work.",
     href: "/services/kodecare",
     accent: "text-pink-400",
     bg: "bg-pink-500/10",
     border: "group-hover:border-pink-500/40",
-  },
-  {
-    icon: Briefcase,
-    title: "Hire Me",
-    price: "Custom",
-    description: "Custom project work. From idea to shipped app, end-to-end.",
-    href: "/services/hire-me",
-    accent: "text-red-400",
-    bg: "bg-red-500/10",
-    border: "group-hover:border-red-500/40",
   },
 ];
 
@@ -79,13 +79,13 @@ export default function V2WorkWithMe() {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
           <div className="max-w-2xl">
             <div className="text-xs font-semibold text-red-400 tracking-widest uppercase mb-4">
-              Work With Me
+              Hire Me — Base44 Expert Services
             </div>
             <h2 className="font-h2v2 text-4xl md:text-5xl font-bold text-white tracking-tight leading-[1.05] mb-5">
-              Want it done for you?
+              Built. Fixed. Audited. Shipped.
             </h2>
             <p className="font-h2v2 text-lg text-gray-400 leading-relaxed">
-              You've seen the free stuff. If you'd rather skip the learning curve, here's how I can help — services I deliver myself, plus prompt packages you can install in your own app.
+              Full-stack Base44 development, security audits, emergency repair, AI integrations, automations, and ongoing support — delivered by me, not subcontractors. Fixed pricing. No surprises.
             </p>
           </div>
         </div>

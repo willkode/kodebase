@@ -18,13 +18,13 @@ export default function V2FreeTools() {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
           <div className="max-w-2xl">
             <div className="text-xs font-semibold text-red-400 tracking-widest uppercase mb-4">
-              Free Toolkit
+              Free Base44 Toolkit
             </div>
             <h2 className="font-h2v2 text-4xl md:text-5xl font-bold text-white tracking-tight leading-[1.05] mb-5">
-              Build it yourself. On me.
+              The same gear I use on paid builds.
             </h2>
             <p className="font-h2v2 text-lg text-gray-400 leading-relaxed">
-              Six tools, zero cost. Plan, prompt, audit, and ship with the same gear I use.
+              Six production-grade tools — plan, prompt, audit, and ship. Free because the bar should be higher.
             </p>
           </div>
           <Link to="/Tools" className="hidden md:inline-flex items-center gap-2 text-red-400 hover:text-red-300 font-semibold text-sm">

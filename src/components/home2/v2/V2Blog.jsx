@@ -22,10 +22,10 @@ export default function V2Blog() {
               From the Blog
             </div>
             <h2 className="font-h2v2 text-4xl md:text-5xl font-bold text-white tracking-tight leading-[1.05] mb-5">
-              Read deeper.
+              Senior-level field notes.
             </h2>
             <p className="font-h2v2 text-lg text-gray-400 leading-relaxed">
-              Articles, guides, and field notes from 30 years of shipping software.
+              Architecture, security, AI workflows, and shipping playbooks — drawn from 20+ years of production work.
             </p>
           </div>
           <Link to="/Resources" className="hidden md:inline-flex items-center gap-2 text-red-400 hover:text-red-300 font-semibold text-sm">

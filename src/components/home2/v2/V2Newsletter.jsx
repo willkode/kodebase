@@ -49,14 +49,14 @@ export default function V2Newsletter() {
                 </span>
               </div>
               <h2 className="font-h2v2 text-3xl md:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-[1.05] mb-4">
-                Get the playbook,
+                Senior insights.
                 <br />
                 <span className="bg-gradient-to-r from-red-400 to-orange-400 bg-clip-text text-transparent">
-                  straight to your inbox.
+                  In your inbox.
                 </span>
               </h2>
               <p className="font-h2v2 text-base md:text-lg text-gray-400 leading-relaxed max-w-xl">
-                New tools, prompts, and Base44 deep-dives — sent when there's something worth reading. No spam, ever.
+                Base44 deep-dives, security playbooks, AI architecture patterns, and client lessons — sent only when there's something worth reading. No spam, ever.
               </p>
             </div>
 

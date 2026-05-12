@@ -27,10 +27,12 @@ export default function V2PromptLibrary() {
               </span>
             </div>
             <h2 className="font-h2v2 text-4xl md:text-5xl font-bold text-white tracking-tight leading-[1.05] mb-5">
-              Steal my prompts.
+              Production prompts.
+              <br />
+              <span className="text-gray-500">Free to use.</span>
             </h2>
             <p className="font-h2v2 text-lg text-gray-400 leading-relaxed mb-7">
-              The exact prompts I use to build production apps — for dev, security, support, marketing, and more. Free. Copy-paste ready.
+              The exact prompts I run on paid client projects — dev, security, RLS, CRM, support, marketing, onboarding. Copy-paste ready.
             </p>
             <Link to="/PromptLibrary">
               <button className="group inline-flex items-center gap-2 px-6 h-12 bg-white/5 hover:bg-white/10 text-white font-semibold rounded-xl border border-white/15 hover:border-red-500/40 transition-all">
