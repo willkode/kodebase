@@ -11,8 +11,8 @@ export default function V2Hero() {
           src="https://media.base44.com/images/public/6929fb00a7a87c74088419c3/d32a9ead9_Gemini_Generated_Image_cy4o04cy4o04cy4o.png"
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover"
-        />
+          className="absolute inset-0 w-full h-full object-cover" />
+        
         <div className="absolute inset-0 bg-[#0a0e17]/40" />
       </div>
 
@@ -20,15 +20,15 @@ export default function V2Hero() {
         {/* Profile image — absolute background, bottom-right of the wrapper */}
         <div
           aria-hidden="true"
-          className="hidden lg:block absolute bottom-0 right-0 pointer-events-none z-0"
-        >
+          className="hidden lg:block absolute bottom-0 right-0 pointer-events-none z-0">
+          
           {/* Soft glow */}
           <div className="absolute bottom-0 right-10 w-[60%] h-[50%] bg-red-500/20 blur-3xl rounded-full" />
           <img
             src="https://media.base44.com/images/public/6929fb00a7a87c74088419c3/b2ff656b5_will-kode-hero-profile.png"
             alt=""
-            className="relative w-auto h-auto object-contain object-bottom"
-          />
+            className="relative w-auto h-auto object-contain object-bottom" />
+          
         </div>
 
         <div className="relative z-10 grid lg:grid-cols-2 gap-10 lg:gap-12 items-end">
@@ -52,8 +52,8 @@ export default function V2Hero() {
             </h1>
 
             {/* Sub */}
-            <p className="font-h2v2 text-lg md:text-xl text-gray-400 max-w-xl mx-auto lg:mx-0 mb-9 leading-relaxed">
-              I'm Will Kode — full-stack since 1997, 20+ years building production apps, 15+ years in marketing, and a certified Base44 Expert. I architect, audit, secure, and ship AI-first SaaS — the kind that survives real users.
+            <p className="font-h2v2 text-lg md:text-xl text-gray-400 max-w-xl mx-auto lg:mx-0 mb-9 leading-relaxed">I'm Will Kode — full-stack since 1997, 20+ years building production apps, 15+ years in marketing, and a certified Base44 Expert. I architect, audit, secure, and ship AI-first App — the kind that survives real users.
+
             </p>
 
             {/* CTAs */}
@@ -94,11 +94,11 @@ export default function V2Hero() {
             <img
               src="https://media.base44.com/images/public/6929fb00a7a87c74088419c3/b2ff656b5_will-kode-hero-profile.png"
               alt="Will Kode"
-              className="relative w-auto h-auto object-contain object-bottom"
-            />
+              className="relative w-auto h-auto object-contain object-bottom" />
+            
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 }
