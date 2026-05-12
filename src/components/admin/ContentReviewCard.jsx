@@ -1,9 +1,9 @@
 import React from "react";
-import { CheckCircle2, XCircle, Clock, Eye, Pencil, Trash2, ExternalLink } from "lucide-react";
+import { CheckCircle2, XCircle, Clock, Eye, Pencil, Trash2, ExternalLink, CalendarClock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
-export default function ContentReviewCard({ item, type, onApprove, onReject, onDelete, onEdit }) {
+export default function ContentReviewCard({ item, type, onApprove, onReject, onDelete, onEdit, onApproveSchedule }) {
   const statusColors = {
     draft: "bg-yellow-500/20 text-yellow-300 border-yellow-500/30",
     published: "bg-green-500/20 text-green-300 border-green-500/30",
@@ -72,7 +72,18 @@ export default function ContentReviewCard({ item, type, onApprove, onReject, onD
         )}
 
         {/* Actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {isDraft && type === "blog" && onApproveSchedule && (
+            <Button
+              size="sm"
+              onClick={() => onApproveSchedule(item)}
+              className="flex-1 bg-purple-600 hover:bg-purple-700 text-white text-xs h-8"
+              title="Approve & auto-schedule into next open slot"
+            >
+              <CalendarClock className="w-3.5 h-3.5 mr-1" />
+              Approve & Schedule
+            </Button>
+          )}
           {isDraft && (
             <Button
               size="sm"

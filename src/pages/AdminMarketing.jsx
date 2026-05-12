@@ -10,6 +10,7 @@ import ContentReviewCard from "@/components/admin/ContentReviewCard";
 import ContentEditModal from "@/components/admin/ContentEditModal";
 import ApproveAllProgressModal from "@/components/admin/ApproveAllProgressModal";
 import GenerateWithAIModal from "@/components/admin/GenerateWithAIModal";
+import AISuggestModal from "@/components/admin/AISuggestModal";
 import toast from "react-hot-toast";
 import NoIndex from "@/components/seo/NoIndex";
 import ContentStudioLauncher from "@/components/agents/launchers/ContentStudioLauncher";
@@ -28,6 +29,7 @@ export default function AdminMarketing() {
   const [editItem, setEditItem] = useState(null);
   const [editType, setEditType] = useState(null);
   const [showGenerateAI, setShowGenerateAI] = useState(false);
+  const [showAISuggest, setShowAISuggest] = useState(false);
   const queryClient = useQueryClient();
 
   const { data: blogs = [], isLoading: blogsLoading } = useQuery({
@@ -107,6 +109,19 @@ export default function AdminMarketing() {
   const handleEdit = (item) => {
     setEditItem(item);
     setEditType(activeTab);
+  };
+
+  const handleApproveSchedule = async (item) => {
+    try {
+      const res = await base44.functions.invoke("approveAndScheduleBlogDraft", { post_id: item.id });
+      const data = res?.data || {};
+      if (data.error) throw new Error(data.error);
+      const when = data.scheduled_for ? new Date(data.scheduled_for).toLocaleString() : "next open slot";
+      toast.success(`Scheduled for ${when}`);
+      queryClient.invalidateQueries(["admin-blogs"]);
+    } catch (err) {
+      toast.error(err.message || "Failed to schedule");
+    }
   };
 
   const handleSaveEdit = async (data) => {
@@ -236,6 +251,7 @@ export default function AdminMarketing() {
             onReject={handleReject}
             onDelete={handleDelete}
             onEdit={handleEdit}
+            onApproveSchedule={activeTab === "blog" ? handleApproveSchedule : undefined}
           />
         ))}
       </div>
@@ -252,7 +268,14 @@ export default function AdminMarketing() {
             <h1 className="text-3xl font-bold text-white">Marketing Hub</h1>
             <p className="text-gray-400 mt-1">Review, approve, and manage all content from Mr Kode and your team.</p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 flex-wrap">
+            <Button
+              onClick={() => setShowAISuggest(true)}
+              className="bg-purple-600 hover:bg-purple-700 text-white gap-2"
+            >
+              <Sparkles className="w-4 h-4" />
+              AI Suggest
+            </Button>
             <Button
               onClick={() => setShowGenerateAI(true)}
               className="bg-red-600 hover:bg-red-700 text-white gap-2"
@@ -370,6 +393,17 @@ export default function AdminMarketing() {
           } else if (type === "social") {
             setActiveTab("social");
           }
+        }}
+      />
+
+      {/* AI Suggest Modal (analytics-driven) */}
+      <AISuggestModal
+        isOpen={showAISuggest}
+        onClose={() => setShowAISuggest(false)}
+        onGenerated={() => {
+          queryClient.invalidateQueries(["admin-blogs"]);
+          setActiveTab("blog");
+          setStatusFilter("draft");
         }}
       />
       <ContentStudioLauncher />
