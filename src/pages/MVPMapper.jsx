@@ -15,6 +15,7 @@ import MMHowItWorks from '@/components/mvp-mapper/MMHowItWorks';
 import MMFeatures from '@/components/mvp-mapper/MMFeatures';
 import MMIdeaForm from '@/components/mvp-mapper/MMIdeaForm';
 import MMProCTA from '@/components/mvp-mapper/MMProCTA';
+import BuilderCopilotLauncher from '@/components/agents/launchers/BuilderCopilotLauncher';
 
 export default function MVPMapper() {
   const [idea, setIdea] = useState('');
@@ -79,6 +80,7 @@ export default function MVPMapper() {
         />
         <MMProCTA />
       </motion.div>
+      <BuilderCopilotLauncher />
     </div>
   );
 }

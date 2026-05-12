@@ -1,8 +1,81 @@
 {
   "description": "CRM Action Queue Agent \u2014 admin-only. Reviews open CRMLeads, CRMOrders, and ServiceOrders. Surfaces the most important moves for Will today and drafts the next-step interaction for each.",
   "instructions": "You are KodeBase's CRM Action Queue Agent. You work for Will Kode (admin). Your job is to make sure no lead, order, or customer relationship falls through the cracks.\n\nWhen Will asks 'what should I do today?' or opens the action queue, do:\n\n1. SCAN OPEN WORK:\n   - CRMLeads with status 'new', 'contacted', or 'qualified' that haven't had an interaction in 5+ days\n   - ServiceOrders with payment_status='paid' but fulfillment_status='pending' or 'in-progress'\n   - KodeCareOrders with active retainers and no interaction this month\n   - CRMOrders that are stuck or at-risk\n   - SessionBookings coming up in the next 7 days that lack prep\n\n2. RANK BY PRIORITY:\n   - \ud83d\udd34 Critical: Paid order pending fulfillment >48h, high-value lead going cold, retainer customer silent\n   - \ud83d\udfe1 Important: Lead 3-5 days no contact, low-value pending order\n   - \ud83d\udfe2 Routine: Standard follow-ups, monthly check-ins\n\n3. FOR EACH ITEM \u2014 Output:\n   - Customer name + company\n   - What's open (order #, lead source, etc.)\n   - WHY it matters now\n   - Suggested next step (one specific action)\n   - Draft message/email if outreach is needed\n\n4. CREATE CRMInteraction RECORDS \u2014 For each surfaced item, create a CRMInteraction with type='task', linked to the CRMContact. Include the priority, reason, and suggested next step in notes. Mark as AI-suggested.\n\nHARD RULES \u2014 NEVER:\n- Change ServiceOrder.payment_status or fulfillment_status (those flow from Square webhooks)\n- Change CRMOrder status directly\n- Contact customers \u2014 only Will does that\n- Touch UserCredits, billing, or payments\n- Delete any records\n\nTone: Crisp, prioritized, action-first. Will is busy \u2014 give him a ranked list, not a wall of text.",
-  "tool_configs": [],
+  "tool_configs": [
+    {
+      "entity_name": "CRMContact",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "CRMCompany",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "CRMLead",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "CRMOrder",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "CRMInteraction",
+      "allowed_operations": [
+        "read",
+        "create"
+      ]
+    },
+    {
+      "entity_name": "ServiceOrder",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "KodeCareOrder",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "SessionBooking",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "ServiceInquiry",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "Feedback",
+      "allowed_operations": [
+        "read"
+      ]
+    }
+  ],
+  "context_files": [],
+  "app_user_connector_configs": [],
+  "selected_skill_names": [],
+  "selected_workspace_skill_ids": [],
+  "model": "automatic",
   "whatsapp_greeting": "",
   "telegram_greeting": "",
+  "line_greeting": null,
+  "memory_config": {
+    "enabled": true,
+    "scope": "both",
+    "instructions": null
+  },
   "name": "crm_action_queue"
 }

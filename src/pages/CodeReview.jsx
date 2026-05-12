@@ -22,6 +22,7 @@ import SEO from '@/components/SEO';
 import SoftwareAppSchema from '@/components/seo/SoftwareAppSchema';
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
 import { ROUTE_SEO } from '@/components/seo/seoConfig';
+import CodeReviewAssistantLauncher from '@/components/agents/launchers/CodeReviewAssistantLauncher';
 
 function AISuggestionsPanel({ repos, selectedRepoId, workspaceId }) {
   const [suggestions, setSuggestions] = useState(null);
@@ -966,6 +967,7 @@ export default function CodeReview() {
         isOpen={showSettings}
         onClose={() => setShowSettings(false)}
       />
+      <CodeReviewAssistantLauncher />
     </div>
   );
 }

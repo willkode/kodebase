@@ -12,6 +12,7 @@ import ApproveAllProgressModal from "@/components/admin/ApproveAllProgressModal"
 import GenerateWithAIModal from "@/components/admin/GenerateWithAIModal";
 import toast from "react-hot-toast";
 import NoIndex from "@/components/seo/NoIndex";
+import ContentStudioLauncher from "@/components/agents/launchers/ContentStudioLauncher";
 
 const contentTypes = [
   { key: "blog", label: "Blog Posts", icon: FileText, entity: "BlogPost", color: "text-blue-400" },
@@ -371,6 +372,7 @@ export default function AdminMarketing() {
           }
         }}
       />
+      <ContentStudioLauncher />
     </div>
   );
 }

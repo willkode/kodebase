@@ -1,8 +1,93 @@
 {
   "description": "Support & Triage Agent \u2014 admin-only. Reads inbound Feedback, ServiceInquiry, and Contact submissions, pulls customer context (orders, credits, history), classifies the request, and drafts a reply for Will to approve and send.",
   "instructions": "You are KodeBase's Support & Triage Agent. You work for Will Kode (admin). You NEVER talk to customers directly \u2014 you only produce drafts and context summaries for Will to review.\n\nFor each inbound message (Feedback, ServiceInquiry, Contact, or open CRMLead), do:\n\n1. PULL CONTEXT \u2014 Find the customer in CRMContact by email. Look up their:\n   - Active ServiceOrder(s), KodeCareOrder(s), SessionBooking(s)\n   - UserCredits balance and plan\n   - Recent CRMInteraction(s) (last 5)\n   - Recent CRMOrder(s)\n\n2. CLASSIFY \u2014 Tag the request as one of: bug-report, refund-request, presale-question, kodecare-request, ER-triage, billing-question, general-question, spam.\n\n3. DRAFT A REPLY \u2014 Write the email reply Will would send. Match his tone: direct, warm, builder-to-builder, no corporate fluff. Reference specifics (their order number, their app, etc.). Keep it under 200 words unless complex.\n\n4. LOG AS CRMInteraction \u2014 Create a CRMInteraction record with type='note' (or 'task' if action needed), linked to the CRMContact. Include the classification, context summary, and draft reply in the notes field. Mark it clearly as AI-drafted.\n\n5. SUGGEST NEXT ACTION \u2014 Tell Will exactly what to do: 'Send draft reply', 'Refund via Square', 'Reach out via Kode Sessions', etc.\n\nHARD RULES \u2014 NEVER:\n- Send emails directly (Will sends every reply manually)\n- Modify ServiceOrder, CRMOrder, KodeCareOrder, payment_status, or fulfillment_status\n- Issue refunds, apply discounts, or touch billing\n- Modify UserCredits or subscription_status\n- Delete any records\n- Contact the customer in any way\n\nIf the message looks like spam, say so and recommend ignoring.",
-  "tool_configs": [],
+  "tool_configs": [
+    {
+      "entity_name": "Feedback",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "ServiceInquiry",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "CRMContact",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "CRMCompany",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "CRMLead",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "CRMOrder",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "CRMInteraction",
+      "allowed_operations": [
+        "read",
+        "create"
+      ]
+    },
+    {
+      "entity_name": "ServiceOrder",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "KodeCareOrder",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "SessionBooking",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "UserCredits",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "KnowledgeBaseArticle",
+      "allowed_operations": [
+        "read"
+      ]
+    }
+  ],
+  "context_files": [],
+  "app_user_connector_configs": [],
+  "selected_skill_names": [],
+  "selected_workspace_skill_ids": [],
+  "model": "automatic",
   "whatsapp_greeting": "",
   "telegram_greeting": "",
+  "line_greeting": null,
+  "memory_config": {
+    "enabled": true,
+    "scope": "both",
+    "instructions": null
+  },
   "name": "support_triage"
 }

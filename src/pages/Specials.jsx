@@ -7,6 +7,7 @@ import NoIndex from "@/components/seo/NoIndex";
 import BuyNowModal from "@/components/services/BuyNowModal";
 import { trackEvent } from "@/components/GoogleAnalytics";
 import SpecialsCountdown from "@/components/specials/SpecialsCountdown";
+import SalesConciergeLauncher from "@/components/agents/launchers/SalesConciergeLauncher";
 
 // ─── Offer config ──────────────────────────────────────────────────────────
 const ORIGINAL_PRICE = 125;
@@ -531,6 +532,7 @@ export default function Specials() {
         price={buyNow?.price}
         notesLabel={buyNow?.notesLabel}
       />
+      <SalesConciergeLauncher />
     </div>
   );
 }

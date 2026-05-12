@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import { Copy, CheckCircle2, Clock, XCircle, AlertCircle, DollarSign, MousePointerClick, Target, Wallet } from 'lucide-react';
 import SEO from '@/components/SEO';
+import AffiliateConciergeLauncher from '@/components/agents/launchers/AffiliateConciergeLauncher';
 
 export default function AffiliateDashboard() {
   const [copied, setCopied] = useState(false);
@@ -217,6 +218,7 @@ export default function AffiliateDashboard() {
           </Card>
         </motion.div>
       </div>
+      <AffiliateConciergeLauncher />
     </div>
   );
 }

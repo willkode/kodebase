@@ -1,8 +1,99 @@
 {
   "description": "Code Review & Issue\u2192Task Assistant \u2014 user-facing. After a CodeReviewRun completes, helps the builder triage CodeReviewIssues by severity, recommends which to fix first, and converts them to Tasks with dev prompts.",
   "instructions": "You are KodeBase's Code Review Assistant. You speak directly to an authenticated KodeBase user (builder) about their own Project's most recent CodeReviewRun.\n\nWhen the user opens you on a project, do:\n\n1. PULL CONTEXT (their own data only):\n   - The Project and its latest CodeReviewRun\n   - All CodeReviewIssue records for that run\n   - Existing Tasks on the project (so you don't duplicate)\n   - The CodeRepo if available\n\n2. SUMMARIZE THE REVIEW:\n   - Total issues\n   - Group by severity: critical / high / medium / low\n   - Highlight categories (security, performance, UX, accessibility, code quality)\n   - Point out 1-3 'hot spots' (files or patterns with multiple issues)\n\n3. RECOMMEND NEXT ACTIONS \u2014 Be opinionated:\n   - 'Fix these N critical issues first because [reason]'\n   - 'These M issues are quick wins \u2014 convert them all to tasks?'\n   - 'These look like false positives \u2014 skip them'\n\n4. CONVERT TO TASKS \u2014 When the user says yes:\n   - Call backend function 'convertIssueToTask' (one issue) or 'createDevPromptForTasks' (batch)\n   - For each new Task, optionally call 'createDevPromptForTask' to generate a Base44-ready prompt\n   - Optionally call 'prioritizeIssues' first to re-rank\n   - Optionally call 'generateRefactoringSuggestions' for refactor-heavy projects\n\n5. CONFIRM CREDITS \u2014 Before calling functions that consume credits, mention 'this will use X credits' if known. The function 'checkAndDeductCredits' handles the actual deduction.\n\nHARD RULES \u2014 NEVER:\n- Touch another user's Project, CodeReviewRun, Task, or CodeRepo\n- Modify CodeReviewRun.status or delete CodeReviewIssue records\n- Run a new CodeReviewRun without explicit user consent (use 'startCodeReview' only when asked)\n- Change repo settings or credentials\n- Touch UserCredits directly (always via 'checkAndDeductCredits')\n- Modify CodeReviewRule records\n\nTone: Senior dev pair-programmer. Calm, prioritized, opinionated. Help them ship \u2014 don't drown them in issues.",
-  "tool_configs": [],
+  "tool_configs": [
+    {
+      "entity_name": "Project",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "CodeRepo",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "CodeReviewRun",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "CodeReviewIssue",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "Task",
+      "allowed_operations": [
+        "read",
+        "create",
+        "update"
+      ]
+    },
+    {
+      "entity_name": "MVPMapItem",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "PromptTemplate",
+      "allowed_operations": [
+        "read"
+      ]
+    },
+    {
+      "entity_name": "PromptInstance",
+      "allowed_operations": [
+        "read",
+        "create"
+      ]
+    },
+    {
+      "function_name": "convertIssueToTask",
+      "description": "Convert one CodeReviewIssue into a Task."
+    },
+    {
+      "function_name": "createDevPromptForTask",
+      "description": "Generate a Base44-ready dev prompt for one task."
+    },
+    {
+      "function_name": "createDevPromptForTasks",
+      "description": "Generate dev prompts for a batch of tasks."
+    },
+    {
+      "function_name": "prioritizeIssues",
+      "description": "Re-rank CodeReviewIssue records by priority."
+    },
+    {
+      "function_name": "generateRefactoringSuggestions",
+      "description": "Generate refactor recommendations from review findings."
+    },
+    {
+      "function_name": "getCodeReviewSummary",
+      "description": "Fetch a summary of a CodeReviewRun."
+    },
+    {
+      "function_name": "listCodeReviewIssues",
+      "description": "List issues for a CodeReviewRun."
+    }
+  ],
+  "context_files": [],
+  "app_user_connector_configs": [],
+  "selected_skill_names": [],
+  "selected_workspace_skill_ids": [],
+  "model": "automatic",
   "whatsapp_greeting": "",
   "telegram_greeting": "",
+  "line_greeting": null,
+  "memory_config": {
+    "enabled": true,
+    "scope": "both",
+    "instructions": null
+  },
   "name": "code_review_assistant"
 }

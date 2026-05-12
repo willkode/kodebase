@@ -16,6 +16,7 @@ import SensitiveTargets from "@/components/sentinel/SensitiveTargets";
 import ConsoleOverview from "@/components/sentinel/ConsoleOverview";
 import WebhookEndpoints from "@/components/sentinel/WebhookEndpoints";
 import EmailAlertPreview from "@/components/sentinel/EmailAlertPreview";
+import SentinelAnalystLauncher from "@/components/agents/launchers/SentinelAnalystLauncher";
 
 const THREAT_PATTERNS = [
   { icon: Lock, title: "Unauthorized Entity Writes", desc: "Detects creates, updates, or deletes by unauthenticated or unpermitted actors on protected entities." },
@@ -354,6 +355,7 @@ export default function Sentinel() {
           </div>
         </div>
       </section>
+      <SentinelAnalystLauncher />
     </div>
   );
 }

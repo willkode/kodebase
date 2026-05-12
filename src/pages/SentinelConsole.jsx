@@ -11,6 +11,7 @@ import ConsoleMonitoredApps from "@/components/sentinel/ConsoleMonitoredApps";
 import ConsoleActivityLog from "@/components/sentinel/ConsoleActivityLog";
 import SentinelConsolePromptBlock from "@/components/sentinel/SentinelConsolePromptBlock";
 import SentinelPromptBlock from "@/components/sentinel/SentinelPromptBlock";
+import SentinelAnalystLauncher from "@/components/agents/launchers/SentinelAnalystLauncher";
 
 export default function SentinelConsole() {
   const [tab, setTab] = useState("dashboard");
@@ -102,6 +103,7 @@ export default function SentinelConsole() {
           </div>
         </div>
       </div>
+      <SentinelAnalystLauncher />
     </div>
   );
 }

@@ -17,6 +17,7 @@ import PMTrust from "@/components/pro-membership/PMTrust";
 import PMFinalCTA from "@/components/pro-membership/PMFinalCTA";
 import PMClaimPro from "@/components/pro-membership/PMClaimPro";
 import PMLaunchSpecial from "@/components/pro-membership/PMLaunchSpecial";
+import SalesConciergeLauncher from "@/components/agents/launchers/SalesConciergeLauncher";
 
 const FAQ_ITEMS = [
   {
@@ -243,6 +244,8 @@ export default function ProMembership() {
       <PMFinalCTA onSubscribe={() => handleSubscribe("final_cta")} loading={loading} />
 
       <PMClaimPro user={user} />
+
+      <SalesConciergeLauncher />
     </div>
   );
 }

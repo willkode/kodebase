@@ -12,6 +12,7 @@ import StatusBadge from '@/components/crm/StatusBadge';
 import { Plus, ArrowRight, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import moment from 'moment';
+import CRMActionQueueLauncher from '@/components/agents/launchers/CRMActionQueueLauncher';
 
 export default function CRMDashboard() {
   const { data: contacts = [] } = useQuery({ queryKey: ['crm-contacts'], queryFn: () => base44.entities.CRMContact.list('-created_date', 200) });
@@ -132,6 +133,7 @@ export default function CRMDashboard() {
           </div>
         </div>
       </div>
+      <CRMActionQueueLauncher />
     </CRMLayout>
   );
 }

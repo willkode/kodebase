@@ -14,6 +14,7 @@ import { AIInsightsPanel } from "@/components/AIInsightsPanel";
 import { motion } from "framer-motion";
 import toast from "react-hot-toast";
 import NoIndex from "@/components/seo/NoIndex";
+import BuilderCopilotLauncher from "@/components/agents/launchers/BuilderCopilotLauncher";
 
 export default function ProjectOverview() {
   const [searchParams] = useSearchParams();
@@ -509,6 +510,7 @@ export default function ProjectOverview() {
           </motion.div>
         )}
         </div>
+        <BuilderCopilotLauncher />
         </div>
         );
         }

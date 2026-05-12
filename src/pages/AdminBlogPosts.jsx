@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { ArrowLeft, Plus, Pencil, Trash2, Eye, Loader2, Upload, Sparkles } from 'lucide-react';
 import AIBlogIdeasModal from '@/components/admin/AIBlogIdeasModal';
 import NoIndex from '@/components/seo/NoIndex';
+import ContentStudioLauncher from '@/components/agents/launchers/ContentStudioLauncher';
 import {
   Dialog,
   DialogContent,
@@ -623,6 +624,7 @@ Return ONLY the HTML content for the article body (not including title or metada
           }}
         />
       </div>
+      <ContentStudioLauncher />
     </div>
   );
 }

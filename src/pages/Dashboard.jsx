@@ -15,6 +15,7 @@ import DashToolsRow from "@/components/dashboard/DashToolsRow";
 import DashAdminBlock from "@/components/dashboard/DashAdminBlock";
 import SavedAudits from "@/components/dashboard/SavedAudits";
 import NoIndex from "@/components/seo/NoIndex";
+import BuilderCopilotLauncher from "@/components/agents/launchers/BuilderCopilotLauncher";
 
 export default function Dashboard() {
   const { data: user, isLoading: userLoading } = useQuery({
@@ -177,6 +178,7 @@ export default function Dashboard() {
           </motion.div>
         )}
       </div>
+      <BuilderCopilotLauncher />
     </div>
   );
 }

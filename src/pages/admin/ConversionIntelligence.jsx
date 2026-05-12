@@ -10,6 +10,7 @@ import {
 import { Button } from '@/components/ui/button';
 import CIStatCard from '@/components/conversion/CIStatCard';
 import NoIndex from '@/components/seo/NoIndex';
+import CIInsightsLauncher from '@/components/agents/launchers/CIInsightsLauncher';
 
 const RANGES = [
   { label: '7d', days: 7 },
@@ -245,6 +246,7 @@ export default function ConversionIntelligence() {
           </>
         )}
       </div>
+      <CIInsightsLauncher />
     </div>
   );
 }

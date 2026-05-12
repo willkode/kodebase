@@ -4,6 +4,7 @@ import { base44 } from '@/api/base44Client';
 import { Search, Filter, ChevronDown, X, ExternalLink, Archive, CheckCircle2, Clock, AlertCircle, Bug, Lightbulb, MessageSquare, Zap, BarChart3, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import NoIndex from '@/components/seo/NoIndex';
+import SupportTriageLauncher from '@/components/agents/launchers/SupportTriageLauncher';
 
 const STATUSES = ['New', 'Under Review', 'Planned', 'In Progress', 'Resolved', 'Rejected', 'Archived'];
 const TYPES = ['Bug Report', 'Feature Request', 'General Feedback', 'UI / UX Issue', 'Performance Issue', 'Other'];
@@ -371,6 +372,7 @@ export default function AdminFeedback() {
           }}
         />
       )}
+      <SupportTriageLauncher />
     </div>
   );
 }

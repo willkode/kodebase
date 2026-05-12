@@ -13,6 +13,7 @@ import SHPromptPackages from "@/components/services-redesign/SHPromptPackages";
 import SHGuide from "@/components/services-redesign/SHGuide";
 import SHPricingTable from "@/components/services-redesign/SHPricingTable";
 import SHProcess from "@/components/services-redesign/SHProcess";
+import SalesConciergeLauncher from "@/components/agents/launchers/SalesConciergeLauncher";
 
 const services = [
   { icon: Video, title: "Kode Sessions", desc: "Live calls where you book time with Will to build, debug, and improve your apps.", price: "From $75/hr", cta: "Book Now", path: "/services/kode-sessions", color: "purple", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/6db95f704_generated_image.png" },
@@ -150,6 +151,7 @@ export default function ServicesHub() {
           { label: "Start an ER Audit", onClick: () => window.location.href = "/services/er-service" },
         ]}
       />
+      <SalesConciergeLauncher />
     </div>
   );
 }

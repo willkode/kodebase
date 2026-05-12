@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import NoIndex from "@/components/seo/NoIndex";
+import BuilderCopilotLauncher from "@/components/agents/launchers/BuilderCopilotLauncher";
 
 export default function Projects() {
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -228,6 +229,7 @@ export default function Projects() {
           ))}
         </div>
       </div>
+      <BuilderCopilotLauncher />
     </div>
   );
 }
