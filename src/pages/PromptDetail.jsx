@@ -8,6 +8,7 @@ import SchemaMarkup from '@/components/SchemaMarkup';
 import { PROMPTS } from '@/lib/promptData';
 import PromptDetailSidebar from '@/components/prompt/PromptDetailSidebar';
 import PromptEmailGateModal from '@/components/prompt/PromptEmailGateModal';
+import conversionTracker from '@/lib/conversionTracker';
 
 import PDHero from '@/components/prompt-detail-redesign/PDHero';
 import PDInstructions from '@/components/prompt-detail-redesign/PDInstructions';
@@ -26,6 +27,13 @@ export default function PromptDetail() {
     navigator.clipboard.writeText(prompt.prompt);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+    // Track prompt copy for analytics (non-blocking, never breaks UX).
+    try {
+      conversionTracker.track('prompt_copy', prompt.title, {
+        slug: prompt.slug,
+        category: prompt.category || '',
+      });
+    } catch (_e) { /* analytics never breaks the app */ }
   };
 
   const handleCopy = () => {
