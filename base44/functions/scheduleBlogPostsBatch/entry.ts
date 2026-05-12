@@ -2,8 +2,8 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.27';
 
 // Admin-only. Takes an array of blog post ideas
 // ({ title, description, category, tags }) and generates each as a SCHEDULED
-// blog post, auto-assigning the next available 8am or 3pm CT slot
-// (max 2 posts per day). Returns the list of created posts.
+// blog post, auto-assigning the next available 8am, 10am, 3pm, or 6pm CT slot
+// (max 4 posts per day). Returns the list of created posts.
 
 function generateSlug(title) {
   return (title || 'untitled')
@@ -68,11 +68,11 @@ function ctTodayParts() {
 }
 
 // Generate the next N available slots (UTC ISO strings), respecting:
-//   - 2 posts per day max (8am CT and 3pm CT)
+//   - 4 posts per day max (8am, 10am, 3pm, 6pm CT)
 //   - Skip slots already taken by existing scheduled/published posts
 //   - First slot must be in the future
 async function nextAvailableSlots(base44, count) {
-  const SLOT_HOURS = [8, 15]; // 8am, 3pm CT
+  const SLOT_HOURS = [8, 10, 15, 18]; // 8am, 10am, 3pm, 6pm CT
 
   // Pull existing scheduled + published posts that have a scheduled_publish_date,
   // so we don't double-book a slot.
