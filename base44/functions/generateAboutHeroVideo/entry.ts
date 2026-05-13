@@ -9,7 +9,8 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
     }
 
-    const prompt = "Dark developer workspace with multiple monitors glowing with red dashboards and code, steam rising from a coffee mug, ambient red and orange lighting, cinematic slow dolly shot, 4K, shallow depth of field, moody tech atmosphere";
+    const body = await req.json().catch(() => ({}));
+    const prompt = body.prompt || "Dark developer workspace with multiple monitors glowing with red dashboards and code, steam rising from a coffee mug, ambient red and orange lighting, cinematic slow dolly shot, 4K, shallow depth of field, moody tech atmosphere";
 
     const result = await base44.integrations.Core.GenerateVideo({ prompt });
 
