@@ -49,10 +49,14 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
     checkAuth();
   }, []);
 
+  // Inquiry-only forms (no Stripe/cart) can be submitted by guests.
+  // Paid forms still require an account so the order ties to a real user.
+  const requiresAccount = !!stripeConfig;
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     
-    if (!user) {
+    if (!user && requiresAccount) {
       localStorage.setItem('pendingCheckout', JSON.stringify(formData));
       base44.auth.redirectToLogin(window.location.pathname);
       return;
@@ -154,7 +158,7 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
           {subtitle && <p className="text-gray-400 text-center mb-8 max-w-2xl mx-auto">{subtitle}</p>}
           {!subtitle && <div className="mb-8" />}
 
-          {!user && (
+          {!user && requiresAccount && (
             <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-4 text-blue-300 text-sm mb-8">
               <p className="mb-3">You must create an account to request this service.</p>
               <Button onClick={() => base44.auth.redirectToLogin()} className="bg-blue-600 hover:bg-blue-700 text-white w-full">
@@ -163,7 +167,7 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className={`bg-[#161b22] border border-gray-800 rounded-xl ${formPadding}`} disabled={!user}>
+          <form onSubmit={handleSubmit} className={`bg-[#161b22] border border-gray-800 rounded-xl ${formPadding}`} disabled={requiresAccount && !user}>
             <div className={gridClass}>
               {fields.map((field) => {
                 const commonClass = `bg-[#0d1117] border-gray-700 text-white placeholder:text-gray-500 ${inputSize}`;
