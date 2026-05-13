@@ -83,9 +83,14 @@ export default function ABHero() {
             <div className="relative">
               <div className="absolute -inset-4 bg-gradient-to-br from-red-600/20 to-rose-500/10 rounded-3xl blur-2xl" />
               <div className="relative rounded-2xl overflow-hidden border border-gray-800 bg-[#161b22]">
-                <img
-                  src="https://media.base44.com/images/public/6929fb00a7a87c74088419c3/34518ff87_Gemini_Generated_Image_cf74oacf74oacf74.png"
-                  alt="Will Kode — Base44 Expert"
+                <video
+                  src="https://media.base44.com/videos/public/6929fb00a7a87c74088419c3/fa68bd2bc_generated_video.mp4"
+                  poster="https://media.base44.com/images/public/6929fb00a7a87c74088419c3/34518ff87_Gemini_Generated_Image_cf74oacf74oacf74.png"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  aria-label="Will Kode — Base44 Expert"
                   className="w-full aspect-square object-cover object-top"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a0e17]/60 via-transparent to-transparent pointer-events-none" />
