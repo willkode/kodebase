@@ -1,0 +1,103 @@
+{
+  "name": "KodeCareOrder",
+  "type": "object",
+  "properties": {
+    "full_name": {
+      "type": "string",
+      "description": "Customer name"
+    },
+    "email": {
+      "type": "string",
+      "description": "Customer email"
+    },
+    "company_name": {
+      "type": "string"
+    },
+    "website": {
+      "type": "string"
+    },
+    "plan": {
+      "type": "string",
+      "enum": [
+        "kodecare-10",
+        "kodecare-20",
+        "kodecare-40"
+      ],
+      "description": "Selected KodeCare plan"
+    },
+    "hours": {
+      "type": "number",
+      "description": "Hours reserved (10, 20, or 40)"
+    },
+    "monthly_needs": {
+      "type": "string"
+    },
+    "help_type": {
+      "type": "string"
+    },
+    "details": {
+      "type": "string"
+    },
+    "onboarding_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Preferred onboarding call date"
+    },
+    "onboarding_time": {
+      "type": "string",
+      "description": "Preferred onboarding call time slot"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "active",
+        "completed",
+        "cancelled"
+      ],
+      "default": "pending"
+    }
+  },
+  "required": [
+    "full_name",
+    "email",
+    "plan",
+    "hours"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "data.email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "data.email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
