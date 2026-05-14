@@ -27,7 +27,7 @@ export default function Contact() {
     try {
       // Send email notification via Resend
       await sendResendEmail({
-        to: "will@kodeagency.us",
+        to: "iamwillkode@gmail.com",
         subject: `[Contact Form] ${formData.subject} — ${formData.name}`,
         body: `New contact form submission\n\nName: ${formData.name}\nEmail: ${formData.email}\nSubject: ${formData.subject}\n\nMessage:\n${formData.message}`
       });
