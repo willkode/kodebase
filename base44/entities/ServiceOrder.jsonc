@@ -1,0 +1,109 @@
+{
+  "name": "ServiceOrder",
+  "type": "object",
+  "properties": {
+    "service_type": {
+      "type": "string",
+      "enum": [
+        "kode-sessions",
+        "er-service",
+        "security-audit",
+        "sentinel-pro",
+        "kodecare",
+        "hire-me"
+      ],
+      "description": "Which service was ordered"
+    },
+    "package_name": {
+      "type": "string"
+    },
+    "full_name": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "app_name": {
+      "type": "string"
+    },
+    "app_url": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "price": {
+      "type": "number"
+    },
+    "stripe_session_id": {
+      "type": "string",
+      "description": "Stripe Checkout session ID for payment correlation"
+    },
+    "payment_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "paid",
+        "refunded"
+      ],
+      "default": "pending"
+    },
+    "fulfillment_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "in-progress",
+        "completed"
+      ],
+      "default": "pending"
+    }
+  },
+  "required": [
+    "service_type",
+    "package_name",
+    "full_name",
+    "email"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "data.email": "{{user.email}}"
+        },
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "data.email": "{{user.email}}"
+        },
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
