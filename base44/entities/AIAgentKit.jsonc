@@ -1,0 +1,47 @@
+{
+  "name": "AIAgentKit",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name of the AI agent kit"
+    },
+    "description": {
+      "type": "string",
+      "description": "Short description"
+    },
+    "url": {
+      "type": "string",
+      "description": "External URL"
+    },
+    "category": {
+      "type": "string",
+      "description": "Category for filtering"
+    },
+    "detailed_info": {
+      "type": "string",
+      "description": "Full markdown detail content"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "name": "Prompt",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Title of the prompt"
+    },
+    "description": {
+      "type": "string",
+      "description": "Short description of what the prompt does"
+    },
+    "category": {
+      "type": "string",
+      "description": "Category for filtering"
+    },
+    "content": {
+      "type": "string",
+      "description": "The full prompt content"
+    },
+    "platforms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Platforms this prompt is compatible with"
+    },
+    "difficulty": {
+      "type": "string",
+      "description": "Difficulty level"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tags for filtering and search"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

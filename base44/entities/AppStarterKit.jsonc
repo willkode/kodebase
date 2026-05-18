@@ -1,0 +1,58 @@
+{
+  "name": "AppStarterKit",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name of the starter kit"
+    },
+    "category": {
+      "type": "string",
+      "description": "Category of the starter kit"
+    },
+    "prompt": {
+      "type": "string",
+      "description": "Prompt used to scaffold the app"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of the starter kit"
+    },
+    "ai_apis": {
+      "type": "array",
+      "items": {},
+      "description": "List of AI APIs included"
+    },
+    "agents": {
+      "type": "array",
+      "items": {},
+      "description": "List of agents included"
+    },
+    "mcp_servers": {
+      "type": "array",
+      "items": {},
+      "description": "List of MCP servers included"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
