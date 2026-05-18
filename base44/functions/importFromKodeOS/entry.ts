@@ -40,7 +40,10 @@ Deno.serve(async (req) => {
 
       const exportResponse = await fetch(EXPORT_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'x-export-api-key': Deno.env.get('EXPORT_API_KEY') || '',
+        },
         body: JSON.stringify({ entity, skip, limit }),
       });
 
