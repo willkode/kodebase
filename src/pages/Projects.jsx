@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Plus, Trash2, Edit, ArrowRight } from "lucide-react";
+import { Plus, Trash2, Edit, ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -12,9 +12,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import NoIndex from "@/components/seo/NoIndex";
 import BuilderCopilotLauncher from "@/components/agents/launchers/BuilderCopilotLauncher";
+import PlanWithAIModal from "@/components/mvp-planner/PlanWithAIModal";
 
 export default function Projects() {
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [planOpen, setPlanOpen] = useState(false);
   const [editingProject, setEditingProject] = useState(null);
   const [formData, setFormData] = useState({
     name: '',
@@ -104,6 +106,15 @@ export default function Projects() {
             <p className="text-gray-400">Manage your VibeCoder projects</p>
           </div>
 
+          <div className="flex flex-wrap gap-2">
+            <Button
+              variant="outline"
+              onClick={() => setPlanOpen(true)}
+              className="border-red-500/40 text-red-200 bg-transparent hover:bg-red-500/10"
+            >
+              <Sparkles className="w-4 h-4 mr-2" />
+              🗺️ Plan with AI
+            </Button>
           <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
             <DialogTrigger asChild>
               <Button className="bg-blue-600 hover:bg-blue-700" onClick={resetForm}>
@@ -177,7 +188,10 @@ export default function Projects() {
               </form>
             </DialogContent>
           </Dialog>
+          </div>
         </div>
+
+        <PlanWithAIModal open={planOpen} onClose={() => setPlanOpen(false)} />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {projects.map((project) => (

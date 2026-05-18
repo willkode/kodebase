@@ -22,6 +22,8 @@ Deno.serve(() => {
       'prompt.engineer': 3,
       'prompt.analyze': 2,
       'prompt.improve_template': 2,
+      'resources.recommend': 3,
+      'mvp.plan_with_ai': 8,
     },
   });
 });

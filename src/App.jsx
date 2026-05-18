@@ -48,6 +48,10 @@ import Cart from '@/pages/Cart';
 import BlogPostDetail from '@/pages/BlogPostDetail';
 import { Navigate } from 'react-router-dom';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
+import ResourcesAPIPrompts from '@/pages/ResourcesAPIPrompts';
+import ResourcesAgentKits from '@/pages/ResourcesAgentKits';
+import ResourcesMCPServers from '@/pages/ResourcesMCPServers';
+import ResourcesRecommender from '@/pages/ResourcesRecommender';
 
 // Import all other pages
 import About from '@/pages/About';
@@ -517,6 +521,26 @@ const AuthenticatedApp = () => {
       <Route path="/BlogPostDetail" element={
         <LayoutWrapper currentPageName="BlogPostDetail">
           <BlogPostDetail />
+        </LayoutWrapper>
+      } />
+      <Route path="/resources/api-prompts" element={
+        <LayoutWrapper currentPageName="ResourcesAPIPrompts">
+          <ResourcesAPIPrompts />
+        </LayoutWrapper>
+      } />
+      <Route path="/resources/agent-kits" element={
+        <LayoutWrapper currentPageName="ResourcesAgentKits">
+          <ResourcesAgentKits />
+        </LayoutWrapper>
+      } />
+      <Route path="/resources/mcp-servers" element={
+        <LayoutWrapper currentPageName="ResourcesMCPServers">
+          <ResourcesMCPServers />
+        </LayoutWrapper>
+      } />
+      <Route path="/resources/recommender" element={
+        <LayoutWrapper currentPageName="ResourcesRecommender">
+          <ResourcesRecommender />
         </LayoutWrapper>
       } />
       <Route path="/resources/:category/:slug" element={

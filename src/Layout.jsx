@@ -6,7 +6,7 @@ import GlitchPreloader from '@/components/GlitchPreloader';
 import { HelmetProvider, Helmet } from 'react-helmet-async';
 import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from './utils';
-import { Search, Menu, X, ChevronDown, ArrowRight, Map, SearchCode, Sparkles, Terminal, BookOpen, Shield, Video, FileText, MonitorCheck, Headphones, Wrench, ShieldCheck, Users, Briefcase, Heart, Library, Bot, Target, Play, Megaphone, Package, Boxes } from 'lucide-react';
+import { Search, Menu, X, ChevronDown, ArrowRight, Map, SearchCode, Sparkles, Terminal, BookOpen, Shield, Video, FileText, MonitorCheck, Headphones, Wrench, ShieldCheck, Users, Briefcase, Heart, Library, Bot, Target, Play, Megaphone, Package, Boxes, Server, Wand2 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
@@ -36,6 +36,15 @@ const navLinks = [
       { name: 'API Library', page: 'APILibrary', icon: BookOpen, desc: 'Ready-to-use API prompts' },
       { name: 'KodeAudit', href: '/kodeaudit', icon: Shield, desc: 'AI security & code auditor', isNew: true },
       { name: 'Sentinel', page: 'Sentinel', icon: Shield, desc: 'Security monitoring system' },
+    ]
+  },
+  {
+    name: 'Resources',
+    dropdown: [
+      { name: 'API Prompts', href: '/resources/api-prompts', icon: BookOpen, desc: 'Browse curated API prompts', isNew: true },
+      { name: 'Agent Kits', href: '/resources/agent-kits', icon: Bot, desc: 'Pre-built agent toolkits', isNew: true },
+      { name: 'MCP Servers', href: '/resources/mcp-servers', icon: Server, desc: 'Plug-and-play MCP servers', isNew: true },
+      { name: 'AI Recommender', href: '/resources/recommender', icon: Wand2, desc: 'Get tools matched to your build', isNew: true },
     ]
   },
   { 

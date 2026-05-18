@@ -1,0 +1,67 @@
+{
+  "name": "AgentKit",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name of the agent kit"
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL-friendly identifier"
+    },
+    "description": {
+      "type": "string",
+      "description": "Short description shown on cards"
+    },
+    "detailed_info": {
+      "type": "string",
+      "description": "Full markdown detail content shown in the detail modal"
+    },
+    "category": {
+      "type": "string",
+      "description": "Category for filtering (e.g. Automation, AI, Data, Productivity)"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tags for filtering and search"
+    },
+    "url": {
+      "type": "string",
+      "description": "External URL to open the agent kit"
+    },
+    "featured_image": {
+      "type": "string",
+      "description": "Optional featured image URL"
+    },
+    "is_featured": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "name",
+    "description"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
