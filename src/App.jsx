@@ -52,6 +52,7 @@ import ResourcesAPIPrompts from '@/pages/ResourcesAPIPrompts';
 import ResourcesAgentKits from '@/pages/ResourcesAgentKits';
 import ResourcesMCPServers from '@/pages/ResourcesMCPServers';
 import ResourcesRecommender from '@/pages/ResourcesRecommender';
+import AdminImportFromKodeOS from '@/pages/AdminImportFromKodeOS';
 
 // Import all other pages
 import About from '@/pages/About';
@@ -541,6 +542,11 @@ const AuthenticatedApp = () => {
       <Route path="/resources/recommender" element={
         <LayoutWrapper currentPageName="ResourcesRecommender">
           <ResourcesRecommender />
+        </LayoutWrapper>
+      } />
+      <Route path="/admin/import-from-kodeos" element={
+        <LayoutWrapper currentPageName="AdminImportFromKodeOS">
+          <AdminImportFromKodeOS />
         </LayoutWrapper>
       } />
       <Route path="/resources/:category/:slug" element={
