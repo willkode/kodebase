@@ -11,8 +11,10 @@ import { CONVERSION_INTELLIGENCE_SYSTEM } from './prompts/conversionIntelligence
 import { BILLING_ACCOUNT_OPERATIONS } from './prompts/billingAccountOperations';
 import { SALES_COPY_REWRITER } from './prompts/salesCopyRewriter';
 import { completeSupportTicketSystem } from './prompts/completeSupportTicketSystem';
+import { FULL_PERFORMANCE_AUDIT } from './prompts/fullPerformanceAudit';
 
 export const PROMPTS = [
+  FULL_PERFORMANCE_AUDIT,
   completeSupportTicketSystem,
   SALES_COPY_REWRITER,
   BILLING_ACCOUNT_OPERATIONS,
