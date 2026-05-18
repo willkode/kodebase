@@ -1,7 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
-const KODEOS_APP_ID = '69d956a4772e0cb1349a7af6';
-const EXPORT_URL = `https://kodeos-${KODEOS_APP_ID}.base44.app/functions/exportEntityData`;
+const EXPORT_URL = 'https://kodeos.us/functions/exportEntityData';
 const SYSTEM_FIELDS = ['id', 'created_date', 'updated_date', 'created_by', 'created_by_id'];
 
 function stripSystemFields(record) {
