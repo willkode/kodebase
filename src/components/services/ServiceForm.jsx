@@ -95,7 +95,7 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
       // Email notification — wrapped so a failure doesn't block checkout / thank-you
       try {
         await sendResendEmail({
-          to: "will@kodeagency.us",
+          to: "iamwillkode@gmail.com",
           subject: `[${serviceType}] New Request — ${resolvedFullName || "Unknown"}`,
           body: `Service: ${serviceType}\n\n${bodyLines}`
         });
