@@ -5,12 +5,9 @@ const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 
 Deno.serve(async (req) => {
     try {
-        const base44 = createClientFromRequest(req);
-        const user = await base44.auth.me();
-        if (!user) {
-            return Response.json({ error: 'Unauthorized' }, { status: 401 });
-        }
-
+        // Note: no auth gate here so public form submissions (contact, hire-me, etc.)
+        // can send notification emails. Abuse is prevented by the strict recipient
+        // allowlist below — only admin emails / verified domains accept mail.
         const { to, subject, html, body, from } = await req.json();
 
         if (!to || !subject || (!html && !body)) {
