@@ -32,20 +32,27 @@ export default function Contact() {
         body: `New contact form submission\n\nName: ${formData.name}\nEmail: ${formData.email}\nSubject: ${formData.subject}\n\nMessage:\n${formData.message}`
       });
 
-      // CRM auto-intake
+      // CRM auto-intake — retry once after 2s if it fails
+      const crmPayload = {
+        full_name: formData.name,
+        email: formData.email,
+        service_type: 'General Inquiry',
+        source_page: 'Contact Page',
+        lead_type: 'inquiry',
+        urgency: 'low',
+        notes: `Subject: ${formData.subject}\n\n${formData.message}`,
+        form_data: formData,
+      };
       try {
-        await base44.functions.invoke('crmIntake', {
-          full_name: formData.name,
-          email: formData.email,
-          service_type: 'General Inquiry',
-          source_page: 'Contact Page',
-          lead_type: 'inquiry',
-          urgency: 'low',
-          notes: `Subject: ${formData.subject}\n\n${formData.message}`,
-          form_data: formData,
-        });
+        await base44.functions.invoke('crmIntake', crmPayload);
       } catch (err) {
-        console.warn('CRM intake failed (non-blocking):', err);
+        console.warn('CRM intake failed, retrying in 2s:', err);
+        await new Promise(r => setTimeout(r, 2000));
+        try {
+          await base44.functions.invoke('crmIntake', crmPayload);
+        } catch (retryErr) {
+          console.warn('CRM intake retry also failed (non-blocking):', retryErr);
+        }
       }
 
       trackEvent('generate_lead', {

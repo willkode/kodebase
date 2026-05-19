@@ -72,27 +72,7 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
 
       const bodyLines = fields.map(f => `${f.label || f.name}: ${resolvedFormData[f.name] || "—"}`).join("\n");
 
-      // CRM auto-intake — run first and await so it's reliably saved
-      try {
-        await base44.functions.invoke('crmIntake', {
-          full_name: resolvedFullName,
-          email: resolvedEmail,
-          phone: formData.phone || '',
-          company_name: formData.company_name || '',
-          service_type: serviceType,
-          source_page: serviceType,
-          lead_type: 'inquiry',
-          urgency: formData.urgency === 'asap' || formData.timeline === 'asap' ? 'high'
-                 : formData.urgency === 'this-week' || formData.timeline === '1-2-weeks' ? 'medium'
-                 : 'low',
-          notes: formData.problem_summary || formData.issue_summary || formData.project_description || formData.biggest_security_concern || formData.notes || '',
-          form_data: resolvedFormData,
-        });
-      } catch (crmErr) {
-        console.warn('CRM intake failed (non-blocking):', crmErr);
-      }
-
-      // Email notification — wrapped so a failure doesn't block checkout / thank-you
+      // 1. Email notification FIRST — this is the safety net so submissions are never lost
       try {
         await sendResendEmail({
           to: "iamwillkode@gmail.com",
@@ -101,6 +81,33 @@ export default function ServiceForm({ title, fields, serviceType, thankYouPath, 
         });
       } catch (emailErr) {
         console.warn('Email notification failed (non-blocking):', emailErr);
+      }
+
+      // 2. CRM auto-intake — retry once after 2s if it fails, then give up (non-blocking)
+      const crmPayload = {
+        full_name: resolvedFullName,
+        email: resolvedEmail,
+        phone: formData.phone || '',
+        company_name: formData.company_name || '',
+        service_type: serviceType,
+        source_page: serviceType,
+        lead_type: 'inquiry',
+        urgency: formData.urgency === 'asap' || formData.timeline === 'asap' ? 'high'
+               : formData.urgency === 'this-week' || formData.timeline === '1-2-weeks' ? 'medium'
+               : 'low',
+        notes: formData.problem_summary || formData.issue_summary || formData.project_description || formData.biggest_security_concern || formData.notes || '',
+        form_data: resolvedFormData,
+      };
+      try {
+        await base44.functions.invoke('crmIntake', crmPayload);
+      } catch (crmErr) {
+        console.warn('CRM intake failed, retrying in 2s:', crmErr);
+        await new Promise(r => setTimeout(r, 2000));
+        try {
+          await base44.functions.invoke('crmIntake', crmPayload);
+        } catch (retryErr) {
+          console.warn('CRM intake retry also failed (non-blocking):', retryErr);
+        }
       }
 
       trackEvent('generate_lead', {
