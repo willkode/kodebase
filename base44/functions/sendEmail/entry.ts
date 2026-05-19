@@ -14,15 +14,6 @@ Deno.serve(async (req) => {
             return Response.json({ error: 'to, subject, and html (or body) are required' }, { status: 400 });
         }
 
-        // Allow sending to admin, user's own email, or verified domains
-        const allowedEmails = ['will@kodeagency.us', 'iamwillkode@gmail.com'];
-        const allowedDomains = ['kodebase.us', 'kodeagency.us'];
-        const recipientDomain = to.split('@')[1];
-        
-        if (!allowedEmails.includes(to) && !allowedDomains.includes(recipientDomain)) {
-            return Response.json({ error: 'Recipient not allowed' }, { status: 403 });
-        }
-
         const emailPayload = {
             from: from || 'KodeBase <noreply@kodebase.us>',
             to: to,
