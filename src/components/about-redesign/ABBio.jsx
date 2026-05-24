@@ -8,7 +8,7 @@ export default function ABBio() {
           <h2 className="text-4xl md:text-5xl font-bold text-white font-heading">Will Kode</h2>
           
           <p className="text-lg text-gray-300 leading-relaxed">
-            Also known as William Burgess, is a full-stack developer, AI builder, and marketing strategist with decades of experience turning ideas into real software products. He specializes in Base44 development, AI-powered workflows, app security, automation, SEO, and growth strategy.
+            Also known as <a href="https://www.linkedin.com/in/williamburgess86/" target="_blank" rel="noopener noreferrer" className="text-red-500 hover:text-red-400 transition-colors">William Burgess</a>, is a full-stack developer, AI builder, and marketing strategist with decades of experience turning ideas into real software products. He specializes in Base44 development, AI-powered workflows, app security, automation, SEO, and growth strategy.
           </p>
 
           <p className="text-lg text-gray-300 leading-relaxed">
