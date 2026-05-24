@@ -12,6 +12,7 @@ import HMHelpWith from "@/components/hire-me-redesign/HMHelpWith";
 import HMStats from "@/components/hire-me-redesign/HMStats";
 import HMBestFit from "@/components/hire-me-redesign/HMBestFit";
 import HMProcess from "@/components/hire-me-redesign/HMProcess";
+import RelatedServices from "@/components/services/RelatedServices";
 
 const scrollToForm = () => document.getElementById("form")?.scrollIntoView({ behavior: "smooth" });
 const scrollToHelpWith = () => document.getElementById("help-with")?.scrollIntoView({ behavior: "smooth" });
@@ -133,6 +134,16 @@ export default function HireMePage() {
       />
 
       <ServiceFAQ items={faqItems} />
+
+      <RelatedServices
+        heading="Not ready for a full build?"
+        subheading="Start smaller, or layer in support that fits your stage."
+        items={[
+          { label: "Live help", title: "Kode Sessions", desc: "Book 1-on-1 hours to plan or debug before committing to a full build.", href: "/services/kode-sessions" },
+          { label: "Ongoing support", title: "KodeCare", desc: "Already built? Get monthly retainer hours for fixes, features, and growth.", href: "/services/kodecare" },
+          { label: "About", title: "Meet Will Kode", desc: "30-year developer, certified Base44 Expert, OG Partner. See the full story.", href: "/About" },
+        ]}
+      />
 
       <ServiceCTA
         headline="Ready to ship something great?"

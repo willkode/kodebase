@@ -13,6 +13,7 @@ import SABestFit from "@/components/security-audit-redesign/SABestFit";
 import SAPricing from "@/components/security-audit-redesign/SAPricing";
 import SAProcess from "@/components/security-audit-redesign/SAProcess";
 import SAFreeTools from "@/components/security-audit-redesign/SAFreeTools";
+import RelatedServices from "@/components/services/RelatedServices";
 
 const focusAreas = [
   { icon: Lock, title: "Role Enforcement", desc: "Admin, user, and custom role checks", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/f476a9e90_generated_image.png" },
@@ -104,6 +105,16 @@ export default function SecurityAuditPage() {
       <ServiceFAQ items={faqItems} />
 
       <SAFreeTools />
+
+      <RelatedServices
+        heading="Going beyond a one-time audit"
+        subheading="For apps with real users, security is ongoing — not a checkbox."
+        items={[
+          { label: "Continuous monitoring", title: "Sentinel Pro", desc: "Premium monitoring setup plus security hardening for serious apps.", href: "/services/sentinel-pro" },
+          { label: "General review", title: "ER Service", desc: "Already secure? Get a full app review for bugs, UI, and architecture.", href: "/services/er-service" },
+          { label: "Custom hardening", title: "Hire Me", desc: "Deeper rebuilds, refactors, and custom security work.", href: "/services/hire-me" },
+        ]}
+      />
 
       <ServiceCTA
         headline="Lock down your app before problems grow."

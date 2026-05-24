@@ -14,6 +14,7 @@ import KSPricing from "@/components/kode-sessions-redesign/KSPricing";
 import KSKodeCareCard from "@/components/kode-sessions-redesign/KSKodeCareCard";
 import KSBestFit from "@/components/kode-sessions-redesign/KSBestFit";
 import KSProcess from "@/components/kode-sessions-redesign/KSProcess";
+import RelatedServices from "@/components/services/RelatedServices";
 
 const sessionIncludes = [
   { icon: Bug, title: "Live Debugging", desc: "Fix bugs together in real time", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/b3f8e8709_generated_image.png" },
@@ -109,6 +110,16 @@ export default function KodeSessionsPage() {
       <KSProcess />
 
       <ServiceFAQ items={faqItems} />
+
+      <RelatedServices
+        heading="Want more than an hour?"
+        subheading="Scale up to ongoing support or hand off the whole project."
+        items={[
+          { label: "Full project", title: "Hire Me", desc: "Custom builds, advanced fixes, and scoped development.", href: "/services/hire-me" },
+          { label: "Monthly retainer", title: "KodeCare", desc: "Recurring hours every month with priority scheduling.", href: "/services/kodecare" },
+          { label: "About", title: "Meet Will Kode", desc: "Certified Base44 Expert, OG Partner, and trusted moderator.", href: "/About" },
+        ]}
+      />
 
       <ServiceCTA
         headline="Book your session and get unstuck faster."

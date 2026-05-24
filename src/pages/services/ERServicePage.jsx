@@ -12,6 +12,7 @@ import ERIncludes from "@/components/er-service-redesign/ERIncludes";
 import ERChecklist from "@/components/er-service-redesign/ERChecklist";
 import ERPricing from "@/components/er-service-redesign/ERPricing";
 import ERProcess from "@/components/er-service-redesign/ERProcess";
+import RelatedServices from "@/components/services/RelatedServices";
 
 const includes = [
   { icon: Search, title: "App Review", desc: "Complete walkthrough of your entire app", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/0fc09f55b_generated_image.png" },
@@ -118,6 +119,16 @@ export default function ERServicePage() {
       <ERProcess />
 
       <ServiceFAQ items={faqItems} />
+
+      <RelatedServices
+        heading="After the audit — what's next?"
+        subheading="Most apps need more than a one-time fix. Here's what comes after."
+        items={[
+          { label: "Security focus", title: "Security Audit + Fix", desc: "Lock down auth, RLS rules, and data exposure after the general audit.", href: "/services/security-audit" },
+          { label: "Custom work", title: "Hire Me", desc: "Need bigger fixes or a rebuild? Get a full custom-project quote.", href: "/services/hire-me" },
+          { label: "Ongoing care", title: "KodeCare", desc: "Avoid future emergencies with a monthly support retainer.", href: "/services/kodecare" },
+        ]}
+      />
 
       <ServiceCTA
         headline="Need a second set of expert eyes on your app?"
