@@ -6,6 +6,7 @@ const AREAS = [
     num: "01",
     icon: Tag,
     title: "Title Tags & Meta Descriptions",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/212cca7ab_generated_image.png",
     intro: "Your page title is one of the first signals search engines and users see. Weak titles hurt clicks. Duplicate titles confuse search engines. Missing descriptions make your pages look generic in search results.",
     checks: [
       "Unique title tags for every important page",
@@ -21,6 +22,7 @@ const AREAS = [
     num: "02",
     icon: Heading1,
     title: "Page Headings & Content Structure",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/d406c87bb_generated_image.png",
     intro: "A good page needs a clear structure. That means one strong main heading, clean subheadings, and content that explains the page topic clearly.",
     checks: [
       "Proper H1 usage",
@@ -37,6 +39,7 @@ const AREAS = [
     num: "03",
     icon: LinkIcon,
     title: "Internal Linking",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/dd3dc698e_generated_image.png",
     intro: "Internal linking is one of the most overlooked SEO problems in Base44 apps. If your pages do not link to each other properly, search engines may struggle to discover your content, understand page relationships, or identify your most important pages.",
     checks: [
       "Navigation links",
@@ -54,6 +57,7 @@ const AREAS = [
     num: "04",
     icon: FileCheck2,
     title: "Canonical Tags & Duplicate Content",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/9a7d7e5c6_generated_image.png",
     intro: "Base44 apps can accidentally create duplicate or near-duplicate pages. Canonical tags tell search engines which version of a page should be treated as the main version.",
     checks: [
       "Missing canonical tags",
@@ -70,6 +74,7 @@ const AREAS = [
     num: "05",
     icon: Search,
     title: "Indexing & Crawlability",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/4281f4dd9_generated_image.png",
     intro: "Not every page should be indexed. But your important pages absolutely should be.",
     checks: [
       "Robots.txt",
@@ -87,6 +92,7 @@ const AREAS = [
     num: "06",
     icon: Globe,
     title: "Open Graph & Social Preview Tags",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/0e3437e07_generated_image.png",
     intro: "SEO is not just Google. When someone shares your link on LinkedIn, Facebook, Discord, Slack, or X, your preview should look professional.",
     checks: [
       "Open Graph title",
@@ -103,6 +109,7 @@ const AREAS = [
     num: "07",
     icon: FileSearch,
     title: "Technical SEO",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/5f709fb9a_generated_image.png",
     intro: "Technical SEO is the foundation. If your site has crawl issues, broken structure, missing files, bad redirects, or weak rendering, content alone will not fix it.",
     checks: [
       "Crawlability",
@@ -122,6 +129,7 @@ const AREAS = [
     num: "08",
     icon: Gauge,
     title: "Core Web Vitals & Page Speed",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/8910a363c_generated_image.png",
     intro: "A slow site loses visitors. Google's Core Web Vitals measure real-world user experience — loading performance, interactivity, and visual stability. Google references LCP, INP, and CLS as Core Web Vitals metrics.",
     checks: [
       "Largest Contentful Paint (LCP)",
@@ -140,6 +148,7 @@ const AREAS = [
     num: "09",
     icon: Smartphone,
     title: "Mobile SEO",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/d56bc9f64_generated_image.png",
     intro: "Most users search from mobile. If your Base44 app looks good on desktop but feels broken on mobile, rankings and conversions can suffer.",
     checks: [
       "Mobile layout issues",
@@ -156,6 +165,7 @@ const AREAS = [
     num: "10",
     icon: Image,
     title: "Image SEO",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/12c47359c_generated_image.png",
     intro: "Images can help or hurt your SEO. Unoptimized images slow down your site. Missing alt text gives search engines and accessibility tools less context.",
     checks: [
       "Missing alt text",
@@ -173,6 +183,7 @@ const AREAS = [
     num: "11",
     icon: Database,
     title: "Structured Data",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/47247ff6c_generated_image.png",
     intro: "Structured data gives search engines extra context about your content. Google uses structured data to better understand page content and may use it for enhanced search result features when eligible.",
     checks: [
       "Organization schema",
@@ -189,6 +200,7 @@ const AREAS = [
     num: "12",
     icon: Layers,
     title: "Base44-Specific SEO Issues",
+    image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/98691747a_generated_image.png",
     intro: "This is where most generic SEO audits fall short. Base44 apps have unique SEO challenges because they are often built as single-page applications.",
     checks: [
       "React Helmet Async setup",
@@ -230,26 +242,27 @@ export default function SEODetailedCoverage() {
                 key={area.num}
                 className="bg-[#161b22] border border-gray-800 hover:border-gray-700 rounded-2xl p-6 md:p-8 transition-colors"
               >
-                <div className="flex items-start gap-4 mb-5">
-                  <div className="w-11 h-11 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center shrink-0">
-                    <Icon className="w-5 h-5 text-red-400" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="text-xs font-mono text-red-400 mb-1 tracking-wider">
-                      {area.num}
-                    </div>
-                    <h3 className="text-xl md:text-2xl font-bold text-white tracking-tight leading-tight">
-                      {area.title}
-                    </h3>
-                  </div>
-                </div>
-
-                <p className="text-gray-300 text-sm md:text-base leading-relaxed mb-5">
-                  {area.intro}
-                </p>
-
-                <div className="grid md:grid-cols-2 gap-5">
+                <div className="grid md:grid-cols-2 gap-8">
+                  {/* LEFT: heading + intro + checklist */}
                   <div>
+                    <div className="flex items-start gap-4 mb-5">
+                      <div className="w-11 h-11 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center shrink-0">
+                        <Icon className="w-5 h-5 text-red-400" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="text-xs font-mono text-red-400 mb-1 tracking-wider">
+                          {area.num}
+                        </div>
+                        <h3 className="text-xl md:text-2xl font-bold text-white tracking-tight leading-tight">
+                          {area.title}
+                        </h3>
+                      </div>
+                    </div>
+
+                    <p className="text-gray-300 text-sm md:text-base leading-relaxed mb-5">
+                      {area.intro}
+                    </p>
+
                     <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 mb-3">
                       I check
                     </div>
@@ -262,13 +275,27 @@ export default function SEODetailedCoverage() {
                       ))}
                     </ul>
                   </div>
-                  <div>
-                    <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 mb-3">
-                      Why it matters
+
+                  {/* RIGHT: image + why it matters */}
+                  <div className="flex flex-col gap-5">
+                    {area.image && (
+                      <div className="rounded-xl overflow-hidden border border-gray-800 bg-[#0d1117]">
+                        <img
+                          src={area.image}
+                          alt={area.title}
+                          loading="lazy"
+                          className="w-full h-48 md:h-56 object-cover"
+                        />
+                      </div>
+                    )}
+                    <div>
+                      <div className="text-[11px] font-bold uppercase tracking-widest text-gray-500 mb-3">
+                        Why it matters
+                      </div>
+                      <p className="text-gray-300 text-sm leading-relaxed bg-[#0d1117] border border-gray-800 rounded-lg p-4">
+                        {area.why}
+                      </p>
                     </div>
-                    <p className="text-gray-300 text-sm leading-relaxed bg-[#0d1117] border border-gray-800 rounded-lg p-4">
-                      {area.why}
-                    </p>
                   </div>
                 </div>
               </article>
