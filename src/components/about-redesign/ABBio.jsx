@@ -12,7 +12,7 @@ export default function ABBio() {
           </p>
 
           <p className="text-lg text-gray-300 leading-relaxed">
-            As the founder of Kode Agency and creator of Kodebase, Will helps entrepreneurs, creators, and businesses build smarter applications, fix broken systems, and launch products that are secure, scalable, and built for real-world use. His work blends technical depth with marketing strategy, giving clients more than just code — he helps them build software that can actually grow into a business.
+            As the founder of <a href="https://kodeagency.us/" target="_blank" rel="noopener noreferrer" className="text-red-500 hover:text-red-400 transition-colors">Kode Agency</a> and creator of Kodebase, Will helps entrepreneurs, creators, and businesses build smarter applications, fix broken systems, and launch products that are secure, scalable, and built for real-world use. His work blends technical depth with marketing strategy, giving clients more than just code — he helps them build software that can actually grow into a business.
           </p>
         </div>
       </div>
