@@ -1,12 +1,12 @@
 import React from "react";
 
 const STEPS = [
-  { step: "01", title: "Choose your package", desc: "SEO Audit, Audit + Fix, or SSR Setup." },
-  { step: "02", title: "Send your site details", desc: "Share your URL, target keywords, and concerns." },
-  { step: "03", title: "Pay", desc: "Quick checkout via Stripe." },
-  { step: "04", title: "Audit begins", desc: "Site reviewed against 10 years of SEO best practices." },
-  { step: "05", title: "Receive findings", desc: "Prioritized report with fix prompts in 48–72 hours." },
-  { step: "06", title: "Optional fix pass", desc: "If you bought Audit + Fix, I implement the changes." },
+  { step: "01", title: "Choose your package", desc: "Pick SEO Audit, SEO Audit + Fix, or SSR / Prerender Setup." },
+  { step: "02", title: "Send your site details", desc: "URL, target keywords, location (for local SEO), and any concerns you already have." },
+  { step: "03", title: "I review the site", desc: "Audit from a technical, on-page, and Base44-implementation perspective." },
+  { step: "04", title: "You get a prioritized report", desc: "Clear findings ranked by importance. No fluff. No generic checklists." },
+  { step: "05", title: "You get fix prompts", desc: "For audit-only clients, ready-to-paste prompts you can use inside Base44." },
+  { step: "06", title: "I fix it for you", desc: "For Audit + Fix clients, I apply corrections and run a final verification pass." },
 ];
 
 export default function SEOProcess() {

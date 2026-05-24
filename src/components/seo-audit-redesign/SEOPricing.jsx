@@ -10,12 +10,16 @@ const PLANS = [
     price: "$50",
     priceNote: "one-time",
     features: [
-      "Full site SEO audit",
-      "Title, meta, and heading review",
-      "On-page & technical SEO check",
-      "Mobile + Core Web Vitals review",
-      "Prioritized issue list",
-      "Ready-to-paste fix prompts",
+      "Full SEO audit report",
+      "Page title and meta review",
+      "Heading and content structure review",
+      "Internal linking review",
+      "Technical SEO review",
+      "Mobile SEO review",
+      "Core Web Vitals check",
+      "Image SEO review",
+      "Indexing recommendations",
+      "Ready-to-paste Base44 fix prompts",
     ],
     ctaLabel: "Start SEO Audit",
     featured: false,
@@ -29,10 +33,15 @@ const PLANS = [
     priceNote: "one-time",
     features: [
       "Everything in SEO Audit",
-      "All identified issues fixed",
-      "Meta, headings, and structure cleaned up",
-      "Sitemap & indexing handled",
-      "Verified after the fix pass",
+      "I implement the corrections",
+      "Metadata cleaned up",
+      "Headings improved",
+      "Internal links added or improved",
+      "Sitemap and indexing reviewed",
+      "Open Graph tags corrected",
+      "Image SEO improved",
+      "Technical fixes applied where possible",
+      "Final verification pass",
     ],
     ctaLabel: "Buy Audit + Fix",
     featured: true,
@@ -41,16 +50,17 @@ const PLANS = [
   {
     id: "ssr-setup",
     icon: Server,
-    title: "Server-Side Rendering",
-    subtitle: "Make your app crawlable",
+    title: "SSR / Prerender Setup",
+    subtitle: "Better crawler & social visibility",
     price: "$150",
     priceNote: "one-time",
     features: [
-      "SSR configured for your app",
-      "Pages rendered server-side for crawlers",
-      "Meta + OG tags rendered in HTML",
-      "Faster first paint for SEO",
-      "Verified with crawler tests",
+      "SSR or prerendering setup",
+      "Meta tags rendered for crawlers",
+      "Open Graph tags rendered properly",
+      "Route previews corrected",
+      "Crawler testing",
+      "Search and social preview verification",
     ],
     ctaLabel: "Buy SSR Setup",
     featured: false,
@@ -69,7 +79,7 @@ export default function SEOPricing({ onBuy }) {
             Three ways to grow search traffic.
           </h2>
           <p className="text-gray-400 text-base md:text-lg leading-relaxed">
-            Pay once. Get a report, a fixed site, or full SSR — delivered fast.
+            Pay once. Get a prioritized report, a fully corrected site, or proper SSR/prerendering — delivered fast.
           </p>
         </div>
 

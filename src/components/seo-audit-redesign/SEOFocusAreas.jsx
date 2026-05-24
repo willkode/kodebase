@@ -10,10 +10,10 @@ export default function SEOFocusAreas({ items }) {
             What this covers
           </div>
           <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight leading-tight mb-3">
-            Eight pillars of search performance.
+            12 areas. Every Base44 SEO failure pattern.
           </h2>
           <p className="text-gray-400 text-base md:text-lg leading-relaxed">
-            Every SEO failure pattern that quietly kills rankings — checked, scored, and fixed with copy-paste prompts.
+            From titles and metadata to canonical tags, indexing, structured data, and Base44-specific rendering issues — every signal that quietly kills rankings is checked, scored, and fixed.
           </p>
         </div>
 

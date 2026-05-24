@@ -20,20 +20,20 @@ export default function SEOHero({ onPrimary, onSecondary }) {
           <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-7 rounded-full bg-red-500/10 border border-red-500/30">
             <Award className="w-3 h-3 text-red-400" />
             <span className="text-xs font-semibold text-red-300 tracking-wide uppercase">
-              10+ Years SEO Experience
+              Base44 SEO Audit &amp; Corrections
             </span>
           </div>
 
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[0.98] tracking-tight mb-6">
-            Stop guessing.
+            Stop guessing why your app
             <br />
             <span className="bg-gradient-to-r from-red-400 via-orange-400 to-yellow-400 bg-clip-text text-transparent">
-              Start ranking.
+              is not ranking.
             </span>
           </h1>
 
           <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-9 leading-relaxed">
-            A full SEO audit of your site with prioritized findings and ready-to-paste fix prompts. Optional add-on: I implement everything for you.
+            Base44 makes it easy to launch fast — but most apps ship like software, not like search-ready websites. I audit your Base44 app, find what's holding it back, and give you ready-to-paste fix prompts or implement the corrections for you.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -60,11 +60,11 @@ export default function SEOHero({ onPrimary, onSecondary }) {
             </div>
             <div className="inline-flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
-              Local to international experience
+              10+ years of SEO experience
             </div>
             <div className="inline-flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
-              Fix prompts included
+              Base44-specific fix prompts included
             </div>
           </div>
         </motion.div>

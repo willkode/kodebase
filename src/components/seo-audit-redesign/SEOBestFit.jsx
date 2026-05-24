@@ -2,12 +2,16 @@ import React from "react";
 import { CheckCircle2 } from "lucide-react";
 
 const ITEMS = [
-  "Local businesses wanting more search traffic",
-  "SaaS and e-commerce sites losing rankings",
-  "New websites that were never optimized",
-  "Vibe-coded apps that ship without proper SEO",
-  "Site owners confused about what's hurting rankings",
-  "Brands prepping for relaunch or rebrand",
+  "Base44 apps that need organic traffic",
+  "Local business websites built in Base44",
+  "SaaS apps that need better landing pages",
+  "Vibe-coded apps launched without SEO",
+  "Service businesses trying to rank locally",
+  "E-commerce or marketplace apps",
+  "Apps preparing for launch",
+  "Sites getting impressions but no clicks",
+  "Sites with pages that aren't being indexed",
+  "Business owners who don't know what's hurting rankings",
 ];
 
 export default function SEOBestFit() {
@@ -19,7 +23,7 @@ export default function SEOBestFit() {
             Best fit
           </div>
           <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight leading-tight">
-            Built for sites that need to be found.
+            Built for Base44 apps that need to be found.
           </h2>
         </div>
 

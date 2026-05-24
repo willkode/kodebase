@@ -10,10 +10,10 @@ export default function SEOFreeTools() {
             Free resource
           </div>
           <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight leading-tight mb-2">
-            Building a Base44 app? Try this first.
+            Building a Base44 app? Start here.
           </h2>
           <p className="text-gray-400 text-sm md:text-base">
-            Free SEO setup prompt that wires React Helmet Async and proper meta tags into your app.
+            Use this free SEO setup prompt before launch so your app doesn't ship with weak titles, missing descriptions, or generic social previews.
           </p>
         </div>
 

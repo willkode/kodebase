@@ -1,5 +1,5 @@
 import React from "react";
-import { Search, TrendingUp, FileSearch, Link as LinkIcon, Tag, Image, Globe, Smartphone } from "lucide-react";
+import { Search, TrendingUp, FileSearch, Link as LinkIcon, Tag, Image, Globe, Smartphone, Heading1, FileCheck2, Gauge, Database, Layers } from "lucide-react";
 import SEO from "@/components/SEO";
 import SchemaMarkup from "@/components/SchemaMarkup";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
@@ -15,24 +15,29 @@ import SEOProcess from "@/components/seo-audit-redesign/SEOProcess";
 import SEOFreeTools from "@/components/seo-audit-redesign/SEOFreeTools";
 
 const focusAreas = [
-  { icon: Tag, title: "Title Tags & Meta", desc: "Unique, keyword-rich titles and descriptions across every page", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/8b6ff4a70_generated_image.png" },
-  { icon: FileSearch, title: "On-Page SEO", desc: "Headings, content structure, keyword targeting, internal linking", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/914db4764_generated_image.png" },
-  { icon: LinkIcon, title: "Canonical & Indexing", desc: "Canonical tags, noindex rules, sitemap, robots.txt", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/87b82578d_generated_image.png" },
-  { icon: Globe, title: "Open Graph & Social", desc: "OG tags, Twitter cards, social share previews", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/43d0cd2f3_generated_image.png" },
-  { icon: TrendingUp, title: "Technical SEO", desc: "Page speed, Core Web Vitals, crawlability, structured data", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/49d51a83b_generated_image.png" },
-  { icon: Smartphone, title: "Mobile SEO", desc: "Mobile-friendly checks, responsive issues, mobile-first indexing", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/9fa9f53ee_generated_image.png" },
-  { icon: Image, title: "Image SEO", desc: "Alt text, file names, lazy loading, image dimensions", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/03941e281_generated_image.png" },
-  { icon: Search, title: "Search Console Ready", desc: "Sitemap submission and indexing recommendations", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/5a8b34aad_generated_image.png" },
+  { icon: Tag, title: "Title Tags & Meta Descriptions", desc: "Unique titles, strong descriptions, route-specific metadata inside Base44", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/8b6ff4a70_generated_image.png" },
+  { icon: Heading1, title: "Headings & Content Structure", desc: "Proper H1, clean H2/H3 hierarchy, thin content, keyword alignment", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/914db4764_generated_image.png" },
+  { icon: LinkIcon, title: "Internal Linking", desc: "Nav, footer, contextual links, orphan pages, anchor text quality", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/87b82578d_generated_image.png" },
+  { icon: FileCheck2, title: "Canonical & Duplicate Content", desc: "Canonical tags, www vs non-www, trailing slash, parameter duplicates", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/49d51a83b_generated_image.png" },
+  { icon: Search, title: "Indexing & Crawlability", desc: "Robots.txt, sitemap.xml, noindex, Search Console readiness", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/5a8b34aad_generated_image.png" },
+  { icon: Globe, title: "Open Graph & Social Previews", desc: "OG tags, Twitter cards, route-specific share previews", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/43d0cd2f3_generated_image.png" },
+  { icon: FileSearch, title: "Technical SEO", desc: "Crawl errors, redirects, JS rendering, status codes, structured data", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/87b82578d_generated_image.png" },
+  { icon: Gauge, title: "Core Web Vitals & Page Speed", desc: "LCP, INP, CLS, render-blocking assets, layout shift, mobile speed", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/49d51a83b_generated_image.png" },
+  { icon: Smartphone, title: "Mobile SEO", desc: "Tap targets, readability, responsive layout, mobile-first structure", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/9fa9f53ee_generated_image.png" },
+  { icon: Image, title: "Image SEO", desc: "Alt text, file names, dimensions, lazy loading, compression", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/03941e281_generated_image.png" },
+  { icon: Database, title: "Structured Data", desc: "Organization, Service, Article, FAQ, Breadcrumb schemas in JSON-LD", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/914db4764_generated_image.png" },
+  { icon: Layers, title: "Base44-Specific SEO", desc: "React Helmet Async, route metadata, client-render rendering, SSR/prerender needs", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/8b6ff4a70_generated_image.png" },
 ];
 
 const faqItems = [
-  { q: "What kinds of sites do you audit?", a: "Anything indexable — Base44 apps, marketing sites, local business sites, SaaS, e-commerce, blogs, and more. If Google can crawl it, I can audit it." },
-  { q: "What's the difference between Audit and Audit + Fix?", a: "The $50 Audit gives you a full report plus copy-paste prompts you (or your AI tool) can use to apply the fixes yourself. The $125 Audit + Fix means I do the work for you after the audit." },
-  { q: "Do you guarantee rankings?", a: "No legitimate SEO does. What I guarantee is that your site will follow proven on-page, technical, and structural SEO best practices that search engines reward." },
-  { q: "How long does the audit take?", a: "Most audits are delivered within 48–72 hours. Audit + Fix usually adds another 2–5 business days depending on site size." },
-  { q: "Do I need access to my site for the fix package?", a: "Yes. For the $125 fix add-on I'll need editor or admin access to whatever platform your site is built on." },
-  { q: "Can I upgrade from Audit to Audit + Fix later?", a: "Yes. Buy the audit first, and if you want me to handle the fixes after, you can add the upgrade anytime." },
-  { q: "What's your background?", a: "10 years working in SEO across local businesses, SaaS startups, and international brands — plus 30+ years building websites and apps." },
+  { q: "What kinds of sites do you audit?", a: "Base44 apps, local business websites, SaaS apps, landing pages, service websites, marketplaces, and content-driven sites." },
+  { q: "Is this only for Base44?", a: "The service is built around Base44, but I can audit other websites too. The Base44 version includes platform-specific fixes and prompts." },
+  { q: "What is the difference between Audit and Audit + Fix?", a: "The Audit gives you the report and fix prompts. Audit + Fix includes the report, the prompts, and implementation by me." },
+  { q: "Do you guarantee rankings?", a: "No. Nobody can honestly guarantee rankings. Google itself states that following best practices does not guarantee crawling, indexing, or ranking. What I do guarantee is that your site will have a clearer technical SEO foundation, better structure, stronger metadata, improved crawl signals, and a prioritized correction path." },
+  { q: "How long does it take?", a: "Most audits are delivered within 48–72 hours." },
+  { q: "Do you need access to my Base44 app?", a: "For the audit-only package, no. For Audit + Fix, yes — I need access so I can make the corrections." },
+  { q: "Can I upgrade later?", a: "Yes. If you buy the audit and decide you want me to handle the fixes, you can upgrade to Audit + Fix." },
+  { q: "What if my app needs SSR or prerendering?", a: "I will tell you in the audit. Not every app needs it, but some Base44 apps benefit from SSR or prerendering when metadata, social previews, or crawler visibility are limited." },
 ];
 
 export default function SEOAuditPage() {
@@ -120,6 +125,7 @@ export default function SEOAuditPage() {
 
       <ServiceCTA
         headline="Stop guessing what's hurting your rankings."
+        subheadline="Get a Base44 SEO Audit and know exactly what needs to be fixed. Choose your package, send your URL, and get a prioritized report with real corrections."
         buttons={[
           { label: "Start SEO Audit", onClick: scrollToPricing },
           { label: "Get Audit + Fix", onClick: scrollToPricing },
