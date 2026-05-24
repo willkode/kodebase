@@ -27,7 +27,7 @@ export default function ABHero() {
             </div>
 
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.05] mb-5">
-              Hi, I'm William Burgess,<br />AKA Will Kode.
+              Hi, I'm Will Kode.
             </h1>
             <p className="text-lg md:text-xl text-gray-300 leading-relaxed mb-4">
               I'm the{" "}
