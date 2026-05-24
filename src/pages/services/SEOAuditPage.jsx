@@ -1,5 +1,4 @@
 import React from "react";
-import { Search, TrendingUp, FileSearch, Link as LinkIcon, Tag, Image, Globe, Smartphone, Heading1, FileCheck2, Gauge, Database, Layers } from "lucide-react";
 import SEO from "@/components/SEO";
 import SchemaMarkup from "@/components/SchemaMarkup";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
@@ -8,26 +7,14 @@ import BuyNowModal from "@/components/services/BuyNowModal";
 import { trackEvent } from "@/components/GoogleAnalytics";
 
 import SEOHero from "@/components/seo-audit-redesign/SEOHero";
-import SEOFocusAreas from "@/components/seo-audit-redesign/SEOFocusAreas";
+import SEOIntro from "@/components/seo-audit-redesign/SEOIntro";
+import SEOWhatYouGet from "@/components/seo-audit-redesign/SEOWhatYouGet";
+import SEOWhyThisMatters from "@/components/seo-audit-redesign/SEOWhyThisMatters";
+import SEODetailedCoverage from "@/components/seo-audit-redesign/SEODetailedCoverage";
 import SEOBestFit from "@/components/seo-audit-redesign/SEOBestFit";
 import SEOPricing from "@/components/seo-audit-redesign/SEOPricing";
 import SEOProcess from "@/components/seo-audit-redesign/SEOProcess";
 import SEOFreeTools from "@/components/seo-audit-redesign/SEOFreeTools";
-
-const focusAreas = [
-  { icon: Tag, title: "Title Tags & Meta Descriptions", desc: "Unique titles, strong descriptions, route-specific metadata inside Base44", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/8b6ff4a70_generated_image.png" },
-  { icon: Heading1, title: "Headings & Content Structure", desc: "Proper H1, clean H2/H3 hierarchy, thin content, keyword alignment", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/914db4764_generated_image.png" },
-  { icon: LinkIcon, title: "Internal Linking", desc: "Nav, footer, contextual links, orphan pages, anchor text quality", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/87b82578d_generated_image.png" },
-  { icon: FileCheck2, title: "Canonical & Duplicate Content", desc: "Canonical tags, www vs non-www, trailing slash, parameter duplicates", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/49d51a83b_generated_image.png" },
-  { icon: Search, title: "Indexing & Crawlability", desc: "Robots.txt, sitemap.xml, noindex, Search Console readiness", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/5a8b34aad_generated_image.png" },
-  { icon: Globe, title: "Open Graph & Social Previews", desc: "OG tags, Twitter cards, route-specific share previews", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/43d0cd2f3_generated_image.png" },
-  { icon: FileSearch, title: "Technical SEO", desc: "Crawl errors, redirects, JS rendering, status codes, structured data", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/87b82578d_generated_image.png" },
-  { icon: Gauge, title: "Core Web Vitals & Page Speed", desc: "LCP, INP, CLS, render-blocking assets, layout shift, mobile speed", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/49d51a83b_generated_image.png" },
-  { icon: Smartphone, title: "Mobile SEO", desc: "Tap targets, readability, responsive layout, mobile-first structure", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/9fa9f53ee_generated_image.png" },
-  { icon: Image, title: "Image SEO", desc: "Alt text, file names, dimensions, lazy loading, compression", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/03941e281_generated_image.png" },
-  { icon: Database, title: "Structured Data", desc: "Organization, Service, Article, FAQ, Breadcrumb schemas in JSON-LD", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/914db4764_generated_image.png" },
-  { icon: Layers, title: "Base44-Specific SEO", desc: "React Helmet Async, route metadata, client-render rendering, SSR/prerender needs", image: "https://media.base44.com/images/public/6929fb00a7a87c74088419c3/8b6ff4a70_generated_image.png" },
-];
 
 const faqItems = [
   { q: "What kinds of sites do you audit?", a: "Base44 apps, local business websites, SaaS apps, landing pages, service websites, marketplaces, and content-driven sites." },
@@ -111,7 +98,13 @@ export default function SEOAuditPage() {
         onSecondary={() => handleBuyNow("audit-fix")}
       />
 
-      <SEOFocusAreas items={focusAreas} />
+      <SEOIntro />
+
+      <SEOWhatYouGet />
+
+      <SEOWhyThisMatters />
+
+      <SEODetailedCoverage />
 
       <SEOBestFit />
 
