@@ -25,10 +25,10 @@ export default function SEOHero({ onPrimary, onSecondary }) {
           </div>
 
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[0.98] tracking-tight mb-6">
-            Stop guessing why your app
+            Stop Guessing, And
             <br />
             <span className="bg-gradient-to-r from-red-400 via-orange-400 to-yellow-400 bg-clip-text text-transparent">
-              is not ranking.
+              Start Ranking.
             </span>
           </h1>
 
