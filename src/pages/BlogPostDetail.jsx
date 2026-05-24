@@ -285,7 +285,13 @@ export default function BlogPostDetail() {
                   {post.tags.map(tag => (
                     <span
                       key={tag}
-                      className="bg-gray-800 text-gray-400 text-xs px-3 py-1.5 rounded-lg border border-gray-700 hover:border-red-500/50 hover:text-red-400 transition-colors"
+                      className="relative bg-gray-800 text-gray-400 text-xs px-3 py-1.5 rounded-lg border border-transparent hover:text-red-400 transition-colors"
+                      style={{
+                        backgroundImage: 'linear-gradient(#111827, #111827), linear-gradient(90deg, #f87171, #fb923c)',
+                        backgroundOrigin: 'border-box',
+                        backgroundClip: 'content-box, border-box',
+                        borderWidth: '1px',
+                      }}
                     >
                       #{tag}
                     </span>
