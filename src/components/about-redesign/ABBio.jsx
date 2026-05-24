@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-const inlineLinkClass = "font-semibold text-red-400 hover:text-red-300 underline decoration-red-500/40 hover:decoration-red-400 underline-offset-4 transition-colors";
+const inlineLinkClass = "font-semibold bg-gradient-to-r from-red-400 to-orange-400 bg-clip-text text-transparent hover:from-red-300 hover:to-orange-300 transition-all";
 
 export default function ABBio() {
   return (
