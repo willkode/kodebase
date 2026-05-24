@@ -3,6 +3,7 @@ import SEO from '../components/SEO';
 
 import ABHero from "@/components/about-redesign/ABHero";
 import ABStatBar from "@/components/about-redesign/ABStatBar";
+import ABBio from "@/components/about-redesign/ABBio";
 import ABStory from "@/components/about-redesign/ABStory";
 import ABExpertise from "@/components/about-redesign/ABExpertise";
 import ABExperience from "@/components/about-redesign/ABExperience";
@@ -20,6 +21,7 @@ export default function About() {
 
       <ABHero />
       <ABStatBar />
+      <ABBio />
       <ABStory />
       <ABExpertise />
       <ABExperience />
