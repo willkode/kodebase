@@ -71,7 +71,6 @@ const navLinks = [
   { name: 'Portfolio', href: '/portfolio' },
   { name: 'About', page: 'About' },
   { name: 'Contact', page: 'Contact' },
-  { name: 'Hire Me', href: '/services/hire-me', highlight: true },
 ];
 
 export default function AppLayout({ children, currentPageName }) {
@@ -541,7 +540,7 @@ export default function AppLayout({ children, currentPageName }) {
                 <li><Link to="/services/seo-audit" onClick={() => trackCta({ cta_label: 'SEO Audit', cta_location: 'footer_services', destination: '/services/seo-audit' })} className="text-gray-400 hover:text-white transition-colors text-sm">SEO Audit</Link></li>
                 <li><Link to="/services/sentinel-pro" onClick={() => trackCta({ cta_label: 'Sentinel Pro', cta_location: 'footer_services', destination: '/services/sentinel-pro' })} className="text-gray-400 hover:text-white transition-colors text-sm">Sentinel Pro</Link></li>
                 <li><Link to="/services/kodecare" onClick={() => trackCta({ cta_label: 'KodeCare', cta_location: 'footer_services', destination: '/services/kodecare' })} className="text-gray-400 hover:text-white transition-colors text-sm">KodeCare</Link></li>
-                <li><Link to="/services/hire-me" onClick={() => trackCta({ cta_label: 'Hire Me', cta_location: 'footer_services', destination: '/services/hire-me' })} className="text-gray-400 hover:text-white transition-colors text-sm">Hire Me</Link></li>
+
               </ul>
             </div>
 
