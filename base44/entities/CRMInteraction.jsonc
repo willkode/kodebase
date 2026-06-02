@@ -1,0 +1,99 @@
+{
+  "name": "CRMInteraction",
+  "type": "object",
+  "properties": {
+    "contact_id": {
+      "type": "string",
+      "description": "Linked CRMContact ID"
+    },
+    "contact_name": {
+      "type": "string",
+      "description": "Contact name (denormalized)"
+    },
+    "company_id": {
+      "type": "string",
+      "description": "Linked CRMCompany ID"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "email",
+        "call",
+        "meeting",
+        "text",
+        "note",
+        "proposal",
+        "invoice",
+        "support",
+        "other"
+      ],
+      "default": "note"
+    },
+    "channel": {
+      "type": "string",
+      "description": "Communication channel"
+    },
+    "summary": {
+      "type": "string",
+      "description": "What happened"
+    },
+    "outcome": {
+      "type": "string",
+      "description": "Result of the interaction"
+    },
+    "is_meaningful": {
+      "type": "boolean",
+      "default": false,
+      "description": "Was this a meaningful touch?"
+    },
+    "followup_required": {
+      "type": "boolean",
+      "default": false,
+      "description": "Does this need follow-up?"
+    },
+    "sentiment": {
+      "type": "string",
+      "enum": [
+        "positive",
+        "neutral",
+        "negative"
+      ],
+      "default": "neutral"
+    },
+    "linked_lead_id": {
+      "type": "string",
+      "description": "Linked lead"
+    },
+    "linked_order_id": {
+      "type": "string",
+      "description": "Linked order"
+    }
+  },
+  "required": [
+    "contact_id",
+    "type",
+    "summary"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

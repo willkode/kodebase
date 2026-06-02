@@ -1,0 +1,75 @@
+{
+  "name": "ProjectChangeLog",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "ID of the project"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "note",
+        "milestone",
+        "update",
+        "release"
+      ],
+      "default": "note",
+      "description": "Type of changelog entry"
+    },
+    "title": {
+      "type": "string",
+      "description": "Title of the entry"
+    },
+    "content": {
+      "type": "string",
+      "description": "Content/description of the entry"
+    }
+  },
+  "required": [
+    "project_id",
+    "title"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

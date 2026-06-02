@@ -1,0 +1,131 @@
+{
+  "name": "SocialPost",
+  "type": "object",
+  "properties": {
+    "content": {
+      "type": "string",
+      "description": "The post text content (used for LinkedIn, or shared if no twitter_content)"
+    },
+    "twitter_content": {
+      "type": "string",
+      "description": "Twitter-specific post content (shorter version)"
+    },
+    "platforms": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "twitter",
+          "linkedin"
+        ]
+      },
+      "description": "Which platforms to post to"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "approved",
+        "scheduled",
+        "published",
+        "failed"
+      ],
+      "default": "draft",
+      "description": "Post status"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "URL of the generated image for the post"
+    },
+    "scheduled_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When to publish the post"
+    },
+    "suggested_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "AI-recommended publish time"
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the post was actually published"
+    },
+    "twitter_post_id": {
+      "type": "string",
+      "description": "ID of the tweet if posted to Twitter"
+    },
+    "linkedin_post_id": {
+      "type": "string",
+      "description": "ID of the LinkedIn post if posted"
+    },
+    "twitter_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "posted",
+        "failed"
+      ],
+      "default": "pending"
+    },
+    "linkedin_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "posted",
+        "failed"
+      ],
+      "default": "pending"
+    },
+    "error_message": {
+      "type": "string",
+      "description": "Error details if posting failed"
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "ai_generated",
+        "from_content"
+      ],
+      "default": "manual",
+      "description": "How the post was created"
+    },
+    "source_content_id": {
+      "type": "string",
+      "description": "ID of the blog/video/event used to generate the post"
+    },
+    "source_content_type": {
+      "type": "string",
+      "description": "Type of source content (blog, video, event)"
+    }
+  },
+  "required": [
+    "content",
+    "platforms",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

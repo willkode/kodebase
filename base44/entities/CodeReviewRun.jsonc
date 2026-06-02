@@ -1,0 +1,99 @@
+{
+  "name": "CodeReviewRun",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string",
+      "description": "ID of the workspace"
+    },
+    "project_id": {
+      "type": "string",
+      "description": "ID of the project"
+    },
+    "repo_id": {
+      "type": "string",
+      "description": "ID of the repository"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "queued",
+        "running",
+        "completed",
+        "failed"
+      ],
+      "default": "queued",
+      "description": "Review run status"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Brief overview of findings"
+    },
+    "total_issues": {
+      "type": "number",
+      "default": 0,
+      "description": "Total number of issues found"
+    },
+    "model_used": {
+      "type": "string",
+      "description": "AI model used for review"
+    },
+    "triggered_by": {
+      "type": "string",
+      "description": "User who triggered the review"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When review completed"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "project_id",
+    "repo_id",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

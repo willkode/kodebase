@@ -1,0 +1,99 @@
+{
+  "name": "EventReminder",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "description": "ID of the event"
+    },
+    "event_title": {
+      "type": "string",
+      "description": "Title of the event"
+    },
+    "event_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date and time of the event"
+    },
+    "user_email": {
+      "type": "string",
+      "description": "Email to send reminder to"
+    },
+    "day_before_sent": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether day before reminder was sent"
+    },
+    "hour_before_sent": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether 1 hour before reminder was sent"
+    },
+    "five_min_before_sent": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether 5 min before reminder was sent"
+    },
+    "live_sent": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether live notification was sent"
+    }
+  },
+  "required": [
+    "event_id",
+    "event_title",
+    "event_date",
+    "user_email"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

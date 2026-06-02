@@ -1,0 +1,97 @@
+{
+  "name": "CRMOrder",
+  "type": "object",
+  "properties": {
+    "contact_id": {
+      "type": "string",
+      "description": "Linked CRMContact ID"
+    },
+    "contact_name": {
+      "type": "string",
+      "description": "Contact name (denormalized)"
+    },
+    "company_id": {
+      "type": "string",
+      "description": "Linked CRMCompany ID"
+    },
+    "company_name": {
+      "type": "string",
+      "description": "Company name (denormalized)"
+    },
+    "order_type": {
+      "type": "string",
+      "description": "Type of order/project"
+    },
+    "service": {
+      "type": "string",
+      "description": "Linked service name"
+    },
+    "value": {
+      "type": "number",
+      "description": "Order value"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "in_progress",
+        "delivered",
+        "completed",
+        "cancelled",
+        "on_hold"
+      ],
+      "default": "pending"
+    },
+    "fulfillment_stage": {
+      "type": "string",
+      "description": "Current fulfillment stage"
+    },
+    "promises_made": {
+      "type": "string",
+      "description": "What was promised"
+    },
+    "delivery_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Expected delivery"
+    },
+    "handoff_notes": {
+      "type": "string",
+      "description": "Notes for handoff"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Order notes"
+    },
+    "stripe_session_id": {
+      "type": "string",
+      "description": "Stripe checkout session ID for deduplication"
+    }
+  },
+  "required": [
+    "contact_id",
+    "service"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

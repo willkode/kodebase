@@ -1,0 +1,120 @@
+{
+  "name": "SocialLead",
+  "type": "object",
+  "properties": {
+    "platform": {
+      "type": "string",
+      "enum": [
+        "Reddit",
+        "Twitter",
+        "LinkedIn"
+      ],
+      "description": "Social media platform"
+    },
+    "username": {
+      "type": "string",
+      "description": "User's handle or display name"
+    },
+    "profile_url": {
+      "type": "string",
+      "description": "Link to their profile"
+    },
+    "post_url": {
+      "type": "string",
+      "description": "Direct link to the post or comment"
+    },
+    "content_snippet": {
+      "type": "string",
+      "description": "Relevant text excerpt (up to 1000 chars)"
+    },
+    "full_content": {
+      "type": "string",
+      "description": "Complete post or comment text"
+    },
+    "matched_keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Keywords that matched this lead"
+    },
+    "intent_type": {
+      "type": "string",
+      "enum": [
+        "Free Resource",
+        "Kode Sessions",
+        "ER Service",
+        "Security Audit",
+        "Sentinel Pro",
+        "KodeCare"
+      ],
+      "description": "Type of service intent detected"
+    },
+    "relevance_score": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 10,
+      "description": "Relevance score from 1-10"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "New",
+        "Reviewed",
+        "Contacted",
+        "Converted",
+        "Dismissed"
+      ],
+      "default": "New",
+      "description": "Lead status"
+    },
+    "suggested_reply": {
+      "type": "string",
+      "description": "AI-drafted response to the lead"
+    },
+    "suggested_resource_url": {
+      "type": "string",
+      "description": "Link to relevant blog post or service page"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Custom notes about this lead"
+    },
+    "found_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date lead was found"
+    }
+  },
+  "required": [
+    "platform",
+    "username",
+    "profile_url",
+    "post_url",
+    "content_snippet",
+    "intent_type",
+    "relevance_score"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "name": "SecurityEvent",
+  "type": "object",
+  "properties": {
+    "app_id": {
+      "type": "string",
+      "description": "ID of the monitored app"
+    },
+    "app_name": {
+      "type": "string",
+      "description": "Name of the monitored app"
+    },
+    "entity_name": {
+      "type": "string",
+      "description": "Entity or function involved"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "create",
+        "update",
+        "delete",
+        "function_call"
+      ],
+      "description": "Type of event"
+    },
+    "function_name": {
+      "type": "string",
+      "description": "Backend function name if applicable"
+    },
+    "actor_email": {
+      "type": "string",
+      "description": "Actor email address"
+    },
+    "actor_user_id": {
+      "type": "string",
+      "description": "Actor user ID"
+    },
+    "actor_role": {
+      "type": "string",
+      "description": "Actor role at time of event"
+    },
+    "actor_ip": {
+      "type": "string",
+      "description": "Actor IP address"
+    },
+    "payload_summary": {
+      "type": "string",
+      "description": "Short readable summary"
+    },
+    "raw_payload_json": {
+      "type": "string",
+      "description": "Compact serialized payload for audit"
+    },
+    "threat_pattern": {
+      "type": "string",
+      "enum": [
+        "Unauthorized Write",
+        "Suspicious Signup",
+        "Bulk Data Abuse",
+        "Admin Tampering",
+        "Backend Function Abuse",
+        "Schema Probing",
+        "Privilege Escalation",
+        "Cross-Tenant Drift"
+      ],
+      "description": "Matched threat pattern"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ],
+      "description": "Severity level"
+    },
+    "confidence_score": {
+      "type": "number",
+      "description": "Confidence 0-100"
+    },
+    "detected_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the event was detected"
+    },
+    "resolved": {
+      "type": "boolean",
+      "default": false
+    },
+    "resolved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "resolution_notes": {
+      "type": "string"
+    },
+    "owner_notified": {
+      "type": "boolean",
+      "default": false
+    },
+    "notification_sent_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "reviewing",
+        "resolved",
+        "ignored"
+      ],
+      "default": "open"
+    }
+  },
+  "required": [
+    "app_id",
+    "app_name",
+    "severity",
+    "threat_pattern",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

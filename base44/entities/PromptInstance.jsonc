@@ -1,0 +1,97 @@
+{
+  "name": "PromptInstance",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string",
+      "description": "ID of the workspace"
+    },
+    "project_id": {
+      "type": "string",
+      "description": "ID of the project"
+    },
+    "task_id": {
+      "type": "string",
+      "description": "ID of the task this prompt is for"
+    },
+    "prompt_template_id": {
+      "type": "string",
+      "description": "ID of the template used"
+    },
+    "title": {
+      "type": "string",
+      "description": "Title of this prompt instance"
+    },
+    "prompt_body": {
+      "type": "string",
+      "description": "Fully rendered prompt with all variables filled"
+    },
+    "variables_used": {
+      "type": "object",
+      "description": "Variables and their values used in rendering"
+    },
+    "model_used": {
+      "type": "string",
+      "description": "Target model (e.g., 'gpt-4', 'claude-3.5-sonnet')"
+    },
+    "agent_name": {
+      "type": "string",
+      "description": "Agent this was used with (e.g., 'Base44 Code Agent')"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional user notes (e.g., 'v2: added edge cases')"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "project_id",
+    "task_id",
+    "prompt_template_id",
+    "title",
+    "prompt_body",
+    "variables_used"
+  ],
+  "rls": {
+    "create": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

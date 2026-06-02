@@ -1,0 +1,89 @@
+{
+  "name": "PromptTemplate",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string",
+      "description": "ID of the workspace this template belongs to"
+    },
+    "name": {
+      "type": "string",
+      "description": "Template name"
+    },
+    "target_tool": {
+      "type": "string",
+      "enum": [
+        "base44",
+        "claude",
+        "chatgpt",
+        "generic"
+      ],
+      "default": "base44",
+      "description": "Target AI tool"
+    },
+    "use_case": {
+      "type": "string",
+      "enum": [
+        "scaffold_app",
+        "build_page",
+        "db_schema",
+        "rls",
+        "tests",
+        "custom"
+      ],
+      "default": "custom",
+      "description": "Use case for this template"
+    },
+    "template_body": {
+      "type": "string",
+      "description": "Template text with placeholders like {{project_name}}, {{task_title}}, etc."
+    }
+  },
+  "required": [
+    "workspace_id",
+    "name",
+    "template_body"
+  ],
+  "rls": {
+    "create": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

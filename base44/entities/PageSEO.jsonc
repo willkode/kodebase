@@ -1,0 +1,57 @@
+{
+  "name": "PageSEO",
+  "type": "object",
+  "properties": {
+    "page_name": {
+      "type": "string",
+      "description": "The internal page name (e.g., Home, Videos, Resources)"
+    },
+    "title": {
+      "type": "string",
+      "description": "SEO title for the page"
+    },
+    "description": {
+      "type": "string",
+      "description": "Meta description for the page"
+    },
+    "image": {
+      "type": "string",
+      "description": "Open Graph image URL"
+    },
+    "keywords": {
+      "type": "string",
+      "description": "Meta keywords (comma separated)"
+    },
+    "canonical_url": {
+      "type": "string",
+      "description": "Canonical URL for the page"
+    },
+    "no_index": {
+      "type": "boolean",
+      "default": false,
+      "description": "If true, tells search engines not to index this page"
+    }
+  },
+  "required": [
+    "page_name",
+    "title"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

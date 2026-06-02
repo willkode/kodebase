@@ -1,0 +1,38 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string",
+      "description": "ID of the workspace this user belongs to",
+      "readOnly": true
+    },
+    "preferred_ai_model": {
+      "type": "string",
+      "enum": [
+        "gpt-4",
+        "gpt-3.5-turbo",
+        "claude-3-opus",
+        "claude-3-sonnet",
+        "generic"
+      ],
+      "default": "gpt-4",
+      "description": "User's preferred AI model for prompt generation"
+    },
+    "avatar_url": {
+      "type": "string",
+      "description": "URL to user's avatar image"
+    },
+    "social_links": {
+      "type": "object",
+      "description": "Social media profile links"
+    },
+    "notification_preferences": {
+      "type": "object",
+      "description": "User notification settings"
+    }
+  },
+  "required": [
+    "workspace_id"
+  ]
+}

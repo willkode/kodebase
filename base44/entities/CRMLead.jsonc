@@ -1,0 +1,127 @@
+{
+  "name": "CRMLead",
+  "type": "object",
+  "properties": {
+    "contact_id": {
+      "type": "string",
+      "description": "Linked CRMContact ID"
+    },
+    "contact_name": {
+      "type": "string",
+      "description": "Contact name (denormalized)"
+    },
+    "company_id": {
+      "type": "string",
+      "description": "Linked CRMCompany ID"
+    },
+    "company_name": {
+      "type": "string",
+      "description": "Company name (denormalized)"
+    },
+    "source": {
+      "type": "string",
+      "description": "Lead source"
+    },
+    "source_page": {
+      "type": "string",
+      "description": "Page the lead came from"
+    },
+    "service_of_interest": {
+      "type": "string",
+      "description": "Which service they want"
+    },
+    "lead_type": {
+      "type": "string",
+      "enum": [
+        "inquiry",
+        "quote_request",
+        "booking",
+        "consultation",
+        "referral",
+        "inbound",
+        "outbound"
+      ],
+      "default": "inquiry"
+    },
+    "estimated_value": {
+      "type": "number",
+      "description": "Estimated deal value"
+    },
+    "urgency": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "default": "medium"
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "new",
+        "contacted",
+        "qualified",
+        "proposal_sent",
+        "negotiation",
+        "won",
+        "lost"
+      ],
+      "default": "new"
+    },
+    "temperature": {
+      "type": "string",
+      "enum": [
+        "hot",
+        "warm",
+        "cool",
+        "cold"
+      ],
+      "default": "warm"
+    },
+    "next_action": {
+      "type": "string",
+      "description": "What to do next"
+    },
+    "next_followup_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Next follow-up date"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Lead notes"
+    },
+    "lost_reason": {
+      "type": "string",
+      "description": "Why the lead was lost"
+    }
+  },
+  "required": [
+    "contact_id",
+    "service_of_interest"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

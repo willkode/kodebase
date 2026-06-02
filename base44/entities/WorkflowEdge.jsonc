@@ -1,0 +1,81 @@
+{
+  "name": "WorkflowEdge",
+  "type": "object",
+  "properties": {
+    "workflow_id": {
+      "type": "string",
+      "description": "ID of the workflow"
+    },
+    "from_step_id": {
+      "type": "string",
+      "description": "ID of the source step"
+    },
+    "to_step_id": {
+      "type": "string",
+      "description": "ID of the destination step"
+    },
+    "condition_type": {
+      "type": "string",
+      "enum": [
+        "always",
+        "if",
+        "else_if",
+        "else",
+        "on_error"
+      ],
+      "default": "always",
+      "description": "Type of condition"
+    },
+    "condition_expression": {
+      "type": "string",
+      "description": "Expression to evaluate (e.g., output.status === 'approved')"
+    }
+  },
+  "required": [
+    "workflow_id",
+    "from_step_id",
+    "to_step_id"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

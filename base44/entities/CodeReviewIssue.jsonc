@@ -1,0 +1,201 @@
+{
+  "name": "CodeReviewIssue",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string",
+      "description": "ID of the workspace"
+    },
+    "project_id": {
+      "type": "string",
+      "description": "ID of the project"
+    },
+    "repo_id": {
+      "type": "string",
+      "description": "ID of the repository"
+    },
+    "review_run_id": {
+      "type": "string",
+      "description": "ID of the review run that found this issue"
+    },
+    "file_path": {
+      "type": "string",
+      "description": "Path to the file with the issue"
+    },
+    "start_line": {
+      "type": "number",
+      "description": "Starting line number"
+    },
+    "end_line": {
+      "type": "number",
+      "description": "Ending line number"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "critical",
+        "major",
+        "minor"
+      ],
+      "description": "Issue severity level"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "security",
+        "performance",
+        "architecture",
+        "style",
+        "testing",
+        "ux",
+        "other"
+      ],
+      "description": "Issue category"
+    },
+    "title": {
+      "type": "string",
+      "description": "Short issue title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed description of the issue"
+    },
+    "recommendation": {
+      "type": "string",
+      "description": "AI recommendation for fixing"
+    },
+    "code_snippet": {
+      "type": "string",
+      "description": "Code excerpt showing the issue"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "in_progress",
+        "resolved",
+        "wont_fix"
+      ],
+      "default": "open",
+      "description": "Current status"
+    },
+    "assigned_to": {
+      "type": "string",
+      "description": "Email of assigned team member"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Due date for resolution"
+    },
+    "task_id": {
+      "type": "string",
+      "description": "Linked task ID if converted"
+    },
+    "resolved_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When issue was resolved"
+    },
+    "resolution_notes": {
+      "type": "string",
+      "description": "Notes about how the issue was resolved"
+    },
+    "ai_priority_score": {
+      "type": "number",
+      "description": "AI-calculated priority score (1-100, higher = more urgent)"
+    },
+    "ai_priority_reason": {
+      "type": "string",
+      "description": "AI explanation for priority ranking"
+    },
+    "business_impact": {
+      "type": "string",
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low"
+      ],
+      "description": "Business impact level"
+    },
+    "fix_complexity": {
+      "type": "string",
+      "enum": [
+        "simple",
+        "moderate",
+        "complex"
+      ],
+      "description": "Estimated complexity to fix"
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "IDs of issues that should be fixed first"
+    },
+    "manual_priority_override": {
+      "type": "number",
+      "description": "Manual priority override (1-100)"
+    },
+    "suggested_fix_order": {
+      "type": "number",
+      "description": "AI-suggested order for fixing"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "project_id",
+    "repo_id",
+    "review_run_id",
+    "file_path",
+    "severity",
+    "category",
+    "title",
+    "description",
+    "recommendation"
+  ],
+  "rls": {
+    "create": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

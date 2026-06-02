@@ -1,0 +1,35 @@
+{
+  "name": "KodeCareCapacity",
+  "type": "object",
+  "properties": {
+    "total_hours": {
+      "type": "number",
+      "description": "Total available hours for the current period"
+    },
+    "period_label": {
+      "type": "string",
+      "description": "Label for the current period (e.g. March 2026)"
+    }
+  },
+  "required": [
+    "total_hours"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

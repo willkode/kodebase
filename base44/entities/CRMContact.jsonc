@@ -1,0 +1,153 @@
+{
+  "name": "CRMContact",
+  "type": "object",
+  "properties": {
+    "first_name": {
+      "type": "string",
+      "description": "First name"
+    },
+    "last_name": {
+      "type": "string",
+      "description": "Last name"
+    },
+    "full_name": {
+      "type": "string",
+      "description": "Full display name"
+    },
+    "email": {
+      "type": "string",
+      "description": "Primary email"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Phone number"
+    },
+    "company_id": {
+      "type": "string",
+      "description": "Linked CRMCompany ID"
+    },
+    "company_name": {
+      "type": "string",
+      "description": "Company name (denormalized)"
+    },
+    "title": {
+      "type": "string",
+      "description": "Job title"
+    },
+    "timezone": {
+      "type": "string",
+      "description": "IANA timezone (e.g. America/New_York)"
+    },
+    "city": {
+      "type": "string",
+      "description": "City"
+    },
+    "country": {
+      "type": "string",
+      "description": "Country"
+    },
+    "preferred_contact_method": {
+      "type": "string",
+      "enum": [
+        "email",
+        "phone",
+        "text",
+        "slack",
+        "discord"
+      ],
+      "default": "email"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "prospect",
+        "client",
+        "past_client"
+      ],
+      "default": "prospect"
+    },
+    "relationship_temperature": {
+      "type": "string",
+      "enum": [
+        "hot",
+        "warm",
+        "active",
+        "stalled",
+        "drifting",
+        "cold",
+        "at_risk",
+        "champion"
+      ],
+      "default": "warm"
+    },
+    "source": {
+      "type": "string",
+      "description": "How they found us"
+    },
+    "source_page": {
+      "type": "string",
+      "description": "Which page they came from"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tags"
+    },
+    "notes": {
+      "type": "string",
+      "description": "General notes"
+    },
+    "pinned_priorities": {
+      "type": "string",
+      "description": "What matters most to them"
+    },
+    "pronunciation_guide": {
+      "type": "string",
+      "description": "How to pronounce their name"
+    },
+    "last_contact_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last contact"
+    },
+    "last_meaningful_interaction": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last meaningful touch"
+    },
+    "avatar_url": {
+      "type": "string",
+      "description": "Profile image URL"
+    }
+  },
+  "required": [
+    "first_name",
+    "email"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

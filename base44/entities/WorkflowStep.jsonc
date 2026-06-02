@@ -1,0 +1,122 @@
+{
+  "name": "WorkflowStep",
+  "type": "object",
+  "properties": {
+    "workflow_id": {
+      "type": "string",
+      "description": "ID of the workflow"
+    },
+    "name": {
+      "type": "string",
+      "description": "Step name"
+    },
+    "step_type": {
+      "type": "string",
+      "enum": [
+        "llm",
+        "tool_call",
+        "branch",
+        "human_review",
+        "wait",
+        "notification"
+      ],
+      "description": "Type of step"
+    },
+    "order_index": {
+      "type": "number",
+      "description": "Order in the workflow"
+    },
+    "prompt_template": {
+      "type": "string",
+      "description": "Prompt template with variables"
+    },
+    "system_instructions": {
+      "type": "string",
+      "description": "System instructions for LLM steps"
+    },
+    "tool_id": {
+      "type": "string",
+      "description": "ID of the tool to call (for tool_call steps)"
+    },
+    "tool_config": {
+      "type": "object",
+      "description": "Tool-specific configuration"
+    },
+    "input_mapping": {
+      "type": "object",
+      "description": "How to map workflow state to step inputs"
+    },
+    "output_mapping": {
+      "type": "object",
+      "description": "How to map step outputs to workflow state"
+    },
+    "validation_rules": {
+      "type": "object",
+      "description": "Rules to validate step output"
+    },
+    "retry_policy": {
+      "type": "object",
+      "properties": {
+        "max_retries": {
+          "type": "number"
+        },
+        "backoff_seconds": {
+          "type": "number"
+        }
+      },
+      "description": "Retry configuration"
+    },
+    "ui_help_text": {
+      "type": "string",
+      "description": "Help text for users"
+    }
+  },
+  "required": [
+    "workflow_id",
+    "name",
+    "step_type",
+    "order_index"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

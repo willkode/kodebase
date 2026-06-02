@@ -1,0 +1,74 @@
+{
+  "name": "SecurityAllowlist",
+  "type": "object",
+  "properties": {
+    "app_id": {
+      "type": "string",
+      "description": "App this allowlist entry belongs to"
+    },
+    "actor_email": {
+      "type": "string",
+      "description": "Trusted actor email"
+    },
+    "actor_user_id": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string",
+      "description": "Actor role"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "app_id",
+    "actor_email"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

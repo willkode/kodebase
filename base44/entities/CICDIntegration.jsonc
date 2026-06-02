@@ -1,0 +1,122 @@
+{
+  "name": "CICDIntegration",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string",
+      "description": "ID of the workspace"
+    },
+    "repo_id": {
+      "type": "string",
+      "description": "ID of the code repository"
+    },
+    "provider": {
+      "type": "string",
+      "enum": [
+        "github_actions",
+        "gitlab_ci",
+        "jenkins",
+        "circleci",
+        "custom_webhook"
+      ],
+      "description": "CI/CD provider"
+    },
+    "webhook_url": {
+      "type": "string",
+      "description": "Webhook URL for notifications"
+    },
+    "webhook_secret": {
+      "type": "string",
+      "description": "Secret for webhook validation"
+    },
+    "trigger_on": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "push",
+          "pull_request",
+          "manual",
+          "schedule"
+        ]
+      },
+      "description": "When to trigger reviews"
+    },
+    "auto_review_enabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Enable automatic reviews"
+    },
+    "fail_on_critical": {
+      "type": "boolean",
+      "default": true,
+      "description": "Fail CI if critical issues found"
+    },
+    "fail_on_major": {
+      "type": "boolean",
+      "default": false,
+      "description": "Fail CI if major issues found"
+    },
+    "notify_on_complete": {
+      "type": "boolean",
+      "default": true,
+      "description": "Send notification when review completes"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "paused",
+        "error"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "repo_id",
+    "provider"
+  ],
+  "rls": {
+    "create": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

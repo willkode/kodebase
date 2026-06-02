@@ -1,0 +1,113 @@
+{
+  "name": "CodeReviewRule",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string",
+      "description": "ID of the workspace"
+    },
+    "name": {
+      "type": "string",
+      "description": "Rule name"
+    },
+    "description": {
+      "type": "string",
+      "description": "What this rule checks for"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "security",
+        "performance",
+        "architecture",
+        "style",
+        "testing",
+        "documentation",
+        "custom"
+      ],
+      "description": "Rule category"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "critical",
+        "major",
+        "minor"
+      ],
+      "default": "major",
+      "description": "Default severity when rule is triggered"
+    },
+    "pattern": {
+      "type": "string",
+      "description": "Regex or code pattern to match"
+    },
+    "recommendation": {
+      "type": "string",
+      "description": "Suggested fix when rule triggers"
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether rule is active"
+    },
+    "priority": {
+      "type": "number",
+      "default": 50,
+      "description": "Priority 1-100, higher = more important"
+    },
+    "file_patterns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "File patterns to apply rule to (e.g., *.js, *.tsx)"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "name",
+    "category"
+  ],
+  "rls": {
+    "create": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

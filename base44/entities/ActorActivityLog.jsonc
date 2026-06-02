@@ -1,0 +1,87 @@
+{
+  "name": "ActorActivityLog",
+  "type": "object",
+  "properties": {
+    "app_id": {
+      "type": "string"
+    },
+    "actor_email": {
+      "type": "string"
+    },
+    "actor_user_id": {
+      "type": "string"
+    },
+    "entity_name": {
+      "type": "string"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "create",
+        "update",
+        "delete",
+        "function_call"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "flagged": {
+      "type": "boolean",
+      "default": false
+    },
+    "security_event_id": {
+      "type": "string",
+      "description": "Linked SecurityEvent ID if flagged"
+    }
+  },
+  "required": [
+    "app_id",
+    "actor_email",
+    "entity_name",
+    "event_type"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

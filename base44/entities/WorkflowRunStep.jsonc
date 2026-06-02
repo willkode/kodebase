@@ -1,0 +1,93 @@
+{
+  "name": "WorkflowRunStep",
+  "type": "object",
+  "properties": {
+    "workflow_run_id": {
+      "type": "string",
+      "description": "ID of the workflow run"
+    },
+    "step_id": {
+      "type": "string",
+      "description": "ID of the step definition"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "running",
+        "completed",
+        "failed"
+      ],
+      "default": "pending",
+      "description": "Step execution status"
+    },
+    "request_payload": {
+      "type": "object",
+      "description": "Input to this step"
+    },
+    "response_payload": {
+      "type": "object",
+      "description": "Output from this step"
+    },
+    "error_message": {
+      "type": "string",
+      "description": "Error message if failed"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When execution started"
+    },
+    "finished_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When execution finished"
+    }
+  },
+  "required": [
+    "workflow_run_id",
+    "step_id"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

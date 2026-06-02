@@ -1,0 +1,88 @@
+{
+  "name": "SecurityMonitoredApp",
+  "type": "object",
+  "properties": {
+    "app_id": {
+      "type": "string",
+      "description": "Unique app identifier"
+    },
+    "app_name": {
+      "type": "string",
+      "description": "App display name"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "protected_entities_json": {
+      "type": "string",
+      "description": "JSON array of entity names to monitor"
+    },
+    "owner_email": {
+      "type": "string",
+      "description": "Owner email for notifications"
+    },
+    "health_status": {
+      "type": "string",
+      "enum": [
+        "CLEAN",
+        "WATCH",
+        "ALERT"
+      ],
+      "default": "CLEAN"
+    },
+    "last_scan_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "app_id",
+    "app_name"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "created_by": "{{user.email}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

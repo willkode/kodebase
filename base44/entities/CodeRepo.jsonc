@@ -1,0 +1,89 @@
+{
+  "name": "CodeRepo",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string",
+      "description": "ID of the workspace"
+    },
+    "project_id": {
+      "type": "string",
+      "description": "ID of the project this repo belongs to"
+    },
+    "provider": {
+      "type": "string",
+      "enum": [
+        "github",
+        "gitlab",
+        "bitbucket"
+      ],
+      "default": "github",
+      "description": "Git provider"
+    },
+    "repo_url": {
+      "type": "string",
+      "description": "Full repository URL"
+    },
+    "default_branch": {
+      "type": "string",
+      "default": "main",
+      "description": "Default branch for reviews"
+    },
+    "github_owner": {
+      "type": "string",
+      "description": "Parsed GitHub owner/org name"
+    },
+    "github_repo": {
+      "type": "string",
+      "description": "Parsed GitHub repository name"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "project_id",
+    "provider",
+    "repo_url"
+  ],
+  "rls": {
+    "create": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "data.workspace_id": "{{user.data.workspace_id}}",
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

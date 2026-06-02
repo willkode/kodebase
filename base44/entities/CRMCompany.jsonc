@@ -1,0 +1,105 @@
+{
+  "name": "CRMCompany",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Business name"
+    },
+    "website": {
+      "type": "string",
+      "description": "Website URL"
+    },
+    "industry": {
+      "type": "string",
+      "description": "Industry"
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "solo",
+        "2-10",
+        "11-50",
+        "51-200",
+        "200+"
+      ],
+      "description": "Company size"
+    },
+    "city": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "timezone": {
+      "type": "string",
+      "description": "IANA timezone"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "prospect",
+        "active_client",
+        "past_client",
+        "partner",
+        "inactive"
+      ],
+      "default": "prospect"
+    },
+    "account_health": {
+      "type": "string",
+      "enum": [
+        "excellent",
+        "good",
+        "fair",
+        "at_risk",
+        "poor"
+      ],
+      "default": "good"
+    },
+    "services_interested_in": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Services of interest"
+    },
+    "account_value": {
+      "type": "number",
+      "description": "Total account value"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Account notes"
+    },
+    "relationship_summary": {
+      "type": "string",
+      "description": "Quick relationship summary"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

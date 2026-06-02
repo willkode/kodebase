@@ -10,6 +10,11 @@ import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import Layout from '@/components/AppLayout';
+import ProtectedRoute from '@/components/ProtectedRoute';
+import Login from '@/pages/Login';
+import Register from '@/pages/Register';
+import ForgotPassword from '@/pages/ForgotPassword';
+import ResetPassword from '@/pages/ResetPassword';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import Sentinel from '@/pages/Sentinel';
 import SentinelConsole from '@/pages/SentinelConsole';
@@ -141,16 +146,22 @@ import Gallery from '@/pages/Gallery';
 import ProMembership from '@/pages/ProMembership';
 import Specials from '@/pages/Specials';
 
-// Manual pages config
-const Pages = {
-  About, Admin, AdminBlogPosts, AdminEvents, AdminMarketing, AdminSEO, AdminVideos,
-  APILibrary, APILibraryLP, Base44er, CodeQualityReviewerLP, CodeReview, ComingSoon,
-  Community, Contact, Dashboard, MVPMap, MVPMapper, MVPMapperLP, MVPStudioLP,
-  MVPVault, MVPWizard, PaymentCancelled, PaymentSuccess, ProjectOverview, Projects,
-  PromptAnalytics, PromptAnalyzer, PromptAnalyzerLP, PromptEngine, PromptGeneratorLP,
-  PromptLabs, PromptStudio, Resources, ResourcesLP, Settings, Spaces, SpacesLP,
-  TaskBoard, Tasks, TasksLP, TemplateImprovement, Tools, UIGenerator, UIGeneratorLP,
-  Videos, WorkflowApp
+// Public pages — accessible without login
+const PublicPages = {
+  About, APILibrary, APILibraryLP, Base44er, CodeQualityReviewerLP, CodeReview, ComingSoon,
+  Community, Contact, MVPMapper, MVPMapperLP, MVPStudioLP,
+  PromptAnalyzer, PromptAnalyzerLP, PromptEngine, PromptGeneratorLP,
+  Resources, ResourcesLP, SpacesLP,
+  TasksLP, Tools, UIGenerator, UIGeneratorLP,
+  Videos
+};
+
+// Protected pages — require a signed-in user
+const ProtectedPages = {
+  Admin, AdminBlogPosts, AdminEvents, AdminMarketing, AdminSEO, AdminVideos,
+  Dashboard, MVPMap, MVPVault, MVPWizard, PaymentCancelled, PaymentSuccess,
+  ProjectOverview, Projects, PromptAnalytics, PromptLabs, PromptStudio,
+  Settings, Spaces, TaskBoard, Tasks, TemplateImprovement, WorkflowApp
 };
 
 const LayoutWrapper = ({ children, currentPageName }) => Layout ?
@@ -158,10 +169,10 @@ const LayoutWrapper = ({ children, currentPageName }) => Layout ?
   : <>{children}</>;
 
 const AuthenticatedApp = () => {
-  const { isLoadingAuth, isLoadingPublicSettings, authError, isAuthenticated, navigateToLogin } = useAuth();
+  const { isLoadingPublicSettings, authError } = useAuth();
 
-  // Show loading spinner while checking app public settings or auth
-  if (isLoadingPublicSettings || isLoadingAuth) {
+  // Wait for app public settings before rendering routes
+  if (isLoadingPublicSettings) {
     return (
       <div className="fixed inset-0 flex items-center justify-center">
         <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
@@ -169,28 +180,31 @@ const AuthenticatedApp = () => {
     );
   }
 
-  // Handle authentication errors
-  if (authError) {
-    if (authError.type === 'user_not_registered') {
-      return <UserNotRegisteredError />;
-    } else if (authError.type === 'auth_required') {
-      // Redirect to login automatically
-      navigateToLogin();
-      return null;
-    }
+  // Only handle the user_not_registered case at the app level.
+  // auth_required is now handled per-route by ProtectedRoute so public pages stay public.
+  if (authError && authError.type === 'user_not_registered') {
+    return <UserNotRegisteredError />;
   }
 
   // Render the main app
   return (
     <ErrorBoundary>
     <Routes>
+      {/* Auth routes — always public, no layout wrapper */}
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
+
       <Route path="/" element={
         <LayoutWrapper currentPageName="Home2">
           <Home2 />
         </LayoutWrapper>
       } />
       <Route path="/Home" element={<Navigate to="/" replace />} />
-      {Object.entries(Pages).map(([path, Page]) => (
+
+      {/* Public pages */}
+      {Object.entries(PublicPages).map(([path, Page]) => (
         <Route
           key={path}
           path={`/${path}`}
@@ -201,16 +215,31 @@ const AuthenticatedApp = () => {
           }
         />
       ))}
-      <Route path="/Sentinel" element={
-        <LayoutWrapper currentPageName="Sentinel">
-          <Sentinel />
-        </LayoutWrapper>
-      } />
-      <Route path="/SentinelConsole" element={
-        <LayoutWrapper currentPageName="SentinelConsole">
-          <SentinelConsole />
-        </LayoutWrapper>
-      } />
+
+      {/* Protected pages — require sign-in */}
+      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
+        {Object.entries(ProtectedPages).map(([path, Page]) => (
+          <Route
+            key={path}
+            path={`/${path}`}
+            element={
+              <LayoutWrapper currentPageName={path}>
+                <Page />
+              </LayoutWrapper>
+            }
+          />
+        ))}
+        <Route path="/Sentinel" element={
+          <LayoutWrapper currentPageName="Sentinel">
+            <Sentinel />
+          </LayoutWrapper>
+        } />
+        <Route path="/SentinelConsole" element={
+          <LayoutWrapper currentPageName="SentinelConsole">
+            <SentinelConsole />
+          </LayoutWrapper>
+        } />
+      </Route>
       <Route path="/Home2" element={<Navigate to="/" replace />} />
       <Route path="/Home3" element={
         <LayoutWrapper currentPageName="Home3">
@@ -304,40 +333,43 @@ const AuthenticatedApp = () => {
           <ThankYouSentinelPro />
         </LayoutWrapper>
       } />
-      <Route path="/crm" element={<LayoutWrapper currentPageName="CRMDashboard"><CRMDashboard /></LayoutWrapper>} />
-      <Route path="/crm/contacts" element={<LayoutWrapper currentPageName="CRMContacts"><CRMContacts /></LayoutWrapper>} />
-      <Route path="/crm/contacts/:id" element={<LayoutWrapper currentPageName="CRMContactDetail"><CRMContactDetail /></LayoutWrapper>} />
-      <Route path="/crm/companies" element={<LayoutWrapper currentPageName="CRMCompanies"><CRMCompanies /></LayoutWrapper>} />
-      <Route path="/crm/leads" element={<LayoutWrapper currentPageName="CRMLeads"><CRMLeads /></LayoutWrapper>} />
-      <Route path="/crm/orders" element={<LayoutWrapper currentPageName="CRMOrders"><CRMOrders /></LayoutWrapper>} />
-      <Route path="/crm/interactions" element={<LayoutWrapper currentPageName="CRMInteractions"><CRMInteractions /></LayoutWrapper>} />
-      <Route path="/crm/pipeline" element={<LayoutWrapper currentPageName="CRMPipeline"><CRMPipeline /></LayoutWrapper>} />
-      <Route path="/crm/actions" element={<LayoutWrapper currentPageName="CRMActionQueue"><CRMActionQueue /></LayoutWrapper>} />
-      <Route path="/admin/feedback" element={
-        <LayoutWrapper currentPageName="AdminFeedback">
-          <AdminFeedback />
-        </LayoutWrapper>
-      } />
-      <Route path="/admin/prompt-packages" element={
-        <LayoutWrapper currentPageName="AdminPromptPackages">
-          <AdminPromptPackages />
-        </LayoutWrapper>
-      } />
-      <Route path="/admin/knowledge-base" element={
-        <LayoutWrapper currentPageName="AdminKnowledgeBase">
-          <AdminKnowledgeBase />
-        </LayoutWrapper>
-      } />
-      <Route path="/admin/agent-test" element={
-        <LayoutWrapper currentPageName="AdminAgentTest">
-          <AdminAgentTest />
-        </LayoutWrapper>
-      } />
-      <Route path="/opportunities" element={
-        <LayoutWrapper currentPageName="OpportunityDashboard">
-          <OpportunityDashboard />
-        </LayoutWrapper>
-      } />
+      {/* CRM, admin tools, opportunities — gated */}
+      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
+        <Route path="/crm" element={<LayoutWrapper currentPageName="CRMDashboard"><CRMDashboard /></LayoutWrapper>} />
+        <Route path="/crm/contacts" element={<LayoutWrapper currentPageName="CRMContacts"><CRMContacts /></LayoutWrapper>} />
+        <Route path="/crm/contacts/:id" element={<LayoutWrapper currentPageName="CRMContactDetail"><CRMContactDetail /></LayoutWrapper>} />
+        <Route path="/crm/companies" element={<LayoutWrapper currentPageName="CRMCompanies"><CRMCompanies /></LayoutWrapper>} />
+        <Route path="/crm/leads" element={<LayoutWrapper currentPageName="CRMLeads"><CRMLeads /></LayoutWrapper>} />
+        <Route path="/crm/orders" element={<LayoutWrapper currentPageName="CRMOrders"><CRMOrders /></LayoutWrapper>} />
+        <Route path="/crm/interactions" element={<LayoutWrapper currentPageName="CRMInteractions"><CRMInteractions /></LayoutWrapper>} />
+        <Route path="/crm/pipeline" element={<LayoutWrapper currentPageName="CRMPipeline"><CRMPipeline /></LayoutWrapper>} />
+        <Route path="/crm/actions" element={<LayoutWrapper currentPageName="CRMActionQueue"><CRMActionQueue /></LayoutWrapper>} />
+        <Route path="/admin/feedback" element={
+          <LayoutWrapper currentPageName="AdminFeedback">
+            <AdminFeedback />
+          </LayoutWrapper>
+        } />
+        <Route path="/admin/prompt-packages" element={
+          <LayoutWrapper currentPageName="AdminPromptPackages">
+            <AdminPromptPackages />
+          </LayoutWrapper>
+        } />
+        <Route path="/admin/knowledge-base" element={
+          <LayoutWrapper currentPageName="AdminKnowledgeBase">
+            <AdminKnowledgeBase />
+          </LayoutWrapper>
+        } />
+        <Route path="/admin/agent-test" element={
+          <LayoutWrapper currentPageName="AdminAgentTest">
+            <AdminAgentTest />
+          </LayoutWrapper>
+        } />
+        <Route path="/opportunities" element={
+          <LayoutWrapper currentPageName="OpportunityDashboard">
+            <OpportunityDashboard />
+          </LayoutWrapper>
+        } />
+      </Route>
       <Route path="/PromptLibrary" element={
         <LayoutWrapper currentPageName="PromptLibrary">
           <PromptLibrary />
@@ -358,11 +390,13 @@ const AuthenticatedApp = () => {
           <AgentSkills />
         </LayoutWrapper>
       } />
-      <Route path="/cart" element={
-        <LayoutWrapper currentPageName="Cart">
-          <Cart />
-        </LayoutWrapper>
-      } />
+      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
+        <Route path="/cart" element={
+          <LayoutWrapper currentPageName="Cart">
+            <Cart />
+          </LayoutWrapper>
+        } />
+      </Route>
       <Route path="/kodeaudit" element={
         <LayoutWrapper currentPageName="KodeAuditLP">
           <KodeAuditLP />
@@ -389,41 +423,43 @@ const AuthenticatedApp = () => {
           <Contest />
         </LayoutWrapper>
       } />
-      <Route path="/admin/contest-submissions" element={
-        <LayoutWrapper currentPageName="AdminContestSubmissions">
-          <AdminContestSubmissions />
-        </LayoutWrapper>
-      } />
-      <Route path="/admin/conversion-intelligence" element={
-        <LayoutWrapper currentPageName="ConversionIntelligence">
-          <ConversionIntelligence />
-        </LayoutWrapper>
-      } />
-      <Route path="/admin/conversion-intelligence/pages" element={
-        <LayoutWrapper currentPageName="CIPagePerformance">
-          <CIPagePerformance />
-        </LayoutWrapper>
-      } />
-      <Route path="/admin/conversion-intelligence/funnels" element={
-        <LayoutWrapper currentPageName="CIFunnels">
-          <CIFunnels />
-        </LayoutWrapper>
-      } />
-      <Route path="/admin/conversion-intelligence/goals" element={
-        <LayoutWrapper currentPageName="CIConversionGoals">
-          <CIConversionGoals />
-        </LayoutWrapper>
-      } />
-      <Route path="/admin/conversion-intelligence/settings" element={
-        <LayoutWrapper currentPageName="CISettingsPage">
-          <CISettingsPage />
-        </LayoutWrapper>
-      } />
-      <Route path="/admin/conversion-intelligence/recommendations" element={
-        <LayoutWrapper currentPageName="CIRecommendations">
-          <CIRecommendations />
-        </LayoutWrapper>
-      } />
+      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
+        <Route path="/admin/contest-submissions" element={
+          <LayoutWrapper currentPageName="AdminContestSubmissions">
+            <AdminContestSubmissions />
+          </LayoutWrapper>
+        } />
+        <Route path="/admin/conversion-intelligence" element={
+          <LayoutWrapper currentPageName="ConversionIntelligence">
+            <ConversionIntelligence />
+          </LayoutWrapper>
+        } />
+        <Route path="/admin/conversion-intelligence/pages" element={
+          <LayoutWrapper currentPageName="CIPagePerformance">
+            <CIPagePerformance />
+          </LayoutWrapper>
+        } />
+        <Route path="/admin/conversion-intelligence/funnels" element={
+          <LayoutWrapper currentPageName="CIFunnels">
+            <CIFunnels />
+          </LayoutWrapper>
+        } />
+        <Route path="/admin/conversion-intelligence/goals" element={
+          <LayoutWrapper currentPageName="CIConversionGoals">
+            <CIConversionGoals />
+          </LayoutWrapper>
+        } />
+        <Route path="/admin/conversion-intelligence/settings" element={
+          <LayoutWrapper currentPageName="CISettingsPage">
+            <CISettingsPage />
+          </LayoutWrapper>
+        } />
+        <Route path="/admin/conversion-intelligence/recommendations" element={
+          <LayoutWrapper currentPageName="CIRecommendations">
+            <CIRecommendations />
+          </LayoutWrapper>
+        } />
+      </Route>
       <Route path="/portfolio" element={
         <LayoutWrapper currentPageName="Portfolio">
           <Portfolio />
@@ -464,11 +500,13 @@ const AuthenticatedApp = () => {
           <Gallery />
         </LayoutWrapper>
       } />
-      <Route path="/book/onboarding" element={
-        <LayoutWrapper currentPageName="BookOnboarding">
-          <BookOnboarding />
-        </LayoutWrapper>
-      } />
+      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
+        <Route path="/book/onboarding" element={
+          <LayoutWrapper currentPageName="BookOnboarding">
+            <BookOnboarding />
+          </LayoutWrapper>
+        } />
+      </Route>
       <Route path="/affiliate" element={
         <LayoutWrapper currentPageName="AffiliateSignup">
           <AffiliateSignup />
@@ -479,46 +517,50 @@ const AuthenticatedApp = () => {
           <AffiliateSignup />
         </LayoutWrapper>
       } />
-      <Route path="/affiliate/dashboard" element={
-        <LayoutWrapper currentPageName="AffiliateDashboard">
-          <AffiliateDashboard />
-        </LayoutWrapper>
-      } />
-      <Route path="/admin/affiliates" element={
-        <LayoutWrapper currentPageName="AdminAffiliates">
-          <AdminAffiliates />
-        </LayoutWrapper>
-      } />
-      <Route path="/admin/affiliates/payouts" element={
-        <LayoutWrapper currentPageName="AdminAffiliatePayouts">
-          <AdminAffiliatePayouts />
-        </LayoutWrapper>
-      } />
-      <Route path="/admin/affiliates/:id" element={
-        <LayoutWrapper currentPageName="AdminAffiliateDetail">
-          <AdminAffiliateDetail />
-        </LayoutWrapper>
-      } />
-      <Route path="/admin/newsletter" element={
-        <LayoutWrapper currentPageName="AdminNewsletter">
-          <AdminNewsletter />
-        </LayoutWrapper>
-      } />
-      <Route path="/admin/newsletter-popup-preview" element={
-        <LayoutWrapper currentPageName="AdminNewsletterPopupPreview">
-          <AdminNewsletterPopupPreview />
-        </LayoutWrapper>
-      } />
+      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
+        <Route path="/affiliate/dashboard" element={
+          <LayoutWrapper currentPageName="AffiliateDashboard">
+            <AffiliateDashboard />
+          </LayoutWrapper>
+        } />
+        <Route path="/admin/affiliates" element={
+          <LayoutWrapper currentPageName="AdminAffiliates">
+            <AdminAffiliates />
+          </LayoutWrapper>
+        } />
+        <Route path="/admin/affiliates/payouts" element={
+          <LayoutWrapper currentPageName="AdminAffiliatePayouts">
+            <AdminAffiliatePayouts />
+          </LayoutWrapper>
+        } />
+        <Route path="/admin/affiliates/:id" element={
+          <LayoutWrapper currentPageName="AdminAffiliateDetail">
+            <AdminAffiliateDetail />
+          </LayoutWrapper>
+        } />
+        <Route path="/admin/newsletter" element={
+          <LayoutWrapper currentPageName="AdminNewsletter">
+            <AdminNewsletter />
+          </LayoutWrapper>
+        } />
+        <Route path="/admin/newsletter-popup-preview" element={
+          <LayoutWrapper currentPageName="AdminNewsletterPopupPreview">
+            <AdminNewsletterPopupPreview />
+          </LayoutWrapper>
+        } />
+      </Route>
       <Route path="/learn/ai-llm-guide" element={
         <LayoutWrapper currentPageName="AILLMGuide">
           <AILLMGuide />
         </LayoutWrapper>
       } />
-      <Route path="/admin/abandoned-carts" element={
-        <LayoutWrapper currentPageName="AdminAbandonedCarts">
-          <AdminAbandonedCarts />
-        </LayoutWrapper>
-      } />
+      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
+        <Route path="/admin/abandoned-carts" element={
+          <LayoutWrapper currentPageName="AdminAbandonedCarts">
+            <AdminAbandonedCarts />
+          </LayoutWrapper>
+        } />
+      </Route>
       <Route path="/BlogPostDetail" element={
         <LayoutWrapper currentPageName="BlogPostDetail">
           <BlogPostDetail />
@@ -544,11 +586,13 @@ const AuthenticatedApp = () => {
           <ResourcesRecommender />
         </LayoutWrapper>
       } />
-      <Route path="/admin/import-from-kodeos" element={
-        <LayoutWrapper currentPageName="AdminImportFromKodeOS">
-          <AdminImportFromKodeOS />
-        </LayoutWrapper>
-      } />
+      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
+        <Route path="/admin/import-from-kodeos" element={
+          <LayoutWrapper currentPageName="AdminImportFromKodeOS">
+            <AdminImportFromKodeOS />
+          </LayoutWrapper>
+        } />
+      </Route>
       <Route path="/resources/:category/:slug" element={
         <LayoutWrapper currentPageName="BlogPostDetail">
           <BlogPostDetail />
