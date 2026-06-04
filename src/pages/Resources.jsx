@@ -1,12 +1,15 @@
 import React, { useState, useMemo, useRef } from 'react';
 import { createPageUrl } from '../utils';
-import { Loader2, BookOpen } from "lucide-react";
+import { Loader2, BookOpen, Rss } from "lucide-react";
+import { Helmet } from 'react-helmet-async';
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import SchemaMarkup from "@/components/SchemaMarkup";
 import SEO from "@/components/SEO";
 import { ROUTE_SEO } from "@/components/seo/seoConfig";
 import { trackEvent } from '@/components/GoogleAnalytics';
+
+const RSS_URL = 'https://kodebase.us/functions/rss';
 
 import ResourcesHero from '@/components/resources-redesign/ResourcesHero';
 import ResourcesFeatured from '@/components/resources-redesign/ResourcesFeatured';
@@ -167,6 +170,9 @@ export default function Resources() {
         description={ROUTE_SEO.resources.description}
         url="https://kodebase.us/Resources"
       />
+      <Helmet>
+        <link rel="alternate" type="application/rss+xml" title="KodeBase Blog RSS" href={RSS_URL} />
+      </Helmet>
       {/* Schema Markup — preserved */}
       {dbPostsMapped.length > 0 && (
         <SchemaMarkup schema={{
@@ -216,6 +222,15 @@ export default function Resources() {
             <p className="text-gray-400 text-base md:text-lg max-w-2xl leading-relaxed">
               Filter by category, search by keyword, and find the article you need.
             </p>
+            <a
+              href={RSS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 mt-4 text-sm font-medium text-orange-400 hover:text-orange-300 transition-colors"
+            >
+              <Rss className="w-4 h-4" />
+              Subscribe via RSS
+            </a>
           </div>
 
           <div className="flex flex-col lg:flex-row gap-10">
