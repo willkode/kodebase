@@ -1,0 +1,39 @@
+{
+  "name": "Sync NewsletterSubscriber \u2192 Resend KodeBase Audience",
+  "description": "Syncs every NewsletterSubscriber create/update/delete to the Resend KodeBase audience.",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "entity",
+      "events": [
+        "create",
+        "update",
+        "delete"
+      ],
+      "entity_name": "NewsletterSubscriber"
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "sync_newslettersubscriber_resend_kodebase_audience",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "run_function": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "syncSubscriberToResend",
+            "args": {}
+          },
+          "then": "end"
+        }
+      }
+    ]
+  },
+  "x-base44-migrated-from-automation": {
+    "legacy_payload_function": "syncSubscriberToResend"
+  }
+}
