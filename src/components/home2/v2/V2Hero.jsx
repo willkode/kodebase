@@ -38,7 +38,7 @@ export default function V2Hero() {
             <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-7 rounded-full bg-red-500/10 border border-red-500/30">
               <Sparkles className="w-3.5 h-3.5 text-red-400" />
               <span className="text-xs font-semibold text-red-300 tracking-wide uppercase">
-                Certified Base44 Expert · Hire a Senior AI Developer
+                Base44 Expert · Hire a Senior AI Developer
               </span>
             </div>
 
