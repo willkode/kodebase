@@ -34,14 +34,6 @@ export default function V2Hero() {
         <div className="relative z-10 grid lg:grid-cols-2 gap-10 lg:gap-12 items-end">
           {/* LEFT — Message + CTAs */}
           <div className="pb-16 lg:pb-28 text-center lg:text-left">
-            {/* Eyebrow */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-7 rounded-full bg-red-500/10 border border-red-500/30">
-              <Sparkles className="w-3.5 h-3.5 text-red-400" />
-              <span className="text-xs font-semibold text-red-300 tracking-wide uppercase">
-                Base44 Expert · Hire a Senior AI Developer
-              </span>
-            </div>
-
             {/* H1 */}
             <h1 className="font-h2v2 text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[0.95] tracking-tight mb-6 whitespace-nowrap lg:whitespace-normal">
               <span className="whitespace-nowrap">The Base44 Expert</span>
@@ -78,8 +70,6 @@ export default function V2Hero() {
                 <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
                 <span>Full-stack since 1997</span>
               </div>
-              <div className="hidden sm:block w-px h-4 bg-gray-800" />
-              <div>Certified Base44 Expert</div>
               <div className="hidden sm:block w-px h-4 bg-gray-800" />
               <div>500+ apps shipped</div>
             </div>
