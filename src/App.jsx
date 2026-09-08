@@ -145,6 +145,7 @@ import Cookies from '@/pages/Cookies';
 import Gallery from '@/pages/Gallery';
 import ProMembership from '@/pages/ProMembership';
 import Specials from '@/pages/Specials';
+import KodeMail from '@/pages/KodeMail';
 
 // Public pages — accessible without login
 const PublicPages = {
@@ -468,6 +469,11 @@ const AuthenticatedApp = () => {
       <Route path="/premium-apps" element={
         <LayoutWrapper currentPageName="PremiumApps">
           <PremiumApps />
+        </LayoutWrapper>
+      } />
+      <Route path="/kodemail" element={
+        <LayoutWrapper currentPageName="KodeMail">
+          <KodeMail />
         </LayoutWrapper>
       } />
       <Route path="/pro-membership" element={

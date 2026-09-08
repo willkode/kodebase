@@ -4,7 +4,7 @@ import SchemaMarkup from '@/components/SchemaMarkup';
 import { HelmetProvider } from 'react-helmet-async';
 import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { Search, Menu, X, ChevronDown, ArrowRight, Map, SearchCode, Sparkles, Terminal, BookOpen, Shield, Video, FileText, MonitorCheck, Headphones, Wrench, ShieldCheck, Users, Briefcase, Heart, Library, Bot, Target, Megaphone, Package, ShoppingCart, Cpu, Calendar, TrendingUp } from 'lucide-react';
+import { Search, Menu, X, ChevronDown, ArrowRight, Map, SearchCode, Sparkles, Terminal, BookOpen, Shield, Video, FileText, MonitorCheck, Headphones, Wrench, ShieldCheck, Users, Briefcase, Heart, Library, Bot, Target, Megaphone, Package, ShoppingCart, Cpu, Calendar, TrendingUp, Mail } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
@@ -64,6 +64,7 @@ const navLinks = [
     name: 'Products',
     dropdown: [
       { name: 'Pro Membership', href: '/pro-membership', icon: Sparkles, desc: 'Unlimited access to every tool — $15/mo', isNew: true },
+      { name: 'KodeMail', href: '/kodemail', icon: Mail, desc: 'Business email on your own domain — $25 one-time', isNew: true },
       { name: 'Premium Apps', href: '/premium-apps', icon: ShoppingCart, desc: 'Production-ready apps you can buy' },
       { name: 'Premium Prompts', href: '/services/prompt-packages', icon: Package, desc: 'Pro-grade prompt libraries for builders', isNew: true },
     ]

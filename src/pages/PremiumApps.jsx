@@ -22,6 +22,7 @@ function formatPrice(app) {
 // AgencyOS launch promo — original price shown struck through
 const ORIGINAL_PRICES = {
   "agencyos-premium": 297,
+  "kodemail": 35,
 };
 
 function StatusBadge({ status }) {
